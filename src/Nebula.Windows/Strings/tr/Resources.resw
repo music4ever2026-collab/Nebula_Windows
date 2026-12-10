@@ -1,5 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
+  <data name="NavHome.Content" xml:space="preserve"><value>Ana Sayfa</value></data>
+  <data name="NavLive.Content" xml:space="preserve"><value>Canlı TV</value></data>
+  <data name="NavRadio.Content" xml:space="preserve"><value>Radyo</value></data>
+  <data name="NavMusic.Content" xml:space="preserve"><value>Müzik</value></data>
+  <data name="NavSettings.Content" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="NavBrowser.Content" xml:space="preserve"><value>Tarayıcı</value></data>
+  <data name="WelcomeTitle.Text" xml:space="preserve"><value>NEBULA'ya hoş geldiniz</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Windows için medya merkeziniz</value></data>
+  <data name="CardLiveTitle.Text" xml:space="preserve"><value>Canlı TV</value></data>
+  <data name="CardLiveBody.Text" xml:space="preserve"><value>Televizyon ve yayınlar</value></data>
+  <data name="CardRadioTitle.Text" xml:space="preserve"><value>Radyo</value></data>
+  <data name="CardRadioBody.Text" xml:space="preserve"><value>İstasyonları bul ve dinle</value></data>
+  <data name="CardBrowserTitle.Text" xml:space="preserve"><value>Tarayıcı</value></data>
+  <data name="CardBrowserBody.Text" xml:space="preserve"><value>Web doğrudan NEBULA içinde</value></data>
+  <data name="FoundationTitle.Text" xml:space="preserve"><value>Yolculuk başladı.</value></data>
+  <data name="FoundationBody.Text" xml:space="preserve"><value>Windows temel arayüzü hazır. Sırada medya modülleri var; önce yayın ve tarayıcı.</value></data>
+  <data name="Footer.Text" xml:space="preserve"><value>NEBULA Windows • Geliştirme sürümü</value></data>
+  <data name="PageHome" xml:space="preserve"><value>NEBULA'ya hoş geldiniz</value></data>
+  <data name="PageLive" xml:space="preserve"><value>Canlı TV</value></data>
+  <data name="PageRadio" xml:space="preserve"><value>Radyo</value></data>
+  <data name="PageMusic" xml:space="preserve"><value>Müzik</value></data>
+  <data name="PageBrowser" xml:space="preserve"><value>Tarayıcı</value></data>
+  <data name="PageSettings" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="PageDefault" xml:space="preserve"><value>NEBULA</value></data>
+  <data name="SettingsLanguage" xml:space="preserve"><value>Uygulama dili</value></data>
+  <data name="SettingsLanguageHint" xml:space="preserve"><value>Seçtiğiniz dil kaydedilir ve NEBULA Windows bir sonraki açılışında kullanılır.</value></data>
   <data name="LanguageGerman.Content" xml:space="preserve"><value>Almanca</value></data>
   <data name="LanguageEnglish.Content" xml:space="preserve"><value>İngilizce</value></data>
   <data name="LanguageArabic.Content" xml:space="preserve"><value>Arapça</value></data>
@@ -10,6 +36,5 @@
   <data name="LanguageChechen.Content" xml:space="preserve"><value>Çeçence</value></data>
   <data name="LanguagePersian.Content" xml:space="preserve"><value>Farsça</value></data>
   <data name="LanguageLatvian.Content" xml:space="preserve"><value>Letonca</value></data>
-  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>Seçtiğiniz dil kaydedilir ve NEBULA Windows bir sonraki açılışında kullanılır.</value></data>
   <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>Yeni dili uygulamanın tamamında etkinleştirmek için NEBULA Windows'u yeniden başlatın.</value></data>
 </root>

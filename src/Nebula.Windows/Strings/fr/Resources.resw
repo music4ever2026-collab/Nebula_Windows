@@ -1,5 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
+  <data name="NavHome.Content" xml:space="preserve"><value>Accueil</value></data>
+  <data name="NavLive.Content" xml:space="preserve"><value>TV en direct</value></data>
+  <data name="NavRadio.Content" xml:space="preserve"><value>Radio</value></data>
+  <data name="NavMusic.Content" xml:space="preserve"><value>Musique</value></data>
+  <data name="NavSettings.Content" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="NavBrowser.Content" xml:space="preserve"><value>Navigateur</value></data>
+  <data name="WelcomeTitle.Text" xml:space="preserve"><value>Bienvenue dans NEBULA</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Votre centre multimédia pour Windows</value></data>
+  <data name="CardLiveTitle.Text" xml:space="preserve"><value>TV en direct</value></data>
+  <data name="CardLiveBody.Text" xml:space="preserve"><value>Télévision et flux</value></data>
+  <data name="CardRadioTitle.Text" xml:space="preserve"><value>Radio</value></data>
+  <data name="CardRadioBody.Text" xml:space="preserve"><value>Trouver et écouter des stations</value></data>
+  <data name="CardBrowserTitle.Text" xml:space="preserve"><value>Navigateur</value></data>
+  <data name="CardBrowserBody.Text" xml:space="preserve"><value>Le Web directement dans NEBULA</value></data>
+  <data name="FoundationTitle.Text" xml:space="preserve"><value>L’aventure commence.</value></data>
+  <data name="FoundationBody.Text" xml:space="preserve"><value>La base de l’interface Windows est en place. Les modules multimédias suivront, en commençant par le streaming et le navigateur.</value></data>
+  <data name="Footer.Text" xml:space="preserve"><value>NEBULA Windows • Version de développement</value></data>
+  <data name="PageHome" xml:space="preserve"><value>Bienvenue dans NEBULA</value></data>
+  <data name="PageLive" xml:space="preserve"><value>TV en direct</value></data>
+  <data name="PageRadio" xml:space="preserve"><value>Radio</value></data>
+  <data name="PageMusic" xml:space="preserve"><value>Musique</value></data>
+  <data name="PageBrowser" xml:space="preserve"><value>Navigateur</value></data>
+  <data name="PageSettings" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="PageDefault" xml:space="preserve"><value>NEBULA</value></data>
+  <data name="SettingsLanguage" xml:space="preserve"><value>Langue de l’application</value></data>
+  <data name="SettingsLanguageHint" xml:space="preserve"><value>La langue choisie est enregistrée et sera utilisée au prochain démarrage de NEBULA Windows.</value></data>
   <data name="LanguageGerman.Content" xml:space="preserve"><value>Allemand</value></data>
   <data name="LanguageEnglish.Content" xml:space="preserve"><value>Anglais</value></data>
   <data name="LanguageArabic.Content" xml:space="preserve"><value>Arabe</value></data>
@@ -10,6 +36,5 @@
   <data name="LanguageChechen.Content" xml:space="preserve"><value>Tchétchène</value></data>
   <data name="LanguagePersian.Content" xml:space="preserve"><value>Persan</value></data>
   <data name="LanguageLatvian.Content" xml:space="preserve"><value>Letton</value></data>
-  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>La langue choisie est enregistrée et sera utilisée au prochain démarrage de NEBULA Windows.</value></data>
   <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>Veuillez redémarrer NEBULA Windows pour appliquer la nouvelle langue dans toute l’application.</value></data>
 </root>

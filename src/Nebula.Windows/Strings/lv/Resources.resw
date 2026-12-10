@@ -1,5 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
+  <data name="NavHome.Content" xml:space="preserve"><value>Sākums</value></data>
+  <data name="NavLive.Content" xml:space="preserve"><value>TV tiešraide</value></data>
+  <data name="NavRadio.Content" xml:space="preserve"><value>Radio</value></data>
+  <data name="NavMusic.Content" xml:space="preserve"><value>Mūzika</value></data>
+  <data name="NavSettings.Content" xml:space="preserve"><value>Iestatījumi</value></data>
+  <data name="NavBrowser.Content" xml:space="preserve"><value>Pārlūks</value></data>
+  <data name="WelcomeTitle.Text" xml:space="preserve"><value>Laipni lūdzam NEBULA</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Jūsu multivides centrs operētājsistēmai Windows</value></data>
+  <data name="CardLiveTitle.Text" xml:space="preserve"><value>TV tiešraide</value></data>
+  <data name="CardLiveBody.Text" xml:space="preserve"><value>Televīzija un straumēšana</value></data>
+  <data name="CardRadioTitle.Text" xml:space="preserve"><value>Radio</value></data>
+  <data name="CardRadioBody.Text" xml:space="preserve"><value>Atrodiet un klausieties radiostacijas</value></data>
+  <data name="CardBrowserTitle.Text" xml:space="preserve"><value>Pārlūks</value></data>
+  <data name="CardBrowserBody.Text" xml:space="preserve"><value>Tīmeklis tieši NEBULA lietotnē</value></data>
+  <data name="FoundationTitle.Text" xml:space="preserve"><value>Ceļš ir sācies.</value></data>
+  <data name="FoundationBody.Text" xml:space="preserve"><value>Windows pamata saskarne ir gatava. Nākamie būs multivides moduļi, sākot ar straumēšanu un pārlūku.</value></data>
+  <data name="Footer.Text" xml:space="preserve"><value>NEBULA Windows • Izstrādes versija</value></data>
+  <data name="PageHome" xml:space="preserve"><value>Laipni lūdzam NEBULA</value></data>
+  <data name="PageLive" xml:space="preserve"><value>TV tiešraide</value></data>
+  <data name="PageRadio" xml:space="preserve"><value>Radio</value></data>
+  <data name="PageMusic" xml:space="preserve"><value>Mūzika</value></data>
+  <data name="PageBrowser" xml:space="preserve"><value>Pārlūks</value></data>
+  <data name="PageSettings" xml:space="preserve"><value>Iestatījumi</value></data>
+  <data name="PageDefault" xml:space="preserve"><value>NEBULA</value></data>
+  <data name="SettingsLanguage" xml:space="preserve"><value>Lietotnes valoda</value></data>
+  <data name="SettingsLanguageHint" xml:space="preserve"><value>Izvēlētā valoda tiek saglabāta un tiks izmantota nākamajā NEBULA Windows palaišanas reizē.</value></data>
   <data name="LanguageGerman.Content" xml:space="preserve"><value>Vācu</value></data>
   <data name="LanguageEnglish.Content" xml:space="preserve"><value>Angļu</value></data>
   <data name="LanguageArabic.Content" xml:space="preserve"><value>Arābu</value></data>
@@ -10,6 +36,5 @@
   <data name="LanguageChechen.Content" xml:space="preserve"><value>Čečenu</value></data>
   <data name="LanguagePersian.Content" xml:space="preserve"><value>Persiešu</value></data>
   <data name="LanguageLatvian.Content" xml:space="preserve"><value>Latviešu</value></data>
-  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>Izvēlētā valoda tiek saglabāta un tiks izmantota nākamajā NEBULA Windows palaišanas reizē.</value></data>
   <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>Lai lietotu jauno valodu visā programmā, restartējiet NEBULA Windows.</value></data>
 </root>
