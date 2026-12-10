@@ -38,10 +38,10 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore
-        run: dotnet restore Nebula.Windows.sln -p:Platform=${{ matrix.platform }} -r ${{ matrix.rid }}
+        run: dotnet restore src/Nebula.Windows/Nebula.Windows.csproj -p:Platform=${{ matrix.platform }} -r ${{ matrix.rid }}
 
       - name: Build
-        run: dotnet build Nebula.Windows.sln --configuration Release --no-restore -p:Platform=${{ matrix.platform }} -r ${{ matrix.rid }}
+        run: dotnet build src/Nebula.Windows/Nebula.Windows.csproj --configuration Release --no-restore -p:Platform=${{ matrix.platform }} -r ${{ matrix.rid }}
 
       - name: Upload build output
         if: success()
