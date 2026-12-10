@@ -1,1 +1,34 @@
-# Nebula_Windows
+# NEBULA Windows
+
+NEBULA für Windows 10 und Windows 11 – eigenständige Windows-Anwendung mit gemeinsamer Produktidee zur Android-Version.
+
+## Entwicklungsstand
+
+Dies ist das technische Grundgerüst. Die Navigation und die Startoberfläche sind vorbereitet; Streaming, Radio, Musikbibliothek und Browser werden schrittweise ergänzt.
+
+## Technologie
+
+- C# und .NET 10 LTS
+- WinUI 3 / Windows App SDK
+- Zielplattform: Windows 10 (ab Build 19041) und Windows 11
+- Startziel für Builds: x64
+- ARM64 kann später als zusätzliche Build-Architektur ergänzt werden.
+
+## Projekt öffnen
+
+1. Visual Studio 2026 mit Workload **.NET-Desktopentwicklung** und **Windows App SDK / WinUI** installieren.
+2. `Nebula.Windows.sln` öffnen.
+3. Konfiguration **Debug** und Plattform **x64** wählen.
+4. Projekt `src/Nebula.Windows` starten.
+
+## Entwicklungsregeln
+
+- Produktentwicklung auf dem Branch `development`.
+- `main` bleibt unangetastet.
+- Windows wird als eigenständige Anwendung entwickelt; Android bleibt unverändert.
+- Priorität: schlanke Oberfläche, Streaming und Browser.
+- Keine Build- oder Testerfolge ohne tatsächlich verifizierten CI-Lauf behaupten.
+
+## Hinweise zur Kompatibilität
+
+Die Anwendung verwendet WinUI 3 und das Windows App SDK. Die konkrete Mindestversion wird mit den CI-Builds und Tests auf Windows 10/11 abgesichert. Windows 8/8.1 ist kein Ziel.

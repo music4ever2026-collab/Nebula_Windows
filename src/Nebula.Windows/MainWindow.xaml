@@ -1,0 +1,92 @@
+<Window
+    x:Class="Nebula.Windows.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="NEBULA">
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <NavigationView x:Name="AppNavigation"
+                        PaneDisplayMode="Left"
+                        IsBackButtonVisible="Collapsed"
+                        IsSettingsVisible="True"
+                        SelectionChanged="AppNavigation_SelectionChanged">
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="Start" Tag="home">
+                    <NavigationViewItem.Icon><SymbolIcon Symbol="Home" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Live TV" Tag="live">
+                    <NavigationViewItem.Icon><SymbolIcon Symbol="Video" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Radio" Tag="radio">
+                    <NavigationViewItem.Icon><SymbolIcon Symbol="Audio" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Musik" Tag="music">
+                    <NavigationViewItem.Icon><SymbolIcon Symbol="MusicInfo" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Browser" Tag="browser">
+                    <NavigationViewItem.Icon><SymbolIcon Symbol="Globe" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+
+            <Grid Padding="32" RowSpacing="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Spacing="6">
+                    <TextBlock x:Name="PageTitle" Text="Willkommen bei NEBULA"
+                               FontSize="30" FontWeight="SemiBold" />
+                    <TextBlock Text="Dein Medienzentrum für Windows"
+                               FontSize="15" Opacity="0.72" />
+                </StackPanel>
+
+                <Grid Grid.Row="1" ColumnSpacing="14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Padding="18" CornerRadius="12"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                        <StackPanel Spacing="8">
+                            <SymbolIcon Symbol="Play" />
+                            <TextBlock Text="Live TV" FontSize="18" FontWeight="SemiBold" />
+                            <TextBlock Text="Fernsehen und Streams" Opacity="0.7" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Padding="18" CornerRadius="12"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                        <StackPanel Spacing="8">
+                            <SymbolIcon Symbol="Audio" />
+                            <TextBlock Text="Radio" FontSize="18" FontWeight="SemiBold" />
+                            <TextBlock Text="Sender finden und hören" Opacity="0.7" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Padding="18" CornerRadius="12"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                        <StackPanel Spacing="8">
+                            <SymbolIcon Symbol="Globe" />
+                            <TextBlock Text="Browser" FontSize="18" FontWeight="SemiBold" />
+                            <TextBlock Text="Das Web direkt in NEBULA" Opacity="0.7" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="2" Padding="22" CornerRadius="12"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                    <StackPanel Spacing="10" VerticalAlignment="Center">
+                        <TextBlock Text="Der Anfang ist gemacht." FontSize="22" FontWeight="SemiBold" />
+                        <TextBlock Text="Die Windows-Grundoberfläche steht. Als Nächstes folgen die Medienmodule – beginnend mit Streaming und Browser."
+                                   TextWrapping="Wrap" MaxWidth="720" Opacity="0.78" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Grid.Row="3" Text="NEBULA Windows • Entwicklungsstand"
+                           Opacity="0.55" HorizontalAlignment="Right" />
+            </Grid>
+        </NavigationView>
+    </Grid>
+</Window>
