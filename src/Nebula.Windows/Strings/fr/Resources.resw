@@ -4,6 +4,7 @@
   <data name="NavLive.Content" xml:space="preserve"><value>TV en direct</value></data>
   <data name="NavRadio.Content" xml:space="preserve"><value>Radio</value></data>
   <data name="NavMusic.Content" xml:space="preserve"><value>Musique</value></data>
+  <data name="NavSettings.Content" xml:space="preserve"><value>Paramètres</value></data>
   <data name="NavBrowser.Content" xml:space="preserve"><value>Navigateur</value></data>
   <data name="WelcomeTitle.Text" xml:space="preserve"><value>Bienvenue dans NEBULA</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Votre centre multimédia pour Windows</value></data>

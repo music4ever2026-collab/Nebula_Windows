@@ -19,37 +19,36 @@ public sealed partial class MainWindow : Window
             : FlowDirection.LeftToRight;
 
         AppNavigation.SelectedItem = AppNavigation.MenuItems[0];
-        SetPageTitle("PageHome");
+        ShowPage("home");
     }
 
     private void AppNavigation_SelectionChanged(
         NavigationView sender,
         NavigationViewSelectionChangedEventArgs args)
     {
-        if (args.IsSettingsSelected)
-        {
-            SetPageTitle("PageSettings");
-            return;
-        }
-
         if (args.SelectedItemContainer?.Tag is string page)
         {
-            var resourceKey = page switch
-            {
-                "home" => "PageHome",
-                "live" => "PageLive",
-                "radio" => "PageRadio",
-                "music" => "PageMusic",
-                "browser" => "PageBrowser",
-                _ => "PageDefault"
-            };
-
-            SetPageTitle(resourceKey);
+            ShowPage(page);
         }
     }
 
-    private void SetPageTitle(string resourceKey)
+    private void ShowPage(string page)
     {
+        var isSettings = page == "settings";
+        HomeContent.Visibility = isSettings ? Visibility.Collapsed : Visibility.Visible;
+        SettingsContent.Visibility = isSettings ? Visibility.Visible : Visibility.Collapsed;
+
+        var resourceKey = page switch
+        {
+            "home" => "PageHome",
+            "live" => "PageLive",
+            "radio" => "PageRadio",
+            "music" => "PageMusic",
+            "browser" => "PageBrowser",
+            "settings" => "PageSettings",
+            _ => "PageDefault"
+        };
+
         PageTitle.Text = _resources.GetString(resourceKey);
     }
 }

@@ -3,87 +3,50 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="NEBULA">
-
     <Grid x:Name="RootLayout" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
-        <NavigationView x:Name="AppNavigation"
-                        PaneDisplayMode="Left"
-                        IsBackButtonVisible="Collapsed"
-                        IsSettingsVisible="True"
+        <NavigationView x:Name="AppNavigation" PaneDisplayMode="Left"
+                        IsBackButtonVisible="Collapsed" IsSettingsVisible="False"
                         SelectionChanged="AppNavigation_SelectionChanged">
             <NavigationView.MenuItems>
-                <NavigationViewItem x:Uid="NavHome" Tag="home">
-                    <NavigationViewItem.Icon><SymbolIcon Symbol="Home" /></NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItem x:Uid="NavLive" Tag="live">
-                    <NavigationViewItem.Icon><SymbolIcon Symbol="Video" /></NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItem x:Uid="NavRadio" Tag="radio">
-                    <NavigationViewItem.Icon><SymbolIcon Symbol="Audio" /></NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItem x:Uid="NavMusic" Tag="music">
-                    <NavigationViewItem.Icon><SymbolIcon Symbol="MusicInfo" /></NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItem x:Uid="NavBrowser" Tag="browser">
-                    <NavigationViewItem.Icon><SymbolIcon Symbol="Globe" /></NavigationViewItem.Icon>
-                </NavigationViewItem>
+                <NavigationViewItem x:Uid="NavHome" Tag="home"><NavigationViewItem.Icon><SymbolIcon Symbol="Home" /></NavigationViewItem.Icon></NavigationViewItem>
+                <NavigationViewItem x:Uid="NavLive" Tag="live"><NavigationViewItem.Icon><SymbolIcon Symbol="Video" /></NavigationViewItem.Icon></NavigationViewItem>
+                <NavigationViewItem x:Uid="NavRadio" Tag="radio"><NavigationViewItem.Icon><SymbolIcon Symbol="Audio" /></NavigationViewItem.Icon></NavigationViewItem>
+                <NavigationViewItem x:Uid="NavMusic" Tag="music"><NavigationViewItem.Icon><SymbolIcon Symbol="MusicInfo" /></NavigationViewItem.Icon></NavigationViewItem>
+                <NavigationViewItem x:Uid="NavBrowser" Tag="browser"><NavigationViewItem.Icon><SymbolIcon Symbol="Globe" /></NavigationViewItem.Icon></NavigationViewItem>
+                <NavigationViewItem x:Uid="NavSettings" Tag="settings"><NavigationViewItem.Icon><SymbolIcon Symbol="Setting" /></NavigationViewItem.Icon></NavigationViewItem>
             </NavigationView.MenuItems>
-
             <Grid Padding="32" RowSpacing="20">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-
-                <StackPanel Spacing="6">
-                    <TextBlock x:Name="PageTitle" FontSize="13" FontWeight="SemiBold" Opacity="0.65" />
-                    <TextBlock x:Uid="WelcomeTitle" FontSize="30" FontWeight="SemiBold" />
-                    <TextBlock x:Uid="WelcomeSubtitle" FontSize="15" Opacity="0.72" />
-                </StackPanel>
-
-                <Grid Grid.Row="1" ColumnSpacing="14">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <Border Grid.Column="0" Padding="18" CornerRadius="12"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
-                        <StackPanel Spacing="8">
-                            <SymbolIcon Symbol="Play" />
-                            <TextBlock x:Uid="CardLiveTitle" FontSize="18" FontWeight="SemiBold" />
-                            <TextBlock x:Uid="CardLiveBody" Opacity="0.7" TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Border>
-                    <Border Grid.Column="1" Padding="18" CornerRadius="12"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
-                        <StackPanel Spacing="8">
-                            <SymbolIcon Symbol="Audio" />
-                            <TextBlock x:Uid="CardRadioTitle" FontSize="18" FontWeight="SemiBold" />
-                            <TextBlock x:Uid="CardRadioBody" Opacity="0.7" TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Border>
-                    <Border Grid.Column="2" Padding="18" CornerRadius="12"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
-                        <StackPanel Spacing="8">
-                            <SymbolIcon Symbol="Globe" />
-                            <TextBlock x:Uid="CardBrowserTitle" FontSize="18" FontWeight="SemiBold" />
-                            <TextBlock x:Uid="CardBrowserBody" Opacity="0.7" TextWrapping="Wrap" />
-                        </StackPanel>
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <TextBlock x:Name="PageTitle" FontSize="13" FontWeight="SemiBold" Opacity="0.65" />
+                <Grid x:Name="HomeContent" Grid.Row="1" RowSpacing="20">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <StackPanel Spacing="6">
+                        <TextBlock x:Uid="WelcomeTitle" FontSize="30" FontWeight="SemiBold" />
+                        <TextBlock x:Uid="WelcomeSubtitle" FontSize="15" Opacity="0.72" />
+                    </StackPanel>
+                    <Grid Grid.Row="1" ColumnSpacing="14">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                            <StackPanel Spacing="8"><SymbolIcon Symbol="Play" /><TextBlock x:Uid="CardLiveTitle" FontSize="18" FontWeight="SemiBold" /><TextBlock x:Uid="CardLiveBody" Opacity="0.7" TextWrapping="Wrap" /></StackPanel>
+                        </Border>
+                        <Border Grid.Column="1" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                            <StackPanel Spacing="8"><SymbolIcon Symbol="Audio" /><TextBlock x:Uid="CardRadioTitle" FontSize="18" FontWeight="SemiBold" /><TextBlock x:Uid="CardRadioBody" Opacity="0.7" TextWrapping="Wrap" /></StackPanel>
+                        </Border>
+                        <Border Grid.Column="2" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                            <StackPanel Spacing="8"><SymbolIcon Symbol="Globe" /><TextBlock x:Uid="CardBrowserTitle" FontSize="18" FontWeight="SemiBold" /><TextBlock x:Uid="CardBrowserBody" Opacity="0.7" TextWrapping="Wrap" /></StackPanel>
+                        </Border>
+                    </Grid>
+                    <Border Grid.Row="2" Padding="22" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                        <StackPanel Spacing="10" VerticalAlignment="Center"><TextBlock x:Uid="FoundationTitle" FontSize="22" FontWeight="SemiBold" /><TextBlock x:Uid="FoundationBody" TextWrapping="Wrap" MaxWidth="720" Opacity="0.78" /></StackPanel>
                     </Border>
                 </Grid>
-
-                <Border Grid.Row="2" Padding="22" CornerRadius="12"
-                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
-                    <StackPanel Spacing="10" VerticalAlignment="Center">
-                        <TextBlock x:Uid="FoundationTitle" FontSize="22" FontWeight="SemiBold" />
-                        <TextBlock x:Uid="FoundationBody" TextWrapping="Wrap" MaxWidth="720" Opacity="0.78" />
+                <ScrollViewer x:Name="SettingsContent" Grid.Row="1" Visibility="Collapsed">
+                    <StackPanel Spacing="12" MaxWidth="760" HorizontalAlignment="Left">
+                        <TextBlock x:Uid="SettingsLanguage" FontSize="22" FontWeight="SemiBold" />
+                        <TextBlock x:Uid="SettingsLanguageHint" TextWrapping="Wrap" Opacity="0.75" />
                     </StackPanel>
-                </Border>
-
-                <TextBlock x:Uid="Footer" Grid.Row="3"
-                           Opacity="0.55" HorizontalAlignment="Right" />
+                </ScrollViewer>
+                <TextBlock x:Uid="Footer" Grid.Row="2" Opacity="0.55" HorizontalAlignment="Right" />
             </Grid>
         </NavigationView>
     </Grid>

@@ -4,6 +4,7 @@
   <data name="NavLive.Content" xml:space="preserve"><value>تلویزیون زنده</value></data>
   <data name="NavRadio.Content" xml:space="preserve"><value>رادیو</value></data>
   <data name="NavMusic.Content" xml:space="preserve"><value>موسیقی</value></data>
+  <data name="NavSettings.Content" xml:space="preserve"><value>تنظیمات</value></data>
   <data name="NavBrowser.Content" xml:space="preserve"><value>مرورگر</value></data>
   <data name="WelcomeTitle.Text" xml:space="preserve"><value>به NEBULA خوش آمدید</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>مرکز رسانه‌ای شما برای ویندوز</value></data>
