@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="NEBULA">
 
-    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Grid x:Name="RootLayout" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
         <NavigationView x:Name="AppNavigation"
                         PaneDisplayMode="Left"
                         IsBackButtonVisible="Collapsed"
@@ -37,6 +37,7 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Spacing="6">
+                    <TextBlock x:Name="PageTitle" FontSize="13" FontWeight="SemiBold" Opacity="0.65" />
                     <TextBlock x:Uid="WelcomeTitle" FontSize="30" FontWeight="SemiBold" />
                     <TextBlock x:Uid="WelcomeSubtitle" FontSize="15" Opacity="0.72" />
                 </StackPanel>

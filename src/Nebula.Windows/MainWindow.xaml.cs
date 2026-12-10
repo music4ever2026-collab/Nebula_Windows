@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.ApplicationModel.Resources;
@@ -11,7 +12,14 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+
+        var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        RootLayout.FlowDirection = language is "ar" or "fa"
+            ? FlowDirection.RightToLeft
+            : FlowDirection.LeftToRight;
+
         AppNavigation.SelectedItem = AppNavigation.MenuItems[0];
+        SetPageTitle("PageHome");
     }
 
     private void AppNavigation_SelectionChanged(
@@ -42,11 +50,6 @@ public sealed partial class MainWindow : Window
 
     private void SetPageTitle(string resourceKey)
     {
-        // The title is supplied by the active Windows language resource.
-        // The dashboard content itself is localized through XAML x:Uid resources.
-        if (FindName("PageTitle") is TextBlock title)
-        {
-            title.Text = _resources.GetString(resourceKey);
-        }
+        PageTitle.Text = _resources.GetString(resourceKey);
     }
 }
