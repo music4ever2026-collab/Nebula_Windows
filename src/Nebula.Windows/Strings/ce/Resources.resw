@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="NavHome.Content" xml:space="preserve"><value>Кхузахь</value></data>
+  <data name="NavLive.Content" xml:space="preserve"><value>Лайна ТВ</value></data>
+  <data name="NavRadio.Content" xml:space="preserve"><value>Радио</value></data>
+  <data name="NavMusic.Content" xml:space="preserve"><value>Музыка</value></data>
+  <data name="NavBrowser.Content" xml:space="preserve"><value>Браузер</value></data>
+  <data name="WelcomeTitle.Text" xml:space="preserve"><value>NEBULA чуьра дика воьдийла</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Windows чохь хьан медиа-центр</value></data>
+  <data name="CardLiveTitle.Text" xml:space="preserve"><value>Лайна ТВ</value></data>
+  <data name="CardLiveBody.Text" xml:space="preserve"><value>Телевидени а, трансляцеш а</value></data>
+  <data name="CardRadioTitle.Text" xml:space="preserve"><value>Радио</value></data>
+  <data name="CardRadioBody.Text" xml:space="preserve"><value>Станцеш лаха а, ладогӀа а</value></data>
+  <data name="CardBrowserTitle.Text" xml:space="preserve"><value>Браузер</value></data>
+  <data name="CardBrowserBody.Text" xml:space="preserve"><value>Интернет NEBULA чохь</value></data>
+  <data name="FoundationTitle.Text" xml:space="preserve"><value>Хьалхарчу аьхка тӀехь ду.</value></data>
+  <data name="FoundationBody.Text" xml:space="preserve"><value>Windows-н хьалхарчу интерфейс гӀирсина. Медиамодулеш тӀехь ду — хьалха трансляци а, браузер а.</value></data>
+  <data name="Footer.Text" xml:space="preserve"><value>NEBULA Windows • Деррига хилар</value></data>
+  <data name="PageHome" xml:space="preserve"><value>NEBULA чуьра дика воьдийла</value></data>
+  <data name="PageLive" xml:space="preserve"><value>Лайна ТВ</value></data>
+  <data name="PageRadio" xml:space="preserve"><value>Радио</value></data>
+  <data name="PageMusic" xml:space="preserve"><value>Музыка</value></data>
+  <data name="PageBrowser" xml:space="preserve"><value>Браузер</value></data>
+  <data name="PageSettings" xml:space="preserve"><value>Настройкаш</value></data>
+  <data name="PageDefault" xml:space="preserve"><value>NEBULA</value></data>
+  <data name="SettingsLanguage" xml:space="preserve"><value>Приложенин мотт</value></data>
+  <data name="SettingsLanguageHint" xml:space="preserve"><value>Приложени Windows-н мотт лелош ю. Хьалха приложенин мотт таллар гӀирс хила.</value></data>
+</root>
