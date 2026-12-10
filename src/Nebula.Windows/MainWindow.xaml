@@ -11,19 +11,19 @@
                         IsSettingsVisible="True"
                         SelectionChanged="AppNavigation_SelectionChanged">
             <NavigationView.MenuItems>
-                <NavigationViewItem Content="Start" Tag="home">
+                <NavigationViewItem x:Uid="NavHome" Tag="home">
                     <NavigationViewItem.Icon><SymbolIcon Symbol="Home" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Live TV" Tag="live">
+                <NavigationViewItem x:Uid="NavLive" Tag="live">
                     <NavigationViewItem.Icon><SymbolIcon Symbol="Video" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Radio" Tag="radio">
+                <NavigationViewItem x:Uid="NavRadio" Tag="radio">
                     <NavigationViewItem.Icon><SymbolIcon Symbol="Audio" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Musik" Tag="music">
+                <NavigationViewItem x:Uid="NavMusic" Tag="music">
                     <NavigationViewItem.Icon><SymbolIcon Symbol="MusicInfo" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Browser" Tag="browser">
+                <NavigationViewItem x:Uid="NavBrowser" Tag="browser">
                     <NavigationViewItem.Icon><SymbolIcon Symbol="Globe" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
             </NavigationView.MenuItems>
@@ -37,10 +37,8 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Spacing="6">
-                    <TextBlock x:Name="PageTitle" Text="Willkommen bei NEBULA"
-                               FontSize="30" FontWeight="SemiBold" />
-                    <TextBlock Text="Dein Medienzentrum für Windows"
-                               FontSize="15" Opacity="0.72" />
+                    <TextBlock x:Uid="WelcomeTitle" FontSize="30" FontWeight="SemiBold" />
+                    <TextBlock x:Uid="WelcomeSubtitle" FontSize="15" Opacity="0.72" />
                 </StackPanel>
 
                 <Grid Grid.Row="1" ColumnSpacing="14">
@@ -53,24 +51,24 @@
                             Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                         <StackPanel Spacing="8">
                             <SymbolIcon Symbol="Play" />
-                            <TextBlock Text="Live TV" FontSize="18" FontWeight="SemiBold" />
-                            <TextBlock Text="Fernsehen und Streams" Opacity="0.7" TextWrapping="Wrap" />
+                            <TextBlock x:Uid="CardLiveTitle" FontSize="18" FontWeight="SemiBold" />
+                            <TextBlock x:Uid="CardLiveBody" Opacity="0.7" TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>
                     <Border Grid.Column="1" Padding="18" CornerRadius="12"
                             Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                         <StackPanel Spacing="8">
                             <SymbolIcon Symbol="Audio" />
-                            <TextBlock Text="Radio" FontSize="18" FontWeight="SemiBold" />
-                            <TextBlock Text="Sender finden und hören" Opacity="0.7" TextWrapping="Wrap" />
+                            <TextBlock x:Uid="CardRadioTitle" FontSize="18" FontWeight="SemiBold" />
+                            <TextBlock x:Uid="CardRadioBody" Opacity="0.7" TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>
                     <Border Grid.Column="2" Padding="18" CornerRadius="12"
                             Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                         <StackPanel Spacing="8">
                             <SymbolIcon Symbol="Globe" />
-                            <TextBlock Text="Browser" FontSize="18" FontWeight="SemiBold" />
-                            <TextBlock Text="Das Web direkt in NEBULA" Opacity="0.7" TextWrapping="Wrap" />
+                            <TextBlock x:Uid="CardBrowserTitle" FontSize="18" FontWeight="SemiBold" />
+                            <TextBlock x:Uid="CardBrowserBody" Opacity="0.7" TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -78,13 +76,12 @@
                 <Border Grid.Row="2" Padding="22" CornerRadius="12"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                     <StackPanel Spacing="10" VerticalAlignment="Center">
-                        <TextBlock Text="Der Anfang ist gemacht." FontSize="22" FontWeight="SemiBold" />
-                        <TextBlock Text="Die Windows-Grundoberfläche steht. Als Nächstes folgen die Medienmodule – beginnend mit Streaming und Browser."
-                                   TextWrapping="Wrap" MaxWidth="720" Opacity="0.78" />
+                        <TextBlock x:Uid="FoundationTitle" FontSize="22" FontWeight="SemiBold" />
+                        <TextBlock x:Uid="FoundationBody" TextWrapping="Wrap" MaxWidth="720" Opacity="0.78" />
                     </StackPanel>
                 </Border>
 
-                <TextBlock Grid.Row="3" Text="NEBULA Windows • Entwicklungsstand"
+                <TextBlock x:Uid="Footer" Grid.Row="3"
                            Opacity="0.55" HorizontalAlignment="Right" />
             </Grid>
         </NavigationView>
