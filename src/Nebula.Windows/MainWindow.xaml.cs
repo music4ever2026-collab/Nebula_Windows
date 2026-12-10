@@ -1,10 +1,13 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.Windows.ApplicationModel.Resources;
 
 namespace Nebula.Windows;
 
 public sealed partial class MainWindow : Window
 {
+    private readonly ResourceLoader _resources = new();
+
     public MainWindow()
     {
         InitializeComponent();
@@ -17,21 +20,33 @@ public sealed partial class MainWindow : Window
     {
         if (args.IsSettingsSelected)
         {
-            PageTitle.Text = "Einstellungen";
+            SetPageTitle("PageSettings");
             return;
         }
 
         if (args.SelectedItemContainer?.Tag is string page)
         {
-            PageTitle.Text = page switch
+            var resourceKey = page switch
             {
-                "home" => "Willkommen bei NEBULA",
-                "live" => "Live TV",
-                "radio" => "Radio",
-                "music" => "Musik",
-                "browser" => "Browser",
-                _ => "NEBULA"
+                "home" => "PageHome",
+                "live" => "PageLive",
+                "radio" => "PageRadio",
+                "music" => "PageMusic",
+                "browser" => "PageBrowser",
+                _ => "PageDefault"
             };
+
+            SetPageTitle(resourceKey);
+        }
+    }
+
+    private void SetPageTitle(string resourceKey)
+    {
+        // The title is supplied by the active Windows language resource.
+        // The dashboard content itself is localized through XAML x:Uid resources.
+        if (FindName("PageTitle") is TextBlock title)
+        {
+            title.Text = _resources.GetString(resourceKey);
         }
     }
 }
