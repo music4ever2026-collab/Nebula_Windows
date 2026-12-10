@@ -5,8 +5,8 @@
 **Stand:** 10.12.2026  
 **Repository:** https://github.com/music4ever2026-collab/Nebula_Windows  
 **Arbeitsbranch:** `development`  
-**Letzter bestätigter HEAD vor diesem Paket:** `82f52255cb3a0a6fae35cb032b6b21a03c09e814`  
-**CI:** Run #17 (`48588216048`) erfolgreich: x86, x64 und ARM64.
+**Letzter Commit:** Sprachwahl mit Speicherung und Start-Override (CI-Lauf ausstehend).  
+**CI:** Run #18 erfolgreich für x86, x64 und ARM64; bestätigt den vorherigen Einstellungsseiten-Commit.
 
 ## 1. Verbindliche Regeln
 - Ausschließlich auf `development` entwickeln. `main` bleibt unangetastet, außer bei ausdrücklicher Anweisung „Bitte Main überschreiben“.
@@ -29,18 +29,19 @@ Verbindliche Android-Sprachliste: Deutsch (`de`), Englisch (`en`), Arabisch (`ar
 - [x] Ressourcenordner für alle zehn Sprachen vorhanden.
 - [x] Startdashboard mit `x:Uid`-Ressourcen.
 - [x] Seitentitel-Element korrekt verdrahtet; fehlerhafter `FindName`-Aufruf entfernt.
-- [x] Erste RTL-Flussrichtung für arabische und persische Systemsprache ergänzt (visuelle Abnahme steht aus).
-- [x] Run #17 erfolgreich: alle drei Architektur-Jobs grün.
-- [ ] Einstellungsseite und Menüpunkt in allen zehn Sprachen (dieses Änderungspaket; CI offen).
-- [ ] Dauerhafte manuelle Sprachauswahl; noch nicht umgesetzt.
-- [ ] Vollständige Lokalisierung aller späteren Seiten, Dialoge und Statusmeldungen.
+- [x] Erste RTL-Flussrichtung für arabische und persische Sprache ergänzt (visuelle Abnahme steht aus).
+- [x] Run #17 und Run #18 erfolgreich: alle drei Architektur-Jobs grün.
+- [x] Einstellungsseite und lokalisierter Menüpunkt.
+- [x] Sprachwahl-ComboBox mit zehn Sprachen und lokalisierten Namen.
+- [x] Sprachwahl wird unter LocalAppData gespeichert; gespeicherte Auswahl wird beim App-Start vor dem Laden der UI-Ressourcen als PrimaryLanguageOverride gesetzt.
+- [x] RTL-Flussrichtung wird anhand der ausgewählten Sprache gesetzt.
+- [ ] Neue Sprachwahl-Implementierung durch CI prüfen; Lauf noch ausstehend.
 
 ## 5. Offene Aufgaben
-- [ ] Neuen CI-Lauf für das aktuelle Paket prüfen.
-- [ ] Ressourcenauflösung zur Laufzeit verifizieren; Key-Parität zwischen allen zehn .resw-Dateien prüfen.
+- [ ] Laufzeitverhalten der Sprachressourcen und Persistenz auf Windows 10/11 praktisch prüfen.
+- [ ] Key-Parität zwischen allen zehn .resw-Dateien systematisch prüfen.
 - [ ] RTL visuell für Arabisch/Persisch prüfen, einschließlich Navigation und Textfluss.
-- [ ] Windows-Sprache und Deutsch-Fallback verifizieren.
-- [ ] Persistente Sprachauswahl implementieren.
+- [ ] Verhalten bei nicht unterstützter Windows-Systemsprache und Deutsch-Fallback verifizieren.
 - [ ] Responsive Layout/Touch/Maus/Tastatur prüfen.
 - [ ] Radio, Live-TV/Playlist, Musikplayer und Browser/Streaming implementieren.
 - [ ] Android-Funktionsumfang abgleichen; Diagnose, Stabilität und Release-Prozess ergänzen.
@@ -54,7 +55,7 @@ Verbindliche Android-Sprachliste: Deutsch (`de`), Englisch (`en`), Arabisch (`ar
 - [ ] Einheitliche Navigation/Seiten-/Einstellungsarchitektur
 
 ### Phase B – Kernfunktionen
-- [ ] Einstellungen und persistente Benutzeroptionen
+- [x] Erste Einstellungen und persistente Sprachpräferenz
 - [ ] Radio
 - [ ] Live-TV/Playlist
 - [ ] Musikbibliothek/Player
@@ -77,9 +78,9 @@ Verbindliche Android-Sprachliste: Deutsch (`de`), Englisch (`en`), Arabisch (`ar
 - [ ] Veröffentlichung erst nach Abnahme
 
 ## 7. Letzter CI-Stand
+- Run #18: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48589332437 – success, x86/x64/ARM64.
 - Run #17: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48588216048 – success, x86/x64/ARM64.
-- Run #16: failure durch den damaligen `FindName`-Compilerfehler; im Folgecommit behoben.
 - Actions: https://github.com/music4ever2026-collab/Nebula_Windows/actions
 
 ## 8. Fortsetzung
-Handoff und Branch-HEAD lesen; vor jeder Änderung Dateien samt SHA abrufen; zusammengehörige Änderungen bündeln; CI und Logs prüfen; Handoff aktuell halten. Nächster Schritt: aktuellen Einstellungsseiten-Commit durch CI prüfen, danach persistente Sprachauswahl konzipieren und umsetzen.
+Sprachwahl-Commit durch CI und Logs prüfen. Danach Ressourcen-Key-Parität automatisiert absichern und die Einstellungsseite responsiv ausbauen. Keine weiteren Commits, solange der aktuelle CI-Lauf läuft.

@@ -1,29 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="NavHome.Content" xml:space="preserve"><value>خانه</value></data>
-  <data name="NavLive.Content" xml:space="preserve"><value>تلویزیون زنده</value></data>
-  <data name="NavRadio.Content" xml:space="preserve"><value>رادیو</value></data>
-  <data name="NavMusic.Content" xml:space="preserve"><value>موسیقی</value></data>
-  <data name="NavSettings.Content" xml:space="preserve"><value>تنظیمات</value></data>
-  <data name="NavBrowser.Content" xml:space="preserve"><value>مرورگر</value></data>
-  <data name="WelcomeTitle.Text" xml:space="preserve"><value>به NEBULA خوش آمدید</value></data>
-  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>مرکز رسانه‌ای شما برای ویندوز</value></data>
-  <data name="CardLiveTitle.Text" xml:space="preserve"><value>تلویزیون زنده</value></data>
-  <data name="CardLiveBody.Text" xml:space="preserve"><value>تلویزیون و پخش زنده</value></data>
-  <data name="CardRadioTitle.Text" xml:space="preserve"><value>رادیو</value></data>
-  <data name="CardRadioBody.Text" xml:space="preserve"><value>ایستگاه‌ها را پیدا کنید و گوش دهید</value></data>
-  <data name="CardBrowserTitle.Text" xml:space="preserve"><value>مرورگر</value></data>
-  <data name="CardBrowserBody.Text" xml:space="preserve"><value>وب، مستقیماً در NEBULA</value></data>
-  <data name="FoundationTitle.Text" xml:space="preserve"><value>آغاز راه رقم خورد.</value></data>
-  <data name="FoundationBody.Text" xml:space="preserve"><value>ساختار پایه ویندوز آماده است. ماژول‌های رسانه‌ای در گام بعدی اضافه می‌شوند؛ ابتدا پخش جریانی و مرورگر.</value></data>
-  <data name="Footer.Text" xml:space="preserve"><value>NEBULA Windows • نسخه توسعه</value></data>
-  <data name="PageHome" xml:space="preserve"><value>به NEBULA خوش آمدید</value></data>
-  <data name="PageLive" xml:space="preserve"><value>تلویزیون زنده</value></data>
-  <data name="PageRadio" xml:space="preserve"><value>رادیو</value></data>
-  <data name="PageMusic" xml:space="preserve"><value>موسیقی</value></data>
-  <data name="PageBrowser" xml:space="preserve"><value>مرورگر</value></data>
-  <data name="PageSettings" xml:space="preserve"><value>تنظیمات</value></data>
-  <data name="PageDefault" xml:space="preserve"><value>NEBULA</value></data>
-  <data name="SettingsLanguage" xml:space="preserve"><value>زبان برنامه</value></data>
-  <data name="SettingsLanguageHint" xml:space="preserve"><value>برنامه از تنظیم زبان ویندوز پیروی می‌کند. انتخاب زبان درون برنامه در مرحله بعد اضافه می‌شود.</value></data>
+  <data name="LanguageGerman.Content" xml:space="preserve"><value>آلمانی</value></data>
+  <data name="LanguageEnglish.Content" xml:space="preserve"><value>انگلیسی</value></data>
+  <data name="LanguageArabic.Content" xml:space="preserve"><value>عربی</value></data>
+  <data name="LanguageFrench.Content" xml:space="preserve"><value>فرانسوی</value></data>
+  <data name="LanguageTurkish.Content" xml:space="preserve"><value>ترکی</value></data>
+  <data name="LanguageAmharic.Content" xml:space="preserve"><value>امهری</value></data>
+  <data name="LanguageRussian.Content" xml:space="preserve"><value>روسی</value></data>
+  <data name="LanguageChechen.Content" xml:space="preserve"><value>چچنی</value></data>
+  <data name="LanguagePersian.Content" xml:space="preserve"><value>فارسی</value></data>
+  <data name="LanguageLatvian.Content" xml:space="preserve"><value>لتونیایی</value></data>
+  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>زبان انتخاب‌شده ذخیره می‌شود و در اجرای بعدی NEBULA Windows استفاده خواهد شد.</value></data>
+  <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>برای اعمال زبان جدید در سراسر برنامه، NEBULA Windows را دوباره راه‌اندازی کنید.</value></data>
 </root>
