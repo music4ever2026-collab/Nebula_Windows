@@ -15,8 +15,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate-localization:
+    name: Validate localization resources
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate resource files
+        shell: pwsh
+        run: ./scripts/validate-localization.ps1
+
   build:
     name: Build Windows ${{ matrix.platform }}
+    needs: validate-localization
     runs-on: windows-latest
     strategy:
       fail-fast: false
