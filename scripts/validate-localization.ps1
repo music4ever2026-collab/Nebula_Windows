@@ -1,87 +1,97 @@
 $ErrorActionPreference = 'Stop'
-
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $resourceRoot = Join-Path $repoRoot 'src/Nebula.Windows/Strings'
+$xamlRoot = Join-Path $repoRoot 'src/Nebula.Windows'
 $locales = @('de-DE', 'en-US', 'ar', 'fr', 'tr', 'am', 'ru', 'ce', 'fa', 'lv')
 $baselineLocale = 'de-DE'
 $errors = [System.Collections.Generic.List[string]]::new()
 $resourceMaps = @{}
-
 foreach ($locale in $locales) {
     $path = Join-Path (Join-Path $resourceRoot $locale) 'Resources.resw'
-    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
-        $errors.Add("[$locale] Missing resource file: $path")
-        continue
-    }
-
-    try {
-        $document = [System.Xml.XmlDocument]::new()
-        $document.Load($path)
-    }
-    catch {
-        $errors.Add("[$locale] Invalid XML in Resources.resw: $($_.Exception.Message)")
-        continue
-    }
-
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { $errors.Add("[$locale] Missing resource file: $path"); continue }
+    try { $document = [System.Xml.XmlDocument]::new(); $document.Load($path) }
+    catch { $errors.Add("[$locale] Invalid XML in Resources.resw: $($_.Exception.Message)"); continue }
     $map = @{}
     foreach ($entry in $document.SelectNodes('/root/data')) {
         $key = $entry.GetAttribute('name')
-        if ([string]::IsNullOrWhiteSpace($key)) {
-            $errors.Add("[$locale] Found a resource entry without a name.")
-            continue
-        }
-        if ($map.ContainsKey($key)) {
-            $errors.Add("[$locale] Duplicate resource key: $key")
-            continue
-        }
-
+        if ([string]::IsNullOrWhiteSpace($key)) { $errors.Add("[$locale] Resource entry without a name."); continue }
+        if ($map.ContainsKey($key)) { $errors.Add("[$locale] Duplicate resource key: $key"); continue }
         $valueNode = $entry.SelectSingleNode('value')
-        if ($null -eq $valueNode -or [string]::IsNullOrWhiteSpace($valueNode.InnerText)) {
-            $errors.Add("[$locale] Empty or missing value for key: $key")
-        }
+        if ($null -eq $valueNode -or [string]::IsNullOrWhiteSpace($valueNode.InnerText)) { $errors.Add("[$locale] Empty or missing value: $key") }
         $map[$key] = if ($null -eq $valueNode) { '' } else { $valueNode.InnerText }
     }
     $resourceMaps[$locale] = $map
 }
-
-if (-not $resourceMaps.ContainsKey($baselineLocale)) {
-    $errors.Add("Baseline locale '$baselineLocale' could not be loaded.")
-}
+if (-not $resourceMaps.ContainsKey($baselineLocale)) { $errors.Add("Baseline locale $baselineLocale could not be loaded.") }
 else {
     $baselineKeys = @($resourceMaps[$baselineLocale].Keys | Sort-Object)
     foreach ($locale in $resourceMaps.Keys) {
         if ($locale -eq $baselineLocale) { continue }
         $localeKeys = @($resourceMaps[$locale].Keys | Sort-Object)
-        $missing = @($baselineKeys | Where-Object { $_ -notin $localeKeys })
-        $extra = @($localeKeys | Where-Object { $_ -notin $baselineKeys })
-        foreach ($key in $missing) { $errors.Add("[$locale] Missing key from ${baselineLocale}: $key") }
-        foreach ($key in $extra) { $errors.Add("[$locale] Extra key not present in ${baselineLocale}: $key") }
+        foreach ($key in @($baselineKeys | Where-Object { $_ -notin $localeKeys })) { $errors.Add("[$locale] Missing key compared with German baseline: $key") }
+        foreach ($key in @($localeKeys | Where-Object { $_ -notin $baselineKeys })) { $errors.Add("[$locale] Extra key compared with German baseline: $key") }
     }
-
-    $xamlPath = Join-Path $repoRoot 'src/Nebula.Windows/MainWindow.xaml'
-    if (-not (Test-Path -LiteralPath $xamlPath -PathType Leaf)) {
-        $errors.Add("MainWindow.xaml not found: $xamlPath")
-    }
-    else {
-        $xaml = Get-Content -LiteralPath $xamlPath -Raw
-        $uids = [regex]::Matches($xaml, 'x:Uid="([^"]+)"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
-        foreach ($uid in $uids) {
-            $candidates = @("$uid.Text", "$uid.Content", $uid)
-            if (-not ($candidates | Where-Object { $resourceMaps[$baselineLocale].ContainsKey($_) })) {
-                $errors.Add("[XAML] x:Uid '$uid' has no matching resource key in $baselineLocale (checked .Text, .Content and exact key).")
+    $xamlFiles = @(Get-ChildItem -LiteralPath $xamlRoot -Filter '*.xaml' -File -Recurse)
+    if ($xamlFiles.Count -eq 0) { $errors.Add("No XAML files found under: $xamlRoot") }
+    $xamlNamespace = 'http://schemas.microsoft.com/winfx/2006/xaml'
+    $visibleProperties = @('Text', 'Content', 'Header', 'PlaceholderText', 'Title', 'ToolTip')
+    $checkedUidCount = 0
+    $checkedLiteralCount = 0
+    foreach ($xamlFile in $xamlFiles) {
+        try { $xamlDocument = [System.Xml.XmlDocument]::new(); $xamlDocument.Load($xamlFile.FullName) }
+        catch { $errors.Add("[XAML] Invalid XML in '$($xamlFile.FullName)': $($_.Exception.Message)"); continue }
+        foreach ($element in $xamlDocument.SelectNodes('//*')) {
+            $uid = $element.GetAttribute('Uid', $xamlNamespace)
+            $elementName = $element.LocalName
+            $requiredProperties = @()
+            switch ($elementName) {
+                'TextBlock' { $requiredProperties = @('Text') }
+                'NavigationViewItem' { $requiredProperties = @('Content') }
+                'ComboBoxItem' { $requiredProperties = @('Content') }
+                default {
+                    foreach ($attribute in $element.Attributes) {
+                        if ($attribute.LocalName -in $visibleProperties -and -not [string]::IsNullOrWhiteSpace($attribute.Value) -and -not $attribute.Value.Trim().StartsWith('{')) { $requiredProperties += $attribute.LocalName }
+                    }
+                }
+            }
+            $requiredProperties = @($requiredProperties | Sort-Object -Unique)
+            if ($uid) {
+                $checkedUidCount++
+                foreach ($property in $requiredProperties) {
+                    $key = "$uid.$property"
+                    if (-not $resourceMaps[$baselineLocale].ContainsKey($key)) { $errors.Add("[XAML] '$($xamlFile.Name)' '$elementName' x:Uid '$uid' requires '$key' in $baselineLocale.") }
+                }
+            }
+            foreach ($attribute in $element.Attributes) {
+                if ($attribute.LocalName -notin $visibleProperties) { continue }
+                $value = $attribute.Value.Trim()
+                if ([string]::IsNullOrWhiteSpace($value) -or $value.StartsWith('{')) { continue }
+                if ($elementName -eq 'Window' -and $attribute.LocalName -eq 'Title' -and $value -eq 'NEBULA') { continue }
+                $checkedLiteralCount++
+                if (-not $uid) { $errors.Add("[XAML] Hardcoded visible text '$value' on '$elementName' in '$($xamlFile.Name)' has no x:Uid.") }
+                else {
+                    $key = "$uid.$($attribute.LocalName)"
+                    if (-not $resourceMaps[$baselineLocale].ContainsKey($key)) { $errors.Add("[XAML] Visible property '$($attribute.LocalName)' on '$elementName' requires '$key' in $baselineLocale.") }
+                }
+            }
+            foreach ($textNode in $element.ChildNodes | Where-Object { $_.NodeType -eq [System.Xml.XmlNodeType]::Text }) {
+                $literalText = $textNode.Value.Trim()
+                if ([string]::IsNullOrWhiteSpace($literalText) -or $literalText.StartsWith('{')) { continue }
+                $checkedLiteralCount++
+                if (-not $uid) { $errors.Add("[XAML] Hardcoded element text '$literalText' in '$($xamlFile.Name)' under '$elementName' has no x:Uid.") }
+                elseif ($elementName -eq 'TextBlock' -and -not $resourceMaps[$baselineLocale].ContainsKey("$uid.Text")) { $errors.Add("[XAML] Inner text in '$elementName' requires '$uid.Text' in $baselineLocale.") }
             }
         }
-        Write-Host "Checked $($uids.Count) x:Uid values in MainWindow.xaml."
     }
+    Write-Host "Checked $($xamlFiles.Count) XAML file(s), $checkedUidCount x:Uid elements and $checkedLiteralCount literal visible text value(s)."
 }
-
 if ($errors.Count -gt 0) {
-    Write-Error ("Localization validation failed with {0} issue(s):`n - {1}" -f $errors.Count, ($errors -join "`n - "))
+    $details = $errors -join [Environment]::NewLine
+    Write-Error ("Localization validation failed with {0} issue(s): {1}" -f $errors.Count, $details)
     exit 1
 }
-
 $totalKeys = $resourceMaps[$baselineLocale].Count
 Write-Host "Localization validation passed."
 Write-Host "Locales: $($locales -join ', ')"
 Write-Host "Resource keys per locale: $totalKeys (baseline: $baselineLocale)"
-Write-Host "Checks: XML validity, required locale files, duplicate keys, non-empty values, key parity and MainWindow.xaml x:Uid references."
+Write-Host "Checks: XML validity, required locale files, duplicate keys, non-empty values, key parity, all XAML x:Uid mappings and hardcoded visible text."
