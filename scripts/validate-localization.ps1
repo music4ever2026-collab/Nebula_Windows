@@ -54,8 +54,8 @@ else {
         $localeKeys = @($resourceMaps[$locale].Keys | Sort-Object)
         $missing = @($baselineKeys | Where-Object { $_ -notin $localeKeys })
         $extra = @($localeKeys | Where-Object { $_ -notin $baselineKeys })
-        foreach ($key in $missing) { $errors.Add("[$locale] Missing key from $baselineLocale: $key") }
-        foreach ($key in $extra) { $errors.Add("[$locale] Extra key not present in $baselineLocale: $key") }
+        foreach ($key in $missing) { $errors.Add("[$locale] Missing key from ${baselineLocale}: $key") }
+        foreach ($key in $extra) { $errors.Add("[$locale] Extra key not present in ${baselineLocale}: $key") }
     }
 
     $xamlPath = Join-Path $repoRoot 'src/Nebula.Windows/MainWindow.xaml'

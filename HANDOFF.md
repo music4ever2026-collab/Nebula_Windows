@@ -47,7 +47,8 @@ Verbindliche Android-Sprachliste: Deutsch (`de`), Englisch (`en`), Arabisch (`ar
 4. Alle 30 `x:Uid`-Verwendungen in `MainWindow.xaml` gegen die deutschen Ressourcen geprüft; für jeden Uid existiert ein passender Schlüssel (`.Text`, `.Content` oder exakter Schlüssel).
 5. Die Bestandsprüfung ist eine Momentaufnahme. Sie ersetzt keine laufende CI-Prüfung und bewertet nicht die sprachliche Qualität der Übersetzungen.
 
-### Automatisierung (dieser Commit)
+### Automatisierung (Korrektur nach statischer Nachprüfung)
+- [x] Nach dem ersten Push wurde der PowerShell-Quelltext nochmals auf Parser-Risiken geprüft. Die Interpolation des Variablennamens direkt vor einem Doppelpunkt wurde explizit geklammert (\`${baselineLocale}\`), bevor der maßgebliche CI-Lauf startet.
 - [ ] `scripts/validate-localization.ps1` hinzugefügt: prüft Vorhandensein aller zehn Ressourcen-Dateien, XML-Lesbarkeit, doppelte Schlüssel, leere Werte, Schlüsselparität zur deutschen Basis und alle `x:Uid`-Verweise in `MainWindow.xaml`.
 - [ ] GitHub Actions um einen einmal pro Workflow ausgeführten Job `validate-localization` auf Ubuntu/PowerShell 7 ergänzt. Die drei Windows-Builds starten erst nach erfolgreicher Lokalisierungsprüfung (`needs: validate-localization`).
 - [ ] CI-Ergebnis und Logs nach Commit prüfen; erst danach Automatisierung als CI-bestätigt markieren.
