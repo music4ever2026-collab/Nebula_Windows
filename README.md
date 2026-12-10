@@ -11,14 +11,14 @@ Dies ist das technische Grundgerüst. Die Navigation und die Startoberfläche si
 - C# und .NET 10 LTS
 - WinUI 3 / Windows App SDK
 - Zielplattform: Windows 10 (ab Build 19041) und Windows 11
-- Startziel für Builds: x64
-- ARM64 kann später als zusätzliche Build-Architektur ergänzt werden.
+- Architekturziele: x86, x64 und ARM64
+- Separate CI-Builds und Artefakte für jede Architektur
 
 ## Projekt öffnen
 
 1. Visual Studio 2026 mit Workload **.NET-Desktopentwicklung** und **Windows App SDK / WinUI** installieren.
 2. `Nebula.Windows.sln` öffnen.
-3. Konfiguration **Debug** und Plattform **x64** wählen.
+3. Konfiguration **Debug** und die gewünschte Plattform (**x86**, **x64** oder **ARM64**) wählen.
 4. Projekt `src/Nebula.Windows` starten.
 
 ## Entwicklungsregeln
