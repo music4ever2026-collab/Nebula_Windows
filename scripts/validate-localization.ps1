@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $resourceRoot = Join-Path $repoRoot 'src/Nebula.Windows/Strings'
-$xamlRoot = Join-Path $repoRoot 'src/Nebula.Windows'
+$sourceRoot = Join-Path $repoRoot 'src/Nebula.Windows'
 $locales = @('de-DE', 'en-US', 'ar', 'fr', 'tr', 'am', 'ru', 'ce', 'fa', 'lv')
 $baselineLocale = 'de-DE'
 $errors = [System.Collections.Generic.List[string]]::new()
@@ -31,8 +31,9 @@ else {
         foreach ($key in @($baselineKeys | Where-Object { $_ -notin $localeKeys })) { $errors.Add("[$locale] Missing key compared with German baseline: $key") }
         foreach ($key in @($localeKeys | Where-Object { $_ -notin $baselineKeys })) { $errors.Add("[$locale] Extra key compared with German baseline: $key") }
     }
-    $xamlFiles = @(Get-ChildItem -LiteralPath $xamlRoot -Filter '*.xaml' -File -Recurse)
-    if ($xamlFiles.Count -eq 0) { $errors.Add("No XAML files found under: $xamlRoot") }
+
+    $xamlFiles = @(Get-ChildItem -LiteralPath $sourceRoot -Filter '*.xaml' -File -Recurse)
+    if ($xamlFiles.Count -eq 0) { $errors.Add("No XAML files found under: $sourceRoot") }
     $xamlNamespace = 'http://schemas.microsoft.com/winfx/2006/xaml'
     $visibleProperties = @('Text', 'Content', 'Header', 'PlaceholderText', 'Title', 'ToolTip')
     $checkedUidCount = 0
@@ -83,7 +84,26 @@ else {
             }
         }
     }
-    Write-Host "Checked $($xamlFiles.Count) XAML file(s), $checkedUidCount x:Uid elements and $checkedLiteralCount literal visible text value(s)."
+
+    # Check C# resource lookups and common literal assignments to visible UI properties.
+    $csFiles = @(Get-ChildItem -LiteralPath $sourceRoot -Filter '*.cs' -File -Recurse | Where-Object { $_.FullName -notmatch '[\\/](bin|obj)[\\/]' })
+    $checkedResourceLookups = 0
+    $checkedCodeLiterals = 0
+    foreach ($csFile in $csFiles) {
+        $code = Get-Content -LiteralPath $csFile.FullName -Raw
+        foreach ($match in [regex]::Matches($code, '\.GetString\(\s*"([^"]+)"\s*\)')) {
+            $key = $match.Groups[1].Value
+            $checkedResourceLookups++
+            if (-not $resourceMaps[$baselineLocale].ContainsKey($key)) { $errors.Add("[C#] ResourceLoader key '$key' in '$($csFile.Name)' is missing from $baselineLocale.") }
+        }
+        foreach ($match in [regex]::Matches($code, '\.(Text|Content|Header|PlaceholderText|Title|ToolTip)\s*=\s*"([^"]+)"')) {
+            $property = $match.Groups[1].Value
+            $literal = $match.Groups[2].Value
+            $checkedCodeLiterals++
+            $errors.Add("[C#] Hardcoded visible UI value '$literal' assigned to '.$property' in '$($csFile.Name)'; use a localized resource.")
+        }
+    }
+    Write-Host "Checked $($xamlFiles.Count) XAML file(s), $checkedUidCount x:Uid elements, $checkedLiteralCount XAML literals, $csFiles.Count C# file(s), $checkedResourceLookups resource lookups and $checkedCodeLiterals literal UI assignments."
 }
 if ($errors.Count -gt 0) {
     $details = $errors -join [Environment]::NewLine
@@ -94,4 +114,4 @@ $totalKeys = $resourceMaps[$baselineLocale].Count
 Write-Host "Localization validation passed."
 Write-Host "Locales: $($locales -join ', ')"
 Write-Host "Resource keys per locale: $totalKeys (baseline: $baselineLocale)"
-Write-Host "Checks: XML validity, required locale files, duplicate keys, non-empty values, key parity, all XAML x:Uid mappings and hardcoded visible text."
+Write-Host "Checks: XML validity, required locale files, duplicate keys, non-empty values, key parity, XAML localization mappings, C# ResourceLoader keys and common hardcoded UI assignments."
