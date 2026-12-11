@@ -102,6 +102,22 @@ else {
             $checkedCodeLiterals++
             $errors.Add("[C#] Hardcoded visible UI value '$literal' assigned to '.$property' in '$($csFile.Name)'; use a localized resource.")
         }
+        # Also catch common object-initializer forms such as new TextBlock { Text = "..." }.
+        foreach ($match in [regex]::Matches($code, '(?m)(?:\{|,)\s*(Text|Content|Header|PlaceholderText|Title|ToolTip)\s*=\s*"([^"]+)"')) {
+            $property = $match.Groups[1].Value
+            $literal = $match.Groups[2].Value
+            $checkedCodeLiterals++
+            $errors.Add("[C#] Hardcoded visible UI value '$literal' in a '$property' object-initializer assignment in '$($csFile.Name)'; use a localized resource.")
+        }
+        # Validate literal keys returned by the page-title switch consumed by GetString(resourceKey).
+        if ($code -match '(?s)resourceKey\s*=\s*page\s+switch\s*\{(.*?)\};') {
+            $switchBody = $Matches[1]
+            foreach ($keyMatch in [regex]::Matches($switchBody, '=>\s*"([^"]+)"')) {
+                $key = $keyMatch.Groups[1].Value
+                $checkedResourceLookups++
+                if (-not $resourceMaps[$baselineLocale].ContainsKey($key)) { $errors.Add("[C#] Page resource key '$key' in '$($csFile.Name)' is missing from $baselineLocale.") }
+            }
+        }
     }
     Write-Host "Checked $($xamlFiles.Count) XAML file(s), $checkedUidCount x:Uid elements, $checkedLiteralCount XAML literals, $csFiles.Count C# file(s), $checkedResourceLookups resource lookups and $checkedCodeLiterals literal UI assignments."
 }
@@ -114,4 +130,4 @@ $totalKeys = $resourceMaps[$baselineLocale].Count
 Write-Host "Localization validation passed."
 Write-Host "Locales: $($locales -join ', ')"
 Write-Host "Resource keys per locale: $totalKeys (baseline: $baselineLocale)"
-Write-Host "Checks: XML validity, required locale files, duplicate keys, non-empty values, key parity, XAML localization mappings, C# ResourceLoader keys and common hardcoded UI assignments."
+Write-Host "Checks: XML validity, required locale files, duplicate keys, non-empty values, key parity, XAML localization mappings, C# ResourceLoader keys, page-switch keys and common hardcoded UI assignments including object initializers."
