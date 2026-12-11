@@ -27,15 +27,24 @@ public sealed partial class MainWindow : Window
     }
     private void ShowPage(string page)
     {
+        var isHome = page == "home";
         var isSettings = page == "settings";
-        HomeContent.Visibility = isSettings ? Visibility.Collapsed : Visibility.Visible;
+        HomeContent.Visibility = isHome ? Visibility.Visible : Visibility.Collapsed;
         SettingsContent.Visibility = isSettings ? Visibility.Visible : Visibility.Collapsed;
+        ModuleContent.Visibility = !isHome && !isSettings ? Visibility.Visible : Visibility.Collapsed;
         var resourceKey = page switch
         {
             "home" => "PageHome", "live" => "PageLive", "radio" => "PageRadio",
             "music" => "PageMusic", "browser" => "PageBrowser", "settings" => "PageSettings",
             _ => "PageDefault"
         };
+        var descriptionKey = page switch
+        {
+            "live" => "ModuleLiveDescription", "radio" => "ModuleRadioDescription",
+            "music" => "ModuleMusicDescription", "browser" => "ModuleBrowserDescription",
+            _ => string.Empty
+        };
         PageTitle.Text = _resources.GetString(resourceKey);
+        ModuleDescription.Text = string.IsNullOrEmpty(descriptionKey) ? string.Empty : _resources.GetString(descriptionKey);
     }
 }

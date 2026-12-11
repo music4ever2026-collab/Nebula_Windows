@@ -37,4 +37,8 @@
   <data name="LanguagePersian.Content" xml:space="preserve"><value>فارسی</value></data>
   <data name="LanguageLatvian.Content" xml:space="preserve"><value>لتونیایی</value></data>
   <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>برای اعمال زبان جدید در سراسر برنامه، NEBULA Windows را دوباره راه‌اندازی کنید.</value></data>
+  <data name="ModuleLiveDescription" xml:space="preserve"><value>کانال‌های تلویزیون زنده، فهرست‌های پخش و جریان‌ها در اینجا مدیریت خواهند شد.</value></data>
+  <data name="ModuleRadioDescription" xml:space="preserve"><value>ایستگاه‌های رادیویی را پیدا کنید، موارد دلخواه را مرتب کنید و به رادیو گوش دهید.</value></data>
+  <data name="ModuleMusicDescription" xml:space="preserve"><value>کتابخانه موسیقی محلی، فهرست‌های پخش و کنترل‌های پخش شما در اینجا قرار خواهند گرفت.</value></data>
+  <data name="ModuleBrowserDescription" xml:space="preserve"><value>صفحات وب را باز کنید و به سرویس‌های پخش پشتیبانی‌شده دسترسی داشته باشید.</value></data>
 </root>

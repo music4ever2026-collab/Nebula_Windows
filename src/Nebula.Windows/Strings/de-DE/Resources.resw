@@ -37,4 +37,8 @@
   <data name="LanguagePersian.Content" xml:space="preserve"><value>Persisch</value></data>
   <data name="LanguageLatvian.Content" xml:space="preserve"><value>Lettisch</value></data>
   <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>Bitte starte NEBULA Windows neu, damit die neue Sprache überall übernommen wird.</value></data>
+  <data name="ModuleLiveDescription" xml:space="preserve"><value>Hier werden später Live-TV-Sender, Playlists und Streams verwaltet.</value></data>
+  <data name="ModuleRadioDescription" xml:space="preserve"><value>Hier kannst du später Radiosender entdecken, Favoriten organisieren und Radio hören.</value></data>
+  <data name="ModuleMusicDescription" xml:space="preserve"><value>Hier findest du später deine lokale Musikbibliothek, Playlists und Wiedergabesteuerung.</value></data>
+  <data name="ModuleBrowserDescription" xml:space="preserve"><value>Hier kannst du später Webseiten öffnen und unterstützte Streaming-Angebote nutzen.</value></data>
 </root>

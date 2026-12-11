@@ -27,6 +27,11 @@
                     </Grid>
                     <Border Grid.Row="2" Padding="22" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="10" VerticalAlignment="Center"><TextBlock x:Uid="FoundationTitle" FontSize="22" FontWeight="SemiBold" /><TextBlock x:Uid="FoundationBody" TextWrapping="Wrap" MaxWidth="720" Opacity="0.78" /></StackPanel></Border>
                 </Grid>
+                <Border x:Name="ModuleContent" Grid.Row="1" Visibility="Collapsed" Padding="24" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                    <StackPanel Spacing="12" VerticalAlignment="Center" MaxWidth="760" HorizontalAlignment="Left">
+                        <TextBlock x:Name="ModuleDescription" FontSize="18" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
                 <ScrollViewer x:Name="SettingsContent" Grid.Row="1" Visibility="Collapsed">
                     <StackPanel Spacing="12" MaxWidth="760" HorizontalAlignment="Left">
                         <TextBlock x:Uid="SettingsLanguage" FontSize="22" FontWeight="SemiBold" />

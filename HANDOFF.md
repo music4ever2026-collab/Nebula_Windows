@@ -5,8 +5,8 @@
 **Stand:** 11.12.2026  
 **Repository:** https://github.com/music4ever2026-collab/Nebula_Windows  
 **Arbeitsbranch:** `development`  
-**Letzter Code-Commit vor diesem Arbeitsblock:** `31c6bf5027e039d6b8f28413ada9fe102c5a54bc`.  
-**Letzter bestätigter CI-Lauf:** Run #25 erfolgreich; C#-Lokalisierungsprüfung sowie Windows x86/x64/ARM64 einschließlich Artefakt-Uploads.
+**Letzter Code-Commit vor diesem Arbeitsblock:** `9ca2d58df878a1085997f4690b39fcb853e39c88`.  
+**Letzter bestätigter CI-Lauf:** Run #26 erfolgreich; erweiterte C#-Lokalisierungsprüfung sowie Windows x86/x64/ARM64 einschließlich Artefakt-Uploads.
 
 ## 1. Verbindliche Regeln
 - Ausschließlich auf `development` entwickeln. `main` bleibt unangetastet, außer bei ausdrücklicher Anweisung „Bitte Main überschreiben“.
@@ -33,10 +33,15 @@ Verbindliche Android-Sprachliste: Deutsch (`de`), Englisch (`en`), Arabisch (`ar
 - [x] Sprachwahl-ComboBox mit zehn Sprachen und lokalisierten Namen.
 - [x] Sprachwahl wird unter LocalAppData gespeichert; gespeicherte Auswahl wird beim App-Start vor dem Laden der UI-Ressourcen als PrimaryLanguageOverride gesetzt.
 - [x] Erste RTL-Flussrichtung für arabische und persische Sprache ergänzt (visuelle Abnahme steht aus).
-- [x] Run #17, #18, #20, #22, #23 und #24 erfolgreich. Run #19 wurde durch einen nachfolgenden Commit abgebrochen. Run #21 scheiterte am PowerShell-Parser und wurde durch den Syntax-Fix in `f72c973` behoben.
+- [x] Run #17, #18, #20, #22, #23, #24, #25 und #26 erfolgreich. Run #19 wurde durch einen nachfolgenden Commit abgebrochen. Run #21 scheiterte am PowerShell-Parser und wurde durch den Syntax-Fix in `f72c973` behoben.
 - [ ] Laufzeitverhalten der Sprachressourcen und Persistenz auf Windows 10/11 praktisch prüfen.
 
 ## 5. Lokalisierungsprüfung – Arbeitsprotokoll
+
+### Run #26 – Validator-Erweiterung bestätigt
+- [x] CI bestätigte Objektinitialisierer-Prüfung und Validierung der Seitentitel-Schlüssel.
+- [x] Windows x86, x64 und ARM64: Restore, Build und Artefakt-Upload erfolgreich.
+- Run #26: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48847229200.
 ### Ressourcen und XAML
 - [x] Zehn Locale-Ressourcendateien vorhanden; XML, doppelte/leere Schlüssel und Schlüsselparität werden geprüft.
 - [x] Alle XAML-Dateien unter `src/Nebula.Windows` werden rekursiv eingelesen und als XML validiert.
@@ -52,11 +57,18 @@ Verbindliche Android-Sprachliste: Deutsch (`de`), Englisch (`en`), Arabisch (`ar
    - häufige direkte Zuweisungen von String-Literalen an sichtbare UI-Eigenschaften (`Text`, `Content`, `Header`, `PlaceholderText`, `Title`, `ToolTip`) als Lokalisierungsfehler zu melden.
 4. Diese Prüfung ist bewusst eine gezielte statische Erkennung häufiger Muster, kein vollständiger C#-Parser. Dynamisch zusammengesetzte Schlüssel und andere UI-APIs benötigen ggf. spätere Ergänzungen.
 5. [x] Run #25 bestätigt die C#-Prüfung sowie Restore, Build und Artefakt-Upload für x86, x64 und ARM64. Run #25: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48846142093.
-6. Nächste Erweiterung: Objektinitialisierer (`new TextBlock { Text = ... }` u. ä.) und Literalwerte des `resourceKey`-Seitentitelswitches prüfen. Die Regex-Prüfung bleibt ein gezielter statischer Scan, kein vollständiger C#-Parser.
+6. [x] Erweiterte Prüfung für C#-Objektinitialisierer und Seitentitel-Ressourcenschlüssel implementiert; Run #26 bestätigt die Prüfung und alle drei Build-Architekturen.
 
-## 6. Offene Aufgaben
+## 6. Navigation und Modul-Grundseiten (11.12.2026)
+- [x] Bisherige Navigation zeigte bei Live TV, Radio, Musik und Browser irrtümlich weiterhin das Startdashboard; nur der Seitentitel änderte sich.
+- [x] Eigene Modulfläche ergänzt, die bei Auswahl der vier Module angezeigt wird; Startdashboard und Einstellungen bleiben getrennte Ansichten.
+- [x] Vier beschreibende Modultexte ergänzt; Lokalisierung wird in allen zehn Ressourcen-Lokalen umgesetzt.
+- [ ] Visuelle Laufzeitprüfung der Navigation und der zehn Sprachvarianten auf Windows 10/11.
+- [ ] Echte Funktionen in den Modulflächen aufbauen; die neuen Flächen sind derzeit Platzhalter ohne Wiedergabefunktionen.
+
+## 7. Offene Aufgaben
 - [x] C#-Lokalisierungsprüfung durch CI bestätigen (Run #25).
-- [ ] Erweiterte C#-Prüfung für Objektinitialisierer und Seitentitel-Ressourcenschlüssel durch CI bestätigen.
+- [x] Erweiterte C#-Prüfung für Objektinitialisierer und Seitentitel-Ressourcenschlüssel durch CI bestätigen (Run #26).
 - [ ] Sprachliche Qualität und Vollständigkeit jeder Übersetzung fachlich prüfen; Key-Parität allein garantiert keine korrekte Übersetzung.
 - [ ] Laufzeitverhalten der Sprachressourcen und Persistenz auf Windows 10/11 praktisch prüfen.
 - [ ] RTL visuell für Arabisch/Persisch prüfen, einschließlich Navigation und Textfluss.
@@ -65,7 +77,7 @@ Verbindliche Android-Sprachliste: Deutsch (`de`), Englisch (`en`), Arabisch (`ar
 - [ ] Radio, Live-TV/Playlist, Musikplayer und Browser/Streaming implementieren.
 - [ ] Android-Funktionsumfang abgleichen; Diagnose, Stabilität und Release-Prozess ergänzen.
 
-## 7. Fahrplan
+## 8. Fahrplan
 ### Phase A – Fundament
 - [x] Projekt-Skelett und Grundnavigation
 - [x] CI-Grundlage x86/x64/ARM64
@@ -97,7 +109,8 @@ Verbindliche Android-Sprachliste: Deutsch (`de`), Englisch (`en`), Arabisch (`ar
 - [ ] Installer, Artefakte, Dokumentation und Release-Hinweise
 - [ ] Veröffentlichung erst nach Abnahme
 
-## 8. CI-Stand und Links
+## 9. CI-Stand und Links
+- Run #26: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48847229200 – success; C#-Validator-Erweiterung sowie x86/x64/ARM64 inklusive Restore, Build und Artefakt-Uploads.
 - Run #25: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48846142093 – success; C#-Prüfung und Windows x86/x64/ARM64 inklusive Restore, Build und Artefakt-Uploads.
 - Run #24: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48634965857 – success, Lokalisierungsprüfung sowie x86/x64/ARM64.
 - Run #23: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48632762783 – success.
@@ -107,5 +120,5 @@ Verbindliche Android-Sprachliste: Deutsch (`de`), Englisch (`en`), Arabisch (`ar
 - Run #17: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48588216048 – success.
 - Actions: https://github.com/music4ever2026-collab/Nebula_Windows/actions
 
-## 9. Fortsetzung
-C#-Lokalisierungsprüfung ist mit Run #25 bestätigt. Der nächste Validator-Schritt ergänzt Objektinitialisierer und Seitentitel-Schlüssel; anschließend Übersetzungsqualität und praktische Sprach-/RTL-Laufzeitprüfung angehen. `main` bleibt unangetastet.
+## 10. Fortsetzung
+Run #26 bestätigt die erweiterte Lokalisierungsprüfung. Die Navigation erhält eigene lokalisierte Modulflächen für Live TV, Radio, Musik und Browser. Diese sind zunächst Platzhalter; danach folgen echte Modul-Funktionen. `main` bleibt unangetastet. `main` bleibt unangetastet.

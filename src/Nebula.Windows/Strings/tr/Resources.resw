@@ -37,4 +37,8 @@
   <data name="LanguagePersian.Content" xml:space="preserve"><value>Farsça</value></data>
   <data name="LanguageLatvian.Content" xml:space="preserve"><value>Letonca</value></data>
   <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>Yeni dili uygulamanın tamamında etkinleştirmek için NEBULA Windows'u yeniden başlatın.</value></data>
+  <data name="ModuleLiveDescription" xml:space="preserve"><value>Canlı TV kanalları, oynatma listeleri ve yayınlar burada yönetilecek.</value></data>
+  <data name="ModuleRadioDescription" xml:space="preserve"><value>Burada radyo istasyonlarını keşfedebilir, favorilerinizi düzenleyebilir ve radyo dinleyebilirsiniz.</value></data>
+  <data name="ModuleMusicDescription" xml:space="preserve"><value>Yerel müzik kitaplığınız, çalma listeleriniz ve oynatma denetimleriniz burada yer alacak.</value></data>
+  <data name="ModuleBrowserDescription" xml:space="preserve"><value>Buradan web sayfalarını açabilir ve desteklenen yayın hizmetlerine erişebilirsiniz.</value></data>
 </root>

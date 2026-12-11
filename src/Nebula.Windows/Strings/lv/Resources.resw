@@ -37,4 +37,8 @@
   <data name="LanguagePersian.Content" xml:space="preserve"><value>Persiešu</value></data>
   <data name="LanguageLatvian.Content" xml:space="preserve"><value>Latviešu</value></data>
   <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>Lai lietotu jauno valodu visā programmā, restartējiet NEBULA Windows.</value></data>
+  <data name="ModuleLiveDescription" xml:space="preserve"><value>Šeit varēs pārvaldīt TV tiešraides kanālus, atskaņošanas sarakstus un straumes.</value></data>
+  <data name="ModuleRadioDescription" xml:space="preserve"><value>Šeit varēs atrast radiostacijas, sakārtot izlasi un klausīties radio.</value></data>
+  <data name="ModuleMusicDescription" xml:space="preserve"><value>Šeit būs pieejama jūsu vietējā mūzikas bibliotēka, atskaņošanas saraksti un atskaņošanas vadīklas.</value></data>
+  <data name="ModuleBrowserDescription" xml:space="preserve"><value>Šeit varēs atvērt tīmekļa lapas un izmantot atbalstītos straumēšanas pakalpojumus.</value></data>
 </root>

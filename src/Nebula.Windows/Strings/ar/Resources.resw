@@ -37,4 +37,8 @@
   <data name="LanguagePersian.Content" xml:space="preserve"><value>الفارسية</value></data>
   <data name="LanguageLatvian.Content" xml:space="preserve"><value>اللاتفية</value></data>
   <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>يرجى إعادة تشغيل NEBULA Windows لتطبيق اللغة الجديدة في جميع أنحاء التطبيق.</value></data>
+  <data name="ModuleLiveDescription" xml:space="preserve"><value>ستتم إدارة قنوات التلفزيون المباشر وقوائم التشغيل والبث هنا.</value></data>
+  <data name="ModuleRadioDescription" xml:space="preserve"><value>اكتشف محطات الراديو ونظّم المفضلة واستمع إلى الراديو هنا.</value></data>
+  <data name="ModuleMusicDescription" xml:space="preserve"><value>ستجد هنا مكتبة الموسيقى المحلية وقوائم التشغيل وأدوات التحكم في التشغيل.</value></data>
+  <data name="ModuleBrowserDescription" xml:space="preserve"><value>افتح صفحات الويب واستخدم خدمات البث المدعومة هنا.</value></data>
 </root>

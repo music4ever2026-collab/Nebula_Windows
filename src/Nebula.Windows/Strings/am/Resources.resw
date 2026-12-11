@@ -37,4 +37,8 @@
   <data name="LanguagePersian.Content" xml:space="preserve"><value>ፋርስኛ</value></data>
   <data name="LanguageLatvian.Content" xml:space="preserve"><value>ላትቪያኛ</value></data>
   <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>አዲሱን ቋንቋ በሙሉ መተግበሪያው ለመተግበር NEBULA Windowsን እንደገና ያስጀምሩ።</value></data>
+  <data name="ModuleLiveDescription" xml:space="preserve"><value>የቀጥታ ቴሌቪዥን ቻናሎች፣ የማጫወቻ ዝርዝሮች እና ዥረቶች እዚህ ይተዳደራሉ።</value></data>
+  <data name="ModuleRadioDescription" xml:space="preserve"><value>የሬዲዮ ጣቢያዎችን ያግኙ፣ ተወዳጆችን ያደራጁ እና ሬዲዮ ያዳምጡ።</value></data>
+  <data name="ModuleMusicDescription" xml:space="preserve"><value>የአካባቢዎ የሙዚቃ ማህደር፣ የማጫወቻ ዝርዝሮች እና የማጫወቻ መቆጣጠሪያዎች እዚህ ይኖራሉ።</value></data>
+  <data name="ModuleBrowserDescription" xml:space="preserve"><value>የድር ገጾችን ይክፈቱ እና የሚደገፉ የዥረት አገልግሎቶችን ይጠቀሙ።</value></data>
 </root>

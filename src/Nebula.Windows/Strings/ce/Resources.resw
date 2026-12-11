@@ -37,4 +37,8 @@
   <data name="LanguagePersian.Content" xml:space="preserve"><value>Персидский</value></data>
   <data name="LanguageLatvian.Content" xml:space="preserve"><value>Латышский</value></data>
   <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>Кхин мотт программа чохь дӀадахьархьама NEBULA Windows кхин хьалха йаккха.</value></data>
+  <data name="ModuleLiveDescription" xml:space="preserve"><value>Лайна ТВ-каналаш, плейлисташ а, трансляцеш а хьажа а, лелош а хир ду кхуза.</value></data>
+  <data name="ModuleRadioDescription" xml:space="preserve"><value>Радиостанцеш лаха, декъашхойн тӀехьажарш ларде а, радио ладогӀа а хир ду кхуза.</value></data>
+  <data name="ModuleMusicDescription" xml:space="preserve"><value>Хьан локальни музыкальни библиотека, плейлисташ а, воспроизведенин тӀехьажарш а кхуза хир ду.</value></data>
+  <data name="ModuleBrowserDescription" xml:space="preserve"><value>Веб-агӀонаш дӀайахьа а, тӀекхочуш потокийн сервисаш лелая а хир ду кхуза.</value></data>
 </root>
