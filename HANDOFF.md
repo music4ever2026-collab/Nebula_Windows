@@ -5,10 +5,10 @@
 **Stand:** 12.12.2026  
 **Repository:** https://github.com/music4ever2026-collab/Nebula_Windows  
 **Arbeitsbranch:** `development`  
-**Aktueller Branch-HEAD bei dieser Übergabe:** `2097c899697dbd7f4be58fd3033f8e0d49d3677b`  
-**Letzte Änderung am Handoff:** Dokumentations- und Statusabgleich nach vollständiger Branch-Prüfung.  
+**Geprüfter Code-HEAD vor dem Handoff-Dokumentationscommit:** `2097c899697dbd7f4be58fd3033f8e0d49d3677b`  
 **Letzter erfolgreicher CI-Lauf:** Run #28 auf Commit `7f72324f5589e5bdee9bc98e5382c5d4b0b431fe`.  
-**Aktueller CI-Stand:** Run #29 auf HEAD `2097c899697dbd7f4be58fd3033f8e0d49d3677b` fehlgeschlagen (Build-Fehler in allen drei Architekturen).
+**Aktueller Code-CI-Stand:** Run #29 auf Code-HEAD `2097c899697dbd7f4be58fd3033f8e0d49d3677b` fehlgeschlagen (Build-Fehler in allen drei Architekturen).  
+**Dokumentationsänderung:** Handoff nach vollständiger Branch-Prüfung aktualisiert; keine Quelldateien geändert.
 
 ---
 
@@ -33,7 +33,7 @@
 Deutsch (`de-DE`), Englisch (`en-US`), Arabisch (`ar`), Französisch (`fr`), Türkisch (`tr`), Amharisch (`am`), Russisch (`ru`), Tschetschenisch (`ce`), Persisch (`fa`) und Lettisch (`lv`).
 
 ### Regeln für jeden neuen Baustein
-- Alle sichtbaren Texte müssen über lokalisierte Ressourcen laufen: Navigation, Überschriften, Buttons, Menüs, Eingabefelder, Tooltips, Dialoge, Bestätigungen, Hinweise, Statusmeldungen, Fehlermeldungen, Validierungstexte und Accessibility-Texte.
+- Alle sichtbaren Texte müssen über lokalisierte Ressourcen laufen: Navigation, Überschriften, Buttons, Menüs, Tooltips, Dialoge, Bestätigungen, Hinweise, Statusmeldungen, Fehlermeldungen, Validierungstexte und Accessibility-Texte.
 - Keine fest eingebauten, nutzerseitig sichtbaren Texte in XAML oder C#.
 - Dynamische Meldungen verwenden lokalisierte Vorlagen mit korrekt eingesetzten Parametern; auch Pluralformen und Zahlen-/Datumsformatierung berücksichtigen.
 - Jede neue Ressource muss in allen zehn Sprachdateien vorhanden sein. Der deutsche Ressourcenbestand ist die technische Schlüssel-Baseline, nicht automatisch die sprachliche Qualitätsreferenz für jede Formulierung.
@@ -73,7 +73,7 @@ Der rekursive Git-Tree von `development` wurde geprüft: 38 Einträge insgesamt.
 - [x] CI-Matrix für x86, x64 und ARM64 vorhanden.
 - [x] CI führt Restore und Release-Build aus und lädt bei Erfolg je Architektur ein Artefakt hoch.
 - [x] Run #28 bestätigt den vorherigen Commit `7f72324` für alle drei Architektur-Jobs.
-- [ ] Aktuellen HEAD nach Behebung von Run #29 erneut für alle drei Architekturen erfolgreich bauen.
+- [ ] Aktuellen Code-HEAD nach Behebung von Run #29 erneut für alle drei Architekturen erfolgreich bauen.
 - [ ] Praktische Laufzeitprüfung auf Windows 10 und Windows 11.
 - Hinweis: Windows 8/8.1 wird vom aktuellen Projekt ausdrücklich nicht unterstützt.
 
@@ -180,7 +180,7 @@ Vor dem Ergänzen XAML und Ressourcen erneut direkt aus dem aktuellen Branch les
 
 ## 8. CI-Verlauf
 
-- Run #29: [failure](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48937583151) – aktueller HEAD; fehlende Radio-Event-Handler.
+- Run #29: [failure](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48937583151) – aktueller Code-HEAD; fehlende Radio-Event-Handler.
 - Run #28: [success](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48936814608) – vorheriger Commit; x86/x64/ARM64 erfolgreich.
 - Run #27: [success](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48850368696) – lokalisierte Modul-Grundseiten.
 - Run #26: [success](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48847229200) – Erweiterung C#-Lokalisierungsprüfung.
@@ -207,12 +207,13 @@ Vor dem Ergänzen XAML und Ressourcen erneut direkt aus dem aktuellen Branch les
 
 ## 10. Letzter Arbeitsstand / Chat-Übergabe
 
-Bei der letzten Untersuchung wurde der Branch `development` vollständig über den rekursiven Dateibaum inventarisiert und die relevanten Projektdateien, zehn Sprachdateien, Validator, Handoff, jüngste Commits sowie Actions-Runs und Fehlerlogs geprüft.
+Bei der letzten Untersuchung wurde der Branch `development` über den rekursiven Dateibaum inventarisiert und die relevanten Projektdateien, zehn Sprachdateien, Validator, Handoff, jüngste Commits sowie Actions-Runs und Fehlerlogs geprüft.
 
-- Es wurden bei dieser Untersuchung keine Quelldateien verändert.
+- Es wurden bei der Untersuchung keine Quelldateien verändert.
 - Es wurde kein Funktionscode repariert.
 - Run #29 ist weiterhin rot.
-- Dieses Handoff wird als Dokumentationsupdate geführt; der nächste technische Schritt ist die Reparatur von Run #29.
+- Dieses Handoff wurde nach der Prüfung als Dokumentationsänderung aktualisiert.
+- Der nächste technische Schritt ist die Reparatur von Run #29.
 - `main` wurde nicht verändert.
 
 **Fortsetzung:** Zuerst Branch-HEAD und aktuelle SHAs erneut abrufen. Dann Run #29 anhand der oben dokumentierten Fehler reparieren und parallel die Localization-First-Regeln sowie den Validator umsetzen. Nach jeder abgeschlossenen Änderung dieses Handoff aktualisieren.
