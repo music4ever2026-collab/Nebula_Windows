@@ -1,126 +1,218 @@
 # NEBULA Windows – Handoff & Projektstatus
 
-> Verbindliches Arbeitsgedächtnis. Jeder abgeschlossene Arbeitsschritt und jede Prüfung werden hier protokolliert. Punkte werden erst abgehakt, wenn Umsetzung und Prüfung tatsächlich erfolgt sind.
+> Verbindliches Arbeitsgedächtnis für die Fortsetzung über mehrere Chats hinweg. Nach jedem abgeschlossenen Arbeitsschritt, jeder Änderung und jeder Prüfung wird dieses Dokument aktualisiert. Punkte werden erst abgehakt, wenn Umsetzung und Prüfung tatsächlich erfolgt sind.
 
 **Stand:** 12.12.2026  
 **Repository:** https://github.com/music4ever2026-collab/Nebula_Windows  
 **Arbeitsbranch:** `development`  
-**Letzter Code-Commit:** `e8cf61727b1919ba3619c2aa86f8223fb0e96ac5` (Modul-Grundseiten).  
-**Letzter bestätigter CI-Lauf:** Run #27 erfolgreich; Windows x86/x64/ARM64 einschließlich Restore, Build und Artefakt-Uploads.
+**Aktueller Branch-HEAD bei dieser Übergabe:** `2097c899697dbd7f4be58fd3033f8e0d49d3677b`  
+**Letzte Änderung am Handoff:** Dokumentations- und Statusabgleich nach vollständiger Branch-Prüfung.  
+**Letzter erfolgreicher CI-Lauf:** Run #28 auf Commit `7f72324f5589e5bdee9bc98e5382c5d4b0b431fe`.  
+**Aktueller CI-Stand:** Run #29 auf HEAD `2097c899697dbd7f4be58fd3033f8e0d49d3677b` fehlgeschlagen (Build-Fehler in allen drei Architekturen).
 
-## 1. Verbindliche Regeln
-- Ausschließlich auf `development` entwickeln. `main` bleibt unangetastet, außer bei ausdrücklicher Anweisung „Bitte Main überschreiben“.
-- Vor Dateiänderungen Branch-HEAD, aktuellen Dateiinhalt und SHA abrufen.
-- Keine Builds oder Tests als erfolgreich melden, ohne CI/Logs oder tatsächliche Prüfung.
-- Änderungen bündeln; nach Commit Actions-Link nennen.
-- Jeden sinnvollen Arbeits- und Prüfschritt in diesem Handoff protokollieren.
-- Windows 10/11, nicht 8/8.1; x86, x64, ARM64.
+---
+
+## 1. Verbindliche Projektregeln
+
+- Ausschließlich auf Branch `development` entwickeln. `main` bleibt unangetastet, außer bei ausdrücklicher Anweisung „Bitte Main überschreiben“.
+- Vor jeder Dateiänderung aktuellen Branch-HEAD, Dateiinhalt und Datei-SHA abrufen.
+- Änderungen nachvollziehbar bündeln und mit aussagekräftigen Commit-Nachrichten versehen.
+- Nach jeder Änderung GitHub Actions prüfen. Niemals einen Build als grün melden, ohne den tatsächlichen Run zu kontrollieren.
+- Dieses Handoff nach jedem sinnvollen abgeschlossenen Schritt aktualisieren: erledigte Punkte abhaken, offene Punkte ergänzen, nächsten Schritt klar benennen.
+- Windows 10 (Build 19041) und Windows 11 sind Zielplattformen. Windows 8/8.1 ist laut aktueller Projektentscheidung ausdrücklich kein Ziel.
+- Architekturen: x86, x64 und ARM64.
 - Ressourcenschonend entwickeln, besonders für schwächere Windows-Tablets.
-- Android-Projekt bleibt getrennt; Application-ID `de.firetvstick2k2.nebulastream` nicht ändern.
+- NEBULA Windows ist eine eigenständige Windows-Anwendung. Das Android-Projekt bleibt getrennt; dessen Package/Application-ID nicht verändern.
+- Keine Funktion als fertig bezeichnen, nur weil Oberfläche oder Platzhalter vorhanden sind. Funktionalität, Fehlerbehandlung und Tests müssen nachgewiesen sein.
 
-## 2. Technische Basis
-C# / .NET 10, WinUI 3 / Windows App SDK 1.8.250907003, Mindestziel Windows 10 Build 19041. CI: `.github/workflows/windows-build.yml`.
+## 2. Verbindliche Regel: Localization First
 
-## 3. Multilanguage-Vorgabe
-Verbindliche Android-Sprachliste: Deutsch (`de`), Englisch (`en`), Arabisch (`ar`), Französisch (`fr`), Türkisch (`tr`), Amharisch (`am`), Russisch (`ru`), Tschetschenisch (`ce`), Persisch (`fa`), Lettisch (`lv`). Ressourcenordner: `de-DE`, `en-US`, `ar`, `fr`, `tr`, `am`, `ru`, `ce`, `fa`, `lv`. Deutsch (`de-DE`) ist Fallback. Windows-Sprache automatisch berücksichtigen; eigene persistente Sprachauswahl ist implementiert. Arabisch/Persisch benötigen vollständige RTL-Unterstützung. Sichtbare UI-Texte ausschließlich über lokalisierte Ressourcen.
+**Mehrsprachigkeit ist eine Entwicklungsanforderung ab dem ersten Baustein – keine spätere Übersetzungsrunde.** Jede neue Funktion wird von Anfang an für alle zehn Projektsprachen angelegt.
 
-## 4. Umgesetzt
-- [x] WinUI-Grundgerüst und Navigation.
-- [x] CI-Matrix x86/x64/ARM64.
-- [x] Ressourcenordner für alle zehn Sprachen vorhanden.
-- [x] Startdashboard mit `x:Uid`-Ressourcen.
-- [x] Einstellungsseite und lokalisierter Menüpunkt.
-- [x] Sprachwahl-ComboBox mit zehn Sprachen und lokalisierten Namen.
-- [x] Sprachwahl wird unter LocalAppData gespeichert; gespeicherte Auswahl wird beim App-Start vor dem Laden der UI-Ressourcen als PrimaryLanguageOverride gesetzt.
-- [x] Erste RTL-Flussrichtung für arabische und persische Sprache ergänzt (visuelle Abnahme steht aus).
-- [x] Run #17, #18, #20, #22, #23, #24, #25, #26 und #27 erfolgreich. Run #19 wurde durch einen nachfolgenden Commit abgebrochen. Run #21 scheiterte am PowerShell-Parser und wurde durch den Syntax-Fix in `f72c973` behoben.
-- [ ] Laufzeitverhalten der Sprachressourcen und Persistenz auf Windows 10/11 praktisch prüfen.
+### Unterstützte Sprachen
+Deutsch (`de-DE`), Englisch (`en-US`), Arabisch (`ar`), Französisch (`fr`), Türkisch (`tr`), Amharisch (`am`), Russisch (`ru`), Tschetschenisch (`ce`), Persisch (`fa`) und Lettisch (`lv`).
 
-## 5. Lokalisierungsprüfung – Arbeitsprotokoll
+### Regeln für jeden neuen Baustein
+- Alle sichtbaren Texte müssen über lokalisierte Ressourcen laufen: Navigation, Überschriften, Buttons, Menüs, Eingabefelder, Tooltips, Dialoge, Bestätigungen, Hinweise, Statusmeldungen, Fehlermeldungen, Validierungstexte und Accessibility-Texte.
+- Keine fest eingebauten, nutzerseitig sichtbaren Texte in XAML oder C#.
+- Dynamische Meldungen verwenden lokalisierte Vorlagen mit korrekt eingesetzten Parametern; auch Pluralformen und Zahlen-/Datumsformatierung berücksichtigen.
+- Jede neue Ressource muss in allen zehn Sprachdateien vorhanden sein. Der deutsche Ressourcenbestand ist die technische Schlüssel-Baseline, nicht automatisch die sprachliche Qualitätsreferenz für jede Formulierung.
+- Technische Begriffe, Marken- und Produktnamen sowie Format-/Codec-Bezeichnungen (z. B. DivX, Bluetooth, USB, MP3) bleiben erhalten, wenn eine Übersetzung unüblich, missverständlich oder fachlich falsch wäre.
+- Übersetzungen müssen nicht nur Schlüssel-Parität erreichen, sondern inhaltlich korrekt, natürlich und kontextgerecht sein.
+- Arabisch und Persisch benötigen vollständige RTL-Unterstützung. Auch gemischte lateinische Fachbegriffe, Zahlen, Dateipfade und Mediennamen müssen lesbar bleiben.
+- CI-Prüfung und sprachliche Qualitätsprüfung sind getrennte Anforderungen: Ein bestandener Validator beweist nicht automatisch eine gute Übersetzung.
+- Neue Funktionen dürfen erst als lokalisierungsfertig gelten, wenn alle zehn Ressourcenstände vollständig sind und die sichtbaren Texte überprüft wurden.
 
-### Run #26 – Validator-Erweiterung bestätigt
-- [x] CI bestätigte Objektinitialisierer-Prüfung und Validierung der Seitentitel-Schlüssel.
-- [x] Windows x86, x64 und ARM64: Restore, Build und Artefakt-Upload erfolgreich.
-- Run #26: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48847229200.
-### Ressourcen und XAML
-- [x] Zehn Locale-Ressourcendateien vorhanden; XML, doppelte/leere Schlüssel und Schlüsselparität werden geprüft.
-- [x] Alle XAML-Dateien unter `src/Nebula.Windows` werden rekursiv eingelesen und als XML validiert.
-- [x] XAML-`x:Uid`-Verwendungen, konkrete Ressourceneigenschaften und statische sichtbare Texte werden geprüft.
-- [x] Run #22 bestätigt die erste Validator-Fassung; Run #24 bestätigt die erweiterte XAML-Prüfung mit Builds und Artefakt-Uploads für alle drei Architekturen.
+## 3. Technische Basis
 
-### C#-Abdeckung (11.12.2026)
-1. Vor Änderungen wurden aktueller Branch-HEAD, Handoff, Validator sowie `App.xaml.cs`, `LanguagePreferenceStore.cs` und `MainWindow.xaml.cs` samt SHAs abgerufen.
-2. Bestehende C#-Dateien enthalten ResourceLoader-Aufrufe, die künftig gegen die deutsche Ressourcenbasis geprüft werden sollen.
-3. Validator erweitert um:
-   - alle C#-Dateien unter dem Projekt rekursiv einzulesen (ohne `bin`/`obj`);
-   - String-Schlüssel in `ResourceLoader.GetString("...")` auf Vorhandensein in den Ressourcen zu prüfen;
-   - häufige direkte Zuweisungen von String-Literalen an sichtbare UI-Eigenschaften (`Text`, `Content`, `Header`, `PlaceholderText`, `Title`, `ToolTip`) als Lokalisierungsfehler zu melden.
-4. Diese Prüfung ist bewusst eine gezielte statische Erkennung häufiger Muster, kein vollständiger C#-Parser. Dynamisch zusammengesetzte Schlüssel und andere UI-APIs benötigen ggf. spätere Ergänzungen.
-5. [x] Run #25 bestätigt die C#-Prüfung sowie Restore, Build und Artefakt-Upload für x86, x64 und ARM64. Run #25: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48846142093.
-6. [x] Erweiterte Prüfung für C#-Objektinitialisierer und Seitentitel-Ressourcenschlüssel implementiert; Run #26 bestätigt die Prüfung und alle drei Build-Architekturen.
+- C# / .NET 10
+- WinUI 3 / Windows App SDK 1.8.250907003
+- Mindestziel: Windows 10 Build 19041
+- Projekt: `src/Nebula.Windows/Nebula.Windows.csproj`
+- Solution: `Nebula.Windows.sln`
+- CI: `.github/workflows/windows-build.yml`
+- Ressourcen: `src/Nebula.Windows/Strings/<locale>/Resources.resw`
+- Lokalisierungs-Validator: `scripts/validate-localization.ps1`
+- Handoff: `HANDOFF.md`
 
-## 6. Navigation und Modul-Grundseiten (11.–12.12.2026)
-- [x] Bisherige Navigation zeigte bei Live TV, Radio, Musik und Browser irrtümlich weiterhin das Startdashboard; nur der Seitentitel änderte sich.
-- [x] Eigene Modulfläche ergänzt, die bei Auswahl der vier Module angezeigt wird; Startdashboard und Einstellungen bleiben getrennte Ansichten.
-- [x] Vier beschreibende Modultexte in allen zehn Ressourcen-Lokalen ergänzt.
-- [x] Run #27 bestätigt die Modul-Grundseiten: Restore, Build und Artefakt-Upload für x86, x64 und ARM64 erfolgreich. Run #27: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48850368696.
-- [ ] Visuelle Laufzeitprüfung der Navigation und der zehn Sprachvarianten auf Windows 10/11.
-- [ ] Echte Funktionen in den Modulflächen aufbauen; die neuen Flächen sind derzeit Platzhalter ohne Wiedergabefunktionen.
+## 4. Branch-Inventur – Stand 12.12.2026
 
-## 7. Offene Aufgaben
-- [x] C#-Lokalisierungsprüfung durch CI bestätigen (Run #25).
-- [x] Erweiterte C#-Prüfung für Objektinitialisierer und Seitentitel-Ressourcenschlüssel durch CI bestätigen (Run #26).
-- [ ] Sprachliche Qualität und Vollständigkeit jeder Übersetzung fachlich prüfen; Key-Parität allein garantiert keine korrekte Übersetzung.
-- [ ] Laufzeitverhalten der Sprachressourcen und Persistenz auf Windows 10/11 praktisch prüfen.
-- [ ] RTL visuell für Arabisch/Persisch prüfen, einschließlich Navigation und Textfluss.
-- [ ] Verhalten bei nicht unterstützter Windows-Systemsprache und Deutsch-Fallback verifizieren.
-- [ ] Responsive Layout/Touch/Maus/Tastatur prüfen.
-- [ ] Radio, Live-TV/Playlist, Musikplayer und Browser/Streaming implementieren.
-- [ ] Android-Funktionsumfang abgleichen; Diagnose, Stabilität und Release-Prozess ergänzen.
+Der rekursive Git-Tree von `development` wurde geprüft: 38 Einträge insgesamt. Der Branch enthält das Projektgerüst, XAML/C#-Startimplementierung, zehn Sprachdateien, Lokalisierungsvalidator, Workflow und dieses Handoff. Ein separates Testprojekt ist im aktuellen Tree nicht vorhanden.
 
-## 8. Fahrplan
-### Phase A – Fundament
-- [x] Projekt-Skelett und Grundnavigation
-- [x] CI-Grundlage x86/x64/ARM64
-- [x] Erste persistente Sprachpräferenz und zehn Ressourcen-Lokalen
-- [ ] Mehrsprachigkeit vollständig und stabil integrieren
-- [ ] Responsives Grundlayout
-- [ ] Einheitliche Navigation/Seiten-/Einstellungsarchitektur
+### Vorhandene Dateien und Bereiche
+- `README.md`, `HANDOFF.md`, `Nebula.Windows.sln`
+- `.github/workflows/windows-build.yml`
+- `scripts/validate-localization.ps1`
+- `App.xaml`, `App.xaml.cs`, `MainWindow.xaml`, `MainWindow.xaml.cs`
+- `LanguagePreferenceStore.cs`
+- `Nebula.Windows.csproj`, `app.manifest`
+- Zehn `Resources.resw`-Dateien unter den oben genannten Locale-Ordnern.
 
-### Phase B – Kernfunktionen
-- [x] Erste Einstellungen und persistente Sprachpräferenz
-- [ ] Radio
-- [ ] Live-TV/Playlist
-- [ ] Musikbibliothek/Player
-- [ ] Browser/Streaming
-- [ ] Gemeinsame Wiedergabesteuerung, Fehlerbehandlung und Diagnose
+### Plattform / Build
+- [x] Solution-Konfigurationen für x86, x64 und ARM64 vorhanden.
+- [x] CI-Matrix für x86, x64 und ARM64 vorhanden.
+- [x] CI führt Restore und Release-Build aus und lädt bei Erfolg je Architektur ein Artefakt hoch.
+- [x] Run #28 bestätigt den vorherigen Commit `7f72324` für alle drei Architektur-Jobs.
+- [ ] Aktuellen HEAD nach Behebung von Run #29 erneut für alle drei Architekturen erfolgreich bauen.
+- [ ] Praktische Laufzeitprüfung auf Windows 10 und Windows 11.
+- Hinweis: Windows 8/8.1 wird vom aktuellen Projekt ausdrücklich nicht unterstützt.
 
-### Phase C – Funktionsausbau
-- [ ] Android-Funktionsumfang systematisch abgleichen
-- [ ] Windows-taugliche Umsetzung je Funktion
-- [ ] Formate/Codecs und Gerätefähigkeiten
-- [ ] Lizenz-/Info-/Versionsbereiche
-- [ ] Barrierefreiheit, Touch, Maus und Tastatur
-- [ ] RTL- und Übersetzungsprüfung
+### Navigation und Oberfläche
+- [x] Grundnavigation für Start, Live TV, Radio, Musik, Browser und Einstellungen vorhanden.
+- [x] Startdashboard mit lokalisierten Ressourcen vorhanden.
+- [x] Einstellungsbereich mit Sprachauswahl vorhanden.
+- [x] Grundflächen für Live TV, Musik und Browser vorhanden; diese sind derzeit Platzhalter.
+- [ ] Visuelle Prüfung der Navigation und Layouts auf verschiedenen Fenstergrößen, Touch, Maus und Tastatur.
+- [ ] Vollständige RTL-Abnahme für Arabisch und Persisch.
 
-### Phase D – Qualität und Veröffentlichung
-- [ ] Windows 10/11 und x86/x64/ARM64 testen
-- [ ] Leistungstest auf schwächerem Windows-Tablet
-- [ ] Stabilitäts-/Regressionstests
-- [ ] Installer, Artefakte, Dokumentation und Release-Hinweise
-- [ ] Veröffentlichung erst nach Abnahme
+### Sprachsystem
+- [x] Zehn Locale-Ressourcendateien vorhanden.
+- [x] Jede der zehn Ressourcen-Dateien enthält derzeit 41 Schlüssel.
+- [x] Schlüssel-Parität im geprüften Stand: keine fehlenden oder zusätzlichen Schlüssel zwischen den zehn Dateien.
+- [x] Persistente Sprachwahl wird in `LocalAppData/NEBULA/Windows/language.txt` gespeichert.
+- [x] Gespeicherte Sprache wird beim App-Start vor `InitializeComponent()` als `PrimaryLanguageOverride` gesetzt.
+- [x] Systemsprachenerkennung mit Deutsch als Fallback ist implementiert.
+- [x] Erste RTL-Flussrichtung für Arabisch und Persisch ist implementiert.
+- [ ] Sprachqualität aller zehn Sprachen fachlich prüfen.
+- [ ] Laufzeitverhalten der Ressourcenauswahl und des Neustarts praktisch prüfen.
+- [ ] Fallback für nicht unterstützte Windows-Sprachen praktisch prüfen.
+- [ ] RTL einschließlich gemischter Schreibrichtungen, Zahlen, URLs und Fachbegriffe visuell prüfen.
 
-## 9. CI-Stand und Links
-- Run #27: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48850368696 – success; Restore, Build und Artefakt-Upload für x86, x64 und ARM64.
-- Run #26: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48847229200 – success; C#-Validator-Erweiterung sowie x86/x64/ARM64 inklusive Restore, Build und Artefakt-Uploads.
-- Run #25: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48846142093 – success; C#-Prüfung und Windows x86/x64/ARM64 inklusive Restore, Build und Artefakt-Uploads.
-- Run #24: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48634965857 – success, Lokalisierungsprüfung sowie x86/x64/ARM64.
-- Run #23: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48632762783 – success.
-- Run #22: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48630533995 – success.
-- Run #20: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48613405484 – success.
-- Run #18: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48589332437 – success.
-- Run #17: https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48588216048 – success.
-- Actions: https://github.com/music4ever2026-collab/Nebula_Windows/actions
+### Radio
+- [x] Radio-Oberfläche in `MainWindow.xaml` ergänzt: Suche, benutzerdefinierten Sender hinzufügen, Favoritenbereich, Ergebnisliste, Wiedergabe-Element und Transport-Schaltflächen.
+- [x] Radio-Oberfläche enthält bereits mehrere `x:Uid`-Verweise.
+- [ ] Oberfläche ist NICHT als funktionsfähig abzunehmen: die referenzierten Event-Handler fehlen derzeit im Codebehind.
+- [ ] Radio-Übersetzungsressourcen für alle zehn Sprachen ergänzen.
+- [ ] Radio-Datenmodell und Service-Schicht implementieren.
+- [ ] Sendersuche, Senderdetails, Favoriten speichern/entfernen, benutzerdefinierte Sender und Wiedergabe implementieren.
+- [ ] Lade-, Leer-, Fehler-, Offline- und Wiedergabestatus lokalisieren und testen.
+- [ ] Querformat- und Hochformat-Verhalten responsiv prüfen.
 
-## 10. Fortsetzung
-Run #27 bestätigt die lokalisierten Modul-Grundseiten für Live TV, Radio, Musik und Browser auf x86, x64 und ARM64. Die vier Seiten sind noch Platzhalter ohne Wiedergabefunktionen. Nächster Schritt: die Modulflächen einzeln mit echter Funktionalität ausbauen, beginnend mit der priorisierten Android-Parität. Sprach-/RTL-Laufzeitprüfung bleibt offen. `main` bleibt unangetastet.
+### Weitere Module
+- [ ] Live TV / Playlist / Streaming implementieren; derzeit Platzhalter.
+- [ ] Musikbibliothek und Player implementieren; derzeit Platzhalter.
+- [ ] Browser und unterstützte Streaming-Angebote implementieren; derzeit Platzhalter.
+- [ ] Gemeinsame Wiedergabesteuerung, Medienzustände, Fehlerbehandlung und Diagnose planen und implementieren.
+
+## 5. Aktueller Lokalisierungs-Validator
+
+Datei: `scripts/validate-localization.ps1`
+
+Der Validator prüft derzeit:
+- Vorhandensein der zehn Ressourcen-Dateien.
+- Gültiges XML, doppelte Schlüssel sowie leere oder fehlende Werte.
+- Schlüssel-Parität gegenüber der deutschen Baseline.
+- XAML-XML und bestimmte `x:Uid`-/Ressourcen-Zuordnungen.
+- Häufige hartcodierte sichtbare Texte in XAML.
+- C#-Aufrufe von `ResourceLoader.GetString("...")` auf vorhandene Schlüssel.
+- Häufige direkte und Objektinitialisierer-Zuweisungen sichtbarer UI-Text-Eigenschaften.
+- Bestimmte Seitentitel-Ressourcenschlüssel.
+
+### Erkannte Lücke – als Nächstes beheben
+Die Prüfung verlangt nicht für jedes lokalisierte XAML-Steuerelement zuverlässig alle tatsächlich benötigten Ressourceneigenschaften. Ein Element kann ein `x:Uid` haben, ohne dass für seine sichtbare Eigenschaft (z. B. `Content`, `Text`, `PlaceholderText`) der passende Schlüssel verpflichtend geprüft wird. Außerdem ist die Erkennung über reguläre Ausdrücke kein vollständiger C#-Parser und deckt nicht jede dynamische UI-Textquelle ab.
+
+- [ ] Validator so erweitern, dass für alle relevanten XAML-Control-Typen die tatsächlich benötigten lokalisierten Eigenschaften geprüft werden.
+- [ ] Alle `x:Uid`-Verwendungen systematisch gegen Ressourcenschlüssel und Properties abgleichen.
+- [ ] Weitere sichtbare UI-APIs und dynamische Textquellen in C# erfassen.
+- [ ] Ausnahmen für bewusst nicht zu übersetzende Marken-/Formatnamen nachvollziehbar und eng begrenzt dokumentieren.
+- [ ] Validator mit gezielten Negativtests prüfen: fehlender Schlüssel muss CI rot machen; vollständige Ressourcen müssen bestehen.
+- [ ] Validator-Lauf in GitHub Actions für alle künftigen Änderungen verbindlich beibehalten.
+
+## 6. Aktueller Fehler – Run #29
+
+**Run #29:** https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48937583151  
+**Commit:** `2097c899697dbd7f4be58fd3033f8e0d49d3677b` – `Add landscape radio module layout`  
+**Ergebnis:** failure in x86, x64 und ARM64. Restore erfolgreich; Build fehlgeschlagen; Artefakt-Upload wurde übersprungen.
+
+Die Build-Logs zeigen CS1061: `MainWindow` enthält keine Definitionen für die in `MainWindow.xaml` referenzierten Event-Handler:
+- `RadioPlayButton_Click`
+- `RadioAddFavoriteButton_Click`
+- `RadioPlayPauseButton_Click`
+- `RadioStopButton_Click`
+- `RadioRemoveFavoriteButton_Click`
+- `RadioSearchBox_KeyDown`
+- `RadioSearchButton_Click`
+- `RadioAddCustomButton_Click`
+
+Es entstehen neun Compilerfehler, weil einige Handler mehrfach referenziert werden. Dies ist ein Codebehind-/XAML-Verbindungsfehler, kein Restore- oder Architekturproblem.
+
+**Wichtig:** Nicht einfach leere Handler hinzufügen, nur um den Build grün zu bekommen. Die Ereignisse müssen sinnvoll und lokalisiert implementiert werden. Falls einzelne Funktionen noch nicht bereit sind, muss die Oberfläche ehrlich als noch nicht verfügbar gestaltet sein, ohne funktionsfähiges Verhalten vorzutäuschen.
+
+## 7. Radio-Lokalisierung – fehlende Ressourcen
+
+Zum aktuellen XAML gehören neue `x:Uid`-Verwendungen, für die die passenden Schlüssel im deutschen Ressourcenbestand und damit auch in den anderen neun Sprachen fehlen. Der aktuelle Stand hat weiterhin nur 41 Schlüssel pro Sprache.
+
+Für die Radio-Oberfläche müssen mindestens die folgenden Ressourceneinträge ergänzt werden (jeweils passende Properties gemäß WinUI-`x:Uid`-Konvention):
+- `RadioHeading`
+- `RadioSubheading`
+- `RadioLandscapeHint`
+- `RadioSearchTitle`
+- `RadioSearchBox`
+- `RadioSearchButton`
+- `RadioAddCustomButton`
+- `RadioFavoritesTitle`
+- `RadioNowPlaying`
+- `RadioPlayButton`
+- `RadioStopButton`
+- `RadioResultsTitle`
+
+Vor dem Ergänzen XAML und Ressourcen erneut direkt aus dem aktuellen Branch lesen und die tatsächlich benötigten Properties bestimmen. Danach alle zehn Sprachen vervollständigen und den verbesserten Validator ausführen.
+
+## 8. CI-Verlauf
+
+- Run #29: [failure](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48937583151) – aktueller HEAD; fehlende Radio-Event-Handler.
+- Run #28: [success](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48936814608) – vorheriger Commit; x86/x64/ARM64 erfolgreich.
+- Run #27: [success](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48850368696) – lokalisierte Modul-Grundseiten.
+- Run #26: [success](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48847229200) – Erweiterung C#-Lokalisierungsprüfung.
+- Run #25: [success](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48846142093) – C#-Prüfung.
+- Run #24: [success](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48634965857) – erweiterte XAML-Lokalisierungsprüfung.
+- Run #23: [success](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48632762783).
+- Run #22: [success](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48630533995).
+- Run #21: [failure](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48630453441) – PowerShell-Parserproblem; später durch Syntax-Fix behoben.
+- Run #20: [success](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48613405484).
+- Run #19: [cancelled](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48613140402).
+- Run #18: [success](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48589332437).
+- Run #17: [success](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/48588216048).
+
+## 9. Nächste Schritte – verbindliche Reihenfolge
+
+1. **Run #29 reparieren:** aktuelle XAML-Event-Handler sauber implementieren; keine bloßen leeren Platzhalter.
+2. **Radio-Lokalisierung vervollständigen:** alle fehlenden Radio-Ressourcen für zehn Sprachen anlegen.
+3. **Validator härten:** alle XAML-Control-Properties und dynamischen UI-Texte prüfen; Negativtests ergänzen.
+4. **CI erneut ausführen:** x86, x64 und ARM64 müssen erfolgreich sein; Logs und Artefakte prüfen.
+5. **Radio-Funktionalität bauen:** Datenmodell, Service, Suche, benutzerdefinierte Sender, Favoriten, Wiedergabe und vollständige lokalisierte Status-/Fehlermeldungen.
+6. **Sprachqualität und RTL abnehmen:** nicht nur Schlüssel-Parität, sondern reale Darstellung und sprachliche Qualität.
+7. **Weitere Module:** Live TV, Musik, Browser – jede Funktion nach Localization-First-Regel.
+8. **Qualität und Release:** Laufzeittests, schwächere Geräte, Barrierefreiheit, Installer, Artefakte und Release-Dokumentation.
+
+## 10. Letzter Arbeitsstand / Chat-Übergabe
+
+Bei der letzten Untersuchung wurde der Branch `development` vollständig über den rekursiven Dateibaum inventarisiert und die relevanten Projektdateien, zehn Sprachdateien, Validator, Handoff, jüngste Commits sowie Actions-Runs und Fehlerlogs geprüft.
+
+- Es wurden bei dieser Untersuchung keine Quelldateien verändert.
+- Es wurde kein Funktionscode repariert.
+- Run #29 ist weiterhin rot.
+- Dieses Handoff wird als Dokumentationsupdate geführt; der nächste technische Schritt ist die Reparatur von Run #29.
+- `main` wurde nicht verändert.
+
+**Fortsetzung:** Zuerst Branch-HEAD und aktuelle SHAs erneut abrufen. Dann Run #29 anhand der oben dokumentierten Fehler reparieren und parallel die Localization-First-Regeln sowie den Validator umsetzen. Nach jeder abgeschlossenen Änderung dieses Handoff aktualisieren.
