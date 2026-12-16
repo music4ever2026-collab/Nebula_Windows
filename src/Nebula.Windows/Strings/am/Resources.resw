@@ -41,4 +41,33 @@
   <data name="ModuleRadioDescription" xml:space="preserve"><value>የሬዲዮ ጣቢያዎችን ያግኙ፣ ተወዳጆችን ያደራጁ እና ሬዲዮ ያዳምጡ።</value></data>
   <data name="ModuleMusicDescription" xml:space="preserve"><value>የአካባቢዎ የሙዚቃ ማህደር፣ የማጫወቻ ዝርዝሮች እና የማጫወቻ መቆጣጠሪያዎች እዚህ ይኖራሉ።</value></data>
   <data name="ModuleBrowserDescription" xml:space="preserve"><value>የድር ገጾችን ይክፈቱ እና የሚደገፉ የዥረት አገልግሎቶችን ይጠቀሙ።</value></data>
+  <data name="RadioHeading.Text" xml:space="preserve"><value>ሬዲዮ</value></data>
+  <data name="RadioSubheading.Text" xml:space="preserve"><value>የሬዲዮ ጣቢያዎችን ፈልገው በቀጥታ ያዳምጡ።</value></data>
+  <data name="RadioSearchBox.PlaceholderText" xml:space="preserve"><value>የጣቢያ ስም ወይም የፍለጋ ቃል</value></data>
+  <data name="RadioSearchButton.Content" xml:space="preserve"><value>ፈልግ</value></data>
+  <data name="RadioAddCustomButton.Content" xml:space="preserve"><value>የራስዎን የዥረት አድራሻ ያክሉ</value></data>
+  <data name="RadioFavoritesTitle.Text" xml:space="preserve"><value>ተወዳጆች</value></data>
+  <data name="RadioNowPlaying.Text" xml:space="preserve"><value>አሁን በመጫወት ላይ</value></data>
+  <data name="RadioPlayButton.Content" xml:space="preserve"><value>አጫውት</value></data>
+  <data name="RadioStopButton.Content" xml:space="preserve"><value>አቁም</value></data>
+  <data name="RadioResultsTitle.Text" xml:space="preserve"><value>የፍለጋ ውጤቶች</value></data>
+  <data name="RadioPlaybackReady" xml:space="preserve"><value>ዝግጁ</value></data>
+  <data name="RadioSearchEmpty" xml:space="preserve"><value>እባክዎ የፍለጋ ቃል ያስገቡ።</value></data>
+  <data name="RadioNoResults" xml:space="preserve"><value>ምንም ጣቢያ አልተገኘም።</value></data>
+  <data name="RadioSearchError" xml:space="preserve"><value>ፍለጋው አልተሳካም። ግንኙነትዎን ያረጋግጡ።</value></data>
+  <data name="RadioCustomDialogTitle" xml:space="preserve"><value>ጣቢያ ያክሉ</value></data>
+  <data name="RadioCustomNamePlaceholder" xml:space="preserve"><value>የጣቢያ ስም</value></data>
+  <data name="RadioCustomUrlPlaceholder" xml:space="preserve"><value>የዥረት አድራሻ (http:// ወይም https://)</value></data>
+  <data name="RadioDialogAdd" xml:space="preserve"><value>አክል</value></data>
+  <data name="RadioDialogCancel" xml:space="preserve"><value>ሰርዝ</value></data>
+  <data name="RadioCustomInvalid" xml:space="preserve"><value>የዥረት አድራሻው ልክ አይደለም። HTTP ወይም HTTPS ይጠቀሙ።</value></data>
+  <data name="RadioCustomAdded" xml:space="preserve"><value>የራስዎ ጣቢያ ወደ ተወዳጆች ታክሏል።</value></data>
+  <data name="RadioFavoriteAdded" xml:space="preserve"><value>ወደ ተወዳጆች ታክሏል።</value></data>
+  <data name="RadioFavoriteRemoved" xml:space="preserve"><value>ከተወዳጆች ተወግዷል።</value></data>
+  <data name="RadioPlaybackPlaying" xml:space="preserve"><value>በመጫወት ላይ።</value></data>
+  <data name="RadioPlaybackPaused" xml:space="preserve"><value>መጫወት ቆሟል።</value></data>
+  <data name="RadioPlaybackStopped" xml:space="preserve"><value>መጫወት ተቋርጧል።</value></data>
+  <data name="RadioPlaybackError" xml:space="preserve"><value>መጫወት መጀመር አልተቻለም።</value></data>
+  <data name="RadioPauseButton" xml:space="preserve"><value>ለጊዜው አቁም</value></data>
+  <data name="RadioResumeButton" xml:space="preserve"><value>ቀጥል</value></data>
 </root>

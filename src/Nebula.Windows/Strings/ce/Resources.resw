@@ -41,4 +41,33 @@
   <data name="ModuleRadioDescription" xml:space="preserve"><value>Радиостанцеш лаха, декъашхойн тӀехьажарш ларде а, радио ладогӀа а хир ду кхуза.</value></data>
   <data name="ModuleMusicDescription" xml:space="preserve"><value>Хьан локальни музыкальни библиотека, плейлисташ а, воспроизведенин тӀехьажарш а кхуза хир ду.</value></data>
   <data name="ModuleBrowserDescription" xml:space="preserve"><value>Веб-агӀонаш дӀайахьа а, тӀекхочуш потокийн сервисаш лелая а хир ду кхуза.</value></data>
+  <data name="RadioHeading.Text" xml:space="preserve"><value>Радио</value></data>
+  <data name="RadioSubheading.Text" xml:space="preserve"><value>Радиостанцеш лаха а, тӀаккха цара ладогӀа.</value></data>
+  <data name="RadioSearchBox.PlaceholderText" xml:space="preserve"><value>Станцин цӀе я лаха долу дош</value></data>
+  <data name="RadioSearchButton.Content" xml:space="preserve"><value>Лаха</value></data>
+  <data name="RadioAddCustomButton.Content" xml:space="preserve"><value>Хьайн потокан URL тӀетоха</value></data>
+  <data name="RadioFavoritesTitle.Text" xml:space="preserve"><value>Лардеш</value></data>
+  <data name="RadioNowPlaying.Text" xml:space="preserve"><value>ХӀинца ладогӀуш ду</value></data>
+  <data name="RadioPlayButton.Content" xml:space="preserve"><value>ЛадогӀа</value></data>
+  <data name="RadioStopButton.Content" xml:space="preserve"><value>ТӀаьххье дӀадаккха</value></data>
+  <data name="RadioResultsTitle.Text" xml:space="preserve"><value>Лаха цаьрга</value></data>
+  <data name="RadioPlaybackReady" xml:space="preserve"><value>Дика ду</value></data>
+  <data name="RadioSearchEmpty" xml:space="preserve"><value>Лаха долу дош язде.</value></data>
+  <data name="RadioNoResults" xml:space="preserve"><value>Станци яц.</value></data>
+  <data name="RadioSearchError" xml:space="preserve"><value>Лаха ца ло. Интернетан байланыш хьажа.</value></data>
+  <data name="RadioCustomDialogTitle" xml:space="preserve"><value>Станци тӀетоха</value></data>
+  <data name="RadioCustomNamePlaceholder" xml:space="preserve"><value>Станцин цӀе</value></data>
+  <data name="RadioCustomUrlPlaceholder" xml:space="preserve"><value>Потокан URL (http:// я https://)</value></data>
+  <data name="RadioDialogAdd" xml:space="preserve"><value>ТӀетоха</value></data>
+  <data name="RadioDialogCancel" xml:space="preserve"><value>ДӀадаккха</value></data>
+  <data name="RadioCustomInvalid" xml:space="preserve"><value>URL йоцу. HTTP я HTTPS лелайе.</value></data>
+  <data name="RadioCustomAdded" xml:space="preserve"><value>Хьайн станци лардеш тӀетохийна.</value></data>
+  <data name="RadioFavoriteAdded" xml:space="preserve"><value>Лардеш тӀетохийна.</value></data>
+  <data name="RadioFavoriteRemoved" xml:space="preserve"><value>Лардеш дӀаяьккхина.</value></data>
+  <data name="RadioPlaybackPlaying" xml:space="preserve"><value>ЛадогӀуш ду.</value></data>
+  <data name="RadioPlaybackPaused" xml:space="preserve"><value>ЛадогӀар тӀехьа йитина.</value></data>
+  <data name="RadioPlaybackStopped" xml:space="preserve"><value>ЛадогӀар тохийна.</value></data>
+  <data name="RadioPlaybackError" xml:space="preserve"><value>ЛадогӀар хьалха йаккха ца ло.</value></data>
+  <data name="RadioPauseButton" xml:space="preserve"><value>Пауза</value></data>
+  <data name="RadioResumeButton" xml:space="preserve"><value>Кхин дӀа</value></data>
 </root>

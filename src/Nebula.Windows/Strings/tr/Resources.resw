@@ -41,4 +41,33 @@
   <data name="ModuleRadioDescription" xml:space="preserve"><value>Burada radyo istasyonlarını keşfedebilir, favorilerinizi düzenleyebilir ve radyo dinleyebilirsiniz.</value></data>
   <data name="ModuleMusicDescription" xml:space="preserve"><value>Yerel müzik kitaplığınız, çalma listeleriniz ve oynatma denetimleriniz burada yer alacak.</value></data>
   <data name="ModuleBrowserDescription" xml:space="preserve"><value>Buradan web sayfalarını açabilir ve desteklenen yayın hizmetlerine erişebilirsiniz.</value></data>
+  <data name="RadioHeading.Text" xml:space="preserve"><value>Radyo</value></data>
+  <data name="RadioSubheading.Text" xml:space="preserve"><value>Radyo istasyonlarını bulun ve doğrudan dinleyin.</value></data>
+  <data name="RadioSearchBox.PlaceholderText" xml:space="preserve"><value>İstasyon adı veya arama terimi</value></data>
+  <data name="RadioSearchButton.Content" xml:space="preserve"><value>Ara</value></data>
+  <data name="RadioAddCustomButton.Content" xml:space="preserve"><value>Özel yayın URL'si ekle</value></data>
+  <data name="RadioFavoritesTitle.Text" xml:space="preserve"><value>Favoriler</value></data>
+  <data name="RadioNowPlaying.Text" xml:space="preserve"><value>Şimdi çalıyor</value></data>
+  <data name="RadioPlayButton.Content" xml:space="preserve"><value>Oynat</value></data>
+  <data name="RadioStopButton.Content" xml:space="preserve"><value>Durdur</value></data>
+  <data name="RadioResultsTitle.Text" xml:space="preserve"><value>Arama sonuçları</value></data>
+  <data name="RadioPlaybackReady" xml:space="preserve"><value>Hazır</value></data>
+  <data name="RadioSearchEmpty" xml:space="preserve"><value>Lütfen bir arama terimi girin.</value></data>
+  <data name="RadioNoResults" xml:space="preserve"><value>İstasyon bulunamadı.</value></data>
+  <data name="RadioSearchError" xml:space="preserve"><value>Arama başarısız. Bağlantınızı kontrol edin.</value></data>
+  <data name="RadioCustomDialogTitle" xml:space="preserve"><value>İstasyon ekle</value></data>
+  <data name="RadioCustomNamePlaceholder" xml:space="preserve"><value>İstasyon adı</value></data>
+  <data name="RadioCustomUrlPlaceholder" xml:space="preserve"><value>Yayın URL'si (http:// veya https://)</value></data>
+  <data name="RadioDialogAdd" xml:space="preserve"><value>Ekle</value></data>
+  <data name="RadioDialogCancel" xml:space="preserve"><value>İptal</value></data>
+  <data name="RadioCustomInvalid" xml:space="preserve"><value>Geçersiz yayın adresi. HTTP veya HTTPS kullanın.</value></data>
+  <data name="RadioCustomAdded" xml:space="preserve"><value>Özel istasyon favorilere eklendi.</value></data>
+  <data name="RadioFavoriteAdded" xml:space="preserve"><value>Favorilere eklendi.</value></data>
+  <data name="RadioFavoriteRemoved" xml:space="preserve"><value>Favorilerden kaldırıldı.</value></data>
+  <data name="RadioPlaybackPlaying" xml:space="preserve"><value>Çalıyor.</value></data>
+  <data name="RadioPlaybackPaused" xml:space="preserve"><value>Oynatma duraklatıldı.</value></data>
+  <data name="RadioPlaybackStopped" xml:space="preserve"><value>Oynatma durduruldu.</value></data>
+  <data name="RadioPlaybackError" xml:space="preserve"><value>Oynatma başlatılamadı.</value></data>
+  <data name="RadioPauseButton" xml:space="preserve"><value>Duraklat</value></data>
+  <data name="RadioResumeButton" xml:space="preserve"><value>Sürdür</value></data>
 </root>

@@ -41,4 +41,33 @@
   <data name="ModuleRadioDescription" xml:space="preserve"><value>Здесь можно находить радиостанции, сохранять избранное и слушать радио.</value></data>
   <data name="ModuleMusicDescription" xml:space="preserve"><value>Здесь будут доступны ваша локальная музыкальная библиотека, плейлисты и управление воспроизведением.</value></data>
   <data name="ModuleBrowserDescription" xml:space="preserve"><value>Здесь можно открывать веб-страницы и пользоваться поддерживаемыми потоковыми сервисами.</value></data>
+  <data name="RadioHeading.Text" xml:space="preserve"><value>Радио</value></data>
+  <data name="RadioSubheading.Text" xml:space="preserve"><value>Находите радиостанции и слушайте их напрямую.</value></data>
+  <data name="RadioSearchBox.PlaceholderText" xml:space="preserve"><value>Название станции или поисковый запрос</value></data>
+  <data name="RadioSearchButton.Content" xml:space="preserve"><value>Поиск</value></data>
+  <data name="RadioAddCustomButton.Content" xml:space="preserve"><value>Добавить собственный URL потока</value></data>
+  <data name="RadioFavoritesTitle.Text" xml:space="preserve"><value>Избранное</value></data>
+  <data name="RadioNowPlaying.Text" xml:space="preserve"><value>Сейчас играет</value></data>
+  <data name="RadioPlayButton.Content" xml:space="preserve"><value>Воспроизвести</value></data>
+  <data name="RadioStopButton.Content" xml:space="preserve"><value>Остановить</value></data>
+  <data name="RadioResultsTitle.Text" xml:space="preserve"><value>Результаты поиска</value></data>
+  <data name="RadioPlaybackReady" xml:space="preserve"><value>Готово</value></data>
+  <data name="RadioSearchEmpty" xml:space="preserve"><value>Введите поисковый запрос.</value></data>
+  <data name="RadioNoResults" xml:space="preserve"><value>Станции не найдены.</value></data>
+  <data name="RadioSearchError" xml:space="preserve"><value>Не удалось выполнить поиск. Проверьте подключение.</value></data>
+  <data name="RadioCustomDialogTitle" xml:space="preserve"><value>Добавить станцию</value></data>
+  <data name="RadioCustomNamePlaceholder" xml:space="preserve"><value>Название станции</value></data>
+  <data name="RadioCustomUrlPlaceholder" xml:space="preserve"><value>URL потока (http:// или https://)</value></data>
+  <data name="RadioDialogAdd" xml:space="preserve"><value>Добавить</value></data>
+  <data name="RadioDialogCancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="RadioCustomInvalid" xml:space="preserve"><value>Неверный адрес потока. Используйте HTTP или HTTPS.</value></data>
+  <data name="RadioCustomAdded" xml:space="preserve"><value>Собственная станция добавлена в избранное.</value></data>
+  <data name="RadioFavoriteAdded" xml:space="preserve"><value>Добавлено в избранное.</value></data>
+  <data name="RadioFavoriteRemoved" xml:space="preserve"><value>Удалено из избранного.</value></data>
+  <data name="RadioPlaybackPlaying" xml:space="preserve"><value>Воспроизведение.</value></data>
+  <data name="RadioPlaybackPaused" xml:space="preserve"><value>Воспроизведение приостановлено.</value></data>
+  <data name="RadioPlaybackStopped" xml:space="preserve"><value>Воспроизведение остановлено.</value></data>
+  <data name="RadioPlaybackError" xml:space="preserve"><value>Не удалось начать воспроизведение.</value></data>
+  <data name="RadioPauseButton" xml:space="preserve"><value>Пауза</value></data>
+  <data name="RadioResumeButton" xml:space="preserve"><value>Продолжить</value></data>
 </root>

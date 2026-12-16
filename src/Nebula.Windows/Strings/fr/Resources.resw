@@ -41,4 +41,33 @@
   <data name="ModuleRadioDescription" xml:space="preserve"><value>Découvrez des stations, organisez vos favoris et écoutez la radio ici.</value></data>
   <data name="ModuleMusicDescription" xml:space="preserve"><value>Votre bibliothèque musicale locale, vos listes de lecture et les commandes de lecture seront disponibles ici.</value></data>
   <data name="ModuleBrowserDescription" xml:space="preserve"><value>Ouvrez des pages Web et accédez aux services de streaming pris en charge ici.</value></data>
+  <data name="RadioHeading.Text" xml:space="preserve"><value>Radio</value></data>
+  <data name="RadioSubheading.Text" xml:space="preserve"><value>Recherchez des stations et écoutez-les directement.</value></data>
+  <data name="RadioSearchBox.PlaceholderText" xml:space="preserve"><value>Nom de station ou recherche</value></data>
+  <data name="RadioSearchButton.Content" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="RadioAddCustomButton.Content" xml:space="preserve"><value>Ajouter une URL de flux</value></data>
+  <data name="RadioFavoritesTitle.Text" xml:space="preserve"><value>Favoris</value></data>
+  <data name="RadioNowPlaying.Text" xml:space="preserve"><value>En cours de lecture</value></data>
+  <data name="RadioPlayButton.Content" xml:space="preserve"><value>Lire</value></data>
+  <data name="RadioStopButton.Content" xml:space="preserve"><value>Arrêter</value></data>
+  <data name="RadioResultsTitle.Text" xml:space="preserve"><value>Résultats de recherche</value></data>
+  <data name="RadioPlaybackReady" xml:space="preserve"><value>Prêt</value></data>
+  <data name="RadioSearchEmpty" xml:space="preserve"><value>Veuillez saisir un terme de recherche.</value></data>
+  <data name="RadioNoResults" xml:space="preserve"><value>Aucune station trouvée.</value></data>
+  <data name="RadioSearchError" xml:space="preserve"><value>Échec de la recherche. Vérifiez votre connexion.</value></data>
+  <data name="RadioCustomDialogTitle" xml:space="preserve"><value>Ajouter une station</value></data>
+  <data name="RadioCustomNamePlaceholder" xml:space="preserve"><value>Nom de la station</value></data>
+  <data name="RadioCustomUrlPlaceholder" xml:space="preserve"><value>URL du flux (http:// ou https://)</value></data>
+  <data name="RadioDialogAdd" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="RadioDialogCancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="RadioCustomInvalid" xml:space="preserve"><value>Adresse de flux invalide. Utilisez HTTP ou HTTPS.</value></data>
+  <data name="RadioCustomAdded" xml:space="preserve"><value>Station personnelle ajoutée aux favoris.</value></data>
+  <data name="RadioFavoriteAdded" xml:space="preserve"><value>Ajouté aux favoris.</value></data>
+  <data name="RadioFavoriteRemoved" xml:space="preserve"><value>Retiré des favoris.</value></data>
+  <data name="RadioPlaybackPlaying" xml:space="preserve"><value>Lecture en cours.</value></data>
+  <data name="RadioPlaybackPaused" xml:space="preserve"><value>Lecture en pause.</value></data>
+  <data name="RadioPlaybackStopped" xml:space="preserve"><value>Lecture arrêtée.</value></data>
+  <data name="RadioPlaybackError" xml:space="preserve"><value>Impossible de démarrer la lecture.</value></data>
+  <data name="RadioPauseButton" xml:space="preserve"><value>Pause</value></data>
+  <data name="RadioResumeButton" xml:space="preserve"><value>Reprendre</value></data>
 </root>

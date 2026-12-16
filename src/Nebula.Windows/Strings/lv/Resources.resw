@@ -41,4 +41,33 @@
   <data name="ModuleRadioDescription" xml:space="preserve"><value>Šeit varēs atrast radiostacijas, sakārtot izlasi un klausīties radio.</value></data>
   <data name="ModuleMusicDescription" xml:space="preserve"><value>Šeit būs pieejama jūsu vietējā mūzikas bibliotēka, atskaņošanas saraksti un atskaņošanas vadīklas.</value></data>
   <data name="ModuleBrowserDescription" xml:space="preserve"><value>Šeit varēs atvērt tīmekļa lapas un izmantot atbalstītos straumēšanas pakalpojumus.</value></data>
+  <data name="RadioHeading.Text" xml:space="preserve"><value>Radio</value></data>
+  <data name="RadioSubheading.Text" xml:space="preserve"><value>Atrodiet radiostacijas un klausieties tās uzreiz.</value></data>
+  <data name="RadioSearchBox.PlaceholderText" xml:space="preserve"><value>Stacijas nosaukums vai meklēšanas frāze</value></data>
+  <data name="RadioSearchButton.Content" xml:space="preserve"><value>Meklēt</value></data>
+  <data name="RadioAddCustomButton.Content" xml:space="preserve"><value>Pievienot savu straumes URL</value></data>
+  <data name="RadioFavoritesTitle.Text" xml:space="preserve"><value>Izlase</value></data>
+  <data name="RadioNowPlaying.Text" xml:space="preserve"><value>Tagad skan</value></data>
+  <data name="RadioPlayButton.Content" xml:space="preserve"><value>Atskaņot</value></data>
+  <data name="RadioStopButton.Content" xml:space="preserve"><value>Apturēt</value></data>
+  <data name="RadioResultsTitle.Text" xml:space="preserve"><value>Meklēšanas rezultāti</value></data>
+  <data name="RadioPlaybackReady" xml:space="preserve"><value>Gatavs</value></data>
+  <data name="RadioSearchEmpty" xml:space="preserve"><value>Ievadiet meklēšanas frāzi.</value></data>
+  <data name="RadioNoResults" xml:space="preserve"><value>Stacijas nav atrastas.</value></data>
+  <data name="RadioSearchError" xml:space="preserve"><value>Meklēšana neizdevās. Pārbaudiet savienojumu.</value></data>
+  <data name="RadioCustomDialogTitle" xml:space="preserve"><value>Pievienot staciju</value></data>
+  <data name="RadioCustomNamePlaceholder" xml:space="preserve"><value>Stacijas nosaukums</value></data>
+  <data name="RadioCustomUrlPlaceholder" xml:space="preserve"><value>Straumes URL (http:// vai https://)</value></data>
+  <data name="RadioDialogAdd" xml:space="preserve"><value>Pievienot</value></data>
+  <data name="RadioDialogCancel" xml:space="preserve"><value>Atcelt</value></data>
+  <data name="RadioCustomInvalid" xml:space="preserve"><value>Nederīga straumes adrese. Izmantojiet HTTP vai HTTPS.</value></data>
+  <data name="RadioCustomAdded" xml:space="preserve"><value>Pielāgotā stacija pievienota izlasei.</value></data>
+  <data name="RadioFavoriteAdded" xml:space="preserve"><value>Pievienots izlasei.</value></data>
+  <data name="RadioFavoriteRemoved" xml:space="preserve"><value>Noņemts no izlases.</value></data>
+  <data name="RadioPlaybackPlaying" xml:space="preserve"><value>Atskaņo.</value></data>
+  <data name="RadioPlaybackPaused" xml:space="preserve"><value>Atskaņošana apturēta.</value></data>
+  <data name="RadioPlaybackStopped" xml:space="preserve"><value>Atskaņošana apturēta.</value></data>
+  <data name="RadioPlaybackError" xml:space="preserve"><value>Neizdevās sākt atskaņošanu.</value></data>
+  <data name="RadioPauseButton" xml:space="preserve"><value>Pauze</value></data>
+  <data name="RadioResumeButton" xml:space="preserve"><value>Turpināt</value></data>
 </root>

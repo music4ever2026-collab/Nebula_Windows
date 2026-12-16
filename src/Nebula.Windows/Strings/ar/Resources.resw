@@ -41,4 +41,33 @@
   <data name="ModuleRadioDescription" xml:space="preserve"><value>اكتشف محطات الراديو ونظّم المفضلة واستمع إلى الراديو هنا.</value></data>
   <data name="ModuleMusicDescription" xml:space="preserve"><value>ستجد هنا مكتبة الموسيقى المحلية وقوائم التشغيل وأدوات التحكم في التشغيل.</value></data>
   <data name="ModuleBrowserDescription" xml:space="preserve"><value>افتح صفحات الويب واستخدم خدمات البث المدعومة هنا.</value></data>
+  <data name="RadioHeading.Text" xml:space="preserve"><value>الراديو</value></data>
+  <data name="RadioSubheading.Text" xml:space="preserve"><value>ابحث عن محطات الراديو واستمع إليها مباشرةً.</value></data>
+  <data name="RadioSearchBox.PlaceholderText" xml:space="preserve"><value>اسم المحطة أو كلمة البحث</value></data>
+  <data name="RadioSearchButton.Content" xml:space="preserve"><value>بحث</value></data>
+  <data name="RadioAddCustomButton.Content" xml:space="preserve"><value>إضافة رابط بث مخصص</value></data>
+  <data name="RadioFavoritesTitle.Text" xml:space="preserve"><value>المفضلة</value></data>
+  <data name="RadioNowPlaying.Text" xml:space="preserve"><value>يُشغّل الآن</value></data>
+  <data name="RadioPlayButton.Content" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="RadioStopButton.Content" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="RadioResultsTitle.Text" xml:space="preserve"><value>نتائج البحث</value></data>
+  <data name="RadioPlaybackReady" xml:space="preserve"><value>جاهز</value></data>
+  <data name="RadioSearchEmpty" xml:space="preserve"><value>يرجى إدخال كلمة للبحث.</value></data>
+  <data name="RadioNoResults" xml:space="preserve"><value>لم يتم العثور على محطات.</value></data>
+  <data name="RadioSearchError" xml:space="preserve"><value>فشل البحث عن المحطات. تحقق من اتصالك.</value></data>
+  <data name="RadioCustomDialogTitle" xml:space="preserve"><value>إضافة محطة</value></data>
+  <data name="RadioCustomNamePlaceholder" xml:space="preserve"><value>اسم المحطة</value></data>
+  <data name="RadioCustomUrlPlaceholder" xml:space="preserve"><value>رابط البث (http:// أو https://)</value></data>
+  <data name="RadioDialogAdd" xml:space="preserve"><value>إضافة</value></data>
+  <data name="RadioDialogCancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="RadioCustomInvalid" xml:space="preserve"><value>عنوان البث غير صالح. استخدم HTTP أو HTTPS.</value></data>
+  <data name="RadioCustomAdded" xml:space="preserve"><value>تمت إضافة المحطة المخصصة إلى المفضلة.</value></data>
+  <data name="RadioFavoriteAdded" xml:space="preserve"><value>أُضيفت إلى المفضلة.</value></data>
+  <data name="RadioFavoriteRemoved" xml:space="preserve"><value>أُزيلت من المفضلة.</value></data>
+  <data name="RadioPlaybackPlaying" xml:space="preserve"><value>قيد التشغيل.</value></data>
+  <data name="RadioPlaybackPaused" xml:space="preserve"><value>تم إيقاف التشغيل مؤقتًا.</value></data>
+  <data name="RadioPlaybackStopped" xml:space="preserve"><value>تم إيقاف التشغيل.</value></data>
+  <data name="RadioPlaybackError" xml:space="preserve"><value>تعذر بدء التشغيل.</value></data>
+  <data name="RadioPauseButton" xml:space="preserve"><value>إيقاف مؤقت</value></data>
+  <data name="RadioResumeButton" xml:space="preserve"><value>استئناف</value></data>
 </root>

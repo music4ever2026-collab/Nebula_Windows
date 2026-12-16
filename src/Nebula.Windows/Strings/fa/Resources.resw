@@ -41,4 +41,33 @@
   <data name="ModuleRadioDescription" xml:space="preserve"><value>ایستگاه‌های رادیویی را پیدا کنید، موارد دلخواه را مرتب کنید و به رادیو گوش دهید.</value></data>
   <data name="ModuleMusicDescription" xml:space="preserve"><value>کتابخانه موسیقی محلی، فهرست‌های پخش و کنترل‌های پخش شما در اینجا قرار خواهند گرفت.</value></data>
   <data name="ModuleBrowserDescription" xml:space="preserve"><value>صفحات وب را باز کنید و به سرویس‌های پخش پشتیبانی‌شده دسترسی داشته باشید.</value></data>
+  <data name="RadioHeading.Text" xml:space="preserve"><value>رادیو</value></data>
+  <data name="RadioSubheading.Text" xml:space="preserve"><value>ایستگاه‌های رادیویی را پیدا کنید و مستقیم گوش دهید.</value></data>
+  <data name="RadioSearchBox.PlaceholderText" xml:space="preserve"><value>نام ایستگاه یا عبارت جستجو</value></data>
+  <data name="RadioSearchButton.Content" xml:space="preserve"><value>جستجو</value></data>
+  <data name="RadioAddCustomButton.Content" xml:space="preserve"><value>افزودن نشانی پخش دلخواه</value></data>
+  <data name="RadioFavoritesTitle.Text" xml:space="preserve"><value>علاقه‌مندی‌ها</value></data>
+  <data name="RadioNowPlaying.Text" xml:space="preserve"><value>اکنون در حال پخش</value></data>
+  <data name="RadioPlayButton.Content" xml:space="preserve"><value>پخش</value></data>
+  <data name="RadioStopButton.Content" xml:space="preserve"><value>توقف</value></data>
+  <data name="RadioResultsTitle.Text" xml:space="preserve"><value>نتایج جستجو</value></data>
+  <data name="RadioPlaybackReady" xml:space="preserve"><value>آماده</value></data>
+  <data name="RadioSearchEmpty" xml:space="preserve"><value>لطفاً عبارت جستجو را وارد کنید.</value></data>
+  <data name="RadioNoResults" xml:space="preserve"><value>ایستگاهی پیدا نشد.</value></data>
+  <data name="RadioSearchError" xml:space="preserve"><value>جستجوی ایستگاه ناموفق بود. اتصال را بررسی کنید.</value></data>
+  <data name="RadioCustomDialogTitle" xml:space="preserve"><value>افزودن ایستگاه</value></data>
+  <data name="RadioCustomNamePlaceholder" xml:space="preserve"><value>نام ایستگاه</value></data>
+  <data name="RadioCustomUrlPlaceholder" xml:space="preserve"><value>نشانی پخش (http:// یا https://)</value></data>
+  <data name="RadioDialogAdd" xml:space="preserve"><value>افزودن</value></data>
+  <data name="RadioDialogCancel" xml:space="preserve"><value>لغو</value></data>
+  <data name="RadioCustomInvalid" xml:space="preserve"><value>نشانی پخش نامعتبر است. از HTTP یا HTTPS استفاده کنید.</value></data>
+  <data name="RadioCustomAdded" xml:space="preserve"><value>ایستگاه دلخواه به علاقه‌مندی‌ها افزوده شد.</value></data>
+  <data name="RadioFavoriteAdded" xml:space="preserve"><value>به علاقه‌مندی‌ها افزوده شد.</value></data>
+  <data name="RadioFavoriteRemoved" xml:space="preserve"><value>از علاقه‌مندی‌ها حذف شد.</value></data>
+  <data name="RadioPlaybackPlaying" xml:space="preserve"><value>در حال پخش.</value></data>
+  <data name="RadioPlaybackPaused" xml:space="preserve"><value>پخش مکث شد.</value></data>
+  <data name="RadioPlaybackStopped" xml:space="preserve"><value>پخش متوقف شد.</value></data>
+  <data name="RadioPlaybackError" xml:space="preserve"><value>شروع پخش ممکن نیست.</value></data>
+  <data name="RadioPauseButton" xml:space="preserve"><value>مکث</value></data>
+  <data name="RadioResumeButton" xml:space="preserve"><value>ادامه</value></data>
 </root>
