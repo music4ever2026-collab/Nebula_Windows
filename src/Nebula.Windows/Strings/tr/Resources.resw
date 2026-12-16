@@ -70,4 +70,6 @@
   <data name="RadioPlaybackError" xml:space="preserve"><value>Oynatma başlatılamadı.</value></data>
   <data name="RadioPauseButton" xml:space="preserve"><value>Duraklat</value></data>
   <data name="RadioResumeButton" xml:space="preserve"><value>Sürdür</value></data>
+  <data name="RadioSearchTitle.Text" xml:space="preserve"><value>İstasyon bul</value></data>
+  <data name="RadioLandscapeHint.Text" xml:space="preserve"><value>Dizin: Radio Browser</value></data>
 </root>

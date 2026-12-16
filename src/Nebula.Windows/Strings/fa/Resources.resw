@@ -70,4 +70,6 @@
   <data name="RadioPlaybackError" xml:space="preserve"><value>شروع پخش ممکن نیست.</value></data>
   <data name="RadioPauseButton" xml:space="preserve"><value>مکث</value></data>
   <data name="RadioResumeButton" xml:space="preserve"><value>ادامه</value></data>
+  <data name="RadioSearchTitle.Text" xml:space="preserve"><value>یافتن ایستگاه‌ها</value></data>
+  <data name="RadioLandscapeHint.Text" xml:space="preserve"><value>فهرست: Radio Browser</value></data>
 </root>

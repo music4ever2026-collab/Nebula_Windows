@@ -70,4 +70,6 @@
   <data name="RadioPlaybackError" xml:space="preserve"><value>تعذر بدء التشغيل.</value></data>
   <data name="RadioPauseButton" xml:space="preserve"><value>إيقاف مؤقت</value></data>
   <data name="RadioResumeButton" xml:space="preserve"><value>استئناف</value></data>
+  <data name="RadioSearchTitle.Text" xml:space="preserve"><value>العثور على المحطات</value></data>
+  <data name="RadioLandscapeHint.Text" xml:space="preserve"><value>الدليل: Radio Browser</value></data>
 </root>

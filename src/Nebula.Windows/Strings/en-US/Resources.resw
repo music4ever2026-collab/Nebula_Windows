@@ -70,4 +70,6 @@
   <data name="RadioPlaybackError" xml:space="preserve"><value>Playback could not be started.</value></data>
   <data name="RadioPauseButton" xml:space="preserve"><value>Pause</value></data>
   <data name="RadioResumeButton" xml:space="preserve"><value>Resume</value></data>
+  <data name="RadioSearchTitle.Text" xml:space="preserve"><value>Find stations</value></data>
+  <data name="RadioLandscapeHint.Text" xml:space="preserve"><value>Directory: Radio Browser</value></data>
 </root>

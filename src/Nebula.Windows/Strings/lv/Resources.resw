@@ -70,4 +70,6 @@
   <data name="RadioPlaybackError" xml:space="preserve"><value>Neizdevās sākt atskaņošanu.</value></data>
   <data name="RadioPauseButton" xml:space="preserve"><value>Pauze</value></data>
   <data name="RadioResumeButton" xml:space="preserve"><value>Turpināt</value></data>
+  <data name="RadioSearchTitle.Text" xml:space="preserve"><value>Atrast stacijas</value></data>
+  <data name="RadioLandscapeHint.Text" xml:space="preserve"><value>Katalogs: Radio Browser</value></data>
 </root>

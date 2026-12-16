@@ -70,4 +70,6 @@
   <data name="RadioPlaybackError" xml:space="preserve"><value>ЛадогӀар хьалха йаккха ца ло.</value></data>
   <data name="RadioPauseButton" xml:space="preserve"><value>Пауза</value></data>
   <data name="RadioResumeButton" xml:space="preserve"><value>Кхин дӀа</value></data>
+  <data name="RadioSearchTitle.Text" xml:space="preserve"><value>Станцеш лаха</value></data>
+  <data name="RadioLandscapeHint.Text" xml:space="preserve"><value>Каталог: Radio Browser</value></data>
 </root>

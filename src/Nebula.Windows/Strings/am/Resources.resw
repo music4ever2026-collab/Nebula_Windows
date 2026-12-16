@@ -70,4 +70,6 @@
   <data name="RadioPlaybackError" xml:space="preserve"><value>መጫወት መጀመር አልተቻለም።</value></data>
   <data name="RadioPauseButton" xml:space="preserve"><value>ለጊዜው አቁም</value></data>
   <data name="RadioResumeButton" xml:space="preserve"><value>ቀጥል</value></data>
+  <data name="RadioSearchTitle.Text" xml:space="preserve"><value>ጣቢያዎችን ፈልግ</value></data>
+  <data name="RadioLandscapeHint.Text" xml:space="preserve"><value>ማውጫ፦ Radio Browser</value></data>
 </root>
