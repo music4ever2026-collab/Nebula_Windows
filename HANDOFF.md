@@ -230,3 +230,20 @@ Bei der letzten Untersuchung wurde der Branch `development` über den rekursiven
 - [ ] CI für x86, x64 und ARM64 kontrollieren; praktische Wiedergabe auf Windows testen.
 
 Die Radio-Browser-Suche benötigt eine Internetverbindung. Die tatsächliche Erreichbarkeit und Codec-Unterstützung sind noch auf einem Windows-Gerät zu prüfen.
+
+
+## Radio-Modul – Umsetzungsschritt 2: Android-kompatible Serverermittlung (16.12.2026)
+
+**Referenz:** Android-Repository `music4ever2026-collab/Nebula2026`, Datei `RadioScreen.kt`, SHA `fae903e19e09524220a80f018960c56097c48c00`.
+
+- [x] Radio-Browser-Endpunkte werden dynamisch über `all.api.radio-browser.info` und Reverse-DNS-Namensauflösung ermittelt.
+- [x] Stabile Ausweichserver `https://de1.api.radio-browser.info` und `https://all.api.radio-browser.info` bleiben enthalten.
+- [x] Jeder Server wird nacheinander versucht; bei Netzwerk- oder HTTP-Fehlern folgt der nächste Endpunkt.
+- [x] Suchparameter an Android angeglichen: Name, maximal 60 Treffer, defekte Sender ausblenden, nach Klickzahl absteigend sortieren.
+- [x] HTTP-Header ergänzt: User-Agent `NEBULA-Stream/1.0 (Windows)` und `Accept: application/json`.
+- [x] Verbindungs-Timeout 10 Sekunden und Antwort-Timeout 15 Sekunden.
+- [x] Radio-Datenmodell um Sender-UUID, Sprache, Tags und Favicon erweitert; Metadaten werden mit Favoriten serialisiert.
+- [ ] Windows-CI für x86, x64 und ARM64 prüfen.
+- [ ] Live-Suche und Wiedergabe auf einem Windows-Gerät praktisch testen.
+
+**Noch offen:** Live TV, M3U-Parser/Quellenaggregation und EPG werden in getrennten Schritten übertragen. Android-Referenzquellen: `https://broadcastatlas.com/data/playlists/DE.m3u`, `https://m3uplayerpro.com/free-streams/de/playlist.m3u` und EPG `https://free-epg.de/api/epg/de.xml.gz`.

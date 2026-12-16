@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Net;
 using System.Net.Http;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -12,7 +13,7 @@ namespace Nebula.Windows;
 
 public sealed partial class MainWindow : Window
 {
-    private static readonly HttpClient RadioHttp = new() { Timeout = TimeSpan.FromSeconds(15) };
+    private static readonly HttpClient RadioHttp = new(new SocketsHttpHandler { ConnectTimeout = TimeSpan.FromSeconds(10) }) { Timeout = TimeSpan.FromSeconds(15) };
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
     private readonly ResourceLoader _resources = new();
     private readonly ObservableCollection<RadioStation> _radioResults = new();
@@ -86,24 +87,67 @@ public sealed partial class MainWindow : Window
         if (string.IsNullOrWhiteSpace(term)) { RadioErrorText.Text = _resources.GetString("RadioSearchEmpty"); return; }
         RadioErrorText.Text = string.Empty;
         _radioResults.Clear();
+        var encoded = Uri.EscapeDataString(term);
+        var path = "/json/stations/search?name=" + encoded + "&limit=60&hidebroken=true&order=clickcount&reverse=true";
+        var endpoints = await DiscoverRadioBrowserEndpoints();
+        foreach (var endpoint in endpoints)
+        {
+            try
+            {
+                using var request = new HttpRequestMessage(HttpMethod.Get, endpoint + path);
+                request.Headers.UserAgent.ParseAdd("NEBULA-Stream/1.0 (Windows)");
+                request.Headers.Accept.ParseAdd("application/json");
+                using var response = await RadioHttp.SendAsync(request);
+                if (!response.IsSuccessStatusCode) continue;
+                await using var stream = await response.Content.ReadAsStreamAsync();
+                var stations = await JsonSerializer.DeserializeAsync<List<RadioBrowserStation>>(stream, JsonOptions);
+                foreach (var station in stations ?? [])
+                {
+                    var address = string.IsNullOrWhiteSpace(station.UrlResolved) ? station.Url : station.UrlResolved;
+                    if (!Uri.TryCreate(address, UriKind.Absolute, out var streamUri) || streamUri.Scheme is not ("http" or "https")) continue;
+                    _radioResults.Add(new RadioStation
+                    {
+                        Name = string.IsNullOrWhiteSpace(station.Name) ? streamUri.Host : station.Name.Trim(),
+                        Url = streamUri.ToString(), Country = station.Country ?? string.Empty,
+                        Bitrate = station.Bitrate > 0 ? $"{station.Bitrate} kbps" : string.Empty,
+                        StationUuid = station.StationUuid ?? string.Empty, Language = station.Language ?? string.Empty,
+                        Tags = station.Tags ?? string.Empty, Favicon = station.Favicon ?? string.Empty
+                    });
+                }
+                if (_radioResults.Count == 0) RadioErrorText.Text = _resources.GetString("RadioNoResults");
+                return;
+            }
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException or InvalidOperationException or SocketException)
+            {
+                // Try the next discovered mirror or stable fallback.
+            }
+        }
+        RadioErrorText.Text = _resources.GetString("RadioSearchError");
+    }
+
+    private static async Task<IReadOnlyList<string>> DiscoverRadioBrowserEndpoints()
+    {
+        var discovered = new List<string>();
         try
         {
-            var url = "https://de1.api.radio-browser.info/json/stations/search?name=" + Uri.EscapeDataString(term) + "&limit=60&hidebroken=true&order=clickcount&reverse=true";
-            using var response = await RadioHttp.GetAsync(url);
-            response.EnsureSuccessStatusCode();
-            await using var stream = await response.Content.ReadAsStreamAsync();
-            var stations = await JsonSerializer.DeserializeAsync<List<RadioBrowserStation>>(stream, JsonOptions);
-            foreach (var station in stations ?? [])
+            var addresses = await Dns.GetHostAddressesAsync("all.api.radio-browser.info");
+            foreach (var address in addresses)
             {
-                if (!Uri.TryCreate(station.UrlResolved ?? station.Url, UriKind.Absolute, out var streamUri) || streamUri.Scheme is not ("http" or "https")) continue;
-                _radioResults.Add(new RadioStation { Name = string.IsNullOrWhiteSpace(station.Name) ? streamUri.Host : station.Name.Trim(), Url = streamUri.ToString(), Country = station.Country ?? string.Empty, Bitrate = station.Bitrate > 0 ? $"{station.Bitrate} kbps" : string.Empty });
+                try
+                {
+                    var host = await Dns.GetHostEntryAsync(address);
+                    var canonicalName = host.HostName.Trim().TrimEnd('.').ToLowerInvariant();
+                    if (canonicalName.EndsWith(".api.radio-browser.info", StringComparison.Ordinal))
+                        discovered.Add("https://" + canonicalName);
+                }
+                catch (SocketException) { }
             }
-            if (_radioResults.Count == 0) RadioErrorText.Text = _resources.GetString("RadioNoResults");
         }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException or InvalidOperationException)
-        {
-            RadioErrorText.Text = _resources.GetString("RadioSearchError");
-        }
+        catch (SocketException) { }
+        return discovered.Append("https://de1.api.radio-browser.info")
+            .Append("https://all.api.radio-browser.info")
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(_ => Guid.NewGuid()).ToArray();
     }
 
     private async void RadioAddCustomButton_Click(object sender, RoutedEventArgs e)
@@ -222,6 +266,10 @@ public sealed partial class MainWindow : Window
         [JsonPropertyName("url_resolved")] public string? UrlResolved { get; set; }
         [JsonPropertyName("country")] public string? Country { get; set; }
         [JsonPropertyName("bitrate")] public int Bitrate { get; set; }
+        [JsonPropertyName("stationuuid")] public string? StationUuid { get; set; }
+        [JsonPropertyName("language")] public string? Language { get; set; }
+        [JsonPropertyName("tags")] public string? Tags { get; set; }
+        [JsonPropertyName("favicon")] public string? Favicon { get; set; }
     }
 
     private sealed class RadioStation
@@ -230,5 +278,9 @@ public sealed partial class MainWindow : Window
         public string Url { get; set; } = string.Empty;
         public string Country { get; set; } = string.Empty;
         public string Bitrate { get; set; } = string.Empty;
+        public string StationUuid { get; set; } = string.Empty;
+        public string Language { get; set; } = string.Empty;
+        public string Tags { get; set; } = string.Empty;
+        public string Favicon { get; set; } = string.Empty;
     }
 }
