@@ -217,3 +217,16 @@ Bei der letzten Untersuchung wurde der Branch `development` über den rekursiven
 - `main` wurde nicht verändert.
 
 **Fortsetzung:** Zuerst Branch-HEAD und aktuelle SHAs erneut abrufen. Dann Run #29 anhand der oben dokumentierten Fehler reparieren und parallel die Localization-First-Regeln sowie den Validator umsetzen. Nach jeder abgeschlossenen Änderung dieses Handoff aktualisieren.
+
+## Radio-Modul – Umsetzungsschritt 1 (16.12.2026)
+
+- [x] Fehlende Eventhandler für Suche, Senderwahl, Favoriten, Wiedergabe/Pause und Stop implementiert.
+- [x] Radio-Seite in der Navigation separat sichtbar geschaltet.
+- [x] Sendersuche über Radio-Browser-API mit begrenzten Treffern, Timeout und HTTP(S)-Validierung ergänzt.
+- [x] Eigene HTTP(S)-Stream-URLs können als Sender hinzugefügt werden.
+- [x] Favoriten werden lokal in LocalAppData/NEBULA/Windows/radio-favorites.json gespeichert und beim Start geladen.
+- [x] Wiedergabe über WinUI MediaPlayer angebunden.
+- [ ] Ressourcen für alle zehn Sprachen ergänzen und lokalisierungsseitig validieren.
+- [ ] CI für x86, x64 und ARM64 kontrollieren; praktische Wiedergabe auf Windows testen.
+
+Die Radio-Browser-Suche benötigt eine Internetverbindung. Die tatsächliche Erreichbarkeit und Codec-Unterstützung sind noch auf einem Windows-Gerät zu prüfen.
