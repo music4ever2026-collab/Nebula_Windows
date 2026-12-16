@@ -77,7 +77,7 @@ public sealed partial class MainWindow : Window
 
     private async void RadioSearchBox_KeyDown(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
     {
-        if (e.Key == Windows.System.VirtualKey.Enter) { e.Handled = true; await SearchRadioStations(); }
+        if (e.Key == global::Windows.System.VirtualKey.Enter) { e.Handled = true; await SearchRadioStations(); }
     }
 
     private async Task SearchRadioStations()
