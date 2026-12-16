@@ -247,3 +247,17 @@ Die Radio-Browser-Suche benötigt eine Internetverbindung. Die tatsächliche Err
 - [ ] Live-Suche und Wiedergabe auf einem Windows-Gerät praktisch testen.
 
 **Noch offen:** Live TV, M3U-Parser/Quellenaggregation und EPG werden in getrennten Schritten übertragen. Android-Referenzquellen: `https://broadcastatlas.com/data/playlists/DE.m3u`, `https://m3uplayerpro.com/free-streams/de/playlist.m3u` und EPG `https://free-epg.de/api/epg/de.xml.gz`.
+
+
+## Radio-Modul – CI-Korrektur nach Umsetzungsschritt 2 (16.12.2026)
+
+**Run #36:** https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/49922867398  
+**Commit:** `028fa5b7d59f56744b7df36b0aa533555d80eb6c`  
+**Ergebnis:** x86, x64 und ARM64 fehlgeschlagen. Restore war in allen Jobs erfolgreich; der Build brach wegen fehlendem Namespace ab.
+
+- [x] Fehlerursache anhand der Build-Logs bestätigt: `SocketException` war in `MainWindow.xaml.cs` nicht auflösbar.
+- [x] Fehlenden Import `System.Net.Sockets` ergänzt.
+- [ ] Korrektur committen und neuen automatisch ausgelösten CI-Lauf für alle drei Architekturen prüfen.
+- [ ] Erst nach grünem CI mit Live-TV-Portierung beginnen.
+
+Kein manueller Build oder Workflow wurde gestartet.
