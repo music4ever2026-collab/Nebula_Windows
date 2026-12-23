@@ -132,4 +132,15 @@
   <data name="RepeatAll" xml:space="preserve"><value>Повторять все</value></data>
   <data name="RepeatOne" xml:space="preserve"><value>Повторять трек</value></data>
   <data name="MusicHint" xml:space="preserve"><value>Нет результатов. Добавьте папку или проверьте фильтры.</value></data>
+  <data name="WebAddress.PlaceholderText" xml:space="preserve"><value>Адрес или поиск Google</value></data>
+  <data name="WebGo.Content" xml:space="preserve"><value>Открыть</value></data>
+  <data name="WebFavorite.Content" xml:space="preserve"><value>В избранное</value></data>
+  <data name="WebClear.Content" xml:space="preserve"><value>Очистить данные</value></data>
+  <data name="WebError" xml:space="preserve"><value>Страница или WebView2 недоступны. Проверьте адрес.</value></data>
+  <data name="WebLimit" xml:space="preserve"><value>До десяти избранных страниц.</value></data>
+  <data name="WebAdded" xml:space="preserve"><value>Страница сохранена.</value></data>
+  <data name="WebRemoved" xml:space="preserve"><value>Страница удалена.</value></data>
+  <data name="WebClearInfo" xml:space="preserve"><value>Очистить историю, файлы cookie и данные браузера NEBULA? Избранное сохранится.</value></data>
+  <data name="WebCleared" xml:space="preserve"><value>Данные очищены.</value></data>
+  <data name="WebClearLabel" xml:space="preserve"><value>Очистить данные</value></data>
 </root>

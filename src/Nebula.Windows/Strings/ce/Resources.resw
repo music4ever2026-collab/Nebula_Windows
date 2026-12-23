@@ -132,4 +132,15 @@
   <data name="RepeatAll" xml:space="preserve"><value>Массо юха лекха</value></data>
   <data name="RepeatOne" xml:space="preserve"><value>Цхьа илли юха лекха</value></data>
   <data name="MusicHint" xml:space="preserve"><value>Цхьа а хӀума ца карийра. Папка тӀетоха я фильтраш талла.</value></data>
+  <data name="WebAddress.PlaceholderText" xml:space="preserve"><value>Адрес я Google лахар</value></data>
+  <data name="WebGo.Content" xml:space="preserve"><value>ДӀагӀо</value></data>
+  <data name="WebFavorite.Content" xml:space="preserve"><value>Хаьржинаршна тӀетоха</value></data>
+  <data name="WebClear.Content" xml:space="preserve"><value>Хаамаш цӀанбe</value></data>
+  <data name="WebError" xml:space="preserve"><value>АгӀо я WebView2 яц. Адрес талла.</value></data>
+  <data name="WebLimit" xml:space="preserve"><value>Итт агӀо бен йиш яц.</value></data>
+  <data name="WebAdded" xml:space="preserve"><value>Ӏалашйина.</value></data>
+  <data name="WebRemoved" xml:space="preserve"><value>ДӀаяьккхина.</value></data>
+  <data name="WebClearInfo" xml:space="preserve"><value>NEBULA браузеран истори, cookie, хаамаш дӀабаха? Хаьржинарш дуьсу.</value></data>
+  <data name="WebCleared" xml:space="preserve"><value>Хаамаш дӀабаьхна.</value></data>
+  <data name="WebClearLabel" xml:space="preserve"><value>Хаамаш цӀанбe</value></data>
 </root>

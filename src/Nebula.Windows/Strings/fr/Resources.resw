@@ -132,4 +132,15 @@
   <data name="RepeatAll" xml:space="preserve"><value>Tout répéter</value></data>
   <data name="RepeatOne" xml:space="preserve"><value>Répéter le titre</value></data>
   <data name="MusicHint" xml:space="preserve"><value>Aucun résultat. Ajoutez un dossier ou vérifiez les filtres.</value></data>
+  <data name="WebAddress.PlaceholderText" xml:space="preserve"><value>Adresse ou recherche Google</value></data>
+  <data name="WebGo.Content" xml:space="preserve"><value>Aller</value></data>
+  <data name="WebFavorite.Content" xml:space="preserve"><value>Ajouter aux favoris</value></data>
+  <data name="WebClear.Content" xml:space="preserve"><value>Effacer les données</value></data>
+  <data name="WebError" xml:space="preserve"><value>Page ou WebView2 indisponible. Vérifiez l’adresse.</value></data>
+  <data name="WebLimit" xml:space="preserve"><value>Dix favoris maximum.</value></data>
+  <data name="WebAdded" xml:space="preserve"><value>Favori enregistré.</value></data>
+  <data name="WebRemoved" xml:space="preserve"><value>Favori retiré.</value></data>
+  <data name="WebClearInfo" xml:space="preserve"><value>Effacer historique, cookies et données du navigateur NEBULA en conservant les favoris ?</value></data>
+  <data name="WebCleared" xml:space="preserve"><value>Données effacées.</value></data>
+  <data name="WebClearLabel" xml:space="preserve"><value>Effacer les données</value></data>
 </root>

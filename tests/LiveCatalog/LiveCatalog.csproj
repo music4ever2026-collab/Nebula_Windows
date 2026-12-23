@@ -10,5 +10,6 @@
     <Compile Include="../../src/Nebula.Windows/PlaylistLibrary.cs" Link="PlaylistLibrary.cs" />
     <Compile Include="../../src/Nebula.Windows/TvLogos.cs" Link="TvLogos.cs" />
     <Compile Include="../../src/Nebula.Windows/MusicLibrary.cs" Link="MusicLibrary.cs" />
+    <Compile Include="../../src/Nebula.Windows/BrowserLibrary.cs" Link="BrowserLibrary.cs" />
   </ItemGroup>
 </Project>

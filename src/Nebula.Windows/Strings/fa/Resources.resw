@@ -132,4 +132,15 @@
   <data name="RepeatAll" xml:space="preserve"><value>تکرار همه</value></data>
   <data name="RepeatOne" xml:space="preserve"><value>تکرار آهنگ</value></data>
   <data name="MusicHint" xml:space="preserve"><value>نتیجه‌ای نیست. پوشه اضافه کنید یا فیلترها را بررسی کنید.</value></data>
+  <data name="WebAddress.PlaceholderText" xml:space="preserve"><value>نشانی یا جستجوی Google</value></data>
+  <data name="WebGo.Content" xml:space="preserve"><value>برو</value></data>
+  <data name="WebFavorite.Content" xml:space="preserve"><value>افزودن به محبوب‌ها</value></data>
+  <data name="WebClear.Content" xml:space="preserve"><value>حذف داده‌ها</value></data>
+  <data name="WebError" xml:space="preserve"><value>صفحه یا WebView2 در دسترس نیست. نشانی را بررسی کنید.</value></data>
+  <data name="WebLimit" xml:space="preserve"><value>حداکثر ده مورد.</value></data>
+  <data name="WebAdded" xml:space="preserve"><value>ذخیره شد.</value></data>
+  <data name="WebRemoved" xml:space="preserve"><value>حذف شد.</value></data>
+  <data name="WebClearInfo" xml:space="preserve"><value>تاریخچه، کوکی‌ها و داده‌های مرورگر NEBULA پاک شوند؟ محبوب‌ها باقی می‌مانند.</value></data>
+  <data name="WebCleared" xml:space="preserve"><value>داده‌ها پاک شدند.</value></data>
+  <data name="WebClearLabel" xml:space="preserve"><value>حذف داده‌ها</value></data>
 </root>

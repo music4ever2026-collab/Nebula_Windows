@@ -316,3 +316,10 @@ Run #41 auf f8c0c23 brach in allen drei Jobs im XamlCompiler ab (MSB3073 ohne De
 - [x] Lokale Musiksammlung aus gewählten Ordnern, rekursiver Scan ohne Verzeichnislinks, Metadaten über Windows.Storage, Suchbegriffe, Album/Interpret/Ordner, Favoriten und Playlistverwaltung. Mehrfachauswahl und Android-JSON-Export nebula-playlists v1. Löschen nur aus Listen.
 - [x] MediaPlayer mit Transportsteuerung, nächster/vorheriger Titel, Zufall und Wiederholung. Trennung von Musik, Radio und TV bei Wiedergabe. 30 lokale .NET-Tests grün, zehn Sprachen mit 132 Schlüsseln.
 - [ ] CI, echte Windows-Dateiauswahl und Wiedergabe, Albumcover, Equalizer, Sleep Timer, Skins und weitere Module prüfen. Nächster Abschnitt Browser.
+
+## Browser-Grundfunktionen und CI-Stand
+
+- [x] #45 Musik erfolgreich auf x86, x64, ARM64. Android-Ausnahme abgeschlossen, Nebula2026 #1474 erfolgreich veröffentlicht. Android ab jetzt wieder reine Referenz.
+- [x] NebulaBrowserScreen.kt – WebView2 bei Bedarf, HTTP(S), Google-Suche, Vor/Zurück/Neu laden, Startseite, maximal zehn lokale Favoriten, Löschen nach Bestätigung, Browserdaten separat leeren. Keine Lockerung der Zertifikatsprüfung. Beim Modulwechsel WebView schließen.
+- [x] 34 lokale .NET-Tests grün. Ressourcengleichheit für 143 Schlüssel in zehn Sprachen geprüft.
+- [ ] Windows-CI und Gerätetest mit WebView2. Offene Punkte: Vollbild, Medienerkennung, unterstützte Streaming-Angebote, weitere Android-Module. Private Sector ausgeschlossen.

@@ -36,6 +36,7 @@ public sealed partial class MainWindow : Window
         RadioMediaElement.SetMediaPlayer(_radioPlayer);
         InitializeLive();
         InitializeMusic();
+        InitializeBrowser();
         LoadRadioFavorites();
         RadioPlaybackStatus.Text = _resources.GetString("RadioPlaybackReady");
         AppNavigation.SelectedItem = AppNavigation.MenuItems[0];
@@ -66,20 +67,15 @@ public sealed partial class MainWindow : Window
         if (page != "live") GuidePanel.Visibility = Visibility.Collapsed;
         if (page != "live" && _liveStation != null) StopLive();
         MusicContent.Visibility = page == "music" ? Visibility.Visible : Visibility.Collapsed;
-        ModuleContent.Visibility = page != "music" && !isHome && !isSettings && !isRadio && page != "live" ? Visibility.Visible : Visibility.Collapsed;
+        BrowserContent.Visibility = page == "browser" ? Visibility.Visible : Visibility.Collapsed;
+        if (page != "browser" && _web != null) CloseWeb();
         var resourceKey = page switch
         {
             "home" => "PageHome", "live" => "PageLive", "radio" => "PageRadio",
             "music" => "PageMusic", "browser" => "PageBrowser", "settings" => "PageSettings",
             _ => "PageDefault"
         };
-        var descriptionKey = page switch
-        {
-            "live" => "ModuleLiveDescription", "music" => "ModuleMusicDescription",
-            "browser" => "ModuleBrowserDescription", _ => string.Empty
-        };
         PageTitle.Text = _resources.GetString(resourceKey);
-        ModuleDescription.Text = string.IsNullOrEmpty(descriptionKey) ? string.Empty : _resources.GetString(descriptionKey);
     }
 
     private async void RadioSearchButton_Click(object sender, RoutedEventArgs e) => await SearchRadioStations();

@@ -162,3 +162,18 @@ try
     Check(queue.Current == one && queue.Move(1, 0) && queue.Current == two, "shuffle keeps current song");
 }
 finally { audio.Delete(true); }
+Check(BrowserLibrary.Address("example.org")?.Scheme == "https" &&
+    BrowserLibrary.Address("https://example.org/tv")?.AbsolutePath == "/tv", "browser addresses");
+Check(BrowserLibrary.Address("Musik & Grüße")?.Query.Contains("%26") == true, "escaped search terms");
+Check(BrowserLibrary.Address("file:///C:/test") == null && BrowserLibrary.Address("javascript:alert(1)") == null &&
+    !BrowserLibrary.WebUrl("https://user:pass@example.org"), "reject non-web URLs and credentials");
+var browserDir = Directory.CreateTempSubdirectory("nebula-bookmarks-");
+try
+{
+    var location = Path.Combine(browserDir.FullName, "favorites.json");
+    var saved = Enumerable.Range(1, 10).Select(i => new Bookmark($"Station {i}", $"https://example.org/{i}")).ToList();
+    BrowserLibrary.Save(location, saved);
+    try { BrowserLibrary.Save(location, [..saved, saved[0]]); throw new Exception(); }
+    catch (InvalidDataException) { Check(BrowserLibrary.Read(location).SequenceEqual(saved), "bookmark limit preserves saved order"); }
+}
+finally { browserDir.Delete(true); }

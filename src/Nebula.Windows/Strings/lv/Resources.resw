@@ -132,4 +132,15 @@
   <data name="RepeatAll" xml:space="preserve"><value>Atkārtot visu</value></data>
   <data name="RepeatOne" xml:space="preserve"><value>Atkārtot vienu</value></data>
   <data name="MusicHint" xml:space="preserve"><value>Nav rezultātu. Pievienojiet mapi vai pārbaudiet filtrus.</value></data>
+  <data name="WebAddress.PlaceholderText" xml:space="preserve"><value>Adrese vai Google meklēšana</value></data>
+  <data name="WebGo.Content" xml:space="preserve"><value>Atvērt</value></data>
+  <data name="WebFavorite.Content" xml:space="preserve"><value>Pievienot izlasei</value></data>
+  <data name="WebClear.Content" xml:space="preserve"><value>Dzēst datus</value></data>
+  <data name="WebError" xml:space="preserve"><value>Lapa vai WebView2 nav pieejama. Pārbaudiet adresi.</value></data>
+  <data name="WebLimit" xml:space="preserve"><value>Ne vairāk kā desmit izlases vietnes.</value></data>
+  <data name="WebAdded" xml:space="preserve"><value>Saglabāts izlasē.</value></data>
+  <data name="WebRemoved" xml:space="preserve"><value>Izņemts no izlases.</value></data>
+  <data name="WebClearInfo" xml:space="preserve"><value>Dzēst NEBULA pārlūka vēsturi, sīkdatnes un datus, saglabājot izlasi?</value></data>
+  <data name="WebCleared" xml:space="preserve"><value>Dati dzēsti.</value></data>
+  <data name="WebClearLabel" xml:space="preserve"><value>Dzēst datus</value></data>
 </root>
