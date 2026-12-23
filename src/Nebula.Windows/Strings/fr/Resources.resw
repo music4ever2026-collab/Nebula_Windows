@@ -143,4 +143,11 @@
   <data name="WebClearInfo" xml:space="preserve"><value>Effacer historique, cookies et données du navigateur NEBULA en conservant les favoris ?</value></data>
   <data name="WebCleared" xml:space="preserve"><value>Données effacées.</value></data>
   <data name="WebClearLabel" xml:space="preserve"><value>Effacer les données</value></data>
+  <data name="WebMedia.Content" xml:space="preserve"><value>Médias</value></data>
+  <data name="WebMediaTitle" xml:space="preserve"><value>Médias détectés</value></data>
+  <data name="WebMediaEmpty" xml:space="preserve"><value>Aucun média compatible sur cette page.</value></data>
+  <data name="WebKindStream" xml:space="preserve"><value>Flux</value></data>
+  <data name="WebKindVideo" xml:space="preserve"><value>Vidéo</value></data>
+  <data name="WebKindAudio" xml:space="preserve"><value>Audio</value></data>
+  <data name="WebDownload" xml:space="preserve"><value>Télécharger</value></data>
 </root>

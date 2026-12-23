@@ -143,4 +143,11 @@
   <data name="WebClearInfo" xml:space="preserve"><value>NEBULA geçmişi, çerezleri ve tarayıcı verileri silinsin mi? Favoriler korunur.</value></data>
   <data name="WebCleared" xml:space="preserve"><value>Veriler temizlendi.</value></data>
   <data name="WebClearLabel" xml:space="preserve"><value>Verileri temizle</value></data>
+  <data name="WebMedia.Content" xml:space="preserve"><value>Medya</value></data>
+  <data name="WebMediaTitle" xml:space="preserve"><value>Algılanan medya</value></data>
+  <data name="WebMediaEmpty" xml:space="preserve"><value>Bu sayfada uygun medya yok.</value></data>
+  <data name="WebKindStream" xml:space="preserve"><value>Akış</value></data>
+  <data name="WebKindVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="WebKindAudio" xml:space="preserve"><value>Ses</value></data>
+  <data name="WebDownload" xml:space="preserve"><value>İndir</value></data>
 </root>

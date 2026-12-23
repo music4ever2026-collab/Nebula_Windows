@@ -323,3 +323,9 @@ Run #41 auf f8c0c23 brach in allen drei Jobs im XamlCompiler ab (MSB3073 ohne De
 - [x] NebulaBrowserScreen.kt – WebView2 bei Bedarf, HTTP(S), Google-Suche, Vor/Zurück/Neu laden, Startseite, maximal zehn lokale Favoriten, Löschen nach Bestätigung, Browserdaten separat leeren. Keine Lockerung der Zertifikatsprüfung. Beim Modulwechsel WebView schließen.
 - [x] 34 lokale .NET-Tests grün. Ressourcengleichheit für 143 Schlüssel in zehn Sprachen geprüft.
 - [ ] Windows-CI und Gerätetest mit WebView2. Offene Punkte: Vollbild, Medienerkennung, unterstützte Streaming-Angebote, weitere Android-Module. Private Sector ausgeschlossen.
+
+## Browser – Medien und Vollbild
+
+- [x] #46 erfolgreich für alle drei Plattformen. WebView2-Vollbild, DOM-Medienübersicht für Audio- und Videoelemente mit Metadaten und bis zu zwölf Treffern. HLS/DASH ohne Download. Direkte Audio-/Videodateien über Windows-Speicherdialog ohne Weitergabe von Anmeldecookies. Keine Auswertung von DRM-Inhalten.
+- [x] 37 .NET-Tests grün, 150 Schlüssel je Sprache geprüft.
+- [ ] CI, echte Webseiten, Vollbild und Dateispeicherung prüfen. Danach Einschlaftimer und weitere Module.

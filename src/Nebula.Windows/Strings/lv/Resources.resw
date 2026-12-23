@@ -143,4 +143,11 @@
   <data name="WebClearInfo" xml:space="preserve"><value>Dzēst NEBULA pārlūka vēsturi, sīkdatnes un datus, saglabājot izlasi?</value></data>
   <data name="WebCleared" xml:space="preserve"><value>Dati dzēsti.</value></data>
   <data name="WebClearLabel" xml:space="preserve"><value>Dzēst datus</value></data>
+  <data name="WebMedia.Content" xml:space="preserve"><value>Multivide</value></data>
+  <data name="WebMediaTitle" xml:space="preserve"><value>Atrastā multivide</value></data>
+  <data name="WebMediaEmpty" xml:space="preserve"><value>Šajā lapā nav atbalstītu multivides failu.</value></data>
+  <data name="WebKindStream" xml:space="preserve"><value>Straume</value></data>
+  <data name="WebKindVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="WebKindAudio" xml:space="preserve"><value>Audio</value></data>
+  <data name="WebDownload" xml:space="preserve"><value>Lejupielādēt</value></data>
 </root>

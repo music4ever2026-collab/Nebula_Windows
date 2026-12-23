@@ -177,3 +177,9 @@ try
     catch (InvalidDataException) { Check(BrowserLibrary.Read(location).SequenceEqual(saved), "bookmark limit preserves saved order"); }
 }
 finally { browserDir.Delete(true); }
+Check(new PageMedia("https://example.org/a.M3U8?x=3", 0, 0).Kind == "Stream" &&
+    new PageMedia("https://example.org/b.mpd", 0, 0).Kind == "Stream", "playlist and DASH identification");
+Check(new PageMedia("https://example.org/sample.mp4", 720, 3671).Details == "720p · 01:01:11" &&
+    new PageMedia("https://example.org/a.flac", 0, 60).Kind == "Audio", "audio and video metadata");
+Check(new PageMedia("file:///C:/test.mp4", 0, 0).Kind == null &&
+    new PageMedia("https://example.org/index.html?file=.mp4", 0, 0).Kind == null, "ignore nonmedia URLs");

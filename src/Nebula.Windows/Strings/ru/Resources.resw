@@ -143,4 +143,11 @@
   <data name="WebClearInfo" xml:space="preserve"><value>Очистить историю, файлы cookie и данные браузера NEBULA? Избранное сохранится.</value></data>
   <data name="WebCleared" xml:space="preserve"><value>Данные очищены.</value></data>
   <data name="WebClearLabel" xml:space="preserve"><value>Очистить данные</value></data>
+  <data name="WebMedia.Content" xml:space="preserve"><value>Медиа</value></data>
+  <data name="WebMediaTitle" xml:space="preserve"><value>Найденные медиа</value></data>
+  <data name="WebMediaEmpty" xml:space="preserve"><value>На странице нет подходящих файлов.</value></data>
+  <data name="WebKindStream" xml:space="preserve"><value>Поток</value></data>
+  <data name="WebKindVideo" xml:space="preserve"><value>Видео</value></data>
+  <data name="WebKindAudio" xml:space="preserve"><value>Аудио</value></data>
+  <data name="WebDownload" xml:space="preserve"><value>Скачать</value></data>
 </root>

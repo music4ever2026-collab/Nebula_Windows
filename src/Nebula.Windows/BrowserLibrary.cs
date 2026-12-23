@@ -40,3 +40,30 @@ internal static class BrowserLibrary
         File.Move(path + ".tmp", path, true);
     }
 }
+
+internal record PageMedia(string Url, int Height, double Duration)
+{
+    internal string? Kind => !BrowserLibrary.WebUrl(Url) ? null :
+        Path.GetExtension(new Uri(Url).AbsolutePath).ToLowerInvariant() switch
+        {
+            ".m3u8" or ".mpd" => "Stream",
+            ".mp4" or ".m4v" or ".webm" or ".mov" or ".ogv" => "Video",
+            ".mp3" or ".m4a" or ".aac" or ".ogg" or ".opus" or ".wav" or ".flac" => "Audio",
+            _ => null
+        };
+
+    internal string Details
+    {
+        get
+        {
+            var fields = new List<string>();
+            if (Height > 0) fields.Add($"{Height}p");
+            if (Duration > 0 && Duration < 8640000)
+            {
+                var t = TimeSpan.FromSeconds(Duration);
+                fields.Add($"{(int)t.TotalHours:00}:{t.Minutes:00}:{t.Seconds:00}");
+            }
+            return string.Join(" · ", fields);
+        }
+    }
+}

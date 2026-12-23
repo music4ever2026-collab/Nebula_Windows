@@ -9,7 +9,7 @@
 <NavigationViewItem x:Uid="NavBrowser" Tag="browser"><NavigationViewItem.Icon><SymbolIcon Symbol="Globe"/></NavigationViewItem.Icon></NavigationViewItem>
 <NavigationViewItem x:Uid="NavSettings" Tag="settings"><NavigationViewItem.Icon><SymbolIcon Symbol="Setting"/></NavigationViewItem.Icon></NavigationViewItem>
 </NavigationView.MenuItems>
-<Grid Padding="32" RowSpacing="20">
+<Grid x:Name="PageLayout" Padding="32" RowSpacing="20">
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
 <TextBlock x:Name="PageTitle" FontSize="13" FontWeight="SemiBold" Opacity="0.65"/>
 <Grid x:Name="HomeContent" Grid.Row="1" RowSpacing="20">
@@ -136,7 +136,7 @@
   <Grid.RowDefinitions>
     <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
   </Grid.RowDefinitions>
-  <Grid ColumnSpacing="5">
+  <Grid x:Name="AddressRow" ColumnSpacing="5">
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
       <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
@@ -148,11 +148,14 @@
     <Button Grid.Column="4" x:Uid="WebGo" Click="WebGo_Click"/>
     <Button Grid.Column="5" Click="WebHome_Click"><SymbolIcon Symbol="Home"/></Button>
   </Grid>
-  <Grid Grid.Row="1" ColumnSpacing="6">
+  <Grid x:Name="BrowserTools" Grid.Row="1" ColumnSpacing="6">
     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
     <Button x:Uid="WebFavorite" Click="WebFavorite_Click"/>
     <TextBlock Grid.Column="1" x:Name="WebStatus" TextWrapping="Wrap" VerticalAlignment="Center"/>
-    <Button Grid.Column="2" x:Uid="WebClear" Click="WebClear_Click"/>
+    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+      <Button x:Uid="WebMedia" Click="WebMedia_Click"/>
+      <Button x:Uid="WebClear" Click="WebClear_Click"/>
+    </StackPanel>
   </Grid>
   <ProgressBar Grid.Row="2" x:Name="WebLoading" IsIndeterminate="True" Visibility="Collapsed"/>
   <Grid Grid.Row="3" x:Name="WebHost"/>
@@ -173,5 +176,5 @@
   </Grid>
 </Grid>
 <ScrollViewer x:Name="SettingsContent" Grid.Row="1" Visibility="Collapsed"><StackPanel Spacing="12" MaxWidth="760" HorizontalAlignment="Left"><TextBlock x:Uid="SettingsLanguage" FontSize="22" FontWeight="SemiBold"/><ComboBox x:Name="LanguageSelector" MinWidth="260" SelectedValuePath="Tag" SelectionChanged="LanguageSelector_SelectionChanged"><ComboBoxItem x:Uid="LanguageGerman" Tag="de-DE"/><ComboBoxItem x:Uid="LanguageEnglish" Tag="en-US"/><ComboBoxItem x:Uid="LanguageArabic" Tag="ar"/><ComboBoxItem x:Uid="LanguageFrench" Tag="fr"/><ComboBoxItem x:Uid="LanguageTurkish" Tag="tr"/><ComboBoxItem x:Uid="LanguageAmharic" Tag="am"/><ComboBoxItem x:Uid="LanguageRussian" Tag="ru"/><ComboBoxItem x:Uid="LanguageChechen" Tag="ce"/><ComboBoxItem x:Uid="LanguagePersian" Tag="fa"/><ComboBoxItem x:Uid="LanguageLatvian" Tag="lv"/></ComboBox><TextBlock x:Uid="SettingsLanguageHint" TextWrapping="Wrap" Opacity="0.75"/><TextBlock x:Uid="SettingsLanguageRestartHint" TextWrapping="Wrap" Opacity="0.75"/></StackPanel></ScrollViewer>
-<TextBlock x:Uid="Footer" Grid.Row="2" Opacity="0.55" HorizontalAlignment="Right"/>
+<TextBlock x:Name="FooterLabel" x:Uid="Footer" Grid.Row="2" Opacity="0.55" HorizontalAlignment="Right"/>
 </Grid></NavigationView></Grid></Window>

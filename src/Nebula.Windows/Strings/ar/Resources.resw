@@ -143,4 +143,11 @@
   <data name="WebClearInfo" xml:space="preserve"><value>هل تريد مسح السجل وملفات تعريف الارتباط وبيانات متصفح NEBULA؟ ستبقى المفضلة.</value></data>
   <data name="WebCleared" xml:space="preserve"><value>تم مسح البيانات.</value></data>
   <data name="WebClearLabel" xml:space="preserve"><value>مسح البيانات</value></data>
+  <data name="WebMedia.Content" xml:space="preserve"><value>الوسائط</value></data>
+  <data name="WebMediaTitle" xml:space="preserve"><value>الوسائط المكتشفة</value></data>
+  <data name="WebMediaEmpty" xml:space="preserve"><value>لا توجد وسائط مدعومة في الصفحة.</value></data>
+  <data name="WebKindStream" xml:space="preserve"><value>بث</value></data>
+  <data name="WebKindVideo" xml:space="preserve"><value>فيديو</value></data>
+  <data name="WebKindAudio" xml:space="preserve"><value>صوت</value></data>
+  <data name="WebDownload" xml:space="preserve"><value>تنزيل</value></data>
 </root>

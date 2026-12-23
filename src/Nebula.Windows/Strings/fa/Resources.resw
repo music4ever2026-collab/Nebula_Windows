@@ -143,4 +143,11 @@
   <data name="WebClearInfo" xml:space="preserve"><value>تاریخچه، کوکی‌ها و داده‌های مرورگر NEBULA پاک شوند؟ محبوب‌ها باقی می‌مانند.</value></data>
   <data name="WebCleared" xml:space="preserve"><value>داده‌ها پاک شدند.</value></data>
   <data name="WebClearLabel" xml:space="preserve"><value>حذف داده‌ها</value></data>
+  <data name="WebMedia.Content" xml:space="preserve"><value>رسانه</value></data>
+  <data name="WebMediaTitle" xml:space="preserve"><value>رسانه‌های یافت‌شده</value></data>
+  <data name="WebMediaEmpty" xml:space="preserve"><value>رسانه‌ای در این صفحه یافت نشد.</value></data>
+  <data name="WebKindStream" xml:space="preserve"><value>پخش زنده</value></data>
+  <data name="WebKindVideo" xml:space="preserve"><value>ویدیو</value></data>
+  <data name="WebKindAudio" xml:space="preserve"><value>صدا</value></data>
+  <data name="WebDownload" xml:space="preserve"><value>بارگیری</value></data>
 </root>

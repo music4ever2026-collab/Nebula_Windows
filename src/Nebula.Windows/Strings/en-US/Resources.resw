@@ -143,4 +143,11 @@
   <data name="WebClearInfo" xml:space="preserve"><value>Clear history, cookies and data in the NEBULA browser? Favorites will remain.</value></data>
   <data name="WebCleared" xml:space="preserve"><value>Browsing data cleared.</value></data>
   <data name="WebClearLabel" xml:space="preserve"><value>Clear browsing data</value></data>
+  <data name="WebMedia.Content" xml:space="preserve"><value>Media</value></data>
+  <data name="WebMediaTitle" xml:space="preserve"><value>Detected media</value></data>
+  <data name="WebMediaEmpty" xml:space="preserve"><value>No supported media on this page.</value></data>
+  <data name="WebKindStream" xml:space="preserve"><value>Stream</value></data>
+  <data name="WebKindVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="WebKindAudio" xml:space="preserve"><value>Audio</value></data>
+  <data name="WebDownload" xml:space="preserve"><value>Download</value></data>
 </root>

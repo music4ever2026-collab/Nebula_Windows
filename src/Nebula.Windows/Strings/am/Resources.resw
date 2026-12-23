@@ -143,4 +143,11 @@
   <data name="WebClearInfo" xml:space="preserve"><value>የNEBULA ታሪክ፣ ኩኪዎችና ውሂብ ይጥፉ? ተወዳጆች ይቀራሉ።</value></data>
   <data name="WebCleared" xml:space="preserve"><value>ውሂብ ጸድቷል።</value></data>
   <data name="WebClearLabel" xml:space="preserve"><value>ውሂብ አጽዳ</value></data>
+  <data name="WebMedia.Content" xml:space="preserve"><value>ሚዲያ</value></data>
+  <data name="WebMediaTitle" xml:space="preserve"><value>የተገኘ ሚዲያ</value></data>
+  <data name="WebMediaEmpty" xml:space="preserve"><value>በዚህ ገጽ የሚደገፍ ሚዲያ የለም።</value></data>
+  <data name="WebKindStream" xml:space="preserve"><value>ዥረት</value></data>
+  <data name="WebKindVideo" xml:space="preserve"><value>ቪዲዮ</value></data>
+  <data name="WebKindAudio" xml:space="preserve"><value>ድምፅ</value></data>
+  <data name="WebDownload" xml:space="preserve"><value>አውርድ</value></data>
 </root>

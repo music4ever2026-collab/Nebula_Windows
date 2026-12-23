@@ -143,4 +143,11 @@
   <data name="WebClearInfo" xml:space="preserve"><value>NEBULA браузеран истори, cookie, хаамаш дӀабаха? Хаьржинарш дуьсу.</value></data>
   <data name="WebCleared" xml:space="preserve"><value>Хаамаш дӀабаьхна.</value></data>
   <data name="WebClearLabel" xml:space="preserve"><value>Хаамаш цӀанбe</value></data>
+  <data name="WebMedia.Content" xml:space="preserve"><value>Медиа</value></data>
+  <data name="WebMediaTitle" xml:space="preserve"><value>Карийна медиа</value></data>
+  <data name="WebMediaEmpty" xml:space="preserve"><value>ХӀокху агӀон тӀехь медиа яц.</value></data>
+  <data name="WebKindStream" xml:space="preserve"><value>Стрим</value></data>
+  <data name="WebKindVideo" xml:space="preserve"><value>Видео</value></data>
+  <data name="WebKindAudio" xml:space="preserve"><value>Аудио</value></data>
+  <data name="WebDownload" xml:space="preserve"><value>Чуяккха</value></data>
 </root>

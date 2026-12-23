@@ -143,4 +143,11 @@
   <data name="WebClearInfo" xml:space="preserve"><value>Verlauf, Cookies und Daten des NEBULA-Browsers löschen? Favoriten bleiben erhalten.</value></data>
   <data name="WebCleared" xml:space="preserve"><value>Browserdaten gelöscht.</value></data>
   <data name="WebClearLabel" xml:space="preserve"><value>Browserdaten löschen</value></data>
+  <data name="WebMedia.Content" xml:space="preserve"><value>Medien</value></data>
+  <data name="WebMediaTitle" xml:space="preserve"><value>Erkannte Medien</value></data>
+  <data name="WebMediaEmpty" xml:space="preserve"><value>Keine passenden Medien auf dieser Seite.</value></data>
+  <data name="WebKindStream" xml:space="preserve"><value>Stream</value></data>
+  <data name="WebKindVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="WebKindAudio" xml:space="preserve"><value>Audio</value></data>
+  <data name="WebDownload" xml:space="preserve"><value>Herunterladen</value></data>
 </root>

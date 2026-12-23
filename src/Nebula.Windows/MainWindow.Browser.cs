@@ -25,6 +25,7 @@ public sealed partial class MainWindow
 
     private void CloseWeb()
     {
+        BrowserFullScreen(false);
         var web = _web;
         _web = null;
         web?.Close();
@@ -43,6 +44,10 @@ public sealed partial class MainWindow
         await web.EnsureCoreWebView2Async();
         if (web != _web) return null;
         var core = web.CoreWebView2;
+        core.ContainsFullScreenElementChanged += (_, _) =>
+        {
+            if (web == _web) BrowserFullScreen(core.ContainsFullScreenElement);
+        };
         core.NavigationStarting += (_, args) =>
         {
             if (web != _web || !BrowserLibrary.WebUrl(args.Uri))
