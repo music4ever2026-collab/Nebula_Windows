@@ -292,3 +292,7 @@ Kein manueller Build oder Workflow wurde gestartet.
 - [x] Logokatalog mit 188 Dateinamen von cytec/tvlogos, Stand des Android-Submoduls 1efbd36968705eeee28b8a2b317b0322adcf4617. PNG-Abruf bei Bedarf über HTTPS, keine beliebigen Bildadressen aus Playlists. Logo am Player oder Sender im Raster anklicken, Auswahl mit Vorschau lokal speichern oder Automatik wiederherstellen.
 - [x] 20 lokale .NET-Prüfungen grün inkl. realem XMLTV-Import als zusätzlicher Stichprobe, XML-Schlüsselgleichheit in zehn Sprachen (104). Abruf ZDF und Das Erste als PNG geprüft.
 - [ ] Windows-Build und praktische Bedienung prüfen. Offene Abweichungen: Android hat eine lokale Bildergalerie, individuelle Senderreihenfolge und Sendungsbilder. Weitere Module ausstehend.
+
+### EPG-Buildkorrektur
+
+Run #41 auf f8c0c23 brach in allen drei Jobs im XamlCompiler ab (MSB3073 ohne Detaildiagnose). Neue SymbolIcon-Werte des EPG und des Logo-Platzhalters durch explizite WinUI-FontIcon-Glyphen ersetzt. Folge-Run prüfen.
