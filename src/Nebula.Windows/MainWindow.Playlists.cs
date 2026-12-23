@@ -13,6 +13,8 @@ public sealed partial class MainWindow
 
     private async Task OpenLibraryAsync()
     {
+        LiveMedia.ItemsSource = new[] { _resources.GetString("MediaAll"), _resources.GetString("MediaTV"), _resources.GetString("PageRadio") };
+        LiveMedia.SelectedIndex = 0;
         try { _library = await PlaylistLibrary.ReadAsync(LibraryPath); }
         catch (Exception)
         {
@@ -43,9 +45,30 @@ public sealed partial class MainWindow
         }
     }
 
+    private List<TvEntry> _groupChannels = [];
+
+    private void LiveMedia_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (LiveGroup == null || _changingList) return;
+        StopLive();
+        UpdateGroups();
+    }
+
     private void UpdateGroups()
     {
-        var groups = (_library.Active?.Channels ?? _channels).Select(c => c.Group)
+        LiveMedia.Visibility = _library.Active == null ? Visibility.Visible : Visibility.Collapsed;
+        int selection = LiveMedia.SelectedIndex;
+        var labels = new Dictionary<string, string>();
+        string Label(string language)
+        {
+            if (!labels.TryGetValue(language, out var label))
+                labels[language] = label = _resources.GetString("Group" + language);
+            return label;
+        }
+        _groupChannels = _library.Active?.Channels ?? _channels
+            .Where(c => selection == 1 ? !c.Radio : selection != 2 || c.Radio)
+            .Select(c => c.Radio ? c : c with { Group = Label(c.Language) }).ToList();
+        var groups = _groupChannels.Select(c => c.Group)
             .Where(s => s.Length > 0).Distinct().OrderBy(s => s);
         LiveGroup.ItemsSource = new[] { _resources.GetString("AllGroups") }.Concat(groups).ToList();
         LiveGroup.SelectedIndex = 0;

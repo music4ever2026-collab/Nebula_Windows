@@ -24,7 +24,7 @@ var combined = LiveCatalog.Merge(a.Concat(b));
 Check(combined.Count == 2 && combined[0].Sources.Length == 2 &&
     combined[0].Sources[0].Provider == "A + B", "alternate sources and duplicate providers");
 var mixed = LiveCatalog.Parse("junk\nhttp://example.org/a\nrtsp://example.org/b\nhttps://example.org/a.mp3\nhttps://example.org/live.m3u8?q=1", "A");
-Check(mixed.Count == 4 && LiveCatalog.Merge(mixed).Single().Name == "live.m3u8", "direct streams and TV filters");
+Check(mixed.Count == 4 && LiveCatalog.Merge(mixed).Single(c => !c.Radio).Name == "live.m3u8", "direct streams and TV filters");
 try { LiveCatalog.Parse("#EXTINF:-1,broken", "B"); throw new Exception(); }
 catch (InvalidDataException) { Check(LiveCatalog.Merge(a).Count == 2, "one usable provider"); }
 
@@ -51,7 +51,7 @@ if (args.Length == 3)
         .Concat(LiveCatalog.Parse(File.ReadAllText(args[1]), "B")));
     var actual = LiveCatalog.Guide(File.ReadAllBytes(args[2]), DateTimeOffset.UtcNow, default);
     var ids = actual.Shows.Select(s => s.Channel).ToHashSet(StringComparer.OrdinalIgnoreCase);
-    Console.WriteLine($"{stations.Count} TV entries, {actual.Shows.Count} shows, {stations.Count(c => ids.Contains(actual.Resolve(c) ?? ""))} matches");
+    Console.WriteLine($"{stations.Count} live entries, {actual.Shows.Count} shows, {stations.Count(c => ids.Contains(actual.Resolve(c) ?? ""))} matches");
     foreach (var station in stations.Where(c => c.Name is "Das Erste" or "ZDF").Take(4))
         Console.WriteLine($"{station.Name}: {actual.Resolve(station)}");
 }
@@ -78,3 +78,10 @@ try
         !PlaylistLibrary.IsWebAddress("file:///C:/test") && !PlaylistLibrary.IsWebAddress("bad"), "playlist URL validation");
 }
 finally { directory.Delete(true); }
+
+var sharedId = LiveCatalog.Merge(LiveCatalog.Parse(
+    "#EXTINF:-1 tvg-type=\"radio\" tvg-id=\"x.de\",Station\nhttps://example.org/r\n" +
+    "#EXTINF:-1 tvg-type=\"tv\" tvg-id=\"x.de\",Station\nhttps://example.org/t", "A"));
+Check(sharedId.Count == 2 && sharedId.Single(c => !c.Radio).Language == "German", "separate radio and TV IDs");
+Check(LiveCatalog.Merge(mixed).Single(c => c.Radio).Name == "a.mp3", "audio extension detection");
+Check(LiveCatalog.Merge(LiveCatalog.Parse("#EXTINF:-1,BBC News\nhttps://example.org/b", "A")).Single().Language == "English", "language alias");

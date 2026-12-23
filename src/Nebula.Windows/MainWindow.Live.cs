@@ -130,7 +130,7 @@ public sealed partial class MainWindow
     {
         var query = LiveQuery.Text.Trim();
         var group = LiveGroup.SelectedIndex > 0 ? LiveGroup.SelectedItem as string : null;
-        _visibleChannels = (_library.Active?.Channels ?? _channels)
+        _visibleChannels = _groupChannels
             .Where(c => group == null || c.Group == group)
             .Where(c => c.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
                 c.Group.Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();

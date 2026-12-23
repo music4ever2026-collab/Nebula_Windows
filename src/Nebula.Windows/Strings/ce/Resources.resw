@@ -86,4 +86,18 @@
   <data name="ImportError" xml:space="preserve"><value>Чуяха ца хиира. M3U файл я адрес талла.</value></data>
   <data name="AllGroups" xml:space="preserve"><value>Массо тобанаш</value></data>
   <data name="PlaylistUrl" xml:space="preserve"><value>Плейлистан адрес</value></data>
+  <data name="MediaAll" xml:space="preserve"><value>Массо станци</value></data>
+  <data name="MediaTV" xml:space="preserve"><value>Телевидени</value></data>
+  <data name="GroupOther" xml:space="preserve"><value>Кхин меттанаш</value></data>
+  <data name="GroupSpanish" xml:space="preserve"><value>Испанийн</value></data>
+  <data name="GroupItalian" xml:space="preserve"><value>Италийн</value></data>
+  <data name="GroupDutch" xml:space="preserve"><value>Голландийн</value></data>
+  <data name="GroupPolish" xml:space="preserve"><value>Полякийн</value></data>
+  <data name="GroupPortuguese" xml:space="preserve"><value>Португалийн</value></data>
+  <data name="GroupGerman" xml:space="preserve"><value>Немецкий</value></data>
+  <data name="GroupEnglish" xml:space="preserve"><value>Английский</value></data>
+  <data name="GroupFrench" xml:space="preserve"><value>Французский</value></data>
+  <data name="GroupRussian" xml:space="preserve"><value>Русский</value></data>
+  <data name="GroupTurkish" xml:space="preserve"><value>Турецкий</value></data>
+  <data name="GroupArabic" xml:space="preserve"><value>Арабский</value></data>
 </root>

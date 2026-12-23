@@ -6,7 +6,7 @@ using System.Xml;
 namespace Nebula.Windows;
 
 internal record TvSource(string Url, string Provider);
-internal record TvEntry(string Name, string Group, string Id, string Logo, string Type, TvSource[] Sources);
+internal record TvEntry(string Name, string Group, string Id, string Logo, string Type, TvSource[] Sources, bool Radio = false, string Language = "Other");
 internal record TvShow(string Channel, DateTimeOffset Start, DateTimeOffset End, string Title);
 
 internal sealed class TvGuide
@@ -100,6 +100,32 @@ internal static class LiveCatalog
                 is ".mp3" or ".aac" or ".m4a" or ".ogg" or ".oga" or ".opus" or ".flac" or ".wav" or ".wma" or ".pls";
     }
 
+    // Ordered as in MainActivity.liveTvLanguage. Cache keys, never translated labels.
+    private static readonly (string Key, Regex Tokens, string[] Hints)[] Languages =
+    [
+        ("German", new(@"\b(de|deu|ger|german|deutsch|germany|deutschland)\b", RegexOptions.CultureInvariant), ["ard", "das erste", "zdf", "3sat", "arte", "phoenix", "kika", "ndr", "wdr", "swr", "br fernsehen", "hr fernsehen", "mdr", "rbb", "tagesschau", "welt", "ntv", "rtl", "prosieben", "sat 1", "kabel eins", "vox", "super rtl", "sixx", "servus tv"]),
+        ("English", new(@"\b(en|eng|engb|english|uk|gb|us|usa|united kingdom|united states)\b", RegexOptions.CultureInvariant), ["bbc", "itv", "channel 4", "sky news", "cnn", "fox news", "abc news", "cbs", "nbc", "bloomberg", "cnbc", "discovery channel"]),
+        ("French", new(@"\b(fr|fra|fre|french|france)\b", RegexOptions.CultureInvariant), ["france 2", "france 3", "tf1", "bfm tv", "cnews"]),
+        ("Spanish", new(@"\b(es|spa|spanish|spain|espana)\b", RegexOptions.CultureInvariant), ["rtve", "antena 3", "la sexta", "telecinco"]),
+        ("Italian", new(@"\b(it|ita|italian|italy|italia)\b", RegexOptions.CultureInvariant), ["rai 1", "rai 2", "canale 5", "italia 1"]),
+        ("Dutch", new(@"\b(nl|nld|dut|dutch|netherlands|nederland)\b", RegexOptions.CultureInvariant), ["npo 1", "npo 2", "rtl nederland"]),
+        ("Polish", new(@"\b(pl|pol|polish|poland|polska)\b", RegexOptions.CultureInvariant), []),
+        ("Turkish", new(@"\b(tr|tur|turkish|turkey|turkiye)\b", RegexOptions.CultureInvariant), []),
+        ("Russian", new(@"\b(ru|rus|russian|russia)\b", RegexOptions.CultureInvariant), []),
+        ("Portuguese", new(@"\b(pt|por|portuguese|portugal|br|brazil)\b", RegexOptions.CultureInvariant), []),
+        ("Arabic", new(@"\b(ar|ara|arabic|arab)\b", RegexOptions.CultureInvariant), []),
+    ];
+
+    private static string LanguageOf(TvEntry item)
+    {
+        var description = $"{item.Name} {item.Group} {item.Id}".ToLowerInvariant();
+        var compact = Regex.Replace(description, "[^a-z0-9]+", " ");
+        foreach (var language in Languages)
+            if (language.Tokens.IsMatch(compact) || language.Hints.Any(h => description.Contains(h)))
+                return language.Key;
+        return "Other";
+    }
+
     internal static List<TvEntry> Merge(IEnumerable<TvEntry> entries)
     {
         string[] excluded = ["youtube.com","googlevideo.com","dazn","drm","visit-x","adult"];
@@ -108,13 +134,16 @@ internal static class LiveCatalog
             var url = item.Sources[0].Url;
             var text = $"{item.Name} {url}".ToLowerInvariant();
             return url.StartsWith("https://", StringComparison.OrdinalIgnoreCase)
-                && !excluded.Any(term => text.Contains(term)) && !IsRadio(item);
+                && !excluded.Any(term => text.Contains(term));
         }
         return entries.Where(Allowed)
-            .GroupBy(item => item.Id.Length > 0 ? item.Id : string.Concat(item.Name.Where(char.IsLetterOrDigit)),
+            .Select(item => item with { Radio = IsRadio(item) })
+            .GroupBy(item => (item.Radio ? "radio:" : "tv:") +
+                (item.Id.Length > 0 ? item.Id : string.Concat(item.Name.Where(char.IsLetterOrDigit))),
                 StringComparer.OrdinalIgnoreCase)
             .Select(group => group.First() with
             {
+                Language = group.First().Radio ? "Other" : LanguageOf(group.First()),
                 Sources = group.SelectMany(c => c.Sources)
                     .GroupBy(s => s.Url, StringComparer.OrdinalIgnoreCase)
                     .Select(g => new TvSource(g.First().Url, string.Join(" + ", g.Select(s => s.Provider).Distinct())))

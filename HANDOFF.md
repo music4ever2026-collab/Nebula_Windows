@@ -277,3 +277,10 @@ Kein manueller Build oder Workflow wurde gestartet.
 - [x] Lokale JSON-Datei unter LocalAppData/NEBULA/Windows/playlists.json enthält die importierten Streamadressen einschließlich möglicher URL-Parameter. Keine Speicherung der Importadresse als eigenes Feld. Bei defekter Bibliothek keine automatische Überschreibung.
 - [x] 13 lokale .NET-Prüfungen bestanden, darunter Persistenz, ungültige Eingaben und Löschen. XML-Schlüsselgleichheit geprüft (86 Schlüssel in zehn Sprachen).
 - [ ] Windows-CI zum aktuellen Commit und praktische Prüfung von Dateiauswahl, URL-Import und Wiedergabe. Weiter offen: Logos, Sprachgruppen, EPG-Raster, übrige Module. Private Sector bleibt ausgenommen.
+
+## Medienfilter und Sprachgruppen – 23.12.2026
+
+- [x] Run #39 für 614c1e7 erfolgreich auf x86, x64 und ARM64. Referenz MainActivity.kt (isRadioStream, liveTvLanguage, liveMediaFilter).
+- [x] Öffentliches Verzeichnis mit Alle Sender, Fernsehen und Radio. Radio und TV bleiben auch bei gleicher ID getrennt. TV-Sprachgruppen nach Android-Heuristik, Radiogruppen und eigene M3U-Gruppen bleiben erhalten. Die Erkennung ist eine Schätzung anhand der Metadaten.
+- [x] 16 lokale .NET-Prüfungen erfolgreich. Referenzlisten mit 3836 zusammengeführten Einträgen inkl. Radio. 100 Schlüssel je Sprache, XML und Schlüsselgleichheit geprüft.
+- [ ] Windows-CI zum aktuellen Commit prüfen. Danach Senderlogos (Android-Submodul vendor/tvlogos), EPG-Raster und weitere Module. Windows-Gerätetest ausstehend.

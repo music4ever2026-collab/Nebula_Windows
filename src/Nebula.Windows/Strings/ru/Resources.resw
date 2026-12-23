@@ -86,4 +86,18 @@
   <data name="ImportError" xml:space="preserve"><value>Ошибка импорта. Проверьте файл M3U или адрес.</value></data>
   <data name="AllGroups" xml:space="preserve"><value>Все группы</value></data>
   <data name="PlaylistUrl" xml:space="preserve"><value>Адрес плейлиста</value></data>
+  <data name="MediaAll" xml:space="preserve"><value>Все станции</value></data>
+  <data name="MediaTV" xml:space="preserve"><value>Телевидение</value></data>
+  <data name="GroupOther" xml:space="preserve"><value>Другие языки</value></data>
+  <data name="GroupSpanish" xml:space="preserve"><value>Испанский</value></data>
+  <data name="GroupItalian" xml:space="preserve"><value>Итальянский</value></data>
+  <data name="GroupDutch" xml:space="preserve"><value>Нидерландский</value></data>
+  <data name="GroupPolish" xml:space="preserve"><value>Польский</value></data>
+  <data name="GroupPortuguese" xml:space="preserve"><value>Португальский</value></data>
+  <data name="GroupGerman" xml:space="preserve"><value>Немецкий</value></data>
+  <data name="GroupEnglish" xml:space="preserve"><value>Английский</value></data>
+  <data name="GroupFrench" xml:space="preserve"><value>Французский</value></data>
+  <data name="GroupRussian" xml:space="preserve"><value>Русский</value></data>
+  <data name="GroupTurkish" xml:space="preserve"><value>Турецкий</value></data>
+  <data name="GroupArabic" xml:space="preserve"><value>Арабский</value></data>
 </root>

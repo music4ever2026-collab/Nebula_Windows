@@ -86,4 +86,18 @@
   <data name="ImportError" xml:space="preserve"><value>ورود ناموفق بود. فایل M3U یا نشانی را بررسی کنید.</value></data>
   <data name="AllGroups" xml:space="preserve"><value>همهٔ گروه‌ها</value></data>
   <data name="PlaylistUrl" xml:space="preserve"><value>نشانی فهرست</value></data>
+  <data name="MediaAll" xml:space="preserve"><value>همهٔ ایستگاه‌ها</value></data>
+  <data name="MediaTV" xml:space="preserve"><value>تلویزیون</value></data>
+  <data name="GroupOther" xml:space="preserve"><value>زبان‌های دیگر</value></data>
+  <data name="GroupSpanish" xml:space="preserve"><value>اسپانیایی</value></data>
+  <data name="GroupItalian" xml:space="preserve"><value>ایتالیایی</value></data>
+  <data name="GroupDutch" xml:space="preserve"><value>هلندی</value></data>
+  <data name="GroupPolish" xml:space="preserve"><value>لهستانی</value></data>
+  <data name="GroupPortuguese" xml:space="preserve"><value>پرتغالی</value></data>
+  <data name="GroupGerman" xml:space="preserve"><value>آلمانی</value></data>
+  <data name="GroupEnglish" xml:space="preserve"><value>انگلیسی</value></data>
+  <data name="GroupFrench" xml:space="preserve"><value>فرانسوی</value></data>
+  <data name="GroupRussian" xml:space="preserve"><value>روسی</value></data>
+  <data name="GroupTurkish" xml:space="preserve"><value>ترکی</value></data>
+  <data name="GroupArabic" xml:space="preserve"><value>عربی</value></data>
 </root>

@@ -86,4 +86,18 @@
   <data name="ImportError" xml:space="preserve"><value>ማስገባት አልተቻለም። የM3U ፋይሉን ወይም አድራሻውን ያረጋግጡ።</value></data>
   <data name="AllGroups" xml:space="preserve"><value>ሁሉም ቡድኖች</value></data>
   <data name="PlaylistUrl" xml:space="preserve"><value>የዝርዝር አድራሻ</value></data>
+  <data name="MediaAll" xml:space="preserve"><value>ሁሉም ጣቢያዎች</value></data>
+  <data name="MediaTV" xml:space="preserve"><value>ቴሌቪዥን</value></data>
+  <data name="GroupOther" xml:space="preserve"><value>ሌሎች ቋንቋዎች</value></data>
+  <data name="GroupSpanish" xml:space="preserve"><value>ስፓኒሽ</value></data>
+  <data name="GroupItalian" xml:space="preserve"><value>ጣሊያንኛ</value></data>
+  <data name="GroupDutch" xml:space="preserve"><value>ደች</value></data>
+  <data name="GroupPolish" xml:space="preserve"><value>ፖላንድኛ</value></data>
+  <data name="GroupPortuguese" xml:space="preserve"><value>ፖርቱጋልኛ</value></data>
+  <data name="GroupGerman" xml:space="preserve"><value>ጀርመንኛ</value></data>
+  <data name="GroupEnglish" xml:space="preserve"><value>እንግሊዝኛ</value></data>
+  <data name="GroupFrench" xml:space="preserve"><value>ፈረንሳይኛ</value></data>
+  <data name="GroupRussian" xml:space="preserve"><value>ሩሲያኛ</value></data>
+  <data name="GroupTurkish" xml:space="preserve"><value>ቱርክኛ</value></data>
+  <data name="GroupArabic" xml:space="preserve"><value>አረብኛ</value></data>
 </root>

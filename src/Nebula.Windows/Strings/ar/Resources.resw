@@ -86,4 +86,18 @@
   <data name="ImportError" xml:space="preserve"><value>تعذر الاستيراد. تحقق من ملف M3U أو الرابط.</value></data>
   <data name="AllGroups" xml:space="preserve"><value>جميع المجموعات</value></data>
   <data name="PlaylistUrl" xml:space="preserve"><value>رابط القائمة</value></data>
+  <data name="MediaAll" xml:space="preserve"><value>كل المحطات</value></data>
+  <data name="MediaTV" xml:space="preserve"><value>التلفزيون</value></data>
+  <data name="GroupOther" xml:space="preserve"><value>لغات أخرى</value></data>
+  <data name="GroupSpanish" xml:space="preserve"><value>الإسبانية</value></data>
+  <data name="GroupItalian" xml:space="preserve"><value>الإيطالية</value></data>
+  <data name="GroupDutch" xml:space="preserve"><value>الهولندية</value></data>
+  <data name="GroupPolish" xml:space="preserve"><value>البولندية</value></data>
+  <data name="GroupPortuguese" xml:space="preserve"><value>البرتغالية</value></data>
+  <data name="GroupGerman" xml:space="preserve"><value>الألمانية</value></data>
+  <data name="GroupEnglish" xml:space="preserve"><value>الإنجليزية</value></data>
+  <data name="GroupFrench" xml:space="preserve"><value>الفرنسية</value></data>
+  <data name="GroupRussian" xml:space="preserve"><value>الروسية</value></data>
+  <data name="GroupTurkish" xml:space="preserve"><value>التركية</value></data>
+  <data name="GroupArabic" xml:space="preserve"><value>العربية</value></data>
 </root>

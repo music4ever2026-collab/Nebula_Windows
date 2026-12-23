@@ -48,6 +48,7 @@
       <Button x:Name="RefreshLive" x:Uid="RefreshLive" HorizontalAlignment="Stretch" Click="RefreshLive_Click"/>
     </StackPanel>
     <StackPanel Grid.Row="1" Spacing="6">
+      <ComboBox x:Name="LiveMedia" HorizontalAlignment="Stretch" SelectionChanged="LiveMedia_Changed"/>
       <ComboBox x:Name="LiveGroup" HorizontalAlignment="Stretch" SelectionChanged="LiveGroup_Changed"/>
       <TextBox x:Name="LiveQuery" x:Uid="RadioSearchBox" TextChanged="LiveQuery_Changed"/>
     </StackPanel>

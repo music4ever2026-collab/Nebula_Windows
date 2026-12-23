@@ -86,4 +86,18 @@
   <data name="ImportError" xml:space="preserve"><value>Neizdevās importēt. Pārbaudiet M3U failu vai adresi.</value></data>
   <data name="AllGroups" xml:space="preserve"><value>Visas grupas</value></data>
   <data name="PlaylistUrl" xml:space="preserve"><value>Saraksta adrese</value></data>
+  <data name="MediaAll" xml:space="preserve"><value>Visas stacijas</value></data>
+  <data name="MediaTV" xml:space="preserve"><value>Televīzija</value></data>
+  <data name="GroupOther" xml:space="preserve"><value>Citas valodas</value></data>
+  <data name="GroupSpanish" xml:space="preserve"><value>Spāņu</value></data>
+  <data name="GroupItalian" xml:space="preserve"><value>Itāļu</value></data>
+  <data name="GroupDutch" xml:space="preserve"><value>Holandiešu</value></data>
+  <data name="GroupPolish" xml:space="preserve"><value>Poļu</value></data>
+  <data name="GroupPortuguese" xml:space="preserve"><value>Portugāļu</value></data>
+  <data name="GroupGerman" xml:space="preserve"><value>Vācu</value></data>
+  <data name="GroupEnglish" xml:space="preserve"><value>Angļu</value></data>
+  <data name="GroupFrench" xml:space="preserve"><value>Franču</value></data>
+  <data name="GroupRussian" xml:space="preserve"><value>Krievu</value></data>
+  <data name="GroupTurkish" xml:space="preserve"><value>Turku</value></data>
+  <data name="GroupArabic" xml:space="preserve"><value>Arābu</value></data>
 </root>

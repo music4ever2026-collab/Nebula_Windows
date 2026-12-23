@@ -86,4 +86,18 @@
   <data name="ImportError" xml:space="preserve"><value>İçe aktarılamadı. M3U dosyasını veya adresi kontrol edin.</value></data>
   <data name="AllGroups" xml:space="preserve"><value>Tüm gruplar</value></data>
   <data name="PlaylistUrl" xml:space="preserve"><value>Liste adresi</value></data>
+  <data name="MediaAll" xml:space="preserve"><value>Tüm kanallar</value></data>
+  <data name="MediaTV" xml:space="preserve"><value>Televizyon</value></data>
+  <data name="GroupOther" xml:space="preserve"><value>Diğer diller</value></data>
+  <data name="GroupSpanish" xml:space="preserve"><value>İspanyolca</value></data>
+  <data name="GroupItalian" xml:space="preserve"><value>İtalyanca</value></data>
+  <data name="GroupDutch" xml:space="preserve"><value>Felemenkçe</value></data>
+  <data name="GroupPolish" xml:space="preserve"><value>Lehçe</value></data>
+  <data name="GroupPortuguese" xml:space="preserve"><value>Portekizce</value></data>
+  <data name="GroupGerman" xml:space="preserve"><value>Almanca</value></data>
+  <data name="GroupEnglish" xml:space="preserve"><value>İngilizce</value></data>
+  <data name="GroupFrench" xml:space="preserve"><value>Fransızca</value></data>
+  <data name="GroupRussian" xml:space="preserve"><value>Rusça</value></data>
+  <data name="GroupTurkish" xml:space="preserve"><value>Türkçe</value></data>
+  <data name="GroupArabic" xml:space="preserve"><value>Arapça</value></data>
 </root>
