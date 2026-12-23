@@ -30,6 +30,28 @@
 <Border Grid.Column="2" Padding="14" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><Grid RowSpacing="8"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions><TextBlock x:Uid="RadioResultsTitle" FontWeight="SemiBold"/><ListView x:Name="RadioResultsList" Grid.Row="1" SelectionMode="None"><ListView.ItemTemplate><DataTemplate><Grid Padding="4" RowSpacing="3"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><Button Content="{Binding Name}" Tag="{Binding}" Click="RadioPlayButton_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"/><StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="6"><TextBlock Text="{Binding Country}" FontSize="11" Opacity="0.65"/><TextBlock Text="{Binding Bitrate}" FontSize="11" Opacity="0.65"/><Button Content="♡" Tag="{Binding}" Click="RadioAddFavoriteButton_Click" Padding="6,0"/></StackPanel></Grid></DataTemplate></ListView.ItemTemplate></ListView></Grid></Border>
 </Grid><TextBlock x:Name="RadioErrorText" Grid.Row="2" Foreground="{ThemeResource SystemFillColorCriticalBrush}" TextWrapping="Wrap"/>
 </Grid>
+<Grid x:Name="LiveContent" Grid.Row="1" Visibility="Collapsed" ColumnSpacing="16">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="2*" MinWidth="185"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
+  <Grid RowSpacing="10">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Button x:Name="RefreshLive" x:Uid="RefreshLive" HorizontalAlignment="Stretch" Click="RefreshLive_Click"/>
+    <TextBox Grid.Row="1" x:Name="LiveQuery" x:Uid="RadioSearchBox" TextChanged="LiveQuery_Changed"/>
+    <ListView Grid.Row="2" x:Name="LiveStations" SelectionMode="None" IsItemClickEnabled="True" ItemClick="LiveStations_Click"/>
+    <TextBlock Grid.Row="3" x:Name="LiveStatus" TextWrapping="Wrap" Opacity="0.8"/>
+  </Grid>
+  <Grid Grid.Column="1" RowSpacing="10">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="3*"/><RowDefinition Height="Auto"/><RowDefinition Height="2*"/></Grid.RowDefinitions>
+    <TextBlock x:Name="LiveTitle" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+    <MediaPlayerElement Grid.Row="1" x:Name="LiveVideo" AreTransportControlsEnabled="True" AutoPlay="False"/>
+    <Grid Grid.Row="2" ColumnSpacing="8">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <ComboBox x:Name="LiveSources" HorizontalAlignment="Stretch" SelectionChanged="LiveSources_Changed"/>
+      <Button Grid.Column="1" x:Uid="RadioStopButton" Click="LiveStop_Click"/>
+      <Button Grid.Column="2" x:Name="LiveGuide" x:Uid="LiveGuide" Click="LiveGuide_Click"/>
+    </Grid>
+    <ListView x:Name="LiveShows" Grid.Row="3" SelectionMode="None"/>
+  </Grid>
+</Grid>
 <Border x:Name="ModuleContent" Grid.Row="1" Visibility="Collapsed" Padding="24" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="12" VerticalAlignment="Center" MaxWidth="760" HorizontalAlignment="Left"><TextBlock x:Name="ModuleDescription" FontSize="18" TextWrapping="Wrap"/></StackPanel></Border>
 <ScrollViewer x:Name="SettingsContent" Grid.Row="1" Visibility="Collapsed"><StackPanel Spacing="12" MaxWidth="760" HorizontalAlignment="Left"><TextBlock x:Uid="SettingsLanguage" FontSize="22" FontWeight="SemiBold"/><ComboBox x:Name="LanguageSelector" MinWidth="260" SelectedValuePath="Tag" SelectionChanged="LanguageSelector_SelectionChanged"><ComboBoxItem x:Uid="LanguageGerman" Tag="de-DE"/><ComboBoxItem x:Uid="LanguageEnglish" Tag="en-US"/><ComboBoxItem x:Uid="LanguageArabic" Tag="ar"/><ComboBoxItem x:Uid="LanguageFrench" Tag="fr"/><ComboBoxItem x:Uid="LanguageTurkish" Tag="tr"/><ComboBoxItem x:Uid="LanguageAmharic" Tag="am"/><ComboBoxItem x:Uid="LanguageRussian" Tag="ru"/><ComboBoxItem x:Uid="LanguageChechen" Tag="ce"/><ComboBoxItem x:Uid="LanguagePersian" Tag="fa"/><ComboBoxItem x:Uid="LanguageLatvian" Tag="lv"/></ComboBox><TextBlock x:Uid="SettingsLanguageHint" TextWrapping="Wrap" Opacity="0.75"/><TextBlock x:Uid="SettingsLanguageRestartHint" TextWrapping="Wrap" Opacity="0.75"/></StackPanel></ScrollViewer>
 <TextBlock x:Uid="Footer" Grid.Row="2" Opacity="0.55" HorizontalAlignment="Right"/>

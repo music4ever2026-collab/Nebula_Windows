@@ -72,4 +72,10 @@
   <data name="RadioResumeButton" xml:space="preserve"><value>Reprendre</value></data>
   <data name="RadioSearchTitle.Text" xml:space="preserve"><value>Trouver des stations</value></data>
   <data name="RadioLandscapeHint.Text" xml:space="preserve"><value>Annuaire : Radio Browser</value></data>
+  <data name="RefreshLive.Content" xml:space="preserve"><value>Actualiser les chaînes</value></data>
+  <data name="LiveGuide.Content" xml:space="preserve"><value>Guide</value></data>
+  <data name="LiveLoading" xml:space="preserve"><value>Chargement…</value></data>
+  <data name="LiveCached" xml:space="preserve"><value>Hors ligne · Chaînes enregistrées</value></data>
+  <data name="LiveLoadError" xml:space="preserve"><value>Chargement ou enregistrement impossible.</value></data>
+  <data name="LiveNoGuide" xml:space="preserve"><value>Choisissez une chaîne ou vérifiez le programme.</value></data>
 </root>

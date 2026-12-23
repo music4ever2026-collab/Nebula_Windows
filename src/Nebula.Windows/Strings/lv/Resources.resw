@@ -72,4 +72,10 @@
   <data name="RadioResumeButton" xml:space="preserve"><value>Turpināt</value></data>
   <data name="RadioSearchTitle.Text" xml:space="preserve"><value>Atrast stacijas</value></data>
   <data name="RadioLandscapeHint.Text" xml:space="preserve"><value>Katalogs: Radio Browser</value></data>
+  <data name="RefreshLive.Content" xml:space="preserve"><value>Atjaunot kanālus</value></data>
+  <data name="LiveGuide.Content" xml:space="preserve"><value>Programma</value></data>
+  <data name="LiveLoading" xml:space="preserve"><value>Ielādē…</value></data>
+  <data name="LiveCached" xml:space="preserve"><value>Bezsaistē · Saglabātie kanāli</value></data>
+  <data name="LiveLoadError" xml:space="preserve"><value>Neizdevās ielādēt vai saglabāt datus.</value></data>
+  <data name="LiveNoGuide" xml:space="preserve"><value>Izvēlieties kanālu vai pārbaudiet programmu.</value></data>
 </root>

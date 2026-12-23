@@ -34,6 +34,7 @@ public sealed partial class MainWindow : Window
         RadioResultsList.ItemsSource = _radioResults;
         RadioFavoritesList.ItemsSource = _radioFavorites;
         RadioMediaElement.SetMediaPlayer(_radioPlayer);
+        InitializeLive();
         LoadRadioFavorites();
         RadioPlaybackStatus.Text = _resources.GetString("RadioPlaybackReady");
         AppNavigation.SelectedItem = AppNavigation.MenuItems[0];
@@ -59,7 +60,10 @@ public sealed partial class MainWindow : Window
         HomeContent.Visibility = isHome ? Visibility.Visible : Visibility.Collapsed;
         SettingsContent.Visibility = isSettings ? Visibility.Visible : Visibility.Collapsed;
         RadioContent.Visibility = isRadio ? Visibility.Visible : Visibility.Collapsed;
-        ModuleContent.Visibility = !isHome && !isSettings && !isRadio ? Visibility.Visible : Visibility.Collapsed;
+        LiveContent.Visibility = page == "live" ? Visibility.Visible : Visibility.Collapsed;
+        if (page == "live" && !_liveStarted) _ = LoadLiveAsync(true);
+        if (page != "live" && _liveStation != null) StopLive();
+        ModuleContent.Visibility = !isHome && !isSettings && !isRadio && page != "live" ? Visibility.Visible : Visibility.Collapsed;
         var resourceKey = page switch
         {
             "home" => "PageHome", "live" => "PageLive", "radio" => "PageRadio",
@@ -207,7 +211,9 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    private void RadioStopButton_Click(object sender, RoutedEventArgs e)
+    private void RadioStopButton_Click(object sender, RoutedEventArgs e) => StopRadio();
+
+    private void StopRadio()
     {
         _radioPlayer.Pause(); _radioPlayer.Source = null; _currentStation = null;
         RadioCurrentName.Text = string.Empty; RadioCurrentDetails.Text = string.Empty;

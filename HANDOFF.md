@@ -261,3 +261,11 @@ Die Radio-Browser-Suche benötigt eine Internetverbindung. Die tatsächliche Err
 - [ ] Erst nach grünem CI mit Live-TV-Portierung beginnen.
 
 Kein manueller Build oder Workflow wurde gestartet.
+
+## Live-TV – erster Windows-Port, 23.12.2026
+
+- [x] Run #37 (49925673362) für 5a221e8 erfolgreich. Referenz Nebula2026/development 3ab3e288, MainActivity.kt, M3uParserTest.kt und Epg.kt. Private Sector ausgespart.
+- [x] Live-TV-Seite mit beiden Android-Quellen, M3U-Metadaten, HTTPS- und Radio-Filter, Quellenauswahl, Suche nach Name/Gruppe, lokalem Cache und WinUI-Player angebunden. Ein vollständiger Cache wird bei Teilausfall nicht überschrieben.
+- [x] Programm auf Abruf für den gewählten Sender, laufende und folgende Sendungen bis 24 Stunden, Ortszeit, XMLTV mit/ohne gzip. Zuordnung über ID, ID ohne Qualitätszusatz oder eindeutigen Anzeigenamen.
+- [x] Sieben lokale Prüfungen mit .NET 10 über dotnet run --project tests/LiveCatalog bestanden. Optional drei lokale Dateipfade übergeben (erste M3U, zweite M3U, XMLTV). Stichprobe: 1982 TV-Einträge, 17296 Sendungen, 63 Einträge mit Programm, darunter ZDF und Das Erste. Keine Garantie für Streamverfügbarkeit. XML und Schlüsselgleichheit für zehn Sprachen geprüft (78 Schlüssel).
+- [ ] Windows-Build zum Commit kontrollieren. Auf Windows Wiedergabe, Quellenwechsel, Cache bei Netzausfall und RTL-Layout prüfen. Offene Android-Parität: Sprachgruppen, Logos, Import eigener Dateien/URLs, mehrere Playlists, EPG-Zeitraster und weitere Module. Frühere Statuslisten sind historisch.

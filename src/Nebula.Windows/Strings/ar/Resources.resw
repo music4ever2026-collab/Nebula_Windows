@@ -72,4 +72,10 @@
   <data name="RadioResumeButton" xml:space="preserve"><value>استئناف</value></data>
   <data name="RadioSearchTitle.Text" xml:space="preserve"><value>العثور على المحطات</value></data>
   <data name="RadioLandscapeHint.Text" xml:space="preserve"><value>الدليل: Radio Browser</value></data>
+  <data name="RefreshLive.Content" xml:space="preserve"><value>تحديث القنوات</value></data>
+  <data name="LiveGuide.Content" xml:space="preserve"><value>الدليل</value></data>
+  <data name="LiveLoading" xml:space="preserve"><value>جارٍ التحميل…</value></data>
+  <data name="LiveCached" xml:space="preserve"><value>دون اتصال · القنوات المحفوظة</value></data>
+  <data name="LiveLoadError" xml:space="preserve"><value>تعذر تحميل البيانات أو حفظها.</value></data>
+  <data name="LiveNoGuide" xml:space="preserve"><value>اختر قناة أو تحقق من دليل البرامج.</value></data>
 </root>

@@ -1,0 +1,57 @@
+using System.IO.Compression;
+using Nebula.Windows;
+
+static void Check(bool success, string scenario)
+{
+    if (!success) throw new InvalidOperationException(scenario);
+    Console.WriteLine("OK " + scenario);
+}
+
+var a = LiveCatalog.Parse("""
+    #EXTM3U
+    #EXTINF:-1 tvg-id="DasErste.de" tvg-logo="https://example.org/a.png" group-title="TV, DE",Das Erste HD
+    https://example.org/a.m3u8
+    #EXTINF:-1,KiKA
+    #EXTGRP:Kinder / Jugend
+    https://example.org/kika
+    """, "A");
+Check(a.Count == 2 && a[0].Name == "Das Erste HD" && a[0].Logo.EndsWith("a.png") &&
+    a[0].Group == "TV, DE" && a[1].Group == "Kinder / Jugend" && a[1].Id == "", "metadata and EXTGRP");
+var b = LiveCatalog.Parse("\uFEFF#EXTINF:-1 tvg-id=\"daserste.de\",ÄÖ\r\nhttps://example.org/alt\n" +
+    "#EXTINF:-1 tvg-id=\"DasErste.de\",ARD\nhttps://example.org/a.m3u8", "B");
+Check(b[0].Name == "ÄÖ", "UTF-8 BOM, CRLF and missing header");
+var combined = LiveCatalog.Merge(a.Concat(b));
+Check(combined.Count == 2 && combined[0].Sources.Length == 2 &&
+    combined[0].Sources[0].Provider == "A + B", "alternate sources and duplicate providers");
+var mixed = LiveCatalog.Parse("junk\nhttp://example.org/a\nrtsp://example.org/b\nhttps://example.org/a.mp3\nhttps://example.org/live.m3u8?q=1", "A");
+Check(mixed.Count == 4 && LiveCatalog.Merge(mixed).Single().Name == "live.m3u8", "direct streams and TV filters");
+try { LiveCatalog.Parse("#EXTINF:-1,broken", "B"); throw new Exception(); }
+catch (InvalidDataException) { Check(LiveCatalog.Merge(a).Count == 2, "one usable provider"); }
+
+using var compressed = new MemoryStream();
+using (var zipper = new GZipStream(compressed, CompressionLevel.Fastest, true))
+using (var writer = new StreamWriter(zipper))
+    writer.Write("""
+        <tv>
+        <programme channel="a" start="20260101090000 +0100" stop="20260101100000 +0100"><title>Past</title></programme>
+        <programme channel="a" start="20260101100000 +0100" stop="20260101110000 +0100"><title>Ä &amp; B</title></programme>
+        <programme channel="a" start="20260101110000 +0100" stop="20260101120000 +0100"><title>Next</title></programme>
+        </tv>
+        """);
+compressed.Position = 0;
+var guide = LiveCatalog.Guide(compressed.ToArray(), DateTimeOffset.Parse("2026-01-01T09:30:00Z"), default).Shows;
+Check(guide.Count == 2 && guide[0].Title == "Ä & B" && guide[1].Title == "Next", "XMLTV gzip, offsets and expiry");
+var plain = LiveCatalog.Guide("<tv><channel id=\"DasErste.de\"><display-name>DE - Das Erste</display-name></channel></tv>"u8.ToArray(), DateTimeOffset.UtcNow, default);
+Check(plain.Resolve(a[0] with { Id = "DasErste.de@HD", Name = "ARD" }) == "DasErste.de" &&
+      plain.Resolve(a[0] with { Id = "other" }) == "DasErste.de", "plain XML, quality suffix and channel alias");
+
+if (args.Length == 3)
+{
+    var stations = LiveCatalog.Merge(LiveCatalog.Parse(File.ReadAllText(args[0]), "A")
+        .Concat(LiveCatalog.Parse(File.ReadAllText(args[1]), "B")));
+    var actual = LiveCatalog.Guide(File.ReadAllBytes(args[2]), DateTimeOffset.UtcNow, default);
+    var ids = actual.Shows.Select(s => s.Channel).ToHashSet(StringComparer.OrdinalIgnoreCase);
+    Console.WriteLine($"{stations.Count} TV entries, {actual.Shows.Count} shows, {stations.Count(c => ids.Contains(actual.Resolve(c) ?? ""))} matches");
+    foreach (var station in stations.Where(c => c.Name is "Das Erste" or "ZDF").Take(4))
+        Console.WriteLine($"{station.Name}: {actual.Resolve(station)}");
+}

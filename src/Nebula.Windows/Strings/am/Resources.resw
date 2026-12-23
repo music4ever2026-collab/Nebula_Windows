@@ -72,4 +72,10 @@
   <data name="RadioResumeButton" xml:space="preserve"><value>ቀጥል</value></data>
   <data name="RadioSearchTitle.Text" xml:space="preserve"><value>ጣቢያዎችን ፈልግ</value></data>
   <data name="RadioLandscapeHint.Text" xml:space="preserve"><value>ማውጫ፦ Radio Browser</value></data>
+  <data name="RefreshLive.Content" xml:space="preserve"><value>ቻናሎችን አድስ</value></data>
+  <data name="LiveGuide.Content" xml:space="preserve"><value>ፕሮግራም</value></data>
+  <data name="LiveLoading" xml:space="preserve"><value>በመጫን ላይ…</value></data>
+  <data name="LiveCached" xml:space="preserve"><value>ከመስመር ውጭ · የተቀመጡ ቻናሎች</value></data>
+  <data name="LiveLoadError" xml:space="preserve"><value>ውሂብ መጫን ወይም ማስቀመጥ አልተቻለም።</value></data>
+  <data name="LiveNoGuide" xml:space="preserve"><value>ቻናል ይምረጡ ወይም ፕሮግራሙን ያረጋግጡ።</value></data>
 </root>

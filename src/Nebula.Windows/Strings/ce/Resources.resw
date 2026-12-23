@@ -72,4 +72,10 @@
   <data name="RadioResumeButton" xml:space="preserve"><value>Кхин дӀа</value></data>
   <data name="RadioSearchTitle.Text" xml:space="preserve"><value>Станцеш лаха</value></data>
   <data name="RadioLandscapeHint.Text" xml:space="preserve"><value>Каталог: Radio Browser</value></data>
+  <data name="RefreshLive.Content" xml:space="preserve"><value>Каналаш карлайаха</value></data>
+  <data name="LiveGuide.Content" xml:space="preserve"><value>Программа</value></data>
+  <data name="LiveLoading" xml:space="preserve"><value>Чуйолуш ю…</value></data>
+  <data name="LiveCached" xml:space="preserve"><value>Мерзаца зӀе яц · Ӏалашйина каналаш</value></data>
+  <data name="LiveLoadError" xml:space="preserve"><value>Хаамаш чуяха я Ӏалашбан ца хиира.</value></data>
+  <data name="LiveNoGuide" xml:space="preserve"><value>Канал харжа я программа талла.</value></data>
 </root>

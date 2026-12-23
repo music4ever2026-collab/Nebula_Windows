@@ -72,4 +72,10 @@
   <data name="RadioResumeButton" xml:space="preserve"><value>ادامه</value></data>
   <data name="RadioSearchTitle.Text" xml:space="preserve"><value>یافتن ایستگاه‌ها</value></data>
   <data name="RadioLandscapeHint.Text" xml:space="preserve"><value>فهرست: Radio Browser</value></data>
+  <data name="RefreshLive.Content" xml:space="preserve"><value>به‌روزرسانی کانال‌ها</value></data>
+  <data name="LiveGuide.Content" xml:space="preserve"><value>راهنما</value></data>
+  <data name="LiveLoading" xml:space="preserve"><value>در حال بارگیری…</value></data>
+  <data name="LiveCached" xml:space="preserve"><value>آفلاین · کانال‌های ذخیره‌شده</value></data>
+  <data name="LiveLoadError" xml:space="preserve"><value>بارگیری یا ذخیره داده‌ها ممکن نیست.</value></data>
+  <data name="LiveNoGuide" xml:space="preserve"><value>کانالی انتخاب کنید یا راهنما را بررسی کنید.</value></data>
 </root>

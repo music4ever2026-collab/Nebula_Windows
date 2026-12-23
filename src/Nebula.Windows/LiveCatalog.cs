@@ -1,0 +1,171 @@
+using System.Globalization;
+using System.IO.Compression;
+using System.Text.RegularExpressions;
+using System.Xml;
+
+namespace Nebula.Windows;
+
+internal record TvSource(string Url, string Provider);
+internal record TvEntry(string Name, string Group, string Id, string Logo, string Type, TvSource[] Sources);
+internal record TvShow(string Channel, DateTimeOffset Start, DateTimeOffset End, string Title);
+
+internal sealed class TvGuide
+{
+    internal List<TvShow> Shows { get; } = [];
+    private readonly Dictionary<string, string?> _aliases = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _ids = new(StringComparer.OrdinalIgnoreCase);
+
+    private static string Key(string value) => string.Concat(Regex.Replace(value,
+        @"^(DE\s*-\s*)|\s+(UHD|HD|SD)$", "", RegexOptions.IgnoreCase).Where(char.IsLetterOrDigit));
+
+    internal void Register(string id, string name)
+    {
+        _ids.Add(id);
+        if (name.Length == 0) return;
+        var key = Key(name);
+        if (key.Length == 0) return;
+        if (_aliases.TryGetValue(key, out var previous) && previous != id) _aliases[key] = null;
+        else _aliases[key] = id;
+    }
+
+    internal string? Resolve(TvEntry item)
+    {
+        if (_ids.Contains(item.Id)) return item.Id;
+        var id = item.Id.Split('@')[0];
+        return _ids.Contains(id) ? id : _aliases.GetValueOrDefault(Key(item.Name));
+    }
+}
+
+internal static class LiveCatalog
+{
+    internal static readonly (string Provider, string Url)[] Feeds =
+    [
+        ("Broadcast Atlas", "https://broadcastatlas.com/data/playlists/DE.m3u"),
+        ("M3U Player Pro", "https://m3uplayerpro.com/free-streams/de/playlist.m3u")
+    ];
+
+    private static readonly Regex Attribute = new(@"([\w-]+)\s*=\s*""([^""]*)""",
+        RegexOptions.NonBacktracking | RegexOptions.CultureInvariant);
+
+    internal static List<TvEntry> Parse(string content, string provider)
+    {
+        var entries = new List<TvEntry>();
+        using var reader = new StringReader(content);
+        var metadata = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        string Field(string key) => metadata.GetValueOrDefault(key, "");
+        string name = "";
+        while (reader.ReadLine() is { } raw)
+        {
+            var line = raw.Trim().TrimStart('\uFEFF').Trim();
+            if (line.StartsWith("#EXTINF:", StringComparison.OrdinalIgnoreCase))
+            {
+                metadata.Clear();
+                bool quoted = false;
+                int comma = 0;
+                for (; comma < line.Length; comma++)
+                {
+                    if (line[comma] == '"') quoted = !quoted;
+                    if (!quoted && line[comma] == ',') break;
+                }
+                name = comma < line.Length ? line[(comma + 1)..].Trim() : "";
+                foreach (Match match in Attribute.Matches(line[..comma]))
+                    metadata[match.Groups[1].Value] = match.Groups[2].Value.Trim();
+            }
+            else if (line.StartsWith("#EXTGRP:", StringComparison.OrdinalIgnoreCase))
+                metadata["group-title"] = line[8..].Trim();
+            else if (Uri.TryCreate(line, UriKind.Absolute, out var uri)
+                     && uri.Scheme is "http" or "https" or "rtsp" && uri.Host.Length > 0)
+            {
+                if (name.Length == 0) name = Path.GetFileName(uri.AbsolutePath.TrimEnd('/'));
+                entries.Add(new(name.Length == 0 ? uri.Host : name, Field("group-title"),
+                    Field("tvg-id"), Field("tvg-logo"), Field("tvg-type"), [new(line, provider)]));
+                metadata.Clear();
+                name = "";
+            }
+        }
+        if (entries.Count == 0) throw new InvalidDataException();
+        return entries;
+    }
+
+    private static bool IsRadio(TvEntry item)
+    {
+        var type = item.Type.ToLowerInvariant();
+        if (type is "radio" or "audio" or "webradio") return true;
+        if (type is "tv" or "television" or "video") return false;
+        var description = $"{item.Name} {item.Group} {item.Id}".ToLowerInvariant();
+        string[] terms = ["radio","deutschlandfunk","wdr 2","wdr 3","wdr 4","wdr 5",
+            "hr info","ndr info","br24","swr1","swr2"];
+        return terms.Any(term => description.Contains(term)) ||
+            Path.GetExtension(new Uri(item.Sources[0].Url).AbsolutePath).ToLowerInvariant()
+                is ".mp3" or ".aac" or ".m4a" or ".ogg" or ".oga" or ".opus" or ".flac" or ".wav" or ".wma" or ".pls";
+    }
+
+    internal static List<TvEntry> Merge(IEnumerable<TvEntry> entries)
+    {
+        string[] excluded = ["youtube.com","googlevideo.com","dazn","drm","visit-x","adult"];
+        bool Allowed(TvEntry item)
+        {
+            var url = item.Sources[0].Url;
+            var text = $"{item.Name} {url}".ToLowerInvariant();
+            return url.StartsWith("https://", StringComparison.OrdinalIgnoreCase)
+                && !excluded.Any(term => text.Contains(term)) && !IsRadio(item);
+        }
+        return entries.Where(Allowed)
+            .GroupBy(item => item.Id.Length > 0 ? item.Id : string.Concat(item.Name.Where(char.IsLetterOrDigit)),
+                StringComparer.OrdinalIgnoreCase)
+            .Select(group => group.First() with
+            {
+                Sources = group.SelectMany(c => c.Sources)
+                    .GroupBy(s => s.Url, StringComparer.OrdinalIgnoreCase)
+                    .Select(g => new TvSource(g.First().Url, string.Join(" + ", g.Select(s => s.Provider).Distinct())))
+                    .ToArray()
+            }).ToList();
+    }
+
+    private static bool ReadTime(string? raw, out DateTimeOffset time)
+    {
+        time = default;
+        if (raw is null) return false;
+        var text = raw.Trim();
+        if (text.Length == 14) text += " +0000";
+        if (text.Length == 20) text = text.Insert(18, ":");
+        return DateTimeOffset.TryParseExact(text, "yyyyMMddHHmmss zzz", CultureInfo.InvariantCulture,
+            DateTimeStyles.None, out time);
+    }
+
+    internal static TvGuide Guide(byte[] bytes, DateTimeOffset now, CancellationToken token)
+    {
+        using var input = new MemoryStream(bytes);
+        using var gzip = bytes is [0x1f, 0x8b, ..] ? new GZipStream(input, CompressionMode.Decompress) : null;
+        using var xml = XmlReader.Create((Stream?)gzip ?? input, new XmlReaderSettings
+        {
+            DtdProcessing = DtdProcessing.Ignore, XmlResolver = null, MaxCharactersInDocument = 300_000_000
+        });
+        var guide = new TvGuide();
+        while (xml.Read())
+        {
+            token.ThrowIfCancellationRequested();
+            if (xml.NodeType != XmlNodeType.Element) continue;
+            if (xml.LocalName == "channel" && xml.GetAttribute("id") is { Length: > 0 } channel)
+            {
+                using var details = xml.ReadSubtree();
+                if (details.ReadToFollowing("display-name"))
+                    guide.Register(channel, details.ReadElementContentAsString());
+                continue;
+            }
+            if (xml.LocalName != "programme") continue;
+            if (xml.GetAttribute("channel") is not { Length: > 0 } id ||
+                !ReadTime(xml.GetAttribute("start"), out var start) ||
+                !ReadTime(xml.GetAttribute("stop"), out var end) ||
+                end <= now || end <= start || start > now.AddHours(24)) continue;
+            using var subtree = xml.ReadSubtree();
+            if (subtree.ReadToFollowing("title"))
+                {
+                    guide.Register(id, "");
+                    guide.Shows.Add(new(id, start, end, subtree.ReadElementContentAsString()));
+                }
+        }
+        guide.Shows.Sort((a, b) => a.Start.CompareTo(b.Start));
+        return guide;
+    }
+}

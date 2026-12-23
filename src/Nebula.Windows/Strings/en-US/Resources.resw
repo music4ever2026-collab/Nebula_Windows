@@ -72,4 +72,10 @@
   <data name="RadioResumeButton" xml:space="preserve"><value>Resume</value></data>
   <data name="RadioSearchTitle.Text" xml:space="preserve"><value>Find stations</value></data>
   <data name="RadioLandscapeHint.Text" xml:space="preserve"><value>Directory: Radio Browser</value></data>
+  <data name="RefreshLive.Content" xml:space="preserve"><value>Refresh channels</value></data>
+  <data name="LiveGuide.Content" xml:space="preserve"><value>Guide</value></data>
+  <data name="LiveLoading" xml:space="preserve"><value>Loading …</value></data>
+  <data name="LiveCached" xml:space="preserve"><value>Offline · Saved channels</value></data>
+  <data name="LiveLoadError" xml:space="preserve"><value>Unable to load or save data.</value></data>
+  <data name="LiveNoGuide" xml:space="preserve"><value>Select a channel or check guide availability.</value></data>
 </root>
