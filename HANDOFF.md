@@ -296,3 +296,10 @@ Kein manueller Build oder Workflow wurde gestartet.
 ### EPG-Buildkorrektur
 
 Run #41 auf f8c0c23 brach in allen drei Jobs im XamlCompiler ab (MSB3073 ohne Detaildiagnose). Neue SymbolIcon-Werte des EPG und des Logo-Platzhalters durch explizite WinUI-FontIcon-Glyphen ersetzt. Folge-Run prüfen.
+
+## EPG-Senderauswahl und Bilder
+
+- [x] Run #42 auf 89d749f erfolgreich auf allen drei Windows-Plattformen. Referenz Epg.kt.
+- [x] Suche, Auswahl, Alle/Leeren und Reihenfolge über Sender im EPG-Raster. Speichern in guide-order.json, Abbrechen ohne Änderung. Ohne Auswahl bleibt das bisherige Raster verfügbar.
+- [x] XMLTV-Sendungsbilder per HTTPS im Detaildialog, sofern vorhanden. 23 lokale Tests inklusive synthetischer Bilddaten und Positionsgrenzen bestanden, XML und 113 Schlüssel je Sprache geprüft.
+- [ ] CI und Windows-Praxistest. Danach Musikbibliothek, Player und weitere Android-Funktionen außer Private Sector.

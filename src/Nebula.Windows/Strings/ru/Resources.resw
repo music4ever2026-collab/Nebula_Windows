@@ -104,4 +104,13 @@
   <data name="AutoLogo" xml:space="preserve"><value>Автоматически</value></data>
   <data name="GuideRefreshTip" xml:space="preserve"><value>Обновить программу</value></data>
   <data name="GuideClose" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="GuideChoose.Content" xml:space="preserve"><value>Каналы</value></data>
+  <data name="GuideOrderTitle" xml:space="preserve"><value>Порядок каналов</value></data>
+  <data name="GuideFind" xml:space="preserve"><value>Найдите и нажмите для добавления</value></data>
+  <data name="GuideAll" xml:space="preserve"><value>Все</value></data>
+  <data name="GuideClear" xml:space="preserve"><value>Очистить</value></data>
+  <data name="GuideUp" xml:space="preserve"><value>Вверх</value></data>
+  <data name="GuideDown" xml:space="preserve"><value>Вниз</value></data>
+  <data name="GuideRemove" xml:space="preserve"><value>Убрать</value></data>
+  <data name="GuideSave" xml:space="preserve"><value>Сохранить</value></data>
 </root>

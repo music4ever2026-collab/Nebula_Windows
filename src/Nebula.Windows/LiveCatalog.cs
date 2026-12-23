@@ -7,7 +7,24 @@ namespace Nebula.Windows;
 
 internal record TvSource(string Url, string Provider);
 internal record TvEntry(string Name, string Group, string Id, string Logo, string Type, TvSource[] Sources, bool Radio = false, string Language = "Other");
-internal record TvShow(string Channel, DateTimeOffset Start, DateTimeOffset End, string Title, string Description = "", string Category = "");
+internal record TvShow(string Channel, DateTimeOffset Start, DateTimeOffset End, string Title, string Description = "", string Category = "", Uri? Image = null);
+
+internal static class GuideOrder
+{
+    internal static List<string> Restore(IEnumerable<string> saved, IEnumerable<string> catalogue)
+    {
+        var ids = catalogue.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return saved.Where(ids.Contains).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+    }
+
+    internal static int Move(List<string> ids, int index, int delta)
+    {
+        var next = index + delta;
+        if (index < 0 || index >= ids.Count || next < 0 || next >= ids.Count) return index;
+        (ids[index], ids[next]) = (ids[next], ids[index]);
+        return next;
+    }
+}
 
 internal sealed class TvGuide
 {
@@ -208,12 +225,17 @@ internal static class LiveCatalog
                 !ReadTime(xml.GetAttribute("stop"), out var end) ||
                 end <= TvGuide.Hour(now) || end <= start || start > now.AddHours(24)) continue;
             using var subtree = xml.ReadSubtree();
+            Uri? image = null;
             string title = "", description = "", category = "";
             subtree.Read();
             while (!subtree.EOF)
             {
                 if (subtree.NodeType == XmlNodeType.Element && subtree.Depth == 1)
                 {
+                    if (subtree.LocalName == "icon" && image == null &&
+                        Uri.TryCreate(subtree.GetAttribute("src"), UriKind.Absolute, out var icon) &&
+                        icon.Scheme == "https" && icon.UserInfo.Length == 0 && !icon.IsLoopback)
+                        image = icon;
                     if (subtree.LocalName == "title" && title.Length == 0)
                     {
                         title = subtree.ReadElementContentAsString().Trim();
@@ -234,7 +256,7 @@ internal static class LiveCatalog
             }
             if (title.Length == 0) continue;
             guide.Register(id, "");
-            guide.Shows.Add(new(id, start, end, title, description, category));
+            guide.Shows.Add(new(id, start, end, title, description, category, image));
         }
         guide.Shows.Sort((a, b) => a.Start.CompareTo(b.Start));
         return guide;

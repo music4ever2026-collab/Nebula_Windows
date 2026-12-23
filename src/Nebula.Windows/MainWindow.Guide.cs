@@ -25,6 +25,12 @@ public sealed partial class MainWindow
                 _logoChoices = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(LogoPath)) ?? new();
         }
         catch (Exception) { _logoChoices = new(); }
+        try
+        {
+            if (File.Exists(OrderPath))
+                _guideOrder = JsonSerializer.Deserialize<List<string>>(File.ReadAllText(OrderPath)) ?? [];
+        }
+        catch (Exception) { _guideOrder = []; }
         ToolTipService.SetToolTip(LogoButton, _resources.GetString("ChooseLogo"));
         ToolTipService.SetToolTip(GuideRefresh, _resources.GetString("GuideRefreshTip"));
     }
@@ -157,13 +163,18 @@ public sealed partial class MainWindow
         if (_guide == null || GuidePanel.Visibility != Visibility.Visible) return;
         var from = TvGuide.Hour(DateTimeOffset.Now);
         var query = GuideSearch.Text.Trim();
+        GuideChoose.IsEnabled = true;
+        var order = GuideOrder.Restore(_guideOrder, _guide.Names.Keys)
+            .Select((id, i) => (id, i)).ToDictionary(x => x.id, x => x.i, StringComparer.OrdinalIgnoreCase);
         var preferred = _liveStation == null ? null : _guide.Resolve(_liveStation);
-        var rows = _guide.Shows.Where(p => p.End > from && p.Start < from.AddHours(6))
+        var rows = _guide.Shows.Where(p => p.End > from && p.Start < from.AddHours(6) &&
+                (order.Count == 0 || order.ContainsKey(p.Channel)))
             .GroupBy(p => p.Channel, StringComparer.OrdinalIgnoreCase)
             .Select(g => new { Id = g.Key, Name = _guide.Names.GetValueOrDefault(g.Key, g.Key), Shows = g })
             .Where(g => g.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
                 g.Shows.Any(p => p.Title.Contains(query, StringComparison.OrdinalIgnoreCase)))
-            .OrderByDescending(g => string.Equals(g.Id, preferred, StringComparison.OrdinalIgnoreCase))
+            .OrderBy(g => order.GetValueOrDefault(g.Id, int.MaxValue))
+            .ThenByDescending(g => string.Equals(g.Id, preferred, StringComparison.OrdinalIgnoreCase))
             .ThenBy(g => g.Name).ToList();
         _guideOffset = Math.Clamp(_guideOffset, 0, Math.Max(0, (rows.Count - 1) / PageSize * PageSize));
         GuidePrevious.IsEnabled = _guideOffset > 0;
@@ -214,19 +225,24 @@ public sealed partial class MainWindow
                 ToolTipService.SetToolTip(button, show.Title);
                 button.Click += async (_, _) =>
                 {
+                    var content = new StackPanel { Spacing = 10 };
+                    if (show.Image != null)
+                    {
+                        var poster = new Image { MaxHeight = 180, Stretch = Microsoft.UI.Xaml.Media.Stretch.Uniform };
+                        poster.ImageFailed += (_, _) => poster.Visibility = Visibility.Collapsed;
+                        poster.Source = new BitmapImage(show.Image) { DecodePixelWidth = 640 };
+                        content.Children.Add(poster);
+                    }
+                    content.Children.Add(new TextBlock
+                    {
+                        TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true,
+                        Text = $"{channel.Name} · {text}\n{show.Category}\n\n{show.Description}".Trim()
+                    });
                     var detail = new ContentDialog
                     {
                         XamlRoot = RootLayout.XamlRoot, Title = show.Title,
                         CloseButtonText = _resources.GetString("GuideClose"),
-                        Content = new ScrollViewer
-                        {
-                            MaxHeight = 340,
-                            Content = new TextBlock
-                            {
-                                TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true,
-                                Text = $"{channel.Name} · {text}\n{show.Category}\n\n{show.Description}".Trim()
-                            }
-                        }
+                        Content = new ScrollViewer { MaxHeight = 340, Content = content }
                     };
                     await detail.ShowAsync();
                 };

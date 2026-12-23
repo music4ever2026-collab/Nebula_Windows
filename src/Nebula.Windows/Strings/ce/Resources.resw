@@ -104,4 +104,13 @@
   <data name="AutoLogo" xml:space="preserve"><value>Автоматически</value></data>
   <data name="GuideRefreshTip" xml:space="preserve"><value>Программа карлайаккха</value></data>
   <data name="GuideClose" xml:space="preserve"><value>ДӀакъовла</value></data>
+  <data name="GuideChoose.Content" xml:space="preserve"><value>Каналаш</value></data>
+  <data name="GuideOrderTitle" xml:space="preserve"><value>Каналийн рогӀалла</value></data>
+  <data name="GuideFind" xml:space="preserve"><value>Канал лаха, тӀетаӀайе</value></data>
+  <data name="GuideAll" xml:space="preserve"><value>Массо</value></data>
+  <data name="GuideClear" xml:space="preserve"><value>ЦӀанъе</value></data>
+  <data name="GuideUp" xml:space="preserve"><value>Лакхе</value></data>
+  <data name="GuideDown" xml:space="preserve"><value>Лаха</value></data>
+  <data name="GuideRemove" xml:space="preserve"><value>ДӀаяккха</value></data>
+  <data name="GuideSave" xml:space="preserve"><value>Ӏалашъе</value></data>
 </root>

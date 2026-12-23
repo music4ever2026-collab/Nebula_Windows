@@ -100,3 +100,19 @@ Check(TvLogos.Resolve("DasErste.de@HD", "ARD", "", new()) == "das-erste.png" &&
     TvLogos.Resolve("", "Pro Sieben HD", "", new()) == "pro7.png", "logo aliases");
 Check(TvLogos.Resolve("zdf.de", "ZDF", "", new() { ["id:zdf-de"] = "ard.png" }) == "ard.png"
     && TvLogos.ImageUri("../other.png") == null, "manual priority and logo allowlist");
+var order = GuideOrder.Restore(["b","a","B","gone"], ["a","b","c"]);
+Check(order.SequenceEqual(["b","a"]), "restore guide order without stale or duplicate IDs");
+Check(GuideOrder.Move(order, 1, -1) == 0 && order.SequenceEqual(["a","b"]) &&
+    GuideOrder.Move(order, 0, -1) == 0, "guide order and bounds");
+var illustrated = LiveCatalog.Guide("""
+    <tv>
+      <programme channel="a" start="20260101100000 +0100" stop="20260101110000 +0100">
+        <icon src="https://example.org/poster.jpg"/><title>Film</title>
+      </programme>
+      <programme channel="a" start="20260101110000 +0100" stop="20260101120000 +0100">
+        <title>News</title><icon src="file:///C:/bad.png"/>
+      </programme>
+    </tv>
+    """u8.ToArray(), start, default);
+Check(illustrated.Shows[0].Image?.Host == "example.org" && illustrated.Shows[1].Image == null,
+    "programme image URL and local file exclusion");

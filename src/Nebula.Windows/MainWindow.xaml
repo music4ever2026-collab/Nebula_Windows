@@ -88,6 +88,7 @@
       <Button x:Name="GuidePrevious" Click="GuidePrevious_Click"><FontIcon Glyph="&#xE70E;"/></Button>
       <TextBlock x:Name="GuideCount" VerticalAlignment="Center"/>
       <Button x:Name="GuideNext" Click="GuideNext_Click"><FontIcon Glyph="&#xE70D;"/></Button>
+      <Button x:Name="GuideChoose" x:Uid="GuideChoose" Click="GuideChoose_Click" IsEnabled="False"/>
       <TextBlock x:Name="GuideStatus" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
     </StackPanel>
     <ScrollViewer Grid.Row="2" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
