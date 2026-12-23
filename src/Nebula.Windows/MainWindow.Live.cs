@@ -26,6 +26,7 @@ public sealed partial class MainWindow
 
     private void InitializeLive()
     {
+        InitializeGuide();
         LiveVideo.SetMediaPlayer(_livePlayer);
         _livePlayer.MediaFailed += (_, _) => DispatcherQueue.TryEnqueue(() =>
         {
@@ -149,6 +150,7 @@ public sealed partial class MainWindow
         LiveSources.SelectedIndex = -1;
         _liveStation = selected.Station;
         LiveTitle.Text = _liveStation.Name;
+        UpdateLiveLogo();
         LiveSources.ItemsSource = _liveStation.Sources.Select((s, i) => $"{i + 1} · {s.Provider}").ToList();
         LiveSources.SelectedIndex = 0;
         ShowGuide();
@@ -173,28 +175,12 @@ public sealed partial class MainWindow
     private void StopLive()
     {
         _liveStation = null;
+        UpdateLiveLogo();
         _livePlayer.Pause();
         _livePlayer.Source = null;
         LiveSources.ItemsSource = null;
         LiveTitle.Text = "";
         LiveShows.ItemsSource = null;
-    }
-
-    private async void LiveGuide_Click(object sender, RoutedEventArgs e)
-    {
-        var token = _liveLifetime.Token;
-        LiveGuide.IsEnabled = false;
-        LiveStatus.Text = _resources.GetString("LiveLoading");
-        try
-        {
-            var bytes = await DownloadAsync("https://free-epg.de/api/epg/de.xml.gz", token);
-            _guide = await Task.Run(() => LiveCatalog.Guide(bytes, DateTimeOffset.UtcNow, token), token);
-            LiveStatus.Text = "";
-            ShowGuide();
-        }
-        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
-        catch (Exception) { LiveStatus.Text = _resources.GetString("LiveLoadError"); }
-        finally { if (!token.IsCancellationRequested) LiveGuide.IsEnabled = true; }
     }
 
     private void ShowGuide()

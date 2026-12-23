@@ -34,7 +34,7 @@ using (var writer = new StreamWriter(zipper))
     writer.Write("""
         <tv>
         <programme channel="a" start="20260101090000 +0100" stop="20260101100000 +0100"><title>Past</title></programme>
-        <programme channel="a" start="20260101100000 +0100" stop="20260101110000 +0100"><title>Ä &amp; B</title></programme>
+        <programme channel="a" start="20260101100000 +0100" stop="20260101110000 +0100"><title>Ä &amp; B</title><desc>Test</desc><category>Sport</category></programme>
         <programme channel="a" start="20260101110000 +0100" stop="20260101120000 +0100"><title>Next</title></programme>
         </tv>
         """);
@@ -85,3 +85,18 @@ var sharedId = LiveCatalog.Merge(LiveCatalog.Parse(
 Check(sharedId.Count == 2 && sharedId.Single(c => !c.Radio).Language == "German", "separate radio and TV IDs");
 Check(LiveCatalog.Merge(mixed).Single(c => c.Radio).Name == "a.mp3", "audio extension detection");
 Check(LiveCatalog.Merge(LiveCatalog.Parse("#EXTINF:-1,BBC News\nhttps://example.org/b", "A")).Single().Language == "English", "language alias");
+Check(guide[0].Description == "Test" && guide[0].Category == "Sport", "adjacent XMLTV details");
+var start = TvGuide.Hour(DateTimeOffset.Parse("2026-01-01T10:42:00+01:00"));
+var blocks = TvGuide.Timeline([
+    new("a", start.AddMinutes(-20), start.AddMinutes(10), "First"),
+    new("a", start.AddMinutes(30), start.AddMinutes(60), "Second"),
+    new("a", start.AddMinutes(340), start.AddMinutes(390), "Last"),
+    new("a", start.AddMinutes(360), start.AddMinutes(400), "Outside")
+], start).ToArray();
+Check(blocks.Length == 3 && blocks[0].Duration == 10 && blocks[1].Start == 30 &&
+    blocks[2].Duration == 20 && start.Hour == 9, "six hour window, gaps and boundaries");
+Check(TvLogos.Resolve("DasErste.de@HD", "ARD", "", new()) == "das-erste.png" &&
+    TvLogos.Resolve("", "ProSieben HD", "", new()) == "prosieben.png" &&
+    TvLogos.Resolve("", "Pro Sieben HD", "", new()) == "pro7.png", "logo aliases");
+Check(TvLogos.Resolve("zdf.de", "ZDF", "", new() { ["id:zdf-de"] = "ard.png" }) == "ard.png"
+    && TvLogos.ImageUri("../other.png") == null, "manual priority and logo allowlist");

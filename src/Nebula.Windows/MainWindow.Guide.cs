@@ -1,0 +1,240 @@
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media.Imaging;
+using System.Text.Json;
+
+namespace Nebula.Windows;
+
+public sealed partial class MainWindow
+{
+    private const int PageSize = 10;
+    private const int LabelWidth = 210;
+    private const double PixelsPerMinute = 3;
+    private int _guideOffset;
+    private bool _readingGuide;
+    private DateTimeOffset _guideLoaded;
+    private Dictionary<string, string> _logoChoices = new();
+    private string LogoPath => Path.Combine(Path.GetDirectoryName(_liveCache)!, "tv-logos.json");
+    private string GuidePath => Path.Combine(Path.GetDirectoryName(_liveCache)!, "freeepg-de.xml.gz");
+
+    private void InitializeGuide()
+    {
+        try
+        {
+            if (File.Exists(LogoPath))
+                _logoChoices = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(LogoPath)) ?? new();
+        }
+        catch (Exception) { _logoChoices = new(); }
+        ToolTipService.SetToolTip(LogoButton, _resources.GetString("ChooseLogo"));
+        ToolTipService.SetToolTip(GuideRefresh, _resources.GetString("GuideRefreshTip"));
+    }
+
+    private static BitmapImage? LogoBitmap(string? file) => TvLogos.ImageUri(file) is { } uri
+        ? new BitmapImage(uri) { DecodePixelWidth = 110 } : null;
+
+    private void UpdateLiveLogo()
+    {
+        LogoButton.Visibility = _liveStation == null ? Visibility.Collapsed : Visibility.Visible;
+        LogoFallback.Visibility = Visibility.Visible;
+        LiveLogo.Source = _liveStation is { } c
+            ? LogoBitmap(TvLogos.Resolve(c.Id, c.Name, c.Logo, _logoChoices)) : null;
+    }
+
+    private void LiveLogo_Opened(object sender, RoutedEventArgs e) => LogoFallback.Visibility = Visibility.Collapsed;
+    private void LiveLogo_Failed(object sender, ExceptionRoutedEventArgs e) => LogoFallback.Visibility = Visibility.Visible;
+
+    private async void LogoButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_liveStation is { } station) await ChooseLogoAsync(station.Id, station.Name);
+    }
+
+    private async Task ChooseLogoAsync(string id, string name)
+    {
+        var preview = new Image { Width = 100, Height = 100 };
+        var options = new ComboBox { ItemsSource = TvLogos.Files, HorizontalAlignment = HorizontalAlignment.Stretch };
+        options.SelectionChanged += (_, _) => preview.Source = LogoBitmap(options.SelectedItem as string);
+        options.SelectedItem = TvLogos.Resolve(id, name, "", _logoChoices);
+        var panel = new StackPanel { Spacing = 10 };
+        panel.Children.Add(preview);
+        panel.Children.Add(options);
+        var dialog = new ContentDialog
+        {
+            XamlRoot = RootLayout.XamlRoot, Title = name, Content = panel,
+            PrimaryButtonText = _resources.GetString("ChooseLogo"),
+            SecondaryButtonText = _resources.GetString("AutoLogo"),
+            CloseButtonText = _resources.GetString("RadioDialogCancel")
+        };
+        var result = await dialog.ShowAsync();
+        if (result == ContentDialogResult.None) return;
+        var updated = new Dictionary<string, string>(_logoChoices);
+        foreach (var key in TvLogos.Keys(id, name))
+        {
+            if (result == ContentDialogResult.Secondary) updated.Remove(key);
+            else if (options.SelectedItem is string file) updated[key] = file;
+        }
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(LogoPath)!);
+            await File.WriteAllTextAsync(LogoPath + ".tmp", JsonSerializer.Serialize(updated));
+            File.Move(LogoPath + ".tmp", LogoPath, true);
+            _logoChoices = updated;
+            UpdateLiveLogo();
+            RenderGuide();
+        }
+        catch (Exception) { GuideStatus.Text = LiveStatus.Text = _resources.GetString("LiveLoadError"); }
+    }
+
+    private async void LiveGuide_Click(object sender, RoutedEventArgs e)
+    {
+        GuidePanel.Visibility = Visibility.Visible;
+        _guideOffset = 0;
+        GuideSearch.Text = "";
+        RenderGuide();
+        if (_guide == null || DateTimeOffset.UtcNow - _guideLoaded > TimeSpan.FromHours(1))
+            await ReadGuideAsync(false);
+    }
+
+    private void GuideBack_Click(object sender, RoutedEventArgs e) => GuidePanel.Visibility = Visibility.Collapsed;
+    private async void GuideRefresh_Click(object sender, RoutedEventArgs e) => await ReadGuideAsync(true);
+
+    private async Task ReadGuideAsync(bool refresh)
+    {
+        if (_readingGuide) return;
+        _readingGuide = true;
+        GuideRefresh.IsEnabled = false;
+        var token = _liveLifetime.Token;
+        GuideStatus.Text = _resources.GetString("LiveLoading");
+        try
+        {
+            var path = GuidePath;
+            async Task<TvGuide> Parse(byte[] bytes)
+            {
+                var parsed = await Task.Run(() => LiveCatalog.Guide(bytes, DateTimeOffset.UtcNow, token), token);
+                if (parsed.Shows.Count == 0) throw new InvalidDataException();
+                return parsed;
+            }
+            if (!refresh && _guide == null && File.Exists(path))
+            {
+                try
+                {
+                    _guide = await Parse(await File.ReadAllBytesAsync(path, token));
+                    _guideLoaded = File.GetLastWriteTimeUtc(path);
+                    RenderGuide();
+                    ShowGuide();
+                    if (DateTimeOffset.UtcNow - _guideLoaded < TimeSpan.FromHours(1))
+                    {
+                        GuideStatus.Text = "";
+                        return;
+                    }
+                }
+                catch (Exception) when (!token.IsCancellationRequested) { }
+            }
+            var bytes = await DownloadAsync("https://free-epg.de/api/epg/de.xml.gz", token);
+            _guide = await Parse(bytes);
+            _guideLoaded = DateTimeOffset.UtcNow;
+            GuideStatus.Text = "";
+            RenderGuide();
+            ShowGuide();
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            await File.WriteAllBytesAsync(path + ".tmp", bytes, token);
+            File.Move(path + ".tmp", path, true);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+        catch (Exception) { GuideStatus.Text = _resources.GetString("LiveLoadError"); }
+        finally
+        {
+            _readingGuide = false;
+            if (!token.IsCancellationRequested) GuideRefresh.IsEnabled = true;
+        }
+    }
+
+    private void GuideSearch_Changed(object sender, TextChangedEventArgs e) { _guideOffset = 0; RenderGuide(); }
+    private void GuidePrevious_Click(object sender, RoutedEventArgs e) { _guideOffset -= PageSize; RenderGuide(); }
+    private void GuideNext_Click(object sender, RoutedEventArgs e) { _guideOffset += PageSize; RenderGuide(); }
+
+    private void RenderGuide()
+    {
+        if (_guide == null || GuidePanel.Visibility != Visibility.Visible) return;
+        var from = TvGuide.Hour(DateTimeOffset.Now);
+        var query = GuideSearch.Text.Trim();
+        var preferred = _liveStation == null ? null : _guide.Resolve(_liveStation);
+        var rows = _guide.Shows.Where(p => p.End > from && p.Start < from.AddHours(6))
+            .GroupBy(p => p.Channel, StringComparer.OrdinalIgnoreCase)
+            .Select(g => new { Id = g.Key, Name = _guide.Names.GetValueOrDefault(g.Key, g.Key), Shows = g })
+            .Where(g => g.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                g.Shows.Any(p => p.Title.Contains(query, StringComparison.OrdinalIgnoreCase)))
+            .OrderByDescending(g => string.Equals(g.Id, preferred, StringComparison.OrdinalIgnoreCase))
+            .ThenBy(g => g.Name).ToList();
+        _guideOffset = Math.Clamp(_guideOffset, 0, Math.Max(0, (rows.Count - 1) / PageSize * PageSize));
+        GuidePrevious.IsEnabled = _guideOffset > 0;
+        GuideNext.IsEnabled = _guideOffset + PageSize < rows.Count;
+        GuideCount.Text = rows.Count == 0 ? _resources.GetString("RadioNoResults") :
+            $"{_guideOffset + 1}–{Math.Min(rows.Count, _guideOffset + PageSize)} / {rows.Count}";
+        GuideRows.Children.Clear();
+        var header = new StackPanel { Orientation = Orientation.Horizontal };
+        header.Children.Add(new TextBlock { Text = from.LocalDateTime.ToString("d"), Width = LabelWidth });
+        for (int hour = 0; hour < 6; hour++)
+            header.Children.Add(new TextBlock
+            {
+                Text = from.AddHours(hour).LocalDateTime.ToString("t"),
+                Width = 60 * PixelsPerMinute
+            });
+        GuideRows.Children.Add(header);
+        foreach (var channel in rows.Skip(_guideOffset).Take(PageSize))
+        {
+            var row = new StackPanel { Orientation = Orientation.Horizontal };
+            var label = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
+            var logo = TvLogos.Resolve(channel.Id, channel.Name, "", _logoChoices);
+            if (logo != null)
+                label.Children.Add(new Image { Width = 36, Height = 36, Source = LogoBitmap(logo) });
+            label.Children.Add(new TextBlock
+            {
+                Text = channel.Name, TextTrimming = TextTrimming.CharacterEllipsis,
+                VerticalAlignment = VerticalAlignment.Center, MaxWidth = logo == null ? 175 : 135
+            });
+            var station = new Button { Content = label, Width = LabelWidth, Height = 56 };
+            ToolTipService.SetToolTip(station, _resources.GetString("ChooseLogo"));
+            station.Click += async (_, _) => await ChooseLogoAsync(channel.Id, channel.Name);
+            row.Children.Add(station);
+            var track = new Canvas { Width = 360 * PixelsPerMinute, Height = 56 };
+            foreach (var slot in TvGuide.Timeline(channel.Shows, from))
+            {
+                var show = slot.Show;
+                var text = $"{show.Start.LocalDateTime:t} – {show.End.LocalDateTime:t}";
+                var button = new Button
+                {
+                    Width = Math.Max(1, slot.Duration * PixelsPerMinute - 1),
+                    MinWidth = 0, Height = 56, Padding = new Thickness(4),
+                    HorizontalContentAlignment = HorizontalAlignment.Left,
+                    Content = new TextBlock
+                    {
+                        Text = $"{text}\n{show.Title}", TextTrimming = TextTrimming.CharacterEllipsis
+                    }
+                };
+                ToolTipService.SetToolTip(button, show.Title);
+                button.Click += async (_, _) =>
+                {
+                    var detail = new ContentDialog
+                    {
+                        XamlRoot = RootLayout.XamlRoot, Title = show.Title,
+                        CloseButtonText = _resources.GetString("GuideClose"),
+                        Content = new ScrollViewer
+                        {
+                            MaxHeight = 340,
+                            Content = new TextBlock
+                            {
+                                TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true,
+                                Text = $"{channel.Name} · {text}\n{show.Category}\n\n{show.Description}".Trim()
+                            }
+                        }
+                    };
+                    await detail.ShowAsync();
+                };
+                Canvas.SetLeft(button, slot.Start * PixelsPerMinute);
+                track.Children.Add(button);
+            }
+            row.Children.Add(track);
+            GuideRows.Children.Add(row);
+        }
+    }
+}

@@ -7,12 +7,31 @@ namespace Nebula.Windows;
 
 internal record TvSource(string Url, string Provider);
 internal record TvEntry(string Name, string Group, string Id, string Logo, string Type, TvSource[] Sources, bool Radio = false, string Language = "Other");
-internal record TvShow(string Channel, DateTimeOffset Start, DateTimeOffset End, string Title);
+internal record TvShow(string Channel, DateTimeOffset Start, DateTimeOffset End, string Title, string Description = "", string Category = "");
 
 internal sealed class TvGuide
 {
     internal List<TvShow> Shows { get; } = [];
     private readonly Dictionary<string, string?> _aliases = new(StringComparer.OrdinalIgnoreCase);
+    internal Dictionary<string, string> Names { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    internal static DateTimeOffset Hour(DateTimeOffset now) =>
+        DateTimeOffset.FromUnixTimeSeconds(now.ToUnixTimeSeconds() / 3600 * 3600);
+
+    internal static IEnumerable<(TvShow Show, double Start, double Duration)> Timeline(
+        IEnumerable<TvShow> shows, DateTimeOffset from)
+    {
+        double cursor = 0;
+        foreach (var show in shows)
+        {
+            var start = Math.Max(cursor, (show.Start - from).TotalMinutes);
+            var end = Math.Min(360, (show.End - from).TotalMinutes);
+            if (end <= start) continue;
+            yield return (show, start, end - start);
+            cursor = end;
+        }
+    }
+
     private readonly HashSet<string> _ids = new(StringComparer.OrdinalIgnoreCase);
 
     private static string Key(string value) => string.Concat(Regex.Replace(value,
@@ -22,6 +41,7 @@ internal sealed class TvGuide
     {
         _ids.Add(id);
         if (name.Length == 0) return;
+        Names[id] = name;
         var key = Key(name);
         if (key.Length == 0) return;
         if (_aliases.TryGetValue(key, out var previous) && previous != id) _aliases[key] = null;
@@ -186,13 +206,35 @@ internal static class LiveCatalog
             if (xml.GetAttribute("channel") is not { Length: > 0 } id ||
                 !ReadTime(xml.GetAttribute("start"), out var start) ||
                 !ReadTime(xml.GetAttribute("stop"), out var end) ||
-                end <= now || end <= start || start > now.AddHours(24)) continue;
+                end <= TvGuide.Hour(now) || end <= start || start > now.AddHours(24)) continue;
             using var subtree = xml.ReadSubtree();
-            if (subtree.ReadToFollowing("title"))
+            string title = "", description = "", category = "";
+            subtree.Read();
+            while (!subtree.EOF)
+            {
+                if (subtree.NodeType == XmlNodeType.Element && subtree.Depth == 1)
                 {
-                    guide.Register(id, "");
-                    guide.Shows.Add(new(id, start, end, subtree.ReadElementContentAsString()));
+                    if (subtree.LocalName == "title" && title.Length == 0)
+                    {
+                        title = subtree.ReadElementContentAsString().Trim();
+                        continue;
+                    }
+                    if (subtree.LocalName == "desc" && description.Length == 0)
+                    {
+                        description = subtree.ReadElementContentAsString().Trim();
+                        continue;
+                    }
+                    if (subtree.LocalName == "category" && category.Length == 0)
+                    {
+                        category = subtree.ReadElementContentAsString().Trim();
+                        continue;
+                    }
                 }
+                subtree.Read();
+            }
+            if (title.Length == 0) continue;
+            guide.Register(id, "");
+            guide.Shows.Add(new(id, start, end, title, description, category));
         }
         guide.Shows.Sort((a, b) => a.Start.CompareTo(b.Start));
         return guide;

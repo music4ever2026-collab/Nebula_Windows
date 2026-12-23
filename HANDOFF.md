@@ -284,3 +284,11 @@ Kein manueller Build oder Workflow wurde gestartet.
 - [x] Öffentliches Verzeichnis mit Alle Sender, Fernsehen und Radio. Radio und TV bleiben auch bei gleicher ID getrennt. TV-Sprachgruppen nach Android-Heuristik, Radiogruppen und eigene M3U-Gruppen bleiben erhalten. Die Erkennung ist eine Schätzung anhand der Metadaten.
 - [x] 16 lokale .NET-Prüfungen erfolgreich. Referenzlisten mit 3836 zusammengeführten Einträgen inkl. Radio. 100 Schlüssel je Sprache, XML und Schlüsselgleichheit geprüft.
 - [ ] Windows-CI zum aktuellen Commit prüfen. Danach Senderlogos (Android-Submodul vendor/tvlogos), EPG-Raster und weitere Module. Windows-Gerätetest ausstehend.
+
+## TV-Logos und EPG-Raster – 23.12.2026
+
+- [x] Run #40 (109cd83) erfolgreich auf x86, x64, ARM64. Referenz Nebula2026/development 3ab3e28, Epg.kt und TvLogoAssets.kt. Kein Private Sector.
+- [x] Sechs Stunden ab voller Stunde, Sender und Sendungen durchsuchen, zehn Sender je Seite, Zeitblöcke und Detaildialog mit Kategorie und Beschreibung. Aktiver Sender zuerst, soweit zugeordnet. Programmcache in LocalAppData/NEBULA/Windows, nach einer Stunde beim Öffnen neu laden. Manuelle Aktualisierung möglich.
+- [x] Logokatalog mit 188 Dateinamen von cytec/tvlogos, Stand des Android-Submoduls 1efbd36968705eeee28b8a2b317b0322adcf4617. PNG-Abruf bei Bedarf über HTTPS, keine beliebigen Bildadressen aus Playlists. Logo am Player oder Sender im Raster anklicken, Auswahl mit Vorschau lokal speichern oder Automatik wiederherstellen.
+- [x] 20 lokale .NET-Prüfungen grün inkl. realem XMLTV-Import als zusätzlicher Stichprobe, XML-Schlüsselgleichheit in zehn Sprachen (104). Abruf ZDF und Das Erste als PNG geprüft.
+- [ ] Windows-Build und praktische Bedienung prüfen. Offene Abweichungen: Android hat eine lokale Bildergalerie, individuelle Senderreihenfolge und Sendungsbilder. Weitere Module ausstehend.

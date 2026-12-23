@@ -8,5 +8,6 @@
   <ItemGroup>
     <Compile Include="../../src/Nebula.Windows/LiveCatalog.cs" Link="LiveCatalog.cs" />
     <Compile Include="../../src/Nebula.Windows/PlaylistLibrary.cs" Link="PlaylistLibrary.cs" />
+    <Compile Include="../../src/Nebula.Windows/TvLogos.cs" Link="TvLogos.cs" />
   </ItemGroup>
 </Project>

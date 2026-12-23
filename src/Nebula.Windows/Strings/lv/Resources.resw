@@ -100,4 +100,8 @@
   <data name="GroupRussian" xml:space="preserve"><value>Krievu</value></data>
   <data name="GroupTurkish" xml:space="preserve"><value>Turku</value></data>
   <data name="GroupArabic" xml:space="preserve"><value>Arābu</value></data>
+  <data name="ChooseLogo" xml:space="preserve"><value>Izvēlēties logotipu</value></data>
+  <data name="AutoLogo" xml:space="preserve"><value>Automātiski</value></data>
+  <data name="GuideRefreshTip" xml:space="preserve"><value>Atjaunot programmu</value></data>
+  <data name="GuideClose" xml:space="preserve"><value>Aizvērt</value></data>
 </root>

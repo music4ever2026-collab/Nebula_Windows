@@ -100,4 +100,8 @@
   <data name="GroupRussian" xml:space="preserve"><value>Rusça</value></data>
   <data name="GroupTurkish" xml:space="preserve"><value>Türkçe</value></data>
   <data name="GroupArabic" xml:space="preserve"><value>Arapça</value></data>
+  <data name="ChooseLogo" xml:space="preserve"><value>Logo seç</value></data>
+  <data name="AutoLogo" xml:space="preserve"><value>Otomatik</value></data>
+  <data name="GuideRefreshTip" xml:space="preserve"><value>Rehberi yenile</value></data>
+  <data name="GuideClose" xml:space="preserve"><value>Kapat</value></data>
 </root>

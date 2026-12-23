@@ -62,6 +62,7 @@ public sealed partial class MainWindow : Window
         RadioContent.Visibility = isRadio ? Visibility.Visible : Visibility.Collapsed;
         LiveContent.Visibility = page == "live" ? Visibility.Visible : Visibility.Collapsed;
         if (page == "live" && !_liveStarted) _ = LoadLiveAsync(true);
+        if (page != "live") GuidePanel.Visibility = Visibility.Collapsed;
         if (page != "live" && _liveStation != null) StopLive();
         ModuleContent.Visibility = !isHome && !isSettings && !isRadio && page != "live" ? Visibility.Visible : Visibility.Collapsed;
         var resourceKey = page switch

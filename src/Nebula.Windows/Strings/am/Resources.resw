@@ -100,4 +100,8 @@
   <data name="GroupRussian" xml:space="preserve"><value>ሩሲያኛ</value></data>
   <data name="GroupTurkish" xml:space="preserve"><value>ቱርክኛ</value></data>
   <data name="GroupArabic" xml:space="preserve"><value>አረብኛ</value></data>
+  <data name="ChooseLogo" xml:space="preserve"><value>አርማ ምረጥ</value></data>
+  <data name="AutoLogo" xml:space="preserve"><value>ራስ-ሰር</value></data>
+  <data name="GuideRefreshTip" xml:space="preserve"><value>ፕሮግራሙን አድስ</value></data>
+  <data name="GuideClose" xml:space="preserve"><value>ዝጋ</value></data>
 </root>
