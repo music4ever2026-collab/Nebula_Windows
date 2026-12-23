@@ -329,3 +329,9 @@ Run #41 auf f8c0c23 brach in allen drei Jobs im XamlCompiler ab (MSB3073 ohne De
 - [x] #46 erfolgreich für alle drei Plattformen. WebView2-Vollbild, DOM-Medienübersicht für Audio- und Videoelemente mit Metadaten und bis zu zwölf Treffern. HLS/DASH ohne Download. Direkte Audio-/Videodateien über Windows-Speicherdialog ohne Weitergabe von Anmeldecookies. Keine Auswertung von DRM-Inhalten.
 - [x] 37 .NET-Tests grün, 150 Schlüssel je Sprache geprüft.
 - [ ] CI, echte Webseiten, Vollbild und Dateispeicherung prüfen. Danach Einschlaftimer und weitere Module.
+
+## Einschlaftimer
+
+- [x] #47 erfolgreich auf x86, x64, ARM64. Referenz NebulaSleepTimer.kt. Timer in Fußzeile, Voreinstellungen 15/30/45/60/90 Minuten, bis 12:55 in Fünf-Minuten-Schritten, Pause/Fortsetzen/Abbrechen. Zustand in sleep.json. Bei Ablauf Radio, Musik, TV und WebView beenden, auf Wunsch App schließen. Bei bereits abgelaufenem Termin nach Neustart kein automatisches Schließen.
+- [x] 40 lokale Funktionstests grün, 156 Schlüssel in zehn Sprachen.
+- [ ] Windows-CI, Tastaturbedienung und Ablauf mit echter Wiedergabe testen. Windows-Hintergrundverhalten bei Systemstandby ist nicht identisch mit Android AlarmManager.

@@ -150,4 +150,10 @@
   <data name="WebKindVideo" xml:space="preserve"><value>Video</value></data>
   <data name="WebKindAudio" xml:space="preserve"><value>Ses</value></data>
   <data name="WebDownload" xml:space="preserve"><value>İndir</value></data>
+  <data name="SleepName" xml:space="preserve"><value>Uyku zamanlayıcısı</value></data>
+  <data name="SleepHourLabel.Text" xml:space="preserve"><value>Saat</value></data>
+  <data name="SleepMinuteLabel.Text" xml:space="preserve"><value>Dakika</value></data>
+  <data name="SleepClose.Content" xml:space="preserve"><value>Bitince NEBULA’yı kapat</value></data>
+  <data name="SleepStart" xml:space="preserve"><value>Başlat</value></data>
+  <data name="SleepCancel.Content" xml:space="preserve"><value>İptal</value></data>
 </root>

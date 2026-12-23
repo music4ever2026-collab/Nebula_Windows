@@ -37,6 +37,7 @@ public sealed partial class MainWindow : Window
         InitializeLive();
         InitializeMusic();
         InitializeBrowser();
+        InitializeSleep();
         LoadRadioFavorites();
         RadioPlaybackStatus.Text = _resources.GetString("RadioPlaybackReady");
         AppNavigation.SelectedItem = AppNavigation.MenuItems[0];

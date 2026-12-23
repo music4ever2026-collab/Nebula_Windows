@@ -150,4 +150,10 @@
   <data name="WebKindVideo" xml:space="preserve"><value>ቪዲዮ</value></data>
   <data name="WebKindAudio" xml:space="preserve"><value>ድምፅ</value></data>
   <data name="WebDownload" xml:space="preserve"><value>አውርድ</value></data>
+  <data name="SleepName" xml:space="preserve"><value>የእንቅልፍ ጊዜ ቆጣሪ</value></data>
+  <data name="SleepHourLabel.Text" xml:space="preserve"><value>ሰዓቶች</value></data>
+  <data name="SleepMinuteLabel.Text" xml:space="preserve"><value>ደቂቃዎች</value></data>
+  <data name="SleepClose.Content" xml:space="preserve"><value>ሲያበቃ NEBULA ዝጋ</value></data>
+  <data name="SleepStart" xml:space="preserve"><value>ጀምር</value></data>
+  <data name="SleepCancel.Content" xml:space="preserve"><value>ሰርዝ</value></data>
 </root>

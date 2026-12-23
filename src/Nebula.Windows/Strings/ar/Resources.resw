@@ -150,4 +150,10 @@
   <data name="WebKindVideo" xml:space="preserve"><value>فيديو</value></data>
   <data name="WebKindAudio" xml:space="preserve"><value>صوت</value></data>
   <data name="WebDownload" xml:space="preserve"><value>تنزيل</value></data>
+  <data name="SleepName" xml:space="preserve"><value>مؤقت النوم</value></data>
+  <data name="SleepHourLabel.Text" xml:space="preserve"><value>ساعات</value></data>
+  <data name="SleepMinuteLabel.Text" xml:space="preserve"><value>دقائق</value></data>
+  <data name="SleepClose.Content" xml:space="preserve"><value>إغلاق NEBULA عند الانتهاء</value></data>
+  <data name="SleepStart" xml:space="preserve"><value>بدء</value></data>
+  <data name="SleepCancel.Content" xml:space="preserve"><value>إلغاء</value></data>
 </root>

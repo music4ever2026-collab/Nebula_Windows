@@ -183,3 +183,9 @@ Check(new PageMedia("https://example.org/sample.mp4", 720, 3671).Details == "720
     new PageMedia("https://example.org/a.flac", 0, 60).Kind == "Audio", "audio and video metadata");
 Check(new PageMedia("file:///C:/test.mp4", 0, 0).Kind == null &&
     new PageMedia("https://example.org/index.html?file=.mp4", 0, 0).Kind == null, "ignore nonmedia URLs");
+var timer = new SleepClock(CloseApp: true).Start(start, TimeSpan.FromMinutes(90));
+Check(timer.Running && timer.Remaining(start.AddMinutes(30)) == TimeSpan.FromHours(1), "sleep countdown");
+var held = timer.Pause(start.AddMinutes(10));
+Check(!held.Running && held.Active && held.Remaining(start.AddDays(1)) == TimeSpan.FromMinutes(80), "sleep pause");
+var resumed = held.Resume(start.AddHours(2));
+Check(resumed.Remaining(start.AddHours(4)) == TimeSpan.Zero && resumed.Cancel().CloseApp && !resumed.Cancel().Active, "sleep resume, expiry and reset");

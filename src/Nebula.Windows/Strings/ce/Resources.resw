@@ -150,4 +150,10 @@
   <data name="WebKindVideo" xml:space="preserve"><value>Видео</value></data>
   <data name="WebKindAudio" xml:space="preserve"><value>Аудио</value></data>
   <data name="WebDownload" xml:space="preserve"><value>Чуяккха</value></data>
+  <data name="SleepName" xml:space="preserve"><value>Набар таймер</value></data>
+  <data name="SleepHourLabel.Text" xml:space="preserve"><value>Сахьаташ</value></data>
+  <data name="SleepMinuteLabel.Text" xml:space="preserve"><value>Миноташ</value></data>
+  <data name="SleepClose.Content" xml:space="preserve"><value>Чекхъяьлча NEBULA дӀакъовла</value></data>
+  <data name="SleepStart" xml:space="preserve"><value>Доладелла</value></data>
+  <data name="SleepCancel.Content" xml:space="preserve"><value>Юхадаккха</value></data>
 </root>
