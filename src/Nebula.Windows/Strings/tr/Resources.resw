@@ -113,4 +113,23 @@
   <data name="GuideDown" xml:space="preserve"><value>Aşağı</value></data>
   <data name="GuideRemove" xml:space="preserve"><value>Kaldır</value></data>
   <data name="GuideSave" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="MusicFolder.Content" xml:space="preserve"><value>Klasör ekle</value></data>
+  <data name="MusicScan.Content" xml:space="preserve"><value>Yeniden tara</value></data>
+  <data name="MusicFavorite.Content" xml:space="preserve"><value>Favori ±</value></data>
+  <data name="MusicAdd.Content" xml:space="preserve"><value>Listeye ekle</value></data>
+  <data name="MusicRemove.Content" xml:space="preserve"><value>Parçaları kaldır</value></data>
+  <data name="MusicDelete.Content" xml:space="preserve"><value>Listeyi sil</value></data>
+  <data name="MusicExport.Content" xml:space="preserve"><value>Dışa aktar</value></data>
+  <data name="MusicSearch.PlaceholderText" xml:space="preserve"><value>Parça, sanatçı, albüm</value></data>
+  <data name="MusicPlay.Content" xml:space="preserve"><value>Çal</value></data>
+  <data name="MusicShuffle.Content" xml:space="preserve"><value>Karıştır</value></data>
+  <data name="MusicTracks" xml:space="preserve"><value>Parçalar</value></data>
+  <data name="MusicArtists" xml:space="preserve"><value>Sanatçılar</value></data>
+  <data name="MusicAlbums" xml:space="preserve"><value>Albümler</value></data>
+  <data name="MusicFolders" xml:space="preserve"><value>Klasörler</value></data>
+  <data name="MusicFavorites" xml:space="preserve"><value>Favoriler</value></data>
+  <data name="RepeatOff" xml:space="preserve"><value>Tekrar kapalı</value></data>
+  <data name="RepeatAll" xml:space="preserve"><value>Tümünü tekrarla</value></data>
+  <data name="RepeatOne" xml:space="preserve"><value>Parçayı tekrarla</value></data>
+  <data name="MusicHint" xml:space="preserve"><value>Sonuç yok. Klasör ekleyin veya filtreleri kontrol edin.</value></data>
 </root>

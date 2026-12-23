@@ -96,6 +96,42 @@
     </ScrollViewer>
   </Grid>
 </Grid>
+<Grid Grid.Row="1" x:Name="MusicContent" Visibility="Collapsed" RowSpacing="8">
+  <Grid.RowDefinitions>
+    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <ScrollViewer HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+    <StackPanel x:Name="MusicActions" Orientation="Horizontal" Spacing="6">
+      <Button x:Uid="MusicFolder" Click="MusicFolder_Click"/>
+      <Button x:Uid="MusicScan" Click="MusicScan_Click"/>
+      <Button x:Uid="MusicFavorite" Click="MusicFavorite_Click"/>
+      <Button x:Uid="MusicAdd" Click="MusicAdd_Click"/>
+      <Button x:Name="MusicRemove" x:Uid="MusicRemove" Click="MusicRemove_Click"/>
+      <Button x:Name="MusicDelete" x:Uid="MusicDelete" Click="MusicDelete_Click"/>
+      <Button x:Uid="MusicExport" Click="MusicExport_Click"/>
+    </StackPanel>
+  </ScrollViewer>
+  <Grid Grid.Row="1" ColumnSpacing="8">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+    <ComboBox x:Name="MusicMode" HorizontalAlignment="Stretch" SelectionChanged="MusicMode_Changed"/>
+    <ComboBox Grid.Column="1" x:Name="MusicGroup" HorizontalAlignment="Stretch" SelectionChanged="MusicGroup_Changed"/>
+    <TextBox Grid.Column="2" x:Name="MusicSearch" x:Uid="MusicSearch" TextChanged="MusicSearch_Changed"/>
+  </Grid>
+  <ListView Grid.Row="2" x:Name="MusicTracks" SelectionMode="Multiple" DoubleTapped="MusicTracks_DoubleTapped"/>
+  <TextBlock Grid.Row="3" x:Name="MusicMessage" TextWrapping="Wrap" Opacity="0.8"/>
+  <ScrollViewer Grid.Row="4" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+    <StackPanel Orientation="Horizontal" Spacing="6">
+      <Button x:Uid="MusicPlay" Click="MusicPlay_Click"/>
+      <Button Click="MusicPrevious_Click"><FontIcon Glyph="&#xE892;"/></Button>
+      <Button Click="MusicNext_Click"><FontIcon Glyph="&#xE893;"/></Button>
+      <ToggleButton x:Name="MusicShuffle" x:Uid="MusicShuffle" Click="MusicShuffle_Click"/>
+      <ComboBox x:Name="MusicRepeat"/>
+      <TextBlock x:Name="MusicNow" VerticalAlignment="Center"/>
+    </StackPanel>
+  </ScrollViewer>
+  <MediaPlayerElement Grid.Row="5" x:Name="MusicPlayerView" Height="110" AreTransportControlsEnabled="True"/>
+</Grid>
 <Border x:Name="ModuleContent" Grid.Row="1" Visibility="Collapsed" Padding="24" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="12" VerticalAlignment="Center" MaxWidth="760" HorizontalAlignment="Left"><TextBlock x:Name="ModuleDescription" FontSize="18" TextWrapping="Wrap"/></StackPanel></Border>
 <ScrollViewer x:Name="SettingsContent" Grid.Row="1" Visibility="Collapsed"><StackPanel Spacing="12" MaxWidth="760" HorizontalAlignment="Left"><TextBlock x:Uid="SettingsLanguage" FontSize="22" FontWeight="SemiBold"/><ComboBox x:Name="LanguageSelector" MinWidth="260" SelectedValuePath="Tag" SelectionChanged="LanguageSelector_SelectionChanged"><ComboBoxItem x:Uid="LanguageGerman" Tag="de-DE"/><ComboBoxItem x:Uid="LanguageEnglish" Tag="en-US"/><ComboBoxItem x:Uid="LanguageArabic" Tag="ar"/><ComboBoxItem x:Uid="LanguageFrench" Tag="fr"/><ComboBoxItem x:Uid="LanguageTurkish" Tag="tr"/><ComboBoxItem x:Uid="LanguageAmharic" Tag="am"/><ComboBoxItem x:Uid="LanguageRussian" Tag="ru"/><ComboBoxItem x:Uid="LanguageChechen" Tag="ce"/><ComboBoxItem x:Uid="LanguagePersian" Tag="fa"/><ComboBoxItem x:Uid="LanguageLatvian" Tag="lv"/></ComboBox><TextBlock x:Uid="SettingsLanguageHint" TextWrapping="Wrap" Opacity="0.75"/><TextBlock x:Uid="SettingsLanguageRestartHint" TextWrapping="Wrap" Opacity="0.75"/></StackPanel></ScrollViewer>
 <TextBlock x:Uid="Footer" Grid.Row="2" Opacity="0.55" HorizontalAlignment="Right"/>

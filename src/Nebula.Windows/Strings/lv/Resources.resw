@@ -113,4 +113,23 @@
   <data name="GuideDown" xml:space="preserve"><value>Lejup</value></data>
   <data name="GuideRemove" xml:space="preserve"><value>Noņemt</value></data>
   <data name="GuideSave" xml:space="preserve"><value>Saglabāt</value></data>
+  <data name="MusicFolder.Content" xml:space="preserve"><value>Pievienot mapi</value></data>
+  <data name="MusicScan.Content" xml:space="preserve"><value>Pārlasīt</value></data>
+  <data name="MusicFavorite.Content" xml:space="preserve"><value>Izlase ±</value></data>
+  <data name="MusicAdd.Content" xml:space="preserve"><value>Pievienot sarakstam</value></data>
+  <data name="MusicRemove.Content" xml:space="preserve"><value>Izņemt dziesmas</value></data>
+  <data name="MusicDelete.Content" xml:space="preserve"><value>Dzēst sarakstu</value></data>
+  <data name="MusicExport.Content" xml:space="preserve"><value>Eksportēt</value></data>
+  <data name="MusicSearch.PlaceholderText" xml:space="preserve"><value>Dziesma, izpildītājs, albums</value></data>
+  <data name="MusicPlay.Content" xml:space="preserve"><value>Atskaņot</value></data>
+  <data name="MusicShuffle.Content" xml:space="preserve"><value>Jaukt</value></data>
+  <data name="MusicTracks" xml:space="preserve"><value>Dziesmas</value></data>
+  <data name="MusicArtists" xml:space="preserve"><value>Izpildītāji</value></data>
+  <data name="MusicAlbums" xml:space="preserve"><value>Albumi</value></data>
+  <data name="MusicFolders" xml:space="preserve"><value>Mapes</value></data>
+  <data name="MusicFavorites" xml:space="preserve"><value>Izlase</value></data>
+  <data name="RepeatOff" xml:space="preserve"><value>Neatkārtot</value></data>
+  <data name="RepeatAll" xml:space="preserve"><value>Atkārtot visu</value></data>
+  <data name="RepeatOne" xml:space="preserve"><value>Atkārtot vienu</value></data>
+  <data name="MusicHint" xml:space="preserve"><value>Nav rezultātu. Pievienojiet mapi vai pārbaudiet filtrus.</value></data>
 </root>

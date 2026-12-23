@@ -113,4 +113,23 @@
   <data name="GuideDown" xml:space="preserve"><value>Runter</value></data>
   <data name="GuideRemove" xml:space="preserve"><value>Entfernen</value></data>
   <data name="GuideSave" xml:space="preserve"><value>Speichern</value></data>
+  <data name="MusicFolder.Content" xml:space="preserve"><value>Ordner hinzufügen</value></data>
+  <data name="MusicScan.Content" xml:space="preserve"><value>Neu einlesen</value></data>
+  <data name="MusicFavorite.Content" xml:space="preserve"><value>Favorit ±</value></data>
+  <data name="MusicAdd.Content" xml:space="preserve"><value>Zur Playlist</value></data>
+  <data name="MusicRemove.Content" xml:space="preserve"><value>Titel entfernen</value></data>
+  <data name="MusicDelete.Content" xml:space="preserve"><value>Playlist löschen</value></data>
+  <data name="MusicExport.Content" xml:space="preserve"><value>Exportieren</value></data>
+  <data name="MusicSearch.PlaceholderText" xml:space="preserve"><value>Titel, Interpret, Album</value></data>
+  <data name="MusicPlay.Content" xml:space="preserve"><value>Abspielen</value></data>
+  <data name="MusicShuffle.Content" xml:space="preserve"><value>Zufall</value></data>
+  <data name="MusicTracks" xml:space="preserve"><value>Titel</value></data>
+  <data name="MusicArtists" xml:space="preserve"><value>Interpreten</value></data>
+  <data name="MusicAlbums" xml:space="preserve"><value>Alben</value></data>
+  <data name="MusicFolders" xml:space="preserve"><value>Ordner</value></data>
+  <data name="MusicFavorites" xml:space="preserve"><value>Favoriten</value></data>
+  <data name="RepeatOff" xml:space="preserve"><value>Wiederholung aus</value></data>
+  <data name="RepeatAll" xml:space="preserve"><value>Alle wiederholen</value></data>
+  <data name="RepeatOne" xml:space="preserve"><value>Titel wiederholen</value></data>
+  <data name="MusicHint" xml:space="preserve"><value>Keine Treffer. Musikordner hinzufügen oder Filter prüfen.</value></data>
 </root>

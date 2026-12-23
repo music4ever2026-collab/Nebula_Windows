@@ -35,6 +35,7 @@ public sealed partial class MainWindow : Window
         RadioFavoritesList.ItemsSource = _radioFavorites;
         RadioMediaElement.SetMediaPlayer(_radioPlayer);
         InitializeLive();
+        InitializeMusic();
         LoadRadioFavorites();
         RadioPlaybackStatus.Text = _resources.GetString("RadioPlaybackReady");
         AppNavigation.SelectedItem = AppNavigation.MenuItems[0];
@@ -64,7 +65,8 @@ public sealed partial class MainWindow : Window
         if (page == "live" && !_liveStarted) _ = LoadLiveAsync(true);
         if (page != "live") GuidePanel.Visibility = Visibility.Collapsed;
         if (page != "live" && _liveStation != null) StopLive();
-        ModuleContent.Visibility = !isHome && !isSettings && !isRadio && page != "live" ? Visibility.Visible : Visibility.Collapsed;
+        MusicContent.Visibility = page == "music" ? Visibility.Visible : Visibility.Collapsed;
+        ModuleContent.Visibility = page != "music" && !isHome && !isSettings && !isRadio && page != "live" ? Visibility.Visible : Visibility.Collapsed;
         var resourceKey = page switch
         {
             "home" => "PageHome", "live" => "PageLive", "radio" => "PageRadio",
@@ -181,6 +183,7 @@ public sealed partial class MainWindow : Window
         { RadioErrorText.Text = _resources.GetString("RadioCustomInvalid"); return; }
         try
         {
+            StopMusic();
             _currentStation = station;
             RadioCurrentName.Text = station.Name;
             RadioCurrentDetails.Text = string.Join(" • ", new[] { station.Country, station.Bitrate }.Where(s => !string.IsNullOrWhiteSpace(s)));

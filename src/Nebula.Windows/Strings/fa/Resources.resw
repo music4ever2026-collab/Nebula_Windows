@@ -113,4 +113,23 @@
   <data name="GuideDown" xml:space="preserve"><value>پایین</value></data>
   <data name="GuideRemove" xml:space="preserve"><value>حذف</value></data>
   <data name="GuideSave" xml:space="preserve"><value>ذخیره</value></data>
+  <data name="MusicFolder.Content" xml:space="preserve"><value>افزودن پوشه</value></data>
+  <data name="MusicScan.Content" xml:space="preserve"><value>اسکن مجدد</value></data>
+  <data name="MusicFavorite.Content" xml:space="preserve"><value>محبوب ±</value></data>
+  <data name="MusicAdd.Content" xml:space="preserve"><value>افزودن به فهرست</value></data>
+  <data name="MusicRemove.Content" xml:space="preserve"><value>حذف آهنگ‌ها از فهرست</value></data>
+  <data name="MusicDelete.Content" xml:space="preserve"><value>حذف فهرست</value></data>
+  <data name="MusicExport.Content" xml:space="preserve"><value>صدور</value></data>
+  <data name="MusicSearch.PlaceholderText" xml:space="preserve"><value>آهنگ، هنرمند، آلبوم</value></data>
+  <data name="MusicPlay.Content" xml:space="preserve"><value>پخش</value></data>
+  <data name="MusicShuffle.Content" xml:space="preserve"><value>تصادفی</value></data>
+  <data name="MusicTracks" xml:space="preserve"><value>آهنگ‌ها</value></data>
+  <data name="MusicArtists" xml:space="preserve"><value>هنرمندان</value></data>
+  <data name="MusicAlbums" xml:space="preserve"><value>آلبوم‌ها</value></data>
+  <data name="MusicFolders" xml:space="preserve"><value>پوشه‌ها</value></data>
+  <data name="MusicFavorites" xml:space="preserve"><value>محبوب‌ها</value></data>
+  <data name="RepeatOff" xml:space="preserve"><value>بدون تکرار</value></data>
+  <data name="RepeatAll" xml:space="preserve"><value>تکرار همه</value></data>
+  <data name="RepeatOne" xml:space="preserve"><value>تکرار آهنگ</value></data>
+  <data name="MusicHint" xml:space="preserve"><value>نتیجه‌ای نیست. پوشه اضافه کنید یا فیلترها را بررسی کنید.</value></data>
 </root>

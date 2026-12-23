@@ -113,4 +113,23 @@
   <data name="GuideDown" xml:space="preserve"><value>أسفل</value></data>
   <data name="GuideRemove" xml:space="preserve"><value>إزالة</value></data>
   <data name="GuideSave" xml:space="preserve"><value>حفظ</value></data>
+  <data name="MusicFolder.Content" xml:space="preserve"><value>إضافة مجلد</value></data>
+  <data name="MusicScan.Content" xml:space="preserve"><value>إعادة الفحص</value></data>
+  <data name="MusicFavorite.Content" xml:space="preserve"><value>المفضلة ±</value></data>
+  <data name="MusicAdd.Content" xml:space="preserve"><value>إضافة للقائمة</value></data>
+  <data name="MusicRemove.Content" xml:space="preserve"><value>إزالة المقاطع</value></data>
+  <data name="MusicDelete.Content" xml:space="preserve"><value>حذف القائمة</value></data>
+  <data name="MusicExport.Content" xml:space="preserve"><value>تصدير</value></data>
+  <data name="MusicSearch.PlaceholderText" xml:space="preserve"><value>المقطع، الفنان، الألبوم</value></data>
+  <data name="MusicPlay.Content" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="MusicShuffle.Content" xml:space="preserve"><value>عشوائي</value></data>
+  <data name="MusicTracks" xml:space="preserve"><value>المقاطع</value></data>
+  <data name="MusicArtists" xml:space="preserve"><value>الفنانون</value></data>
+  <data name="MusicAlbums" xml:space="preserve"><value>الألبومات</value></data>
+  <data name="MusicFolders" xml:space="preserve"><value>المجلدات</value></data>
+  <data name="MusicFavorites" xml:space="preserve"><value>المفضلة</value></data>
+  <data name="RepeatOff" xml:space="preserve"><value>بدون تكرار</value></data>
+  <data name="RepeatAll" xml:space="preserve"><value>تكرار الكل</value></data>
+  <data name="RepeatOne" xml:space="preserve"><value>تكرار المقطع</value></data>
+  <data name="MusicHint" xml:space="preserve"><value>لا نتائج. أضف مجلدًا أو تحقق من عوامل التصفية.</value></data>
 </root>

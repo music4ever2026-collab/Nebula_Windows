@@ -134,3 +134,31 @@ if (args.Length >= 4)
     mainFeed.Supplement(at, "FreeEPG AT", DateTimeOffset.UtcNow);
     Check(mainFeed.Shows.Any(s => s.Channel == "575368" && s.Source == "FreeEPG AT"), "PULS 24 live data");
 }
+
+var audio = Directory.CreateTempSubdirectory("nebula-audio-");
+try
+{
+    var child = audio.CreateSubdirectory("album");
+    var songPath = Path.Combine(child.FullName, "one.MP3");
+    File.WriteAllText(songPath, "");
+    File.WriteAllText(Path.Combine(child.FullName, "notes.txt"), "");
+    var files = MusicLibrary.Files([audio.FullName, child.FullName]).ToList();
+    Check(files.Count == 1 && files[0].Relative == "album/", "recursive music folder deduplication");
+    var one = new Song(songPath, "First", "Artist", "Album", "album/", 180);
+    var two = new Song("two.flac", "Second", "Other", "Album", "", 60);
+    var music = new MusicLibrary([], [one,two], [two.File], [new("List",[two.File,one.File])]);
+    Check(music.Filter("art first", 1, "Artist", null).Single() == one &&
+        music.Filter("", 4, null, null).Single() == two, "music search and favorites");
+    Check(music.Filter("", 0, null, music.Lists[0]).First() == two, "music playlist order");
+    using var export = System.Text.Json.JsonDocument.Parse(music.Export());
+    Check(export.RootElement.GetProperty("format").GetString() == "nebula-playlists" &&
+        export.RootElement.GetProperty("playlists")[0].GetProperty("tracks")[1].GetProperty("relativePath").GetString() == "album/" &&
+        !music.Export().Contains(audio.Name), "Android-compatible playlist export without absolute paths");
+    var queue = new MusicQueue();
+    queue.Start(music.Songs, two, false);
+    Check(!queue.Move(1, 0) && queue.Move(1, 2, true) && queue.Current == two &&
+        queue.Move(1, 1) && queue.Current == one, "repeat off, one and all");
+    queue.Shuffle(true);
+    Check(queue.Current == one && queue.Move(1, 0) && queue.Current == two, "shuffle keeps current song");
+}
+finally { audio.Delete(true); }
