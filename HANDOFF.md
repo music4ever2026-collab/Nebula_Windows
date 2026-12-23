@@ -303,3 +303,9 @@ Run #41 auf f8c0c23 brach in allen drei Jobs im XamlCompiler ab (MSB3073 ohne De
 - [x] Suche, Auswahl, Alle/Leeren und Reihenfolge über Sender im EPG-Raster. Speichern in guide-order.json, Abbrechen ohne Änderung. Ohne Auswahl bleibt das bisherige Raster verfügbar.
 - [x] XMLTV-Sendungsbilder per HTTPS im Detaildialog, sofern vorhanden. 23 lokale Tests inklusive synthetischer Bilddaten und Positionsgrenzen bestanden, XML und 113 Schlüssel je Sprache geprüft.
 - [ ] CI und Windows-Praxistest. Danach Musikbibliothek, Player und weitere Android-Funktionen außer Private Sector.
+
+## TV-Zeitung – stündliche Aktualisierung und Lückenfüllung
+
+- [x] #43 erfolgreich auf x86, x64, ARM64. Android-Ausnahme für TV-Zeitung in Nebula2026/development 45033ac. FreeEPG DE bleibt Hauptquelle. Bei Lücken im Sechs-Stunden-Fenster FreeEPG AT für 575368 → PULS24.at, danach Broadcast Atlas XMLTV per exakter ID oder .de mit Qualitätszusatz. Kein Mischen unterschiedlicher Sprachfassungen. Zusatzeinträge übernehmen keine belegten Zeiträume.
+- [x] Quellennachweis im Detaildialog, lokaler Feed-Cache, stündliche Aktualisierung bei geöffnetem Raster und sichtbare Zeilen ohne Vorschau. Quellen: https://free-epg.de/ und https://broadcastatlas.com/about#sources (u. a. Wanwei EPG und © TVmaze, CC BY-SA 4.0).
+- [x] Lokale Tests inklusive echter FreeEPG-AT-Datei für PULS 24 und synthetischer Kollisionen bestanden. Keine Garantie für volle Abdeckung. CI zum neuen Commit prüfen. Danach Musik fortsetzen.

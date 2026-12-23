@@ -7,7 +7,7 @@ namespace Nebula.Windows;
 
 internal record TvSource(string Url, string Provider);
 internal record TvEntry(string Name, string Group, string Id, string Logo, string Type, TvSource[] Sources, bool Radio = false, string Language = "Other");
-internal record TvShow(string Channel, DateTimeOffset Start, DateTimeOffset End, string Title, string Description = "", string Category = "", Uri? Image = null);
+internal record TvShow(string Channel, DateTimeOffset Start, DateTimeOffset End, string Title, string Description = "", string Category = "", Uri? Image = null, string Source = "FreeEPG DE");
 
 internal static class GuideOrder
 {
@@ -47,6 +47,42 @@ internal sealed class TvGuide
             yield return (show, start, end - start);
             cursor = end;
         }
+    }
+
+    internal HashSet<string> Missing(DateTimeOffset now)
+    {
+        var end = Hour(now).AddHours(6);
+        var cursors = Names.Keys.ToDictionary(id => id, _ => now, StringComparer.OrdinalIgnoreCase);
+        foreach (var show in Shows)
+            if (cursors.TryGetValue(show.Channel, out var cursor) && show.Start <= cursor && show.End > cursor)
+                cursors[show.Channel] = show.End;
+        return cursors.Where(pair => pair.Value < end).Select(pair => pair.Key)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+    }
+
+    internal void Supplement(TvGuide extra, string source, DateTimeOffset now)
+    {
+        var missing = Missing(now);
+        var existing = Shows.GroupBy(s => s.Channel, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.ToList(), StringComparer.OrdinalIgnoreCase);
+        foreach (var show in extra.Shows)
+        {
+            var id = show.Channel;
+            if (source == "FreeEPG AT")
+            {
+                if (id != "PULS24.at") continue;
+                id = "575368";
+            }
+            else if (source == "Broadcast Atlas" && !missing.Contains(id))
+                id = Regex.Replace(id, @"(?<=\.de)@(SD|HD|FHD|UHD)$", "", RegexOptions.IgnoreCase);
+            if (!missing.Contains(id) || show.End <= Hour(now) || show.End <= show.Start) continue;
+            if (!existing.TryGetValue(id, out var list)) existing[id] = list = [];
+            if (list.Any(s => s.Start < show.End && show.Start < s.End)) continue;
+            var candidate = show with { Channel = id, Source = source.Length == 0 ? show.Source : source };
+            list.Add(candidate);
+            Shows.Add(candidate);
+        }
+        Shows.Sort((a, b) => a.Start.CompareTo(b.Start));
     }
 
     private readonly HashSet<string> _ids = new(StringComparer.OrdinalIgnoreCase);

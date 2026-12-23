@@ -45,7 +45,7 @@ var plain = LiveCatalog.Guide("<tv><channel id=\"DasErste.de\"><display-name>DE 
 Check(plain.Resolve(a[0] with { Id = "DasErste.de@HD", Name = "ARD" }) == "DasErste.de" &&
       plain.Resolve(a[0] with { Id = "other" }) == "DasErste.de", "plain XML, quality suffix and channel alias");
 
-if (args.Length == 3)
+if (args.Length >= 3)
 {
     var stations = LiveCatalog.Merge(LiveCatalog.Parse(File.ReadAllText(args[0]), "A")
         .Concat(LiveCatalog.Parse(File.ReadAllText(args[1]), "B")));
@@ -116,3 +116,21 @@ var illustrated = LiveCatalog.Guide("""
     """u8.ToArray(), start, default);
 Check(illustrated.Shows[0].Image?.Host == "example.org" && illustrated.Shows[1].Image == null,
     "programme image URL and local file exclusion");
+
+var mainFeed = new TvGuide();
+mainFeed.Register("575368", "PULS 24");
+mainFeed.Register("ZDF.de", "ZDF");
+mainFeed.Shows.Add(new("ZDF.de", start, start.AddHours(1), "Original"));
+var backupFeed = new TvGuide();
+backupFeed.Shows.Add(new("ZDF.de@HD", start, start.AddHours(2), "Overlap"));
+backupFeed.Shows.Add(new("ZDF.de@SD", start.AddHours(1), start.AddHours(6), "Later"));
+backupFeed.Shows.Add(new("ZDF.de@English", start.AddHours(6), start.AddHours(7), "Other"));
+mainFeed.Supplement(backupFeed, "Broadcast Atlas", start);
+Check(mainFeed.Shows.Count == 2 && mainFeed.Shows[0].Title == "Original" &&
+    mainFeed.Missing(start).SetEquals(["575368"]), "fallback fills gaps, primary wins, languages isolated");
+if (args.Length >= 4)
+{
+    var at = LiveCatalog.Guide(File.ReadAllBytes(args[3]), DateTimeOffset.UtcNow, default);
+    mainFeed.Supplement(at, "FreeEPG AT", DateTimeOffset.UtcNow);
+    Check(mainFeed.Shows.Any(s => s.Channel == "575368" && s.Source == "FreeEPG AT"), "PULS 24 live data");
+}

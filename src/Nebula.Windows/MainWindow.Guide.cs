@@ -31,6 +31,15 @@ public sealed partial class MainWindow
                 _guideOrder = JsonSerializer.Deserialize<List<string>>(File.ReadAllText(OrderPath)) ?? [];
         }
         catch (Exception) { _guideOrder = []; }
+        var clock = new DispatcherTimer { Interval = TimeSpan.FromMinutes(1) };
+        clock.Tick += async (_, _) =>
+        {
+            if (GuidePanel.Visibility != Visibility.Visible || _readingGuide) return;
+            if (DateTimeOffset.UtcNow - _guideLoaded >= TimeSpan.FromHours(1)) await ReadGuideAsync(false);
+            else RenderGuide();
+        };
+        GuidePanel.Loaded += (_, _) => clock.Start();
+        Closed += (_, _) => clock.Stop();
         ToolTipService.SetToolTip(LogoButton, _resources.GetString("ChooseLogo"));
         ToolTipService.SetToolTip(GuideRefresh, _resources.GetString("GuideRefreshTip"));
     }
@@ -119,34 +128,58 @@ public sealed partial class MainWindow
                 if (parsed.Shows.Count == 0) throw new InvalidDataException();
                 return parsed;
             }
-            if (!refresh && _guide == null && File.Exists(path))
+            async Task<(TvGuide Guide, DateTimeOffset Updated)> Load(string url, string cache)
             {
+                var stamp = new DateTimeOffset(File.GetLastWriteTimeUtc(cache));
+                if (!refresh && DateTimeOffset.UtcNow - stamp < TimeSpan.FromHours(1))
+                {
+                    try { return (await Parse(await File.ReadAllBytesAsync(cache, token)), stamp); }
+                    catch (Exception) when (!token.IsCancellationRequested) { }
+                }
                 try
                 {
-                    _guide = await Parse(await File.ReadAllBytesAsync(path, token));
-                    _guideLoaded = File.GetLastWriteTimeUtc(path);
-                    RenderGuide();
-                    ShowGuide();
-                    if (DateTimeOffset.UtcNow - _guideLoaded < TimeSpan.FromHours(1))
+                    var bytes = await DownloadAsync(url, token);
+                    var parsed = await Parse(bytes);
+                    try
                     {
-                        GuideStatus.Text = "";
-                        return;
+                        Directory.CreateDirectory(Path.GetDirectoryName(cache)!);
+                        await File.WriteAllBytesAsync(cache + ".tmp", bytes, token);
+                        File.Move(cache + ".tmp", cache, true);
                     }
+                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+                    return (parsed, DateTimeOffset.UtcNow);
+                }
+                catch (Exception) when (!token.IsCancellationRequested && File.Exists(cache))
+                {
+                    return (await Parse(await File.ReadAllBytesAsync(cache, token)), stamp);
+                }
+            }
+
+            var (primary, updated) = await Load("https://free-epg.de/api/epg/de.xml.gz", path);
+            var now = DateTimeOffset.UtcNow;
+            var previous = _guide;
+            var stale = now - updated >= TimeSpan.FromHours(1);
+            foreach (var at in new[] { true, false })
+            {
+                var missing = primary.Missing(now);
+                if (missing.Count == 0 || (at && !missing.Contains("575368"))) continue;
+                try
+                {
+                    var (backup, _) = await Load(at ? "https://free-epg.de/api/epg/at.xml.gz" :
+                        "https://broadcastatlas.com/guide.xml.gz", path + (at ? ".at" : ".atlas"));
+                    primary.Supplement(backup, at ? "FreeEPG AT" : "Broadcast Atlas", now);
                 }
                 catch (Exception) when (!token.IsCancellationRequested) { }
             }
-            var bytes = await DownloadAsync("https://free-epg.de/api/epg/de.xml.gz", token);
-            _guide = await Parse(bytes);
-            _guideLoaded = DateTimeOffset.UtcNow;
-            GuideStatus.Text = "";
+            if (previous != null) primary.Supplement(previous, "", now);
+            _guide = primary;
+            _guideLoaded = stale ? now.AddMinutes(-45) : updated;
+            GuideStatus.Text = stale ? _resources.GetString("LiveLoadError") : "";
             RenderGuide();
             ShowGuide();
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            await File.WriteAllBytesAsync(path + ".tmp", bytes, token);
-            File.Move(path + ".tmp", path, true);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
-        catch (Exception) { GuideStatus.Text = _resources.GetString("LiveLoadError"); }
+        catch (Exception) { _guideLoaded = DateTimeOffset.UtcNow.AddMinutes(-45); GuideStatus.Text = _resources.GetString("LiveLoadError"); }
         finally
         {
             _readingGuide = false;
@@ -167,10 +200,10 @@ public sealed partial class MainWindow
         var order = GuideOrder.Restore(_guideOrder, _guide.Names.Keys)
             .Select((id, i) => (id, i)).ToDictionary(x => x.id, x => x.i, StringComparer.OrdinalIgnoreCase);
         var preferred = _liveStation == null ? null : _guide.Resolve(_liveStation);
-        var rows = _guide.Shows.Where(p => p.End > from && p.Start < from.AddHours(6) &&
-                (order.Count == 0 || order.ContainsKey(p.Channel)))
-            .GroupBy(p => p.Channel, StringComparer.OrdinalIgnoreCase)
-            .Select(g => new { Id = g.Key, Name = _guide.Names.GetValueOrDefault(g.Key, g.Key), Shows = g })
+        var shows = _guide.Shows.Where(p => p.End > from && p.Start < from.AddHours(6))
+            .ToLookup(p => p.Channel, StringComparer.OrdinalIgnoreCase);
+        var rows = _guide.Names.Where(pair => order.Count == 0 || order.ContainsKey(pair.Key))
+            .Select(pair => new { Id = pair.Key, Name = pair.Value, Shows = shows[pair.Key] })
             .Where(g => g.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
                 g.Shows.Any(p => p.Title.Contains(query, StringComparison.OrdinalIgnoreCase)))
             .OrderBy(g => order.GetValueOrDefault(g.Id, int.MaxValue))
@@ -208,6 +241,8 @@ public sealed partial class MainWindow
             station.Click += async (_, _) => await ChooseLogoAsync(channel.Id, channel.Name);
             row.Children.Add(station);
             var track = new Canvas { Width = 360 * PixelsPerMinute, Height = 56 };
+            if (!channel.Shows.Any())
+                track.Children.Add(new TextBlock { Text = _resources.GetString("LiveNoGuide"), Margin = new Thickness(8) });
             foreach (var slot in TvGuide.Timeline(channel.Shows, from))
             {
                 var show = slot.Show;
@@ -238,6 +273,17 @@ public sealed partial class MainWindow
                         TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true,
                         Text = $"{channel.Name} · {text}\n{show.Category}\n\n{show.Description}".Trim()
                     });
+                    content.Children.Add(new TextBlock { Text = show.Source });
+                    if (show.Source == "Broadcast Atlas")
+                    {
+                        foreach (var (label, url) in new[]
+                        {
+                            ("Broadcast Atlas · Wanwei EPG", "https://broadcastatlas.com/about#sources"),
+                            ("© TVmaze", "https://www.tvmaze.com/"),
+                            ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/")
+                        })
+                            content.Children.Add(new HyperlinkButton { Content = label, NavigateUri = new Uri(url) });
+                    }
                     var detail = new ContentDialog
                     {
                         XamlRoot = RootLayout.XamlRoot, Title = show.Title,
