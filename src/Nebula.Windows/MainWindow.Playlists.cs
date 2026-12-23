@@ -1,0 +1,147 @@
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Windows.Storage.Pickers;
+
+namespace Nebula.Windows;
+
+public sealed partial class MainWindow
+{
+    private PlaylistLibrary _library = new([], null);
+    private string LibraryPath => Path.Combine(Path.GetDirectoryName(_liveCache)!, "playlists.json");
+    private bool _changingList;
+    private bool _canSaveLists = true;
+
+    private async Task OpenLibraryAsync()
+    {
+        try { _library = await PlaylistLibrary.ReadAsync(LibraryPath); }
+        catch (Exception)
+        {
+            _canSaveLists = false;
+            LibraryError.Text = _resources.GetString("LiveLoadError");
+        }
+        ToolTipService.SetToolTip(PlaylistDelete, _resources.GetString("DeleteList"));
+        DisplayLibrary();
+    }
+
+    private void DisplayLibrary()
+    {
+        _changingList = true;
+        try
+        {
+            PlaylistChoice.ItemsSource = new[] { _resources.GetString("PageLive") }
+                .Concat(_library.Lists.Select(p => $"{p.Name} ({p.Channels.Count})")).ToList();
+            PlaylistChoice.SelectedIndex = 1 + _library.Lists.FindIndex(p => p.Id == _library.ActiveId);
+            PlaylistDelete.IsEnabled = _library.Active != null;
+            RefreshLive.Visibility = _library.Active == null ? Visibility.Visible : Visibility.Collapsed;
+            LiveQuery.Text = "";
+            UpdateGroups();
+        }
+        finally
+        {
+            _changingList = false;
+            PlaylistControls.IsEnabled = _canSaveLists;
+        }
+    }
+
+    private void UpdateGroups()
+    {
+        var groups = (_library.Active?.Channels ?? _channels).Select(c => c.Group)
+            .Where(s => s.Length > 0).Distinct().OrderBy(s => s);
+        LiveGroup.ItemsSource = new[] { _resources.GetString("AllGroups") }.Concat(groups).ToList();
+        LiveGroup.SelectedIndex = 0;
+        FilterLive();
+    }
+
+    private void LiveGroup_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (LiveStations != null) FilterLive();
+    }
+
+    private async Task ApplyLibraryAsync(PlaylistLibrary next)
+    {
+        PlaylistControls.IsEnabled = false;
+        try
+        {
+            await next.SaveAsync(LibraryPath);
+            _library = next;
+            StopLive();
+            LibraryError.Text = "";
+            LiveStatus.Text = "";
+        }
+        catch (Exception) { LibraryError.Text = _resources.GetString("LiveLoadError"); }
+        DisplayLibrary();
+        if (_library.Active == null && _channels.Count == 0 && RefreshLive.IsEnabled)
+            await LoadLiveAsync(false);
+    }
+
+    private async void PlaylistChoice_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        var index = PlaylistChoice.SelectedIndex;
+        if (_changingList || index < 0 || !PlaylistControls.IsEnabled) return;
+        var id = index == 0 ? (Guid?)null : _library.Lists[index - 1].Id;
+        if (_library.ActiveId != id) await ApplyLibraryAsync(_library with { ActiveId = id });
+    }
+
+    private async void PlaylistDelete_Click(object sender, RoutedEventArgs e)
+    {
+        if (_library.Active is not { } current) return;
+        var confirm = new ContentDialog
+        {
+            XamlRoot = RootLayout.XamlRoot, Title = _resources.GetString("DeleteList"),
+            Content = current.Name, PrimaryButtonText = _resources.GetString("DeleteList"),
+            CloseButtonText = _resources.GetString("RadioDialogCancel"),
+            DefaultButton = ContentDialogButton.Close
+        };
+        if (await confirm.ShowAsync() == ContentDialogResult.Primary)
+            await ApplyLibraryAsync(_library.DeleteActive());
+    }
+
+    private async void ImportPlaylist_Click(object sender, RoutedEventArgs e)
+    {
+        PlaylistControls.IsEnabled = false;
+        LibraryError.Text = "";
+        try
+        {
+            var name = new TextBox { Header = _resources.GetString("ListName"), MaxLength = 100 };
+            var address = new TextBox { Header = _resources.GetString("PlaylistUrl") };
+            var panel = new StackPanel { Spacing = 10 };
+            panel.Children.Add(name);
+            string? path = null;
+            if (sender == ImportFile)
+            {
+                var picker = new FileOpenPicker();
+                WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(this));
+                picker.FileTypeFilter.Add(".m3u");
+                picker.FileTypeFilter.Add(".m3u8");
+                var file = await picker.PickSingleFileAsync();
+                if (file == null) return;
+                name.Text = Path.GetFileNameWithoutExtension(file.Name);
+                path = file.Path;
+            }
+            else panel.Children.Add(address);
+
+            var dialog = new ContentDialog
+            {
+                XamlRoot = RootLayout.XamlRoot, Title = _resources.GetString("ImportList"),
+                Content = panel, PrimaryButtonText = _resources.GetString("RadioDialogAdd"),
+                CloseButtonText = _resources.GetString("RadioDialogCancel")
+            };
+            if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
+            var url = address.Text.Trim();
+            if (path == null && !PlaylistLibrary.IsWebAddress(url)) throw new InvalidDataException();
+            var title = name.Text.Trim();
+            if (title.Length == 0) title = path == null ? new Uri(url).Host : Path.GetFileName(path);
+            LibraryError.Text = _resources.GetString("LiveLoading");
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(_liveLifetime.Token);
+            timeout.CancelAfter(TimeSpan.FromSeconds(20));
+            if (path != null && new FileInfo(path).Length > 64 * 1024 * 1024) throw new InvalidDataException();
+            var bytes = path == null ? await DownloadAsync(url, timeout.Token)
+                : await File.ReadAllBytesAsync(path, timeout.Token);
+            var next = await Task.Run(() => _library.Import(title,
+                System.Text.Encoding.UTF8.GetString(bytes)), timeout.Token);
+            await ApplyLibraryAsync(next);
+        }
+        catch (Exception) { LibraryError.Text = _resources.GetString("ImportError"); }
+        finally { PlaylistControls.IsEnabled = _canSaveLists; }
+    }
+}

@@ -78,4 +78,12 @@
   <data name="LiveCached" xml:space="preserve"><value>Bezsaistē · Saglabātie kanāli</value></data>
   <data name="LiveLoadError" xml:space="preserve"><value>Neizdevās ielādēt vai saglabāt datus.</value></data>
   <data name="LiveNoGuide" xml:space="preserve"><value>Izvēlieties kanālu vai pārbaudiet programmu.</value></data>
+  <data name="ImportFile.Content" xml:space="preserve"><value>Fails</value></data>
+  <data name="ImportUrl.Content" xml:space="preserve"><value>URL</value></data>
+  <data name="ListName" xml:space="preserve"><value>Saraksta nosaukums</value></data>
+  <data name="DeleteList" xml:space="preserve"><value>Dzēst sarakstu</value></data>
+  <data name="ImportList" xml:space="preserve"><value>Importēt sarakstu</value></data>
+  <data name="ImportError" xml:space="preserve"><value>Neizdevās importēt. Pārbaudiet M3U failu vai adresi.</value></data>
+  <data name="AllGroups" xml:space="preserve"><value>Visas grupas</value></data>
+  <data name="PlaylistUrl" xml:space="preserve"><value>Saraksta adrese</value></data>
 </root>

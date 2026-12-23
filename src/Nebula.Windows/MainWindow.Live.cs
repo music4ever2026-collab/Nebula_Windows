@@ -57,7 +57,16 @@ public sealed partial class MainWindow
         LiveStatus.Text = _resources.GetString("LiveLoading");
         try
         {
-            if (initial && File.Exists(_liveCache))
+            if (initial)
+            {
+                await OpenLibraryAsync();
+                if (_library.Active != null)
+                {
+                    LiveStatus.Text = "";
+                    return;
+                }
+            }
+            if (_channels.Count == 0 && File.Exists(_liveCache))
             {
                 try
                 {
@@ -68,7 +77,7 @@ public sealed partial class MainWindow
                             Uri.TryCreate(s?.Url, UriKind.Absolute, out var u) && u.Scheme == "https")))
                     {
                         _channels = saved;
-                        FilterLive();
+                        if (_library.Active == null) UpdateGroups();
                     }
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException) { }
@@ -94,12 +103,12 @@ public sealed partial class MainWindow
             var fresh = await Task.Run(() => LiveCatalog.Merge(entries), token);
             if (fresh.Count == 0)
             {
-                LiveStatus.Text = _resources.GetString(_channels.Count > 0 ? "LiveCached" : "RadioSearchError");
+                if (_library.Active == null) LiveStatus.Text = _resources.GetString(_channels.Count > 0 ? "LiveCached" : "RadioSearchError");
                 return;
             }
             _channels = fresh;
-            FilterLive();
-            LiveStatus.Text = failures.Count == 0 ? "" : _resources.GetString("RadioSearchError") + " " + string.Join(", ", failures);
+            if (_library.Active == null) UpdateGroups();
+            if (_library.Active == null) LiveStatus.Text = failures.Count == 0 ? "" : _resources.GetString("RadioSearchError") + " " + string.Join(", ", failures);
             if (failures.Count == 0)
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(_liveCache)!);
@@ -120,8 +129,11 @@ public sealed partial class MainWindow
     private void FilterLive()
     {
         var query = LiveQuery.Text.Trim();
-        _visibleChannels = _channels.Where(c => c.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-            c.Group.Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
+        var group = LiveGroup.SelectedIndex > 0 ? LiveGroup.SelectedItem as string : null;
+        _visibleChannels = (_library.Active?.Channels ?? _channels)
+            .Where(c => group == null || c.Group == group)
+            .Where(c => c.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                c.Group.Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
         LiveStations.ItemsSource = _visibleChannels.Select(c => new StationLabel(c)).ToList();
     }
 

@@ -78,4 +78,12 @@
   <data name="LiveCached" xml:space="preserve"><value>Мерзаца зӀе яц · Ӏалашйина каналаш</value></data>
   <data name="LiveLoadError" xml:space="preserve"><value>Хаамаш чуяха я Ӏалашбан ца хиира.</value></data>
   <data name="LiveNoGuide" xml:space="preserve"><value>Канал харжа я программа талла.</value></data>
+  <data name="ImportFile.Content" xml:space="preserve"><value>Файл</value></data>
+  <data name="ImportUrl.Content" xml:space="preserve"><value>URL</value></data>
+  <data name="ListName" xml:space="preserve"><value>Плейлистан цӀе</value></data>
+  <data name="DeleteList" xml:space="preserve"><value>Плейлист дӀаяккха</value></data>
+  <data name="ImportList" xml:space="preserve"><value>Плейлист чуяха</value></data>
+  <data name="ImportError" xml:space="preserve"><value>Чуяха ца хиира. M3U файл я адрес талла.</value></data>
+  <data name="AllGroups" xml:space="preserve"><value>Массо тобанаш</value></data>
+  <data name="PlaylistUrl" xml:space="preserve"><value>Плейлистан адрес</value></data>
 </root>

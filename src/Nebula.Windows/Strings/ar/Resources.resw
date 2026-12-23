@@ -78,4 +78,12 @@
   <data name="LiveCached" xml:space="preserve"><value>دون اتصال · القنوات المحفوظة</value></data>
   <data name="LiveLoadError" xml:space="preserve"><value>تعذر تحميل البيانات أو حفظها.</value></data>
   <data name="LiveNoGuide" xml:space="preserve"><value>اختر قناة أو تحقق من دليل البرامج.</value></data>
+  <data name="ImportFile.Content" xml:space="preserve"><value>ملف</value></data>
+  <data name="ImportUrl.Content" xml:space="preserve"><value>رابط</value></data>
+  <data name="ListName" xml:space="preserve"><value>اسم قائمة التشغيل</value></data>
+  <data name="DeleteList" xml:space="preserve"><value>حذف القائمة</value></data>
+  <data name="ImportList" xml:space="preserve"><value>استيراد قائمة التشغيل</value></data>
+  <data name="ImportError" xml:space="preserve"><value>تعذر الاستيراد. تحقق من ملف M3U أو الرابط.</value></data>
+  <data name="AllGroups" xml:space="preserve"><value>جميع المجموعات</value></data>
+  <data name="PlaylistUrl" xml:space="preserve"><value>رابط القائمة</value></data>
 </root>

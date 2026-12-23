@@ -78,4 +78,12 @@
   <data name="LiveCached" xml:space="preserve"><value>آفلاین · کانال‌های ذخیره‌شده</value></data>
   <data name="LiveLoadError" xml:space="preserve"><value>بارگیری یا ذخیره داده‌ها ممکن نیست.</value></data>
   <data name="LiveNoGuide" xml:space="preserve"><value>کانالی انتخاب کنید یا راهنما را بررسی کنید.</value></data>
+  <data name="ImportFile.Content" xml:space="preserve"><value>فایل</value></data>
+  <data name="ImportUrl.Content" xml:space="preserve"><value>نشانی</value></data>
+  <data name="ListName" xml:space="preserve"><value>نام فهرست پخش</value></data>
+  <data name="DeleteList" xml:space="preserve"><value>حذف فهرست</value></data>
+  <data name="ImportList" xml:space="preserve"><value>ورود فهرست پخش</value></data>
+  <data name="ImportError" xml:space="preserve"><value>ورود ناموفق بود. فایل M3U یا نشانی را بررسی کنید.</value></data>
+  <data name="AllGroups" xml:space="preserve"><value>همهٔ گروه‌ها</value></data>
+  <data name="PlaylistUrl" xml:space="preserve"><value>نشانی فهرست</value></data>
 </root>

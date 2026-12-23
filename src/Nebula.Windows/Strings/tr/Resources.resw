@@ -78,4 +78,12 @@
   <data name="LiveCached" xml:space="preserve"><value>Çevrimdışı · Kayıtlı kanallar</value></data>
   <data name="LiveLoadError" xml:space="preserve"><value>Veriler yüklenemedi veya kaydedilemedi.</value></data>
   <data name="LiveNoGuide" xml:space="preserve"><value>Kanal seçin veya rehberi kontrol edin.</value></data>
+  <data name="ImportFile.Content" xml:space="preserve"><value>Dosya</value></data>
+  <data name="ImportUrl.Content" xml:space="preserve"><value>URL</value></data>
+  <data name="ListName" xml:space="preserve"><value>Liste adı</value></data>
+  <data name="DeleteList" xml:space="preserve"><value>Listeyi sil</value></data>
+  <data name="ImportList" xml:space="preserve"><value>Listeyi içe aktar</value></data>
+  <data name="ImportError" xml:space="preserve"><value>İçe aktarılamadı. M3U dosyasını veya adresi kontrol edin.</value></data>
+  <data name="AllGroups" xml:space="preserve"><value>Tüm gruplar</value></data>
+  <data name="PlaylistUrl" xml:space="preserve"><value>Liste adresi</value></data>
 </root>

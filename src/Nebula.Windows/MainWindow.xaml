@@ -34,8 +34,23 @@
   <Grid.ColumnDefinitions><ColumnDefinition Width="2*" MinWidth="185"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
   <Grid RowSpacing="10">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-    <Button x:Name="RefreshLive" x:Uid="RefreshLive" HorizontalAlignment="Stretch" Click="RefreshLive_Click"/>
-    <TextBox Grid.Row="1" x:Name="LiveQuery" x:Uid="RadioSearchBox" TextChanged="LiveQuery_Changed"/>
+    <StackPanel Spacing="6">
+      <ContentControl x:Name="PlaylistControls" IsEnabled="False" HorizontalContentAlignment="Stretch"><StackPanel Spacing="6">
+        <ComboBox x:Name="PlaylistChoice" HorizontalAlignment="Stretch" SelectionChanged="PlaylistChoice_Changed"/>
+        <Grid ColumnSpacing="4">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <Button x:Name="ImportFile" x:Uid="ImportFile" Click="ImportPlaylist_Click" HorizontalAlignment="Stretch"/>
+          <Button Grid.Column="1" x:Uid="ImportUrl" Click="ImportPlaylist_Click" HorizontalAlignment="Stretch"/>
+          <Button Grid.Column="2" x:Name="PlaylistDelete" Click="PlaylistDelete_Click"><SymbolIcon Symbol="Delete"/></Button>
+        </Grid>
+      </StackPanel></ContentControl>
+      <TextBlock x:Name="LibraryError" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}"/>
+      <Button x:Name="RefreshLive" x:Uid="RefreshLive" HorizontalAlignment="Stretch" Click="RefreshLive_Click"/>
+    </StackPanel>
+    <StackPanel Grid.Row="1" Spacing="6">
+      <ComboBox x:Name="LiveGroup" HorizontalAlignment="Stretch" SelectionChanged="LiveGroup_Changed"/>
+      <TextBox x:Name="LiveQuery" x:Uid="RadioSearchBox" TextChanged="LiveQuery_Changed"/>
+    </StackPanel>
     <ListView Grid.Row="2" x:Name="LiveStations" SelectionMode="None" IsItemClickEnabled="True" ItemClick="LiveStations_Click"/>
     <TextBlock Grid.Row="3" x:Name="LiveStatus" TextWrapping="Wrap" Opacity="0.8"/>
   </Grid>

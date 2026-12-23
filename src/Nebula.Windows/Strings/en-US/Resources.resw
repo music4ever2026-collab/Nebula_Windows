@@ -78,4 +78,12 @@
   <data name="LiveCached" xml:space="preserve"><value>Offline · Saved channels</value></data>
   <data name="LiveLoadError" xml:space="preserve"><value>Unable to load or save data.</value></data>
   <data name="LiveNoGuide" xml:space="preserve"><value>Select a channel or check guide availability.</value></data>
+  <data name="ImportFile.Content" xml:space="preserve"><value>File</value></data>
+  <data name="ImportUrl.Content" xml:space="preserve"><value>URL</value></data>
+  <data name="ListName" xml:space="preserve"><value>Playlist name</value></data>
+  <data name="DeleteList" xml:space="preserve"><value>Delete playlist</value></data>
+  <data name="ImportList" xml:space="preserve"><value>Import playlist</value></data>
+  <data name="ImportError" xml:space="preserve"><value>Import failed. Check the M3U file or URL.</value></data>
+  <data name="AllGroups" xml:space="preserve"><value>All groups</value></data>
+  <data name="PlaylistUrl" xml:space="preserve"><value>Playlist URL</value></data>
 </root>

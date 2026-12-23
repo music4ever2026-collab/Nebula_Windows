@@ -55,3 +55,26 @@ if (args.Length == 3)
     foreach (var station in stations.Where(c => c.Name is "Das Erste" or "ZDF").Take(4))
         Console.WriteLine($"{station.Name}: {actual.Resolve(station)}");
 }
+
+var directory = Directory.CreateTempSubdirectory("nebula-playlists-");
+try
+{
+    var location = Path.Combine(directory.FullName, "lists.json");
+    var empty = await PlaylistLibrary.ReadAsync(location);
+    var first = empty.Import("  Lokal  ", "#EXTINF:-1 group-title=\"Kinder\",KiKA\nhttps://example.org/kika");
+    var second = first.Import("Online", "rtsp://example.org/tv");
+    await second.SaveAsync(location);
+    var restored = await PlaylistLibrary.ReadAsync(location);
+    Check(restored.Active?.Name == "Online" && restored.Lists.Count == 2, "restore last playlist");
+    Check(restored.Active?.Channels.Single().Sources.Single().Url == "rtsp://example.org/tv", "restore source");
+    try { restored.Import("Invalid", "<html>error</html>"); throw new Exception(); }
+    catch (InvalidDataException) { Check(restored.Lists.Count == 2, "failed import preserves library"); }
+    var removed = restored.DeleteActive();
+    Check(removed.Active?.Name == "Lokal" && removed.Active.Channels.Single().Group == "Kinder", "delete and fallback");
+    await removed.DeleteActive().SaveAsync(location);
+    var final = await PlaylistLibrary.ReadAsync(location);
+    Check(final.Lists.Count == 0 && final.ActiveId == null, "last deletion restores built-in TV");
+    Check(PlaylistLibrary.IsWebAddress("https://example.org/list.m3u") &&
+        !PlaylistLibrary.IsWebAddress("file:///C:/test") && !PlaylistLibrary.IsWebAddress("bad"), "playlist URL validation");
+}
+finally { directory.Delete(true); }
