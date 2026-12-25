@@ -174,11 +174,10 @@ public sealed partial class MainWindow : Window
             DivxPlayer.TransportControls.IsPlaybackRateEnabled=true;
             DivxPlayer.TransportControls.IsVolumeButtonVisible=true;
             DivxPlayer.TransportControls.IsVolumeEnabled=true;
-            // Keep the single explicit desktop fullscreen/aspect controls in sync.
+            // The desktop WinUI transport has aspect controls but not the old
+            // UWP IsFullWindow* properties. Use the existing explicit desktop exit.
             DivxPlayer.TransportControls.IsZoomButtonVisible=false;
             DivxPlayer.TransportControls.IsZoomEnabled=false;
-            DivxPlayer.TransportControls.IsFullWindowButtonVisible=false;
-            DivxPlayer.TransportControls.IsFullWindowEnabled=false;
             player.PlaybackSession.NaturalDurationChanged+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
             {
                 if(_videoPlayer==player&&request==_videoRequest&&!_videoClosing)UpdateDivxQueue();

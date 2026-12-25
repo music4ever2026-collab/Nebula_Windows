@@ -52,3 +52,5 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 - [x] Diagnose Paket 1: opt-in Core, öffentliche feste Modul-/Ereigniscodes, zwei begrenzte Logdateien, 128er-Queue, lokaler Export und gezieltes Löschen (#87 343 Tests und drei Builds grün). Paket 2 Einstellungen, Filter, Vorschau/Export/Löschen und feste öffentliche Ereignisse integriert; standardmäßig aus. #88 344 Tests und drei Builds grün, 469 Schlüssel; echte Windows-Abnahme offen. Keine privaten Logs, keine Rohdaten.
 
 - [x] DivX-Bedienabgleich: native Fit/Fill/Zoom, sichtbare ±10s Seek-Schaltflächen mit Begrenzung, native Geschwindigkeit und app-interne Lautstärke, feste Vollbild-Rückkehr. Acht zusätzliche Tests, 476 Schlüssel, Folge-CI offen; PiP/Kompaktfenster, Codec-Abgleich und reale PC-Tests noch offen.
+
+- #89: 352 Funktionstests erfolgreich, Kompilierung rot durch zwei UWP-Vollfenster-Eigenschaften; gezielt entfernt, Folge-CI offen.
