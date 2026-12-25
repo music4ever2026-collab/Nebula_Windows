@@ -51,16 +51,6 @@
     <Content Include="../../THIRD_PARTY_NOTICES/SharpCompress-LICENSE.txt" Link="THIRD_PARTY_NOTICES/SharpCompress-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../THIRD_PARTY_NOTICES/SharpZipLib-LICENSE.txt" Link="THIRD_PARTY_NOTICES/SharpZipLib-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
-  <ItemGroup Condition="'$(NebulaEdition)' == 'Personal'">
-    <None Remove="Personal/Assets/**" />
-    <Content Remove="Personal/Assets/**" />
-    <PRIResource Remove="Personal/Assets/**" />
-  </ItemGroup>
-  <Target Name="CopyPersonalArtwork" AfterTargets="Build" Condition="'$(NebulaEdition)' == 'Personal'">
-    <Error Condition="!Exists('$(MSBuildProjectDirectory)/Personal/Assets/nebula_djane.png')" Text="Prepare the pinned Personal artwork before building." />
-    <MakeDir Directories="$(TargetDir)Assets/Personal" />
-    <Copy SourceFiles="$(MSBuildProjectDirectory)/Personal/Assets/nebula_djane.png" DestinationFolder="$(TargetDir)Assets/Personal" SkipUnchangedFiles="true" />
-  </Target>
   <!-- Keep the identical standalone artwork next to the executable, without
        duplicate WinUI PRI Content entries. ApplicationIcon remains embedded. -->
   <Target Name="CopyNebulaBrandArtwork" AfterTargets="Build">

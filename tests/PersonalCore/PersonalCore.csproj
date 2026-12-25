@@ -18,8 +18,6 @@
     <Compile Include="../../src/Nebula.Windows/CommanderFileOperations.cs" Link="CommanderFileOperations.cs" />
     <Compile Include="../../src/Nebula.Windows/CommanderZip.cs" Link="CommanderZip.cs" />
     <Compile Include="../../src/Nebula.Windows/CommanderAesZip.cs" Link="CommanderAesZip.cs" />
-    <Compile Include="../../src/Nebula.Windows/Personal/PersonalSkinCatalog.cs" Link="PersonalSkinCatalog.cs" />
-    <Compile Include="../../src/Nebula.Windows/RadioSkinCatalog.cs" Link="RadioSkinCatalog.cs" />
     <Compile Include="../../src/Nebula.Windows/Personal/PersonalPlaylistStore.cs" Link="PersonalPlaylistStore.cs" />
     <Compile Include="../../src/Nebula.Windows/Personal/PersonalAudioGate.cs" Link="PersonalAudioGate.cs" />
     <Compile Include="../../src/Nebula.Windows/Personal/PersonalWebPolicy.cs" Link="PersonalWebPolicy.cs" />

@@ -23,17 +23,6 @@ public sealed partial class MainWindow
     private ScrollViewer? _cockpitActionScroll;
     private VikingControlPanel? _vikingPanel;
     private string CockpitPath(string mode)=>Path.Combine(Path.GetDirectoryName(_liveCache)!,mode+"-skin.txt");
-#if NEBULA_PERSONAL
-    private static IReadOnlyList<string> CockpitSkinNames=>Personal.PersonalSkinCatalog.Names;
-    private static string ReadCockpitSkin(string path)=>Personal.PersonalSkinCatalog.Read(path);
-    private static void SaveCockpitSkin(string path,string choice)=>Personal.PersonalSkinCatalog.Save(path,choice);
-    private static bool CockpitUsesSpectrum(string choice)=>Personal.PersonalSkinCatalog.UsesSpectrum(choice);
-#else
-    private static IReadOnlyList<string> CockpitSkinNames=>RadioSkinCatalog.Names;
-    private static string ReadCockpitSkin(string path)=>RadioSkinCatalog.Read(path);
-    private static void SaveCockpitSkin(string path,string choice)=>RadioSkinCatalog.Save(path,choice);
-    private static bool CockpitUsesSpectrum(string choice)=>RadioSkinCatalog.UsesSpectrum(choice);
-#endif
 
     private void InitializeCockpit()
     {
@@ -85,7 +74,7 @@ public sealed partial class MainWindow
         }
         _cockpitPlay=Add(CockpitT("MusicEqPlay"),(_,args)=>CockpitTogglePlayback(args));
         _cockpitStop=Add(CockpitT("CockpitStop"),(_,_)=>{if(mode=="radio")StopRadio();else StopMusic();RefreshCockpit();});
-        _cockpitSelect=new ComboBox{Header=CockpitT("CockpitSkins"),ItemsSource=CockpitSkinNames,MinWidth=160,VerticalAlignment=VerticalAlignment.Center};
+        _cockpitSelect=new ComboBox{Header=CockpitT("CockpitSkins"),ItemsSource=RadioSkinCatalog.Names,MinWidth=160,VerticalAlignment=VerticalAlignment.Center};
         actions.Children.Add(_cockpitSelect);
         Add(CockpitT("SleepName"),(sender,_)=>{if(sender is FrameworkElement anchor)SleepButton.Flyout?.ShowAt(anchor);});
         Add(CockpitT("CockpitAlarm"),(_,_)=>OpenCockpitAlarm());
@@ -103,7 +92,7 @@ public sealed partial class MainWindow
         host.Children.Add(panel);standard.Visibility=Visibility.Collapsed;host.Visibility=Visibility.Visible;
 
         string chosen;
-        try{chosen=ReadCockpitSkin(CockpitPath(mode));}catch(Exception){chosen=RadioSkinCatalog.Names[0];}
+        try{chosen=RadioSkinCatalog.Read(CockpitPath(mode));}catch(Exception){chosen=RadioSkinCatalog.Names[0];}
         _cockpitInit=true;_cockpitSelect.SelectedItem=chosen;_cockpitInit=false;
         _cockpitSelect.SelectionChanged+=CockpitSelectionChanged;
         _=ChangeCockpitSkinAsync(chosen);
@@ -114,7 +103,7 @@ public sealed partial class MainWindow
     private async void CockpitSelectionChanged(object sender,SelectionChangedEventArgs e)
     {
         if(_cockpitInit||_cockpitMode==null||!ReferenceEquals(sender,_cockpitSelect)||_cockpitSelect?.SelectedItem is not string choice)return;
-        try{SaveCockpitSkin(CockpitPath(_cockpitMode),choice);}
+        try{RadioSkinCatalog.Save(CockpitPath(_cockpitMode),choice);}
         catch(Exception){}
         await ChangeCockpitSkinAsync(choice);
     }
@@ -125,7 +114,7 @@ public sealed partial class MainWindow
         string title=CockpitTrackTitle(),details=CockpitTrackDetails();
         DisableCockpitAnalyzer();
         if(choice!="DAB SPACE"&&!RadioMiniVisible)ClearRadioLogo();
-        if(_cockpitMode=="radio"&&!CockpitUsesSpectrum(choice))LeaveRadioSpectrum();
+        if(_cockpitMode=="radio"&&!RadioSkinCatalog.UsesSpectrum(choice))LeaveRadioSpectrum();
         SetVikingControls(choice=="NEBULA VIKING");
         try{await skin.SetSkinAsync(choice,title,details);}
         catch(Exception){}
@@ -161,7 +150,7 @@ public sealed partial class MainWindow
         bool playIntent=_cockpitMode=="radio"?_radioIntent.Current.Play:playing;
         if(_cockpitPlay!=null){_cockpitPlay.IsEnabled=selected;_cockpitPlay.Content=(_vikingPanel!=null?(playIntent?"Ⅱ ":"▶ "):"")+CockpitT(playIntent?"MusicEqPause":"MusicEqPlay");}
         if(_cockpitStop!=null)_cockpitStop.IsEnabled=selected;
-        bool wantsSpectrum=CockpitUsesSpectrum(_cockpitSkin.Skin);
+        bool wantsSpectrum=RadioSkinCatalog.UsesSpectrum(_cockpitSkin.Skin);
         if(_cockpitRadioSpectrum!=null)
         {
             _cockpitRadioSpectrum.Visibility=wantsSpectrum?Visibility.Visible:Visibility.Collapsed;

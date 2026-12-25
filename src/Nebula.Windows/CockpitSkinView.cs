@@ -26,9 +26,6 @@ internal sealed class CockpitSkinView : IDisposable
     private readonly Polyline[] _pulses=new Polyline[4];
     private TextBlock? _station,_details;
     private VikingLoopView? _viking;
-#if NEBULA_PERSONAL
-    private Personal.PersonalDjaneSkin? _djane;
-#endif
     private readonly string _videoLoading,_videoUnavailable;
     private Image? _skull,_dabLogo;
     private ImageSource? _dabFallback,_dabCover;
@@ -53,9 +50,6 @@ internal sealed class CockpitSkinView : IDisposable
     public void SetMetadata(string title,string details,ImageSource? cover=null)
     {
         if(_station!=null)_station.Text=title;
-#if NEBULA_PERSONAL
-        _djane?.SetMetadata(title);
-#endif
         if(_details!=null)_details.Text=details;
         _dabCover=cover;
         if(_dabLogo!=null&&!ReferenceEquals(_dabLogo.Source,cover??_dabFallback))_dabLogo.Source=cover??_dabFallback;
@@ -65,12 +59,7 @@ internal sealed class CockpitSkinView : IDisposable
     {
         if(_disposed)return;
         int rev=++_revision;
-#if NEBULA_PERSONAL
-        _skin=Personal.PersonalSkinCatalog.Normalize(requested);
-        _djane?.Dispose();_djane=null;
-#else
         _skin=RadioSkinCatalog.Normalize(requested);
-#endif
         _viking?.Dispose();_viking=null;
         _art.Children.Clear();_art.ColumnDefinitions.Clear();_canvas.Children.Clear();_station=null;_details=null;
         _skull=null;_dabLogo=null;_dabFallback=null;_dabCover=null;_skullTransform=null;_frame.Clear();_bass=0;_signalActive=false;
@@ -125,11 +114,6 @@ internal sealed class CockpitSkinView : IDisposable
                     _canvas.Children.Add(_pulses[i]);
                 }
                 break;
-#if NEBULA_PERSONAL
-            case Personal.PersonalSkinCatalog.Djane:
-                Root.Background=Brush(0x000000);_djane=new Personal.PersonalDjaneSkin(title);
-                _art.Children.Add(_djane.Root);await _djane.LoadAsync();break;
-#endif
             case "NEBULA VIKING":
                 Root.Background=Brush(0x000000);_viking=new VikingLoopView(_videoLoading,_videoUnavailable);
                 _art.Children.Add(_viking.Root);
@@ -182,9 +166,6 @@ internal sealed class CockpitSkinView : IDisposable
         _signalActive=actual;
         if(actual){_frame.Update(levels);_bass=float.IsFinite(bass)?Math.Clamp(bass,0,1):0;}
         else{_frame.Clear();_bass=0;}
-#if NEBULA_PERSONAL
-        _djane?.Signal(_frame.Levels,actual);
-#endif
         Draw();
     }
 
@@ -250,9 +231,6 @@ internal sealed class CockpitSkinView : IDisposable
     public void Dispose()
     {
         _disposed=true;++_revision;_viking?.Dispose();_viking=null;
-#if NEBULA_PERSONAL
-        _djane?.Dispose();_djane=null;
-#endif
         _art.Children.Clear();_canvas.Children.Clear();_frame.Clear();
     }
 }

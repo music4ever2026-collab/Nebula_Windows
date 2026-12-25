@@ -130,10 +130,6 @@ jobs:
         shell: pwsh
         run: ./build/RadioAssets.ps1 -Mode Verify -Directory src/Nebula.Windows/Assets/RadioSkins
 
-      - name: Prepare original Personal-only artwork
-        shell: pwsh
-        run: ./build/PersonalArtwork.ps1 -Mode Prepare -Directory src/Nebula.Windows/Personal/Assets
-
       - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
         with:
@@ -153,7 +149,6 @@ jobs:
         run: |
           $root = 'src/Nebula.Windows/bin-personal/x64/Release/net10.0-windows10.0.19041.0/win-x64'
           ./build/VerifyEdition.ps1 -Edition Personal -Directory $root
-          ./build/PersonalArtwork.ps1 -Mode Verify -Directory (Join-Path $root 'Assets/Personal')
           ./build/RadioAssets.ps1 -Mode Verify -Directory (Join-Path $root 'Assets/RadioSkins')
           $brand = Join-Path $root 'Assets/Brand'
           $expected = @{"NEBULA.ico"="8ef53f4bc42eeaaafb13df282aa4ba2659012dd7";"NEBULA.png"="73cd63e92785445f3c99d3d4363e72e006fab6fe"}
