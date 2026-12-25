@@ -55,7 +55,7 @@ public sealed partial class MainWindow
         p.Frame.Background=new SolidColorBrush(global::Windows.UI.Color.FromArgb(255,8,11,18));
         foreach(var height in new[]{GridLength.Auto,GridLength.Auto,GridLength.Auto,GridLength.Auto,new GridLength(1,GridUnitType.Star),GridLength.Auto})
             grid.RowDefinitions.Add(new RowDefinition{Height=height});
-        void Add(UIElement child,int row){Grid.SetRow(child,row);grid.Children.Add(child);}
+        void Add(FrameworkElement child,int row){Grid.SetRow(child,row);grid.Children.Add(child);}
         Button Label(Button b,string key)
         {
             b.Content=new TextBlock{Text=_resources.GetString(key),TextWrapping=TextWrapping.Wrap,TextAlignment=TextAlignment.Center};
