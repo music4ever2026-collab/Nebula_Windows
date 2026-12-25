@@ -18,38 +18,71 @@ public sealed partial class MainWindow : Window
     private bool _changingPresentation;
     private void InitializeWindowPresentation()
     {
-        Closed+=(_,_)=>{_windowPresentationClosing=true;_savedWindowPresenter=null;_savedWindowBounds=null;};
+        AppWindow.Changed+=WindowPresenterChanged;
+        Closed+=(_,_)=>{_windowPresentationClosing=true;try{AppWindow.Changed-=WindowPresenterChanged;}catch(Exception){}_savedWindowPresenter=null;_savedWindowBounds=null;};
         UpdateFullscreenButton();
     }
     private bool NativeFullscreen=>AppWindow.Presenter.Kind==AppWindowPresenterKind.FullScreen;
+    private bool NativeCompact=>AppWindow.Presenter.Kind==AppWindowPresenterKind.CompactOverlay;
+    private void WindowPresenterChanged(AppWindow sender,AppWindowChangedEventArgs args)
+    {
+        if(!args.DidPresenterChange||_changingPresentation||_windowPresentationClosing)return;
+        DispatcherQueue.TryEnqueue(()=>
+        {
+            if(_windowPresentationClosing||_changingPresentation)return;
+            if(_windowPresentation.Compact&&!NativeCompact)SetDivxCompact(false);
+            else UpdateFullscreenButton();
+        });
+    }
     private void UpdateFullscreenButton()
     {
         if(_windowPresentationClosing||WindowFullscreenButton==null)return;
         bool full=_windowPresentation.FullScreen||NativeFullscreen;
-        var label=_resources.GetString(full?"WindowFullscreenExit":"WindowFullscreenEnter");
+        var label=_resources.GetString(_windowPresentation.Compact||NativeCompact?"DivxCompactExit":full?"WindowFullscreenExit":"WindowFullscreenEnter");
         WindowFullscreenButton.Content=label;
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(WindowFullscreenButton,label);
         ToolTipService.SetToolTip(WindowFullscreenButton,label);
     }
-    private void ApplyWindowPresentation()
+    private bool ApplyWindowPresentation()
     {
-        if(_windowPresentationClosing||_changingPresentation)return;
+        if(_windowPresentationClosing||_changingPresentation)return false;
         _changingPresentation=true;
         try
         {
-            if(_windowPresentation.FullScreen&&!NativeFullscreen)
+            var desired=_windowPresentation.Mode;
+            var kind=AppWindow.Presenter.Kind;
+            bool nativeImmersive=kind is AppWindowPresenterKind.FullScreen or AppWindowPresenterKind.CompactOverlay;
+            if(desired!=WindowMode.Normal)
             {
-                _savedWindowPresenter=AppWindow.Presenter;
-                _savedWindowState=(_savedWindowPresenter as OverlappedPresenter)?.State;
-                var position=AppWindow.Position;var size=AppWindow.Size;
-                _savedWindowBounds=_savedWindowState==OverlappedPresenterState.Restored
-                    ?new RectInt32(position.X,position.Y,size.Width,size.Height):null;
-                AppWindow.SetPresenter(AppWindowPresenterKind.FullScreen);
+                if(!nativeImmersive&&_savedWindowPresenter==null)
+                {
+                    // Record the ordinary presenter once, not the intervening fullscreen/compact presenter.
+                    _savedWindowPresenter=AppWindow.Presenter;
+                    _savedWindowState=(_savedWindowPresenter as OverlappedPresenter)?.State;
+                    var position=AppWindow.Position;var size=AppWindow.Size;
+                    _savedWindowBounds=_savedWindowState==OverlappedPresenterState.Restored
+                        ?new RectInt32(position.X,position.Y,size.Width,size.Height):null;
+                }
+                if(desired==WindowMode.Compact&&!NativeCompact)
+                {
+                    var compact=CompactOverlayPresenter.Create();
+                    compact.InitialSize=CompactOverlaySize.Medium;
+                    AppWindow.SetPresenter(compact);
+                    if(!NativeCompact)throw new InvalidOperationException();
+                }
+                else if(desired==WindowMode.FullScreen&&!NativeFullscreen)
+                {
+                    AppWindow.SetPresenter(AppWindowPresenterKind.FullScreen);
+                    if(!NativeFullscreen)throw new InvalidOperationException();
+                }
             }
-            else if(!_windowPresentation.FullScreen&&NativeFullscreen)
+            else if(nativeImmersive||_savedWindowPresenter!=null)
             {
-                if(_savedWindowPresenter is {} presenter)AppWindow.SetPresenter(presenter);
-                else AppWindow.SetPresenter(AppWindowPresenterKind.Default);
+                if(nativeImmersive)
+                {
+                    if(_savedWindowPresenter is OverlappedPresenter presenter)AppWindow.SetPresenter(presenter);
+                    else AppWindow.SetPresenter(AppWindowPresenterKind.Default);
+                }
                 if(AppWindow.Presenter is OverlappedPresenter overlapped)
                 {
                     if(_savedWindowState==OverlappedPresenterState.Maximized&&overlapped.State!=OverlappedPresenterState.Maximized)
@@ -57,7 +90,6 @@ public sealed partial class MainWindow : Window
                     else if(_savedWindowState==OverlappedPresenterState.Restored)
                     {
                         if(overlapped.State!=OverlappedPresenterState.Restored)overlapped.Restore();
-                        // Restore the prior normal bounds only if that monitor/work area still exists.
                         if(_savedWindowBounds is RectInt32 bounds&&bounds.Width>0&&bounds.Height>0&&
                             DisplayArea.GetFromRect(bounds,DisplayAreaFallback.None) is {} display&&
                             WindowPresentationState.FitsWorkArea(bounds.X,bounds.Y,bounds.Width,bounds.Height,
@@ -65,26 +97,28 @@ public sealed partial class MainWindow : Window
                             AppWindow.MoveAndResize(bounds);
                     }
                 }
+                else throw new InvalidOperationException();
                 _savedWindowPresenter=null;_savedWindowState=null;_savedWindowBounds=null;
             }
             WindowPresentationError.Visibility=Visibility.Collapsed;
+            return true;
         }
         catch(Exception)
         {
-            // Recover to normal resizable chrome where possible; the touch
-            // button always remains visible even if a presenter operation failed.
-            if(!_windowPresentation.FullScreen&&NativeFullscreen)
+            if(_windowPresentation.Mode==WindowMode.Normal&&(NativeFullscreen||NativeCompact))
                 try{AppWindow.SetPresenter(AppWindowPresenterKind.Default);}catch(Exception){}
-            if(!NativeFullscreen&&_windowPresentation.App&&!_windowPresentation.Video&&!_windowPresentation.Browser)
+            if(!NativeFullscreen&&!_windowPresentation.Compact&&_windowPresentation.App&&!_windowPresentation.Video&&!_windowPresentation.Browser)
                 _windowPresentation=_windowPresentation.WithApp(false);
             WindowPresentationError.Text=_resources.GetString("WindowFullscreenError");
             WindowPresentationError.Visibility=Visibility.Visible;
+            return false;
         }
         finally{_changingPresentation=false;UpdateFullscreenButton();}
     }
     private void ToggleWindowFullscreen()
     {
         if(_windowPresentationClosing||_changingPresentation)return;
+        if(_windowPresentation.Compact||NativeCompact){SetDivxCompact(false);return;}
         if(_windowPresentation.FullScreen||NativeFullscreen)
         {
             // A global exit returns to ordinary windowed navigation, even
@@ -118,7 +152,9 @@ public sealed partial class MainWindow : Window
     {
         // Never steal Escape from a dialog, or the browser's/video's own
         // focused-media mode. F12 and the visible button always provide exit.
-        if(args.Handled||_windowPresentationClosing||WindowPopupOpen()||!_windowPresentation.App||_windowPresentation.Video||_windowPresentation.Browser)return;
+        if(args.Handled||_windowPresentationClosing||WindowPopupOpen())return;
+        if(_windowPresentation.Compact||NativeCompact){args.Handled=true;SetDivxCompact(false);return;}
+        if(!_windowPresentation.App||_windowPresentation.Video||_windowPresentation.Browser)return;
         args.Handled=true;ToggleWindowFullscreen();
     }
     private void AddBrowserWindowAccelerator(WebView2 web)

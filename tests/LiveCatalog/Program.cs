@@ -1367,6 +1367,17 @@ Check(!VideoTransportMath.TryStep(false,vidDuration,TimeSpan.Zero,1,out _)&&!Vid
 Check(VideoTransportMath.TryStep(true,TimeSpan.MaxValue,TimeSpan.MaxValue-TimeSpan.FromSeconds(1),1,out jump)&&jump==TimeSpan.MaxValue&&
     !VideoTransportMath.TryStep(true,vidDuration,vidDuration,1,out _),"video seek handles extreme duration without overflow");
 
+var compactNormal=new WindowPresentationState().WithCompact(true);
+Check(compactNormal.Compact&&compactNormal.Video&&!compactNormal.FullScreen&&compactNormal.Mode==WindowMode.Compact,"compact video uses exclusive native mode");
+Check(compactNormal.WithCompact(false).Mode==WindowMode.Normal&&!compactNormal.WithCompact(false).Video,"compact exit restores normal video view");
+var compactFocused=new WindowPresentationState().WithVideo(true).WithCompact(true);
+Check(compactFocused.WithCompact(false).Mode==WindowMode.FullScreen&&compactFocused.WithCompact(false).Video,"compact exit restores focused fullscreen video");
+var compactApp=new WindowPresentationState().WithApp(true).WithCompact(true);
+Check(compactApp.WithCompact(false).App&&!compactApp.WithCompact(false).Video&&compactApp.WithCompact(false).Mode==WindowMode.FullScreen,"compact exit preserves app fullscreen intent");
+Check(compactFocused.WithCompact(true).WithCompact(false).Video,"repeated compact entry does not overwrite prior focus");
+Check(compactApp.WithVideo(false).Mode==WindowMode.FullScreen&&!compactApp.WithVideo(false).Compact,"stop compact video preserves independent app fullscreen");
+Check(compactNormal.WithVideo(false).Mode==WindowMode.Normal&&compactFocused.ExitAll().Mode==WindowMode.Normal,"stop or global reset cannot leave stale compact state");
+
 sealed class LiveLeaseFixture:IDisposable
 {
     internal int Disposals {get;private set;}

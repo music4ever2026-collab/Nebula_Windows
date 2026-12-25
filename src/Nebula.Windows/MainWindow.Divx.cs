@@ -245,6 +245,7 @@ public sealed partial class MainWindow : Window
         DivxPrevious.IsEnabled=VideoLibrary.MoveIndex(_videoIndex,_videoQueue.Count,-1)>=0;
         DivxNext.IsEnabled=VideoLibrary.MoveIndex(_videoIndex,_videoQueue.Count,1)>=0;
         DivxAspectButton.IsEnabled=_videoPlayer!=null&&_videoOpened;
+        DivxCompactButton.IsEnabled=_videoPlayer!=null&&_videoOpened;
         bool seek=false;
         if(_videoOpened&&_videoPlayer is {} player)
         {
@@ -294,29 +295,54 @@ public sealed partial class MainWindow : Window
     }
     private void SetDivxFullScreen(bool enabled)
     {
-        if(_videoFullScreen==enabled||_videoClosing)return;
-        if(enabled)_videoPaneWasOpen=AppNavigation.IsPaneOpen;
+        if(_videoClosing)return;
+        if(_videoFullScreen==enabled&&!_windowPresentation.Compact&&!NativeCompact)return;
+        if(enabled&&!_videoFullScreen)_videoPaneWasOpen=AppNavigation.IsPaneOpen;
         _windowPresentation=_windowPresentation.WithVideo(enabled);
-        AppNavigation.IsPaneOpen=!enabled&&_videoPaneWasOpen;
-        AppNavigation.IsPaneVisible=!enabled;
-        PageTitle.Visibility=FooterLabel.Visibility=DivxListPane.Visibility=
-            enabled?Visibility.Collapsed:Visibility.Visible;
-        PageLayout.Padding=new Thickness(enabled?0:32);
-        PageLayout.RowSpacing=enabled?0:20;
-        DivxContent.ColumnSpacing=enabled?0:12;
-        DivxListColumn.MinWidth=enabled?0:180;
-        DivxListColumn.Width=enabled?new GridLength(0):new GridLength(2,GridUnitType.Star);
-        DivxFullScreenButton.Content=_resources.GetString(enabled?"DivxExitFullScreen":"DivxFullScreen");
-        // Use the desktop window presenter, not removed UWP transport properties.
-        // Our exit button stays visible in the normal layout tree.
+        ApplyDivxFocusedLayout(_windowPresentation.Video,_windowPresentation.Compact);
         ApplyWindowPresentation();
+    }
+    private void ApplyDivxFocusedLayout(bool focused,bool compact)
+    {
+        AppNavigation.IsPaneOpen=!focused&&_videoPaneWasOpen;
+        AppNavigation.IsPaneVisible=!focused;
+        PageTitle.Visibility=FooterLabel.Visibility=DivxListPane.Visibility=
+            focused?Visibility.Collapsed:Visibility.Visible;
+        PageLayout.Padding=new Thickness(focused?0:32);
+        PageLayout.RowSpacing=focused?0:20;
+        DivxContent.ColumnSpacing=focused?0:12;
+        DivxListColumn.MinWidth=focused?0:180;
+        DivxListColumn.Width=focused?new GridLength(0):new GridLength(2,GridUnitType.Star);
+        DivxFullScreenButton.Content=_resources.GetString(focused?"DivxExitFullScreen":"DivxFullScreen");
+        // The global touch button above the video remains visible and exits compact mode.
+        DivxToolRow.Visibility=DivxNow.Visibility=DivxStatus.Visibility=compact?Visibility.Collapsed:Visibility.Visible;
+        DivxVideoPane.RowSpacing=compact?0:8;
+    }
+    private void DivxCompact_Click(object sender,RoutedEventArgs e)=>SetDivxCompact(true);
+    private void SetDivxCompact(bool enabled)
+    {
+        if(_videoClosing||_windowPresentationClosing||_changingPresentation)return;
+        if(enabled&&(_windowPresentation.Compact||!_videoPage||!_videoOpened||_videoPlayer==null))return;
+        if(!enabled&&!_windowPresentation.Compact&&!NativeCompact)return;
+        var prior=_windowPresentation;
+        if(enabled&&!prior.Video)_videoPaneWasOpen=AppNavigation.IsPaneOpen;
+        _windowPresentation=prior.WithCompact(enabled);
+        ApplyDivxFocusedLayout(_windowPresentation.Video,_windowPresentation.Compact);
+        if(ApplyWindowPresentation())return;
+        // A system that refuses compact mode keeps the previous view. If it
+        // refuses restoration, use the normal resizable window as a safe fallback.
+        _windowPresentation=enabled?prior:prior.ExitAll();
+        ApplyDivxFocusedLayout(_windowPresentation.Video,_windowPresentation.Compact);
+        ApplyWindowPresentation();
+        WindowPresentationError.Text=_resources.GetString("DivxCompactError");
+        WindowPresentationError.Visibility=Visibility.Visible;
     }
     private void DivxStop_Click(object sender,RoutedEventArgs e)=>StopDivx();
     private void StopDivx(bool resetQueue=true)
     {
         if(_videoPlayer!=null)LogDiagnostic(DiagnosticModule.Divx,DiagnosticCode.Stopped);
         ++_videoRequest;
-        if(_videoFullScreen&&!_videoClosing)try{SetDivxFullScreen(false);}catch(Exception){}
+        if(!_videoClosing&&(_videoFullScreen||_windowPresentation.Compact||(_videoPlayer!=null&&NativeCompact)))try{SetDivxFullScreen(false);}catch(Exception){}
         _videoResumeTimer.Stop();
         SaveVideoResume();
         var player=_videoPlayer;var source=_videoSource;

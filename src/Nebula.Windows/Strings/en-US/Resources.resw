@@ -476,4 +476,7 @@
   <data name="DivxAspectFill" xml:space="preserve"><value>Fill (stretch)</value></data>
   <data name="DivxAspectZoom" xml:space="preserve"><value>Zoom (crop)</value></data>
   <data name="DivxSeekError" xml:space="preserve"><value>Unable to seek.</value></data>
+  <data name="DivxCompact.Content" xml:space="preserve"><value>Picture-in-picture</value></data>
+  <data name="DivxCompactExit" xml:space="preserve"><value>Exit small window</value></data>
+  <data name="DivxCompactError" xml:space="preserve"><value>Could not switch picture-in-picture safely.</value></data>
 </root>

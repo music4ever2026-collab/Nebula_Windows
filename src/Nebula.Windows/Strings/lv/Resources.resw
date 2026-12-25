@@ -476,4 +476,7 @@
   <data name="DivxAspectFill" xml:space="preserve"><value>Aizpildīt (izstiept)</value></data>
   <data name="DivxAspectZoom" xml:space="preserve"><value>Tuvināt (apgriezt)</value></data>
   <data name="DivxSeekError" xml:space="preserve"><value>Pāriet uz pozīciju neizdevās.</value></data>
+  <data name="DivxCompact.Content" xml:space="preserve"><value>Attēls attēlā</value></data>
+  <data name="DivxCompactExit" xml:space="preserve"><value>Iziet no mazā loga</value></data>
+  <data name="DivxCompactError" xml:space="preserve"><value>Neizdevās droši pārslēgt attēla attēlā režīmu.</value></data>
 </root>

@@ -476,4 +476,7 @@
   <data name="DivxAspectFill" xml:space="preserve"><value>ሙላ (ዘርጋ)</value></data>
   <data name="DivxAspectZoom" xml:space="preserve"><value>አጉላ (ቁረጥ)</value></data>
   <data name="DivxSeekError" xml:space="preserve"><value>ወደ ቦታው መዝለል አልተቻለም።</value></data>
+  <data name="DivxCompact.Content" xml:space="preserve"><value>በምስል ውስጥ ምስል</value></data>
+  <data name="DivxCompactExit" xml:space="preserve"><value>ትንሹን መስኮት ውጣ</value></data>
+  <data name="DivxCompactError" xml:space="preserve"><value>የምስል ውስጥ ምስልን በደህና መቀየር አልተቻለም።</value></data>
 </root>

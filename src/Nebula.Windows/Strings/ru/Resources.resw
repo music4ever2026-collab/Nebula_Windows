@@ -476,4 +476,7 @@
   <data name="DivxAspectFill" xml:space="preserve"><value>Заполнить (растянуть)</value></data>
   <data name="DivxAspectZoom" xml:space="preserve"><value>Масштаб (обрезать)</value></data>
   <data name="DivxSeekError" xml:space="preserve"><value>Перемотка недоступна.</value></data>
+  <data name="DivxCompact.Content" xml:space="preserve"><value>Картинка в картинке</value></data>
+  <data name="DivxCompactExit" xml:space="preserve"><value>Выйти из малого окна</value></data>
+  <data name="DivxCompactError" xml:space="preserve"><value>Не удалось безопасно переключить режим «картинка в картинке».</value></data>
 </root>

@@ -476,4 +476,7 @@
   <data name="DivxAspectFill" xml:space="preserve"><value>پر کردن (کشیدن)</value></data>
   <data name="DivxAspectZoom" xml:space="preserve"><value>بزرگ‌نمایی (برش)</value></data>
   <data name="DivxSeekError" xml:space="preserve"><value>پرش به موقعیت ممکن نیست.</value></data>
+  <data name="DivxCompact.Content" xml:space="preserve"><value>تصویر در تصویر</value></data>
+  <data name="DivxCompactExit" xml:space="preserve"><value>خروج از پنجره کوچک</value></data>
+  <data name="DivxCompactError" xml:space="preserve"><value>تغییر ایمن حالت تصویر در تصویر ممکن نبود.</value></data>
 </root>

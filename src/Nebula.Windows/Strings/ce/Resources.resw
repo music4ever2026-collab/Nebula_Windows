@@ -476,4 +476,7 @@
   <data name="DivxAspectFill" xml:space="preserve"><value>Дузаде (дӀасахьаьрчар)</value></data>
   <data name="DivxAspectZoom" xml:space="preserve"><value>КӀордаде (дӀакъастор)</value></data>
   <data name="DivxSeekError" xml:space="preserve"><value>Метте дала аьтто ца баьлла.</value></data>
+  <data name="DivxCompact.Content" xml:space="preserve"><value>Суьрта чохь суьрт</value></data>
+  <data name="DivxCompactExit" xml:space="preserve"><value>Жима кора тӀера аравала</value></data>
+  <data name="DivxCompactError" xml:space="preserve"><value>Суьрта чохь суьрт кхерамза хийца йиш яц.</value></data>
 </root>

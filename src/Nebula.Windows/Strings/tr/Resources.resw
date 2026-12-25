@@ -476,4 +476,7 @@
   <data name="DivxAspectFill" xml:space="preserve"><value>Doldur (esnet)</value></data>
   <data name="DivxAspectZoom" xml:space="preserve"><value>Yakınlaştır (kırp)</value></data>
   <data name="DivxSeekError" xml:space="preserve"><value>Konuma atlanamıyor.</value></data>
+  <data name="DivxCompact.Content" xml:space="preserve"><value>Resim içinde resim</value></data>
+  <data name="DivxCompactExit" xml:space="preserve"><value>Küçük pencereden çık</value></data>
+  <data name="DivxCompactError" xml:space="preserve"><value>Resim içinde resim güvenli biçimde değiştirilemedi.</value></data>
 </root>

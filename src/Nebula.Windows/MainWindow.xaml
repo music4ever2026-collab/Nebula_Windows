@@ -202,11 +202,11 @@
     </ListView>
     <TextBlock Grid.Row="3" x:Name="DivxMessage" TextWrapping="Wrap" Opacity="0.8"/>
   </Grid>
-  <Grid Grid.Column="1" RowSpacing="8">
+  <Grid Grid.Column="1" x:Name="DivxVideoPane" RowSpacing="8">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <TextBlock x:Name="DivxNow" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
     <MediaPlayerElement Grid.Row="1" x:Name="DivxPlayer" AreTransportControlsEnabled="True" AutoPlay="False" Stretch="Uniform"/>
-    <Grid Grid.Row="2" ColumnSpacing="8">
+    <Grid Grid.Row="2" x:Name="DivxToolRow" ColumnSpacing="8">
       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
       <ScrollViewer HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
         <StackPanel Orientation="Horizontal" Spacing="8">
@@ -215,6 +215,7 @@
           <Button x:Name="DivxSeekBack" x:Uid="DivxSeekBack" Click="DivxSeekBack_Click" IsEnabled="False"/>
           <Button x:Name="DivxSeekForward" x:Uid="DivxSeekForward" Click="DivxSeekForward_Click" IsEnabled="False"/>
           <Button x:Name="DivxAspectButton" Click="DivxAspect_Click" IsEnabled="False"/>
+          <Button x:Name="DivxCompactButton" x:Uid="DivxCompact" Click="DivxCompact_Click" IsEnabled="False"/>
           <Button x:Uid="RadioStopButton" Click="DivxStop_Click"/>
         </StackPanel>
       </ScrollViewer>

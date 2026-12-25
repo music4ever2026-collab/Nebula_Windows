@@ -476,4 +476,7 @@
   <data name="DivxAspectFill" xml:space="preserve"><value>ملء (تمديد)</value></data>
   <data name="DivxAspectZoom" xml:space="preserve"><value>تكبير (اقتصاص)</value></data>
   <data name="DivxSeekError" xml:space="preserve"><value>تعذر الانتقال إلى الموضع.</value></data>
+  <data name="DivxCompact.Content" xml:space="preserve"><value>صورة داخل صورة</value></data>
+  <data name="DivxCompactExit" xml:space="preserve"><value>مغادرة النافذة الصغيرة</value></data>
+  <data name="DivxCompactError" xml:space="preserve"><value>تعذر تبديل وضع صورة داخل صورة بأمان.</value></data>
 </root>
