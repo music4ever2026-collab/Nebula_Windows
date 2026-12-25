@@ -11,6 +11,7 @@ public sealed class EqWaveProvider : IWaveProvider
     private readonly IWaveProvider source;
     private readonly ParametricEq dsp;
     private float volume=1;
+    private Spectrum24? spectrum;
     public WaveFormat WaveFormat {get;}
     public float BassRms=>dsp.BassRms;
     public float Volume
@@ -38,6 +39,17 @@ public sealed class EqWaveProvider : IWaveProvider
 
     public void Update(EqProfile profile)=>dsp.Update(profile);
     public void Reset()=>dsp.Reset();
+    public void EnableSpectrum(bool enabled)
+    {
+        if(enabled){if(Volatile.Read(ref spectrum)==null)Interlocked.Exchange(ref spectrum,new Spectrum24(WaveFormat.SampleRate,WaveFormat.Channels));}
+        else Interlocked.Exchange(ref spectrum,null);
+    }
+    public bool TryCopySpectrum(Span<float> levels)
+    {
+        var analyzer=Volatile.Read(ref spectrum);
+        if(analyzer!=null)return analyzer.TryCopy(levels);
+        levels.Clear();return false;
+    }
 
     public int Read(Span<byte> buffer)
     {
@@ -49,6 +61,7 @@ public sealed class EqWaveProvider : IWaveProvider
             throw new InvalidDataException("Incomplete decoded PCM frame.");
         if(!FormatMatches())throw new NotSupportedException("Decoded PCM format changed.");
         var samples=MemoryMarshal.Cast<byte,float>(buffer[..read]);
+        Volatile.Read(ref spectrum)?.Feed(samples);
         dsp.Process(samples);
         float gain=Volume;
         if(gain!=1)for(int i=0;i<samples.Length;i++)samples[i]*=gain;

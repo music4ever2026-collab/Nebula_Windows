@@ -32,6 +32,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Prepare verified public radio artwork
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ref = 'ff3798bf9970ed236ce3d80d8561c8537d32d56b'
+          $base = "https://raw.githubusercontent.com/music4ever2026-collab/Nebula2026/$ref/app/src/main/res/drawable-nodpi"
+          $target = 'src/Nebula.Windows/Assets/RadioSkins'
+          New-Item -ItemType Directory -Force -Path $target | Out-Null
+          $assets = @(
+            @{ Name = 'nebula_radio_landscape_background.png'; Bytes = 1642229; Sha = 'c47de4967f7066a5bb0026ab19ff516879025a99' },
+            @{ Name = 'nebula_radio_placeholder.png'; Bytes = 2106442; Sha = '346368e9a48307f63cc52a9bf4733029e033afc8' },
+            @{ Name = 'nebula_skull_bass.png'; Bytes = 2066911; Sha = 'e9f2fdf86680e030bfd88f652ab7f41a08da7f4f' }
+          )
+          foreach ($asset in $assets) {
+            $file = Join-Path $target $asset.Name
+            Invoke-WebRequest -Uri "$base/$($asset.Name)" -OutFile $file
+            $actual = (& git hash-object -- $file).Trim()
+            if ($LASTEXITCODE -ne 0 -or $actual -ne $asset.Sha -or (Get-Item $file).Length -ne $asset.Bytes) {
+              throw "Public radio artwork validation failed: $($asset.Name)"
+            }
+            Write-Host "Verified public artwork: $($asset.Name) / $actual"
+          }
+
       - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
         with:
@@ -46,6 +69,19 @@ jobs:
 
       - name: Build
         run: dotnet build src/Nebula.Windows/Nebula.Windows.csproj --configuration Release --no-restore -p:Platform=${{ matrix.platform }} -r ${{ matrix.rid }}
+
+      - name: Verify offline artwork in output
+        shell: pwsh
+        run: |
+          $output = 'src/Nebula.Windows/bin/${{ matrix.platform }}/Release/net10.0-windows10.0.19041.0/${{ matrix.rid }}/Assets/RadioSkins'
+          foreach ($name in @('nebula_radio_landscape_background.png','nebula_radio_placeholder.png','nebula_skull_bass.png')) {
+            $expected = (& git hash-object -- "src/Nebula.Windows/Assets/RadioSkins/$name").Trim()
+            $file = Join-Path $output $name
+            if (!(Test-Path $file)) { throw "Missing offline artwork: $name" }
+            $actual = (& git hash-object -- $file).Trim()
+            if ($LASTEXITCODE -ne 0 -or $actual -ne $expected) { throw "Different artwork in output: $name" }
+            Write-Host "Packaged and verified: $name"
+          }
 
       - name: Upload build output
         if: success()

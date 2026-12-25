@@ -1099,6 +1099,39 @@ try
 }
 finally{routeDir.Delete(true);}
 
+
+var spectrumFixture=new Spectrum24(48000,1);
+float[] spectrumLevels=new float[Spectrum24.BandCount];
+Check(!spectrumFixture.TryCopy(spectrumLevels)&&spectrumLevels.All(x=>x==0),"spectrum reports no frame rather than invented levels");
+spectrumFixture.Feed(new float[4096]);
+Check(spectrumFixture.TryCopy(spectrumLevels)&&spectrumLevels.All(x=>x==0),"spectrum silence remains zero");
+var spectrumTone=Enumerable.Range(0,4096).Select(i=>(float)(.6*Math.Sin(2*Math.PI*1000*i/48000d))).ToArray();
+spectrumFixture.Feed(spectrumTone);spectrumFixture.TryCopy(spectrumLevels);
+int dominant=Array.IndexOf(spectrumLevels,spectrumLevels.Max());
+Check(dominant is >=12 and <=15&&spectrumLevels[dominant]>.5&&spectrumLevels[0]<.02,"spectrum measured 1kHz appears in its fixed log bands");
+var spectrumBass=Enumerable.Range(0,4096).Select(i=>(float)(.65*Math.Sin(2*Math.PI*80*i/48000d))).ToArray();
+spectrumFixture.Feed(spectrumBass);spectrumFixture.TryCopy(spectrumLevels);
+Check(Array.IndexOf(spectrumLevels,spectrumLevels.Max())<8&&spectrumLevels[^1]<.02,"spectrum measured bass distinct from highs");
+var spectrumEnvelope=new SkinSpectrumFrame();spectrumEnvelope.Update(spectrumLevels);
+Check(spectrumEnvelope.Levels.Take(8).Max()>0&&spectrumEnvelope.Peaks.Take(8).Max()>0,"skin envelope responds to measured levels");
+double firstPulse=Enumerable.Range(0,101).Max(i=>spectrumEnvelope.PulseAmplitude(i/100d));
+spectrumEnvelope.Update(spectrumLevels);spectrumEnvelope.Update(spectrumLevels);
+double afterPulse=Enumerable.Range(0,101).Max(i=>spectrumEnvelope.PulseAmplitude(i/100d));
+Check(firstPulse>afterPulse&&Math.Abs(spectrumEnvelope.PulseAmplitude(.1)-spectrumEnvelope.PulseAmplitude(.9))<1e-5,"fixed pulse mirrored and transient decays without new rise");
+spectrumEnvelope.Clear();
+Check(spectrumEnvelope.Levels.All(x=>x==0)&&spectrumEnvelope.PulseAmplitude(.1)==0,"skin clears old signal on stop");
+var skDir=Directory.CreateTempSubdirectory("nebula-skin-");
+try
+{
+    var file=Path.Combine(skDir.FullName,"skin.txt");
+    Check(RadioSkinCatalog.Read(file)=="DAB SPACE"&&RadioSkinCatalog.Names.Count==5,"public skin selection defaults DAB Space");
+    RadioSkinCatalog.Save(file,"NEBULA SKULL BASS");
+    Check(RadioSkinCatalog.Read(file)=="NEBULA SKULL BASS","public skin selection persisted");
+    File.WriteAllText(file,"NEBULA_VIKING");
+    Check(RadioSkinCatalog.Read(file)=="DAB SPACE"&&RadioSkinCatalog.Normalize("DJANE")=="DAB SPACE","nonpublic or unknown skin refused");
+}
+finally{skDir.Delete(true);}
+
 sealed class EqFixtureWave : NAudio.Wave.IWaveProvider
 {
     private readonly byte[] input;
