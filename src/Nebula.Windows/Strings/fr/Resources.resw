@@ -433,4 +433,23 @@
   <data name="TvLogoSearch" xml:space="preserve"><value>Rechercher un logo</value></data>
   <data name="TvLogoNoMatches" xml:space="preserve"><value>Aucun logo correspondant.</value></data>
   <data name="TvLogoSelected" xml:space="preserve"><value>Sélectionné :</value></data>
+  <data name="BackupHeading.Text" xml:space="preserve"><value>Sauvegarde des données</value></data>
+  <data name="BackupIntro.Text" xml:space="preserve"><value>Sauvegardez les listes TV, le guide TV, les logos et les favoris radio/navigateur publics au format JSON Windows. Le fichier contient les URL enregistrées, éventuellement avec des paramètres d’accès ; gardez-le en lieu sûr. Sans médias, coffre de mots de passe ni espace privé.</value></data>
+  <data name="BackupExport.Content" xml:space="preserve"><value>Créer une sauvegarde</value></data>
+  <data name="BackupRestore.Content" xml:space="preserve"><value>Restaurer une sauvegarde</value></data>
+  <data name="BackupPrevious.Content" xml:space="preserve"><value>Utiliser la sauvegarde précédente</value></data>
+  <data name="BackupCancelPending.Content" xml:space="preserve"><value>Annuler la restauration en attente</value></data>
+  <data name="BackupApplied" xml:space="preserve"><value>Sauvegarde restaurée. Les réglages précédents sont sauvegardés séparément.</value></data>
+  <data name="BackupRolledBack" xml:space="preserve"><value>Échec de la restauration ; les réglages précédents ont été rétablis.</value></data>
+  <data name="BackupQueued" xml:space="preserve"><value>Restauration en attente. Fermez toutes les fenêtres NEBULA et redémarrez.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Sauvegarde impossible ou fichier invalide. Ne supprimez pas une restauration déjà commencée.</value></data>
+  <data name="BackupExported" xml:space="preserve"><value>Sauvegarde enregistrée.</value></data>
+  <data name="BackupCounts" xml:space="preserve"><value>Listes : {0} · chaînes : {1}&#10;Guide TV : {2} · logos : {3}&#10;Favoris radio : {4} · navigateur : {5}</value></data>
+  <data name="BackupConfirm" xml:space="preserve"><value>Ces cinq catégories seront remplacées au prochain démarrage. La configuration actuelle sera d’abord sauvegardée. Fermez toutes les fenêtres NEBULA. Aucun média ni donnée privée ne sera déplacé.</value></data>
+  <data name="BackupDialogTitle" xml:space="preserve"><value>Restaurer une sauvegarde</value></data>
+  <data name="BackupQueueAction" xml:space="preserve"><value>Planifier la restauration</value></data>
+  <data name="BackupCancelConfirm" xml:space="preserve"><value>Annuler la restauration non démarrée ? Les réglages existants seront conservés.</value></data>
+  <data name="BackupCancelled" xml:space="preserve"><value>Restauration en attente annulée.</value></data>
+  <data name="BackupRecoveryRequired" xml:space="preserve"><value>Une restauration n’a pas pu aboutir en toute sécurité. Fermez toutes les fenêtres NEBULA et relancez. La sauvegarde précédente et le journal sont conservés. Les modules habituels restent fermés pour protéger les réglages.</value></data>
+  <data name="BackupCancelActionLabel" xml:space="preserve"><value>Annuler la restauration</value></data>
 </root>

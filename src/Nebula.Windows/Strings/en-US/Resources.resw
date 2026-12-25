@@ -433,4 +433,23 @@
   <data name="TvLogoSearch" xml:space="preserve"><value>Search logos</value></data>
   <data name="TvLogoNoMatches" xml:space="preserve"><value>No matching logos.</value></data>
   <data name="TvLogoSelected" xml:space="preserve"><value>Selected:</value></data>
+  <data name="BackupHeading.Text" xml:space="preserve"><value>Data backup</value></data>
+  <data name="BackupIntro.Text" xml:space="preserve"><value>Back up public TV playlists, TV guide, logos and radio/browser favorites as Windows JSON. The file contains saved URLs, possibly with access parameters; keep it secure. No media, password stores or private areas.</value></data>
+  <data name="BackupExport.Content" xml:space="preserve"><value>Create backup</value></data>
+  <data name="BackupRestore.Content" xml:space="preserve"><value>Restore backup</value></data>
+  <data name="BackupPrevious.Content" xml:space="preserve"><value>Use previous backup</value></data>
+  <data name="BackupCancelPending.Content" xml:space="preserve"><value>Cancel queued restore</value></data>
+  <data name="BackupApplied" xml:space="preserve"><value>Backup restored. Previous settings are backed up separately.</value></data>
+  <data name="BackupRolledBack" xml:space="preserve"><value>Restore failed; previous settings were rolled back.</value></data>
+  <data name="BackupQueued" xml:space="preserve"><value>Restore queued. Close all NEBULA windows and restart the app.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Backup unavailable or invalid file. Do not delete an already-started restore.</value></data>
+  <data name="BackupExported" xml:space="preserve"><value>Backup saved.</value></data>
+  <data name="BackupCounts" xml:space="preserve"><value>Playlists: {0} · channels: {1}&#10;TV guide: {2} · logo assignments: {3}&#10;Radio favorites: {4} · browser favorites: {5}</value></data>
+  <data name="BackupConfirm" xml:space="preserve"><value>These five data areas will be replaced on next startup. The current configuration will be backed up first. Close all NEBULA windows. No media or private data will be moved.</value></data>
+  <data name="BackupDialogTitle" xml:space="preserve"><value>Restore backup</value></data>
+  <data name="BackupQueueAction" xml:space="preserve"><value>Queue restore</value></data>
+  <data name="BackupCancelConfirm" xml:space="preserve"><value>Discard the restore that has not started yet? Your existing settings will remain.</value></data>
+  <data name="BackupCancelled" xml:space="preserve"><value>Queued restore cancelled.</value></data>
+  <data name="BackupRecoveryRequired" xml:space="preserve"><value>A restore could not be completed safely. Close all NEBULA windows and restart. The previous backup and restore journal are retained. The usual modules are not opened to protect settings.</value></data>
+  <data name="BackupCancelActionLabel" xml:space="preserve"><value>Cancel restore</value></data>
 </root>

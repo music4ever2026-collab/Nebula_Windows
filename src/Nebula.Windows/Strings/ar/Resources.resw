@@ -433,4 +433,23 @@
   <data name="TvLogoSearch" xml:space="preserve"><value>البحث عن شعار</value></data>
   <data name="TvLogoNoMatches" xml:space="preserve"><value>لا توجد شعارات مطابقة.</value></data>
   <data name="TvLogoSelected" xml:space="preserve"><value>المحدد:</value></data>
+  <data name="BackupHeading.Text" xml:space="preserve"><value>النسخ الاحتياطي</value></data>
+  <data name="BackupIntro.Text" xml:space="preserve"><value>نسخ قوائم التلفزيون العامة ودليل التلفزيون والشعارات ومفضلات الراديو والمتصفح بصيغة Windows JSON. يحتوي الملف على الروابط المحفوظة وقد تتضمن معلمات وصول؛ احتفظ به بأمان. لا وسائط أو مخازن كلمات مرور أو مناطق خاصة.</value></data>
+  <data name="BackupExport.Content" xml:space="preserve"><value>إنشاء نسخة احتياطية</value></data>
+  <data name="BackupRestore.Content" xml:space="preserve"><value>استعادة نسخة احتياطية</value></data>
+  <data name="BackupPrevious.Content" xml:space="preserve"><value>استخدام النسخة السابقة</value></data>
+  <data name="BackupCancelPending.Content" xml:space="preserve"><value>إلغاء الاستعادة المعلقة</value></data>
+  <data name="BackupApplied" xml:space="preserve"><value>تمت الاستعادة. حُفظت الإعدادات السابقة بشكل منفصل.</value></data>
+  <data name="BackupRolledBack" xml:space="preserve"><value>فشلت الاستعادة؛ أُعيدت الإعدادات السابقة.</value></data>
+  <data name="BackupQueued" xml:space="preserve"><value>الاستعادة مجدولة. أغلق جميع نوافذ NEBULA وأعد تشغيل التطبيق.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>النسخ غير متاح أو الملف غير صالح. لا تحذف استعادة بدأت بالفعل.</value></data>
+  <data name="BackupExported" xml:space="preserve"><value>تم حفظ النسخة.</value></data>
+  <data name="BackupCounts" xml:space="preserve"><value>القوائم: {0} · القنوات: {1}&#10;دليل التلفزيون: {2} · الشعارات: {3}&#10;مفضلات الراديو: {4} · المتصفح: {5}</value></data>
+  <data name="BackupConfirm" xml:space="preserve"><value>ستُستبدل هذه الأقسام الخمسة عند التشغيل التالي. سيُحفظ الإعداد الحالي أولاً. أغلق جميع نوافذ NEBULA. لن تُنقل الوسائط أو البيانات الخاصة.</value></data>
+  <data name="BackupDialogTitle" xml:space="preserve"><value>استعادة نسخة احتياطية</value></data>
+  <data name="BackupQueueAction" xml:space="preserve"><value>جدولة الاستعادة</value></data>
+  <data name="BackupCancelConfirm" xml:space="preserve"><value>إلغاء الاستعادة التي لم تبدأ بعد؟ ستبقى الإعدادات الحالية.</value></data>
+  <data name="BackupCancelled" xml:space="preserve"><value>أُلغيت الاستعادة المعلقة.</value></data>
+  <data name="BackupRecoveryRequired" xml:space="preserve"><value>تعذر إكمال الاستعادة بأمان. أغلق جميع نوافذ NEBULA وأعد التشغيل. حُفظت النسخة السابقة وسجل الاستعادة. لن تُفتح الوحدات العادية لحماية الإعدادات.</value></data>
+  <data name="BackupCancelActionLabel" xml:space="preserve"><value>إلغاء الاستعادة</value></data>
 </root>

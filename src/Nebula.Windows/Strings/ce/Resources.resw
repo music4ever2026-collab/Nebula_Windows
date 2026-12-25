@@ -433,4 +433,23 @@
   <data name="TvLogoSearch" xml:space="preserve"><value>Логотип лаха</value></data>
   <data name="TvLogoNoMatches" xml:space="preserve"><value>ДогӀу логотипаш йоцуш ю.</value></data>
   <data name="TvLogoSelected" xml:space="preserve"><value>Харжина:</value></data>
+  <data name="BackupHeading.Text" xml:space="preserve"><value>Резервни копи</value></data>
+  <data name="BackupIntro.Text" xml:space="preserve"><value>Йукъара ТВ-листаш, ТВ-программа, логотипаш, радион а, браузеран а хаьржина адресаш Windows JSON форматехь ларло. Файлехь лардина URL а, чугӀоран параметраш а хила тарло; кхерамзаллина ларде. Медиа, паролийн лардар, къайладаьккхина дакъош ца ду.</value></data>
+  <data name="BackupExport.Content" xml:space="preserve"><value>Копи кхолла</value></data>
+  <data name="BackupRestore.Content" xml:space="preserve"><value>Копи меттахӀоттае</value></data>
+  <data name="BackupPrevious.Content" xml:space="preserve"><value>Хьалхара копи лелае</value></data>
+  <data name="BackupCancelPending.Content" xml:space="preserve"><value>Хьалха гӀоьттина меттахӀоттар дӀадаккха</value></data>
+  <data name="BackupApplied" xml:space="preserve"><value>Копи меттахӀоттийна. Хьалхара настройки къаьсттина лардина.</value></data>
+  <data name="BackupRolledBack" xml:space="preserve"><value>МеттахӀоттар ца кхочуш хилла; хьалхара настройки юха хӀиттийна.</value></data>
+  <data name="BackupQueued" xml:space="preserve"><value>МеттахӀоттар планехь ду. NEBULA массо кор дӀакъовла, приложения юха йолае.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Копи хила йиш яц я файл нийса яц. Долош долу меттахӀоттар дӀа ма даккха.</value></data>
+  <data name="BackupExported" xml:space="preserve"><value>Копи ларйина.</value></data>
+  <data name="BackupCounts" xml:space="preserve"><value>Листаш: {0} · каналаш: {1}&#10;ТВ-программа: {2} · логотипаш: {3}&#10;Радион хаьржинарш: {4} · браузер: {5}</value></data>
+  <data name="BackupConfirm" xml:space="preserve"><value>ХӀара пхи дакъа кхин йолалуш хийцадо. Хьалха карара настройки ларйо. NEBULA массо кор дӀакъовла. Медиа а, къайла хаамаш а ца хийцо.</value></data>
+  <data name="BackupDialogTitle" xml:space="preserve"><value>Копи меттахӀоттае</value></data>
+  <data name="BackupQueueAction" xml:space="preserve"><value>МеттахӀоттар план тӀе хӀоттаде</value></data>
+  <data name="BackupCancelConfirm" xml:space="preserve"><value>Доладелла доцу меттахӀоттар дӀадаккхий? Карара настройки ларйо.</value></data>
+  <data name="BackupCancelled" xml:space="preserve"><value>Планехь долу меттахӀоттар дӀадаьккхина.</value></data>
+  <data name="BackupRecoveryRequired" xml:space="preserve"><value>МеттахӀоттар кхерамза кхочушдан ца делла. NEBULA массо кор дӀакъовла, юха йолае. Хьалхара копи а журнал а лардина. Настройки ларъян модулаш дӀа ца йелли.</value></data>
+  <data name="BackupCancelActionLabel" xml:space="preserve"><value>МеттахӀоттар дӀадаккха</value></data>
 </root>

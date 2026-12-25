@@ -433,4 +433,23 @@
   <data name="TvLogoSearch" xml:space="preserve"><value>Logo ara</value></data>
   <data name="TvLogoNoMatches" xml:space="preserve"><value>Eşleşen logo yok.</value></data>
   <data name="TvLogoSelected" xml:space="preserve"><value>Seçilen:</value></data>
+  <data name="BackupHeading.Text" xml:space="preserve"><value>Veri yedekleme</value></data>
+  <data name="BackupIntro.Text" xml:space="preserve"><value>Herkese açık TV listelerini, TV rehberini, logoları ve radyo/tarayıcı favorilerini Windows JSON olarak yedekler. Dosya kayıtlı URL’leri ve olası erişim parametrelerini içerir; güvenli saklayın. Medya, parola depoları ve özel alanlar dahil değildir.</value></data>
+  <data name="BackupExport.Content" xml:space="preserve"><value>Yedek oluştur</value></data>
+  <data name="BackupRestore.Content" xml:space="preserve"><value>Yedeği geri yükle</value></data>
+  <data name="BackupPrevious.Content" xml:space="preserve"><value>Önceki yedeği kullan</value></data>
+  <data name="BackupCancelPending.Content" xml:space="preserve"><value>Bekleyen geri yüklemeyi iptal et</value></data>
+  <data name="BackupApplied" xml:space="preserve"><value>Yedek geri yüklendi. Önceki ayarlar ayrı olarak yedeklendi.</value></data>
+  <data name="BackupRolledBack" xml:space="preserve"><value>Geri yükleme başarısız; önceki ayarlar geri alındı.</value></data>
+  <data name="BackupQueued" xml:space="preserve"><value>Geri yükleme sıraya alındı. Tüm NEBULA pencerelerini kapatıp uygulamayı yeniden başlatın.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Yedek alınamadı veya dosya geçersiz. Başlamış geri yüklemeyi silmeyin.</value></data>
+  <data name="BackupExported" xml:space="preserve"><value>Yedek kaydedildi.</value></data>
+  <data name="BackupCounts" xml:space="preserve"><value>Listeler: {0} · kanallar: {1}&#10;TV rehberi: {2} · logolar: {3}&#10;Radyo favorileri: {4} · tarayıcı favorileri: {5}</value></data>
+  <data name="BackupConfirm" xml:space="preserve"><value>Bu beş veri alanı sonraki açılışta değiştirilecek. Önce mevcut ayarlar yedeklenecek. Tüm NEBULA pencerelerini kapatın. Medya veya özel veriler taşınmayacak.</value></data>
+  <data name="BackupDialogTitle" xml:space="preserve"><value>Yedeği geri yükle</value></data>
+  <data name="BackupQueueAction" xml:space="preserve"><value>Geri yüklemeyi sıraya al</value></data>
+  <data name="BackupCancelConfirm" xml:space="preserve"><value>Henüz başlamamış geri yükleme iptal edilsin mi? Mevcut ayarlar korunur.</value></data>
+  <data name="BackupCancelled" xml:space="preserve"><value>Bekleyen geri yükleme iptal edildi.</value></data>
+  <data name="BackupRecoveryRequired" xml:space="preserve"><value>Geri yükleme güvenli biçimde tamamlanamadı. Tüm NEBULA pencerelerini kapatıp yeniden başlatın. Önceki yedek ve günlük korunuyor. Ayarları korumak için normal modüller açılmadı.</value></data>
+  <data name="BackupCancelActionLabel" xml:space="preserve"><value>Geri yüklemeyi iptal et</value></data>
 </root>

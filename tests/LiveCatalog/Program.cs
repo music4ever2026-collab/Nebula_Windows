@@ -1283,6 +1283,34 @@ try
 }
 finally{Directory.Delete(backupDir,true);}
 
+var guardDir=Path.Combine(Path.GetTempPath(),"nebula-backup-guard-"+Guid.NewGuid().ToString("N"));
+try
+{
+    var beforeGuard=PublicBackupStore.Empty();
+    var changedGuard=beforeGuard with {RadioFavorites=[new("New","https://example.org/new")]};
+    var guardEnvelope=new PublicBackupEnvelope(PublicBackupStore.Format,1,DateTimeOffset.UtcNow,changedGuard);
+    using(var firstScope=PublicBackupStartupScope.Open(guardDir))
+    {
+        Check(firstScope.Result==PublicRestoreResult.None,"backup startup guard normal start");
+        PublicBackupStore.Queue(guardDir,guardEnvelope);
+        Check(PublicBackupStore.CanCancelPending(guardDir)&&PublicBackupStore.CancelPending(guardDir)&&!PublicBackupStore.HasPending(guardDir),"backup cancel only a queued restore");
+        PublicBackupStore.Queue(guardDir,guardEnvelope);
+        using(var secondScope=PublicBackupStartupScope.Open(guardDir))
+        {
+            Check(secondScope.Result==PublicRestoreResult.Deferred&&PublicBackupStore.HasPending(guardDir),"backup restore deferred while another instance holds the app store");
+            Check(PublicBackupStore.Capture(guardDir).RadioFavorites.Count==0,"backup deferred startup leaves data unchanged");
+        }
+    }
+    using(var nextScope=PublicBackupStartupScope.Open(guardDir))
+        Check(nextScope.Result==PublicRestoreResult.Applied&&PublicBackupStore.Capture(guardDir).RadioFavorites.Count==1,"backup next exclusive startup applies pending restore");
+    File.WriteAllText(Path.Combine(guardDir,PublicBackupStore.PendingFile),System.Text.Json.JsonSerializer.Serialize(new PublicRestoreJournal(1,changedGuard,beforeGuard,true)));
+    Check(!PublicBackupStore.CanCancelPending(guardDir)&&!PublicBackupStore.CancelPending(guardDir),"backup recovery journal cannot be cancelled");
+    using(var recoveryScope=PublicBackupStartupScope.Open(guardDir))
+        Check(recoveryScope.Result==PublicRestoreResult.FailedRolledBack&&PublicBackupStore.Capture(guardDir).RadioFavorites.Count==0,
+            "backup startup resumes durable rollback");
+}
+finally{Directory.Delete(guardDir,true);}
+
 sealed class LiveLeaseFixture:IDisposable
 {
     internal int Disposals {get;private set;}

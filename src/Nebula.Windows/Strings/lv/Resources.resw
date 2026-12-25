@@ -433,4 +433,23 @@
   <data name="TvLogoSearch" xml:space="preserve"><value>Meklēt logotipus</value></data>
   <data name="TvLogoNoMatches" xml:space="preserve"><value>Nav atbilstošu logotipu.</value></data>
   <data name="TvLogoSelected" xml:space="preserve"><value>Atlasīts:</value></data>
+  <data name="BackupHeading.Text" xml:space="preserve"><value>Datu dublēšana</value></data>
+  <data name="BackupIntro.Text" xml:space="preserve"><value>Saglabā publiskos TV sarakstus, TV ceļvedi, logotipus un radio/pārlūka izlasi Windows JSON formātā. Failā ir saglabātie URL, iespējams, ar piekļuves parametriem; glabājiet to droši. Bez multivides, paroļu glabātuvēm un privātās sadaļas.</value></data>
+  <data name="BackupExport.Content" xml:space="preserve"><value>Izveidot dublējumu</value></data>
+  <data name="BackupRestore.Content" xml:space="preserve"><value>Atjaunot dublējumu</value></data>
+  <data name="BackupPrevious.Content" xml:space="preserve"><value>Izmantot iepriekšējo dublējumu</value></data>
+  <data name="BackupCancelPending.Content" xml:space="preserve"><value>Atcelt gaidošo atjaunošanu</value></data>
+  <data name="BackupApplied" xml:space="preserve"><value>Dublējums atjaunots. Iepriekšējie iestatījumi saglabāti atsevišķi.</value></data>
+  <data name="BackupRolledBack" xml:space="preserve"><value>Atjaunošana neizdevās; iepriekšējie iestatījumi atjaunoti.</value></data>
+  <data name="BackupQueued" xml:space="preserve"><value>Atjaunošana ieplānota. Aizveriet visus NEBULA logus un palaidiet programmu vēlreiz.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Dublēšana nav iespējama vai fails nederīgs. Nedzēsiet jau uzsāktu atjaunošanu.</value></data>
+  <data name="BackupExported" xml:space="preserve"><value>Dublējums saglabāts.</value></data>
+  <data name="BackupCounts" xml:space="preserve"><value>Saraksti: {0} · kanāli: {1}&#10;TV ceļvedis: {2} · logotipi: {3}&#10;Radio izlase: {4} · pārlūka izlase: {5}</value></data>
+  <data name="BackupConfirm" xml:space="preserve"><value>Šīs piecas datu sadaļas tiks aizstātas nākamajā palaišanas reizē. Vispirms tiks saglabāti pašreizējie iestatījumi. Aizveriet visus NEBULA logus. Multivide un privātie dati netiks pārvietoti.</value></data>
+  <data name="BackupDialogTitle" xml:space="preserve"><value>Atjaunot dublējumu</value></data>
+  <data name="BackupQueueAction" xml:space="preserve"><value>Ieplānot atjaunošanu</value></data>
+  <data name="BackupCancelConfirm" xml:space="preserve"><value>Atcelt vēl nesākto atjaunošanu? Esošie iestatījumi paliks.</value></data>
+  <data name="BackupCancelled" xml:space="preserve"><value>Gaidošā atjaunošana atcelta.</value></data>
+  <data name="BackupRecoveryRequired" xml:space="preserve"><value>Atjaunošanu nevarēja droši pabeigt. Aizveriet visus NEBULA logus un palaidiet vēlreiz. Iepriekšējais dublējums un žurnāls ir saglabāti. Iestatījumu aizsardzībai parastie moduļi nav atvērti.</value></data>
+  <data name="BackupCancelActionLabel" xml:space="preserve"><value>Atcelt atjaunošanu</value></data>
 </root>

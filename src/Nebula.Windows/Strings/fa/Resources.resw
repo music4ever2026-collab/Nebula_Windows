@@ -433,4 +433,23 @@
   <data name="TvLogoSearch" xml:space="preserve"><value>جستجوی لوگو</value></data>
   <data name="TvLogoNoMatches" xml:space="preserve"><value>هیچ لوگوی مطابقی یافت نشد.</value></data>
   <data name="TvLogoSelected" xml:space="preserve"><value>انتخاب‌شده:</value></data>
+  <data name="BackupHeading.Text" xml:space="preserve"><value>پشتیبان‌گیری</value></data>
+  <data name="BackupIntro.Text" xml:space="preserve"><value>پشتیبان فهرست‌های تلویزیونی عمومی، راهنمای تلویزیون، لوگوها و علاقه‌مندی‌های رادیو و مرورگر در قالب Windows JSON. فایل شامل نشانی‌های ذخیره‌شده است که ممکن است پارامترهای دسترسی داشته باشند؛ آن را امن نگه دارید. بدون رسانه، مخزن گذرواژه یا بخش خصوصی.</value></data>
+  <data name="BackupExport.Content" xml:space="preserve"><value>ایجاد پشتیبان</value></data>
+  <data name="BackupRestore.Content" xml:space="preserve"><value>بازیابی پشتیبان</value></data>
+  <data name="BackupPrevious.Content" xml:space="preserve"><value>استفاده از پشتیبان قبلی</value></data>
+  <data name="BackupCancelPending.Content" xml:space="preserve"><value>لغو بازیابی در انتظار</value></data>
+  <data name="BackupApplied" xml:space="preserve"><value>پشتیبان بازیابی شد. تنظیمات قبلی جداگانه ذخیره شدند.</value></data>
+  <data name="BackupRolledBack" xml:space="preserve"><value>بازیابی ناموفق بود؛ تنظیمات قبلی بازگردانده شدند.</value></data>
+  <data name="BackupQueued" xml:space="preserve"><value>بازیابی در انتظار است. همه پنجره‌های NEBULA را ببندید و برنامه را دوباره راه‌اندازی کنید.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>پشتیبان‌گیری ممکن نیست یا فایل نامعتبر است. بازیابی آغازشده را حذف نکنید.</value></data>
+  <data name="BackupExported" xml:space="preserve"><value>پشتیبان ذخیره شد.</value></data>
+  <data name="BackupCounts" xml:space="preserve"><value>فهرست‌ها: {0} · کانال‌ها: {1}&#10;راهنمای تلویزیون: {2} · لوگوها: {3}&#10;علاقه‌مندی رادیو: {4} · مرورگر: {5}</value></data>
+  <data name="BackupConfirm" xml:space="preserve"><value>این پنج بخش در راه‌اندازی بعدی جایگزین می‌شوند. ابتدا از تنظیمات فعلی نسخه پشتیبان تهیه می‌شود. تمام پنجره‌های NEBULA را ببندید. رسانه و داده‌های خصوصی منتقل نمی‌شوند.</value></data>
+  <data name="BackupDialogTitle" xml:space="preserve"><value>بازیابی پشتیبان</value></data>
+  <data name="BackupQueueAction" xml:space="preserve"><value>برنامه‌ریزی بازیابی</value></data>
+  <data name="BackupCancelConfirm" xml:space="preserve"><value>بازیابی آغازنشده لغو شود؟ تنظیمات موجود حفظ می‌شوند.</value></data>
+  <data name="BackupCancelled" xml:space="preserve"><value>بازیابی در انتظار لغو شد.</value></data>
+  <data name="BackupRecoveryRequired" xml:space="preserve"><value>بازیابی با ایمنی کامل نشد. همه پنجره‌های NEBULA را ببندید و دوباره راه‌اندازی کنید. پشتیبان قبلی و گزارش بازیابی حفظ شده‌اند. برای محافظت از تنظیمات، بخش‌های معمول باز نشده‌اند.</value></data>
+  <data name="BackupCancelActionLabel" xml:space="preserve"><value>لغو بازیابی</value></data>
 </root>

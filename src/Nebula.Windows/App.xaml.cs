@@ -5,6 +5,7 @@ namespace Nebula.Windows;
 public partial class App : Application
 {
     private Window? _window;
+    private PublicBackupStartupScope? _backupScope;
     public App()
     {
         var savedLanguage = LanguagePreferenceStore.Load();
@@ -19,7 +20,35 @@ public partial class App : Application
     }
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        _window = new MainWindow();
+        if(_window!=null){_window.Activate();return;}
+        var restore=PublicRestoreResult.None;
+        try
+        {
+            _backupScope=PublicBackupStartupScope.Open(PublicBackupStartupScope.Root);
+            restore=_backupScope.Result;
+        }
+        catch(Exception)
+        {
+            restore=PublicBackupStore.HasPending(PublicBackupStartupScope.Root)
+                ?PublicRestoreResult.RecoveryRequired:PublicRestoreResult.PendingFailed;
+        }
+        if(restore==PublicRestoreResult.RecoveryRequired)
+        {
+            var resources=new Microsoft.Windows.ApplicationModel.Resources.ResourceLoader();
+            var window=new Window{Title=resources.GetString("PageDefault")};
+            var panel=new Microsoft.UI.Xaml.Controls.StackPanel {Spacing=12,Padding=new Thickness(24)};
+            panel.Children.Add(new Microsoft.UI.Xaml.Controls.TextBlock{FontSize=22,Text=resources.GetString("BackupRecoveryRequired"),TextWrapping=TextWrapping.Wrap});
+            var close=new Microsoft.UI.Xaml.Controls.Button{Content=resources.GetString("GuideClose")};
+            close.Click+=(_,_)=>window.Close();panel.Children.Add(close);
+            window.Content=panel;_window=window;
+        }
+        else
+        {
+            var main=new MainWindow();
+            main.InitializePublicBackup(restore,_backupScope!=null);
+            _window=main;
+        }
+        _window.Closed+=(_,_)=>{_backupScope?.Dispose();_backupScope=null;_window=null;};
         _window.Activate();
     }
 }

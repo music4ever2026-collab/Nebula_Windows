@@ -423,6 +423,17 @@
 <ScrollViewer x:Name="SettingsContent" Grid.Row="1" Visibility="Collapsed"><StackPanel Spacing="12" MaxWidth="760" HorizontalAlignment="Left"><TextBlock x:Uid="SettingsLanguage" FontSize="22" FontWeight="SemiBold"/><ComboBox x:Name="LanguageSelector" MinWidth="260" SelectedValuePath="Tag" SelectionChanged="LanguageSelector_SelectionChanged"><ComboBoxItem x:Uid="LanguageGerman" Tag="de-DE"/><ComboBoxItem x:Uid="LanguageEnglish" Tag="en-US"/><ComboBoxItem x:Uid="LanguageArabic" Tag="ar"/><ComboBoxItem x:Uid="LanguageFrench" Tag="fr"/><ComboBoxItem x:Uid="LanguageTurkish" Tag="tr"/><ComboBoxItem x:Uid="LanguageAmharic" Tag="am"/><ComboBoxItem x:Uid="LanguageRussian" Tag="ru"/><ComboBoxItem x:Uid="LanguageChechen" Tag="ce"/><ComboBoxItem x:Uid="LanguagePersian" Tag="fa"/><ComboBoxItem x:Uid="LanguageLatvian" Tag="lv"/></ComboBox><TextBlock x:Uid="SettingsLanguageHint" TextWrapping="Wrap" Opacity="0.75"/><TextBlock x:Uid="SettingsLanguageRestartHint" TextWrapping="Wrap" Opacity="0.75"/>
 <Border Margin="0,12,0,0" Padding="14" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
   <StackPanel Spacing="8">
+    <TextBlock x:Uid="BackupHeading" FontSize="22" FontWeight="SemiBold"/>
+    <TextBlock x:Uid="BackupIntro" TextWrapping="Wrap"/>
+    <Button x:Name="BackupExportButton" x:Uid="BackupExport" Click="BackupExport_Click"/>
+    <Button x:Name="BackupRestoreButton" x:Uid="BackupRestore" Click="BackupRestore_Click"/>
+    <Button x:Name="BackupPreviousButton" x:Uid="BackupPrevious" Click="BackupPrevious_Click" IsEnabled="False"/>
+    <Button x:Name="BackupCancelButton" x:Uid="BackupCancelPending" Click="BackupCancel_Click" IsEnabled="False"/>
+    <TextBlock x:Name="BackupStatus" TextWrapping="Wrap"/>
+  </StackPanel>
+</Border>
+<Border Margin="0,12,0,0" Padding="14" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+  <StackPanel Spacing="8">
     <TextBlock x:Uid="AlarmTitle" FontSize="22" FontWeight="SemiBold"/>
     <TextBlock x:Uid="AlarmLimitHint" TextWrapping="Wrap" Opacity="0.85"/>
     <TextBlock x:Name="AlarmStatus" TextWrapping="Wrap"/>

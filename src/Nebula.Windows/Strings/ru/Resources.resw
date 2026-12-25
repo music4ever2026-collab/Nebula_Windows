@@ -433,4 +433,23 @@
   <data name="TvLogoSearch" xml:space="preserve"><value>Поиск логотипа</value></data>
   <data name="TvLogoNoMatches" xml:space="preserve"><value>Подходящих логотипов нет.</value></data>
   <data name="TvLogoSelected" xml:space="preserve"><value>Выбрано:</value></data>
+  <data name="BackupHeading.Text" xml:space="preserve"><value>Резервное копирование</value></data>
+  <data name="BackupIntro.Text" xml:space="preserve"><value>Сохраняет общие ТВ-плейлисты, телегид, логотипы и избранное радио/браузера в JSON Windows. Файл содержит сохранённые URL, возможно с параметрами доступа; храните его в безопасном месте. Без медиа, хранилищ паролей и личных разделов.</value></data>
+  <data name="BackupExport.Content" xml:space="preserve"><value>Создать копию</value></data>
+  <data name="BackupRestore.Content" xml:space="preserve"><value>Восстановить копию</value></data>
+  <data name="BackupPrevious.Content" xml:space="preserve"><value>Использовать предыдущую копию</value></data>
+  <data name="BackupCancelPending.Content" xml:space="preserve"><value>Отменить отложенное восстановление</value></data>
+  <data name="BackupApplied" xml:space="preserve"><value>Копия восстановлена. Предыдущие настройки сохранены отдельно.</value></data>
+  <data name="BackupRolledBack" xml:space="preserve"><value>Восстановление не удалось; предыдущие настройки возвращены.</value></data>
+  <data name="BackupQueued" xml:space="preserve"><value>Восстановление запланировано. Закройте все окна NEBULA и запустите приложение снова.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Копирование невозможно или файл неверен. Не удаляйте уже начатое восстановление.</value></data>
+  <data name="BackupExported" xml:space="preserve"><value>Копия сохранена.</value></data>
+  <data name="BackupCounts" xml:space="preserve"><value>Плейлисты: {0} · каналы: {1}&#10;Телегид: {2} · логотипы: {3}&#10;Избранное радио: {4} · браузера: {5}</value></data>
+  <data name="BackupConfirm" xml:space="preserve"><value>Эти пять разделов будут заменены при следующем запуске. Сначала сохранится текущая конфигурация. Закройте все окна NEBULA. Медиа и личные данные не перемещаются.</value></data>
+  <data name="BackupDialogTitle" xml:space="preserve"><value>Восстановить копию</value></data>
+  <data name="BackupQueueAction" xml:space="preserve"><value>Запланировать восстановление</value></data>
+  <data name="BackupCancelConfirm" xml:space="preserve"><value>Отменить ещё не начатое восстановление? Текущие настройки сохранятся.</value></data>
+  <data name="BackupCancelled" xml:space="preserve"><value>Отложенное восстановление отменено.</value></data>
+  <data name="BackupRecoveryRequired" xml:space="preserve"><value>Не удалось безопасно завершить восстановление. Закройте все окна NEBULA и перезапустите. Предыдущая копия и журнал сохранены. Обычные модули не открыты для защиты настроек.</value></data>
+  <data name="BackupCancelActionLabel" xml:space="preserve"><value>Отменить восстановление</value></data>
 </root>

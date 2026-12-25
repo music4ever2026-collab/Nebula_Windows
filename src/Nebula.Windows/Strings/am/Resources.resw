@@ -433,4 +433,23 @@
   <data name="TvLogoSearch" xml:space="preserve"><value>አርማ ፈልግ</value></data>
   <data name="TvLogoNoMatches" xml:space="preserve"><value>የሚዛመድ አርማ የለም።</value></data>
   <data name="TvLogoSelected" xml:space="preserve"><value>የተመረጠው፦</value></data>
+  <data name="BackupHeading.Text" xml:space="preserve"><value>የውሂብ ምትኬ</value></data>
+  <data name="BackupIntro.Text" xml:space="preserve"><value>የሕዝብ ቲቪ ዝርዝሮች፣ የቲቪ መመሪያ፣ አርማዎች እና የሬዲዮ/አሳሽ ተወዳጆች በWindows JSON ይቀመጣሉ። ፋይሉ የተቀመጡ አድራሻዎችንና የመዳረሻ መረጃ ሊይዝ ይችላል፤ በደህና ያስቀምጡት። ሚዲያ፣ የይለፍ ቃላት ማከማቻ እና የግል ቦታ አይካተቱም።</value></data>
+  <data name="BackupExport.Content" xml:space="preserve"><value>ምትኬ ፍጠር</value></data>
+  <data name="BackupRestore.Content" xml:space="preserve"><value>ምትኬ መልስ</value></data>
+  <data name="BackupPrevious.Content" xml:space="preserve"><value>የቀድሞውን ምትኬ ተጠቀም</value></data>
+  <data name="BackupCancelPending.Content" xml:space="preserve"><value>የሚጠብቀውን መልሶ ማስገባት ሰርዝ</value></data>
+  <data name="BackupApplied" xml:space="preserve"><value>ምትኬ ተመልሷል። የቀድሞው ቅንብር ለብቻው ተቀምጧል።</value></data>
+  <data name="BackupRolledBack" xml:space="preserve"><value>መልሶ ማስገባት አልተሳካም፤ የቀድሞ ቅንብሮች ተመልሰዋል።</value></data>
+  <data name="BackupQueued" xml:space="preserve"><value>መልሶ ማስገባት ታቅዷል። ሁሉንም NEBULA መስኮቶች ዝጋና መተግበሪያውን እንደገና ጀምር።</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>ምትኬ አይገኝም ወይም ፋይሉ ልክ አይደለም። የተጀመረ መልሶ ማስገባትን አትሰርዝ።</value></data>
+  <data name="BackupExported" xml:space="preserve"><value>ምትኬ ተቀምጧል።</value></data>
+  <data name="BackupCounts" xml:space="preserve"><value>ዝርዝሮች፦ {0} · ጣቢያዎች፦ {1}&#10;የቲቪ መመሪያ፦ {2} · አርማዎች፦ {3}&#10;የሬዲዮ ተወዳጆች፦ {4} · አሳሽ፦ {5}</value></data>
+  <data name="BackupConfirm" xml:space="preserve"><value>እነዚህ አምስት የውሂብ ክፍሎች በሚቀጥለው ጅምር ይተካሉ። የአሁኑ ቅንብር መጀመሪያ ይቀመጣል። ሁሉንም NEBULA መስኮቶች ዝጋ። ሚዲያ ወይም የግል ውሂብ አይንቀሳቀስም።</value></data>
+  <data name="BackupDialogTitle" xml:space="preserve"><value>ምትኬ መልስ</value></data>
+  <data name="BackupQueueAction" xml:space="preserve"><value>መልሶ ማስገባት ያቅዱ</value></data>
+  <data name="BackupCancelConfirm" xml:space="preserve"><value>ያልተጀመረውን መልሶ ማስገባት ይሰረዝ? ያሉት ቅንብሮች ይቆያሉ።</value></data>
+  <data name="BackupCancelled" xml:space="preserve"><value>የታቀደው መልሶ ማስገባት ተሰርዟል።</value></data>
+  <data name="BackupRecoveryRequired" xml:space="preserve"><value>መልሶ ማስገባት በደህና ሊጠናቀቅ አልቻለም። ሁሉንም NEBULA መስኮቶች ዝጋና እንደገና ጀምር። የቀድሞ ምትኬና መዝገብ ተጠብቀዋል። ቅንብሮችን ለመጠበቅ መደበኛው ክፍል አልተከፈተም።</value></data>
+  <data name="BackupCancelActionLabel" xml:space="preserve"><value>መልሶ ማስገባት ሰርዝ</value></data>
 </root>

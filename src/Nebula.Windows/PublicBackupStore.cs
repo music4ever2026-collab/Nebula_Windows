@@ -1,5 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace Nebula.Windows;
 
@@ -11,7 +13,7 @@ internal sealed record PublicRadioFavorite(
 internal sealed record PublicBackupData(PlaylistLibrary Playlists,List<string> GuideOrder,
     Dictionary<string,string> TvLogos,List<PublicRadioFavorite> RadioFavorites,List<Bookmark> BrowserFavorites);
 internal sealed record PublicBackupEnvelope(string Format,int Version,DateTimeOffset CreatedAt,PublicBackupData Data);
-internal enum PublicRestoreResult { None,Applied,FailedRolledBack,PendingFailed }
+internal enum PublicRestoreResult { None,Applied,FailedRolledBack,PendingFailed,Deferred,RecoveryRequired }
 internal sealed record PublicRestoreJournal(int Version,PublicBackupData Replacement,PublicBackupData? Previous,bool Rollback);
 
 internal static class PublicBackupStore
@@ -102,7 +104,7 @@ internal static class PublicBackupStore
         if(bytes.Length>limit)throw new InvalidDataException("Public backup size limit.");
         return bytes;
     }
-    private static void AtomicWrite(string path,byte[] bytes)
+    private static void AtomicWrite(string path,byte[] bytes,bool overwrite=true)
     {
         var parent=Path.GetDirectoryName(Path.GetFullPath(path))!;
         Directory.CreateDirectory(parent);
@@ -113,7 +115,7 @@ internal static class PublicBackupStore
         {
             using(var file=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None))
             {file.Write(bytes);file.Flush(true);}
-            File.Move(tmp,path,true);
+            File.Move(tmp,path,overwrite);
         }
         finally{if(File.Exists(tmp))File.Delete(tmp);}
     }
@@ -153,15 +155,49 @@ internal static class PublicBackupStore
     }
 
     internal static bool HasPending(string root)=>File.Exists(Path.Combine(root,PendingFile));
+    // Cross-process gate for queue/cancel. Startup restore itself holds the exclusive app-use lock.
+    private static T WithJournalGate<T>(string root,Func<T> operation)
+    {
+        string name="Local\\NEBULA_PublicJournal_"+Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(root).ToUpperInvariant())))[..24];
+        using var gate=new Mutex(false,name);
+        bool acquired=false;
+        try
+        {
+            try{acquired=gate.WaitOne(TimeSpan.FromSeconds(10));}
+            catch(AbandonedMutexException){acquired=true;}
+            if(!acquired)throw new IOException("Backup journal gate unavailable.");
+            return operation();
+        }
+        finally{if(acquired)gate.ReleaseMutex();}
+    }
     internal static void Queue(string root,PublicBackupEnvelope backup)
+    {
+        WithJournalGate(root,()=>{QueueCore(root,backup);return true;});
+    }
+    private static void QueueCore(string root,PublicBackupEnvelope backup)
     {
         Require(backup.Format==Format&&backup.Version==1);
         Validate(backup.Data);
         _=Encode(backup,MaxBytes);
         var path=Path.Combine(root,PendingFile);
         if(File.Exists(path))throw new InvalidOperationException("A restore is already pending.");
-        AtomicWrite(path,Encode(new PublicRestoreJournal(1,backup.Data,null,false),MaxJournalBytes));
+        AtomicWrite(path,Encode(new PublicRestoreJournal(1,backup.Data,null,false),MaxJournalBytes),overwrite:false);
     }
+    internal static bool CanCancelPending(string root)
+    {
+        try
+        {
+            var journal=Read<PublicRestoreJournal>(ReadBytes(Path.Combine(root,PendingFile),MaxJournalBytes));
+            if(journal.Version!=1||journal.Previous!=null||journal.Rollback)return false;
+            Validate(journal.Replacement);return true;
+        }
+        catch(Exception){return false;}
+    }
+    internal static bool CancelPending(string root)=>WithJournalGate(root,()=>
+    {
+        if(!CanCancelPending(root))return false;
+        File.Delete(Path.Combine(root,PendingFile));return true;
+    });
     private static void Apply(string root,PublicBackupData data)
     {
         Validate(data);
@@ -182,7 +218,7 @@ internal static class PublicBackupStore
     {
         string path=Path.Combine(root,PendingFile);
         if(!File.Exists(path))return PublicRestoreResult.None;
-        PublicRestoreJournal journal;
+        PublicRestoreJournal? journal=null;
         try
         {
             journal=Read<PublicRestoreJournal>(ReadBytes(path,MaxJournalBytes));
@@ -197,10 +233,10 @@ internal static class PublicBackupStore
             Validate(journal.Previous);
             AtomicWrite(Path.Combine(root,PreviousFile),Encode(new PublicBackupEnvelope(Format,1,DateTimeOffset.UtcNow,journal.Previous!),MaxBytes));
         }
-        catch(Exception){return PublicRestoreResult.PendingFailed;}
+        catch(Exception){return journal?.Previous!=null?PublicRestoreResult.RecoveryRequired:PublicRestoreResult.PendingFailed;}
         try
         {
-            Apply(root,journal.Rollback?journal.Previous!:journal.Replacement);
+            Apply(root,journal!.Rollback?journal.Previous!:journal.Replacement);
             File.Delete(path);
             return journal.Rollback?PublicRestoreResult.FailedRolledBack:PublicRestoreResult.Applied;
         }
@@ -213,7 +249,7 @@ internal static class PublicBackupStore
                 File.Delete(path);
                 return PublicRestoreResult.FailedRolledBack;
             }
-            catch(Exception){return PublicRestoreResult.PendingFailed;}
+            catch(Exception){return PublicRestoreResult.RecoveryRequired;}
         }
     }
 }

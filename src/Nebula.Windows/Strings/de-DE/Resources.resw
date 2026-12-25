@@ -433,4 +433,23 @@
   <data name="TvLogoSearch" xml:space="preserve"><value>Logo suchen</value></data>
   <data name="TvLogoNoMatches" xml:space="preserve"><value>Keine passenden Logos.</value></data>
   <data name="TvLogoSelected" xml:space="preserve"><value>Ausgewählt:</value></data>
+  <data name="BackupHeading.Text" xml:space="preserve"><value>Datensicherung</value></data>
+  <data name="BackupIntro.Text" xml:space="preserve"><value>Sichert öffentliche TV-Playlists, TV-Zeitung, Logos und Radio-/Browserfavoriten als Windows-JSON. Die Datei enthält gespeicherte URLs, ggf. mit Zugangsdaten. Bewahre sie geschützt auf. Keine Medien, Passwortspeicher oder privaten Bereiche.</value></data>
+  <data name="BackupExport.Content" xml:space="preserve"><value>Backup erstellen</value></data>
+  <data name="BackupRestore.Content" xml:space="preserve"><value>Backup wiederherstellen</value></data>
+  <data name="BackupPrevious.Content" xml:space="preserve"><value>Vorherige Sicherung verwenden</value></data>
+  <data name="BackupCancelPending.Content" xml:space="preserve"><value>Vorgemerkte Wiederherstellung abbrechen</value></data>
+  <data name="BackupApplied" xml:space="preserve"><value>Datensicherung wiederhergestellt. Die vorherigen Einstellungen sind separat gesichert.</value></data>
+  <data name="BackupRolledBack" xml:space="preserve"><value>Wiederherstellung fehlgeschlagen; vorherige Einstellungen wurden zurückgesetzt.</value></data>
+  <data name="BackupQueued" xml:space="preserve"><value>Wiederherstellung vorgemerkt. Alle NEBULA-Fenster schließen und die App erneut starten.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Datensicherung nicht möglich oder Datei ungültig. Eine bereits begonnene Wiederherstellung nicht löschen.</value></data>
+  <data name="BackupExported" xml:space="preserve"><value>Backup gespeichert.</value></data>
+  <data name="BackupCounts" xml:space="preserve"><value>Playlists: {0} · Sender: {1}&#10;TV-Zeitung: {2} · Logo-Zuordnungen: {3}&#10;Radiofavoriten: {4} · Browserfavoriten: {5}</value></data>
+  <data name="BackupConfirm" xml:space="preserve"><value>Beim nächsten Start werden diese fünf Datenbereiche ersetzt. Zuvor wird die aktuelle Konfiguration separat gesichert. Schließe alle NEBULA-Fenster. Keine Medien oder privaten Daten werden verschoben.</value></data>
+  <data name="BackupDialogTitle" xml:space="preserve"><value>Datensicherung wiederherstellen</value></data>
+  <data name="BackupQueueAction" xml:space="preserve"><value>Wiederherstellung vormerken</value></data>
+  <data name="BackupCancelConfirm" xml:space="preserve"><value>Die noch nicht begonnene Wiederherstellung verwerfen? Deine bestehenden Einstellungen bleiben erhalten.</value></data>
+  <data name="BackupCancelled" xml:space="preserve"><value>Vorgemerkte Wiederherstellung abgebrochen.</value></data>
+  <data name="BackupRecoveryRequired" xml:space="preserve"><value>Eine Wiederherstellung konnte nicht sicher abgeschlossen werden. Schließe alle NEBULA-Fenster und starte erneut. Vorherige Sicherung und Wiederherstellungsjournal bleiben erhalten. Die normalen Module sind zum Schutz der Einstellungen nicht geöffnet.</value></data>
+  <data name="BackupCancelActionLabel" xml:space="preserve"><value>Wiederherstellung abbrechen</value></data>
 </root>
