@@ -1058,3 +1058,49 @@ try
     Check(storedEq.LimiterMode=="on"&&storedEq.Bands[3]==eqBands[3]&&storedEq.BassBands.SequenceEqual(eqDefaults.BassBands),"EQ atomic profile persistence");
 }
 finally{eqSettingsDir.Delete(true);}
+
+
+// Actual NAudio IWaveProvider contract tested with memory-only numeric PCM.
+// No endpoint is opened and nothing is played during these tests.
+var eqFixture=new EqFixtureWave([.4f,-.2f,.1f,-.1f]);
+var eqWave=new EqWaveProvider(eqFixture,eqBypass){Volume=.5f};
+var eqBuffer=Enumerable.Repeat((byte)0xab,24).ToArray();
+int eqRead=eqWave.Read(eqBuffer.AsSpan(0,11));
+var eqRendered=System.Runtime.InteropServices.MemoryMarshal.Cast<byte,float>(eqBuffer.AsSpan(0,8));
+Check(eqRead==8&&Math.Abs(eqRendered[0]-.2f)<1e-6&&Math.Abs(eqRendered[1]+.1f)<1e-6&&eqBuffer[8]==0xab,"EQ provider processes only full frames in supplied buffer");
+eqWave.Update(eqBypass with{BoostPercent=50});
+eqWave.Volume=1;
+eqRead=eqWave.Read(eqBuffer.AsSpan(0,16));
+Check(eqRead==8&&Math.Abs(BitConverter.ToSingle(eqBuffer,0)-.05f)<1e-6&&eqWave.Read(eqBuffer.AsSpan())==0,"EQ provider live profile update, short read and EOF");
+eqWave.Volume=float.NaN;
+Check(eqWave.Volume==1,"EQ provider finite app gain");
+eqWave.Volume=-5;
+Check(eqWave.Volume==0,"EQ provider app gain cannot exceed normalized range");
+try{_=new EqWaveProvider(new EqFixtureWave([0f,0f],new NAudio.Wave.WaveFormat(48000,16,2)),eqBypass);throw new Exception("Invalid format accepted");}
+catch(NotSupportedException){Check(true,"EQ provider rejects nonfloat PCM");}
+try{_=new EqWaveProvider(new EqFixtureWave([.2f]),eqBypass).Read(new byte[8].AsSpan());throw new Exception("Partial frame accepted");}
+catch(InvalidDataException){Check(true,"EQ provider refuses an incomplete source frame");}
+var changingEqSource=new EqFixtureWave([.3f,.3f]);
+var changingEqWave=new EqWaveProvider(changingEqSource,eqBypass);
+changingEqSource.WaveFormat=NAudio.Wave.WaveFormat.CreateIeeeFloatWaveFormat(44100,2);
+try{_=changingEqWave.Read(new byte[8].AsSpan());throw new Exception("Format change ignored");}
+catch(NotSupportedException){Check(true,"EQ provider rejects sample-rate changes");}
+
+sealed class EqFixtureWave : NAudio.Wave.IWaveProvider
+{
+    private readonly byte[] input;
+    private int position;
+    public NAudio.Wave.WaveFormat WaveFormat {get;set;}
+    public EqFixtureWave(float[] samples,NAudio.Wave.WaveFormat? format=null)
+    {
+        WaveFormat=format??NAudio.Wave.WaveFormat.CreateIeeeFloatWaveFormat(48000,2);
+        input=System.Runtime.InteropServices.MemoryMarshal.AsBytes(samples.AsSpan()).ToArray();
+    }
+    public int Read(Span<byte> buffer)
+    {
+        int n=Math.Min(input.Length-position,buffer.Length);
+        input.AsSpan(position,n).CopyTo(buffer);
+        position+=n;return n;
+    }
+    public int Read(byte[] buffer,int offset,int count)=>Read(buffer.AsSpan(offset,count));
+}

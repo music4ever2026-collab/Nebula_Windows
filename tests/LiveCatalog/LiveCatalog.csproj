@@ -30,6 +30,8 @@
     <Compile Include="../../src/Nebula.Windows/DiscoveryCatalog.cs" Link="DiscoveryCatalog.cs" />
     <Compile Include="../../src/Nebula.Windows/MusicPlaylistImport.cs" Link="MusicPlaylistImport.cs" />
     <Compile Include="../../src/Nebula.Windows/MusicPlaybackStore.cs" Link="MusicPlaybackStore.cs" />
+    <PackageReference Include="NAudio.Core" Version="[3.4.0]" />
+    <Compile Include="../../src/Nebula.Windows/EqWaveProvider.cs" Link="EqWaveProvider.cs" />
     <Compile Include="../../src/Nebula.Windows/ParametricEq.cs" Link="ParametricEq.cs" />
   </ItemGroup>
 </Project>
