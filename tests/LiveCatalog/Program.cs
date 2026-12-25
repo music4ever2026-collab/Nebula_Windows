@@ -1469,6 +1469,63 @@ try
 }
 finally{radioDir.Delete(true);}
 
+using(var source=new MemoryStream(new byte[64]))
+using(var destination=new MemoryStream())
+{
+    await LiveFeedStorage.CopyBoundedAsync(source,destination,64,CancellationToken.None);
+    Check(destination.Length==64,"live feed bounded copy accepts exact limit");
+}
+using(var source=new MemoryStream(new byte[65]))
+using(var destination=new MemoryStream())
+{
+    try{await LiveFeedStorage.CopyBoundedAsync(source,destination,64,CancellationToken.None);throw new Exception("oversized feed copied");}
+    catch(InvalidDataException){Check(destination.Length<=64,"live feed bounded copy refuses excess bytes");}
+}
+using(var source=new MemoryStream(new byte[64]))
+using(var destination=new MemoryStream())
+{
+    try{await LiveFeedStorage.CopyBoundedAsync(source,destination,64,new CancellationToken(true));throw new Exception("canceled feed copied");}
+    catch(OperationCanceledException){Check(destination.Length==0,"live feed copy respects cancellation");}
+}
+using(var fixtureReader=new StringReader(new string('a',8191)+"\r\n\rB\nC"))
+{
+    var lines=new BoundedLiveLines(fixtureReader);
+    Check(lines.ReadLine(default)?.Length==8191&&lines.ReadLine(default)==""&&lines.ReadLine(default)=="B"&&lines.ReadLine(default)=="C"&&lines.ReadLine(default)==null,"live line reader preserves CRLF across buffer boundary");
+}
+using(var fixtureReader=new StringReader(new string('a',LiveFeedStorage.MaxLineChars+1)))
+{
+    try{new BoundedLiveLines(fixtureReader).ReadLine(default);throw new Exception("oversized feed line accepted");}
+    catch(InvalidDataException){Check(true,"live line reader limits huge single line");}
+}
+var liveFeedDir=Directory.CreateTempSubdirectory("nebula-live-streaming-");
+try
+{
+    var feed=Path.Combine(liveFeedDir.FullName,"stations.m3u");
+    File.WriteAllLines(feed,Enumerable.Range(1,3005).Select(i=>$"#EXTINF:-1,Station {i}\nhttps://example.org/tv/{i}"));
+    var entries=LiveFeedStorage.ParseFile(feed,"Fixture",default);
+    Check(entries.Count==3005&&entries[3004].Name=="Station 3005","streamed M3U preserves large channel list");
+    var imported=new PlaylistLibrary([],null).ImportFile("Fixture",feed,default);
+    Check(imported.Active?.Channels.Count==3005&&imported.Active.Channels[0].Sources[0].Provider=="Fixture","streamed local M3U import retains metadata");
+    var catalog=Path.Combine(liveFeedDir.FullName,"cache.json");
+    await LiveFeedStorage.SaveCatalogAsync(catalog,entries,default);
+    var restored=await LiveFeedStorage.ReadCatalogAsync(catalog,default);
+    Check(restored.Count==entries.Count&&restored[0].Name==entries[0].Name,"streamed television cache round trip");
+    var before=File.ReadAllText(catalog);
+    try{await LiveFeedStorage.SaveCatalogAsync(catalog,entries,new CancellationToken(true));throw new Exception("canceled cache save accepted");}
+    catch(OperationCanceledException){Check(File.ReadAllText(catalog)==before&&!Directory.EnumerateFiles(liveFeedDir.FullName,"*.tmp").Any(),"canceled cache save preserves original and removes temp");}
+    using(var oversized=File.Create(feed))oversized.SetLength(LiveFeedStorage.MaxBytes+1L);
+    try{LiveFeedStorage.ParseFile(feed,"Fixture",default);throw new Exception("oversized local list accepted");}
+    catch(InvalidDataException){Check(new FileInfo(feed).Length==LiveFeedStorage.MaxBytes+1L,"oversized local list rejected without truncation");}
+    var libraryPath=Path.Combine(liveFeedDir.FullName,"playlists.json");
+    using(var oversized=File.Create(libraryPath))oversized.SetLength(LiveFeedStorage.MaxBytes+1L);
+    try{await PlaylistLibrary.ReadAsync(libraryPath);throw new Exception("oversized library accepted");}
+    catch(InvalidDataException){Check(new FileInfo(libraryPath).Length==LiveFeedStorage.MaxBytes+1L,"oversized playlist library preserved");}
+    using var gzInput=new MemoryStream(compressed.ToArray());
+    var streamedGuide=LiveCatalog.Guide(gzInput,DateTimeOffset.Parse("2026-01-01T09:30:00Z"),default);
+    Check(streamedGuide.Shows.SequenceEqual(guide)&&gzInput.CanRead,"gzip EPG stream retains exact programme data and caller ownership");
+}
+finally{liveFeedDir.Delete(true);}
+
 sealed class RadioFixtureNonSeekStream(byte[] data):MemoryStream(data)
 {
     public override bool CanSeek=>false;

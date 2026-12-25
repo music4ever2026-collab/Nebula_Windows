@@ -21,7 +21,6 @@ public sealed partial class MainWindow
         "NEBULA", "Windows", "live-tv.json");
     private bool _liveStarted;
     private List<TvEntry> _channels = [];
-    private List<TvEntry> _visibleChannels = [];
     private TvGuide? _guide;
     private TvEntry? _liveStation;
 
@@ -36,13 +35,19 @@ public sealed partial class MainWindow
         };
     }
 
-    private static async Task<byte[]> DownloadAsync(string url, CancellationToken token)
+    private static async Task DownloadLiveFileAsync(string url,string path,CancellationToken token)
     {
-        using var request = new HttpRequestMessage(HttpMethod.Get, url);
+        using var budget=CancellationTokenSource.CreateLinkedTokenSource(token);
+        budget.CancelAfter(TimeSpan.FromSeconds(45));
+        using var request=new HttpRequestMessage(HttpMethod.Get,url);
         request.Headers.UserAgent.ParseAdd("NebulaStream/1.0 (Windows)");
-        using var response = await LiveHttp.SendAsync(request, token).ConfigureAwait(false);
+        using var response=await LiveHttp.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,budget.Token).ConfigureAwait(false);
         response.EnsureSuccessStatusCode();
-        return await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false);
+        if(response.Content.Headers.ContentLength is >LiveFeedStorage.MaxBytes)throw new InvalidDataException("Media list size limit.");
+        await using var source=await response.Content.ReadAsStreamAsync(budget.Token).ConfigureAwait(false);
+        await using var target=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None,65536,FileOptions.Asynchronous);
+        await LiveFeedStorage.CopyBoundedAsync(source,target,LiveFeedStorage.MaxBytes,budget.Token).ConfigureAwait(false);
+        await target.FlushAsync(budget.Token).ConfigureAwait(false);
     }
 
     private async void RefreshLive_Click(object sender, RoutedEventArgs e) => await LoadLiveAsync(false);
@@ -68,37 +73,35 @@ public sealed partial class MainWindow
             {
                 try
                 {
-                    var cached = await File.ReadAllTextAsync(_liveCache, token);
-                    var saved = JsonSerializer.Deserialize<List<TvEntry>>(cached);
-                    if (saved is { Count: > 0 } && saved.All(c => c?.Name != null && c.Group != null &&
-                        c.Sources is { Length: > 0 } && c.Sources.All(s =>
-                            Uri.TryCreate(s?.Url, UriKind.Absolute, out var u) && u.Scheme == "https")))
-                    {
-                        _channels = saved;
-                        if (_library.Active == null) UpdateGroups();
-                    }
+                    var saved=await LiveFeedStorage.ReadCatalogAsync(_liveCache,token);
+                    _channels=saved;
+                    if(_library.Active==null)UpdateGroups();
                 }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException) { }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException) { }
             }
             var entries = new List<TvEntry>();
             var failures = new List<string>();
             foreach (var feed in LiveCatalog.Feeds)
             {
+                string? temporary=null;
                 try
                 {
-                    using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+                    using var timeout=CancellationTokenSource.CreateLinkedTokenSource(token);
                     timeout.CancelAfter(TimeSpan.FromSeconds(18));
-                    var bytes = await DownloadAsync(feed.Url, timeout.Token);
-                    entries.AddRange(await Task.Run(() =>
-                        LiveCatalog.Parse(System.Text.Encoding.UTF8.GetString(bytes), feed.Provider), token));
+                    temporary=LiveFeedStorage.TempFor(_liveCache);
+                    await DownloadLiveFileAsync(feed.Url,temporary,timeout.Token);
+                    var parsed=await Task.Run(()=>LiveFeedStorage.ParseFile(temporary,feed.Provider,token),token);
+                    if(parsed.Count>LiveFeedStorage.MaxEntries-entries.Count)throw new InvalidDataException("Merged television list limit.");
+                    entries.AddRange(parsed);
                 }
-                catch (Exception ex) when (ex is HttpRequestException or IOException or InvalidDataException or OperationCanceledException)
+                catch(Exception ex) when(ex is HttpRequestException or IOException or InvalidDataException or OperationCanceledException or UnauthorizedAccessException)
                 {
-                    token.ThrowIfCancellationRequested();
-                    failures.Add(feed.Provider);
+                    token.ThrowIfCancellationRequested();failures.Add(feed.Provider);
                 }
+                finally{if(temporary!=null)LiveFeedStorage.DeleteTemp(temporary);}
             }
             var fresh = await Task.Run(() => LiveCatalog.Merge(entries), token);
+            entries.Clear();
             if (fresh.Count == 0)
             {
                 if (_library.Active == null) LiveStatus.Text = _resources.GetString(_channels.Count > 0 ? "LiveCached" : "RadioSearchError");
@@ -109,9 +112,7 @@ public sealed partial class MainWindow
             if (_library.Active == null) LiveStatus.Text = failures.Count == 0 ? "" : _resources.GetString("RadioSearchError") + " " + string.Join(", ", failures);
             if (failures.Count == 0)
             {
-                Directory.CreateDirectory(Path.GetDirectoryName(_liveCache)!);
-                await File.WriteAllTextAsync(_liveCache + ".tmp", JsonSerializer.Serialize(fresh), token);
-                File.Move(_liveCache + ".tmp", _liveCache, true);
+                await LiveFeedStorage.SaveCatalogAsync(_liveCache,fresh,token);
             }
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
@@ -128,11 +129,11 @@ public sealed partial class MainWindow
     {
         var query = LiveQuery.Text.Trim();
         var group = LiveGroup.SelectedIndex > 0 ? LiveGroup.SelectedItem as string : null;
-        _visibleChannels = _groupChannels
+        LiveStations.ItemsSource = _groupChannels
             .Where(c => group == null || c.Group == group)
             .Where(c => c.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                c.Group.Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
-        LiveStations.ItemsSource = _visibleChannels.Select(c => new StationLabel(c)).ToList();
+                c.Group.Contains(query, StringComparison.OrdinalIgnoreCase))
+            .Select(c=>new StationLabel(c)).ToList();
     }
 
     private sealed class StationLabel(TvEntry station)

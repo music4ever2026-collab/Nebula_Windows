@@ -75,3 +75,6 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 
 - [x] #97 native Player-Ansichten bei Bedarf; 371 Tests und drei Builds grün.
 - [x] Low-End-Paket 3: Radio-Suche seriell/abbrechbar, begrenzte Mirrors, HTTP-Body und 60 Treffer, nur aktuellste Ergebnisse; Favoriten-Dateigrenze, vollständige Validierung und atomare Speicherung vor UI-Änderung. 15 synthetische Tests, Folge-CI offen. Echte Netz-/PC-Prüfung ausstehend.
+
+- [x] #98 Radiosuche/Favoriten 386 Tests und drei Builds grün.
+- [x] Low-End-Paket 4: TV/M3U/EPG-Download in begrenzte Tempdatei statt vollständiger Byte-/Textpuffer, zeilenweiser M3U-Parser, Gzip-EPG direkt aus Datei, validierte Cache-Promotion und sequenzielles Cache-JSON. 12 neue synthetische Tests inklusive 3005 Kanälen; Folge-CI und echte Geräte-/Netzprüfung offen.

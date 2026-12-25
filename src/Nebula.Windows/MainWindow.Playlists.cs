@@ -157,12 +157,19 @@ public sealed partial class MainWindow
             LibraryError.Text = _resources.GetString("LiveLoading");
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(_liveLifetime.Token);
             timeout.CancelAfter(TimeSpan.FromSeconds(20));
-            if (path != null && new FileInfo(path).Length > 64 * 1024 * 1024) throw new InvalidDataException();
-            var bytes = path == null ? await DownloadAsync(url, timeout.Token)
-                : await File.ReadAllBytesAsync(path, timeout.Token);
-            var next = await Task.Run(() => _library.Import(title,
-                System.Text.Encoding.UTF8.GetString(bytes)), timeout.Token);
-            await ApplyLibraryAsync(next);
+            string? temporary=null;
+            try
+            {
+                if(path==null)
+                {
+                    temporary=LiveFeedStorage.TempFor(LibraryPath);
+                    await DownloadLiveFileAsync(url,temporary,timeout.Token);
+                }
+                string input=path??temporary!;
+                var next=await Task.Run(()=>_library.ImportFile(title,input,timeout.Token),timeout.Token);
+                await ApplyLibraryAsync(next);
+            }
+            finally{if(temporary!=null)LiveFeedStorage.DeleteTemp(temporary);}
         }
         catch (Exception) { LibraryError.Text = _resources.GetString("ImportError"); }
         finally { PlaylistControls.IsEnabled = _canSaveLists; }

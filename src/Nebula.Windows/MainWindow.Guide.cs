@@ -132,10 +132,14 @@ public sealed partial class MainWindow
         try
         {
             var path = GuidePath;
-            async Task<TvGuide> Parse(byte[] bytes)
+            async Task<TvGuide> Parse(string filename)
             {
-                var parsed = await Task.Run(() => LiveCatalog.Guide(bytes, DateTimeOffset.UtcNow, token), token);
-                if (parsed.Shows.Count == 0) throw new InvalidDataException();
+                var parsed=await Task.Run(()=>
+                {
+                    using var input=LiveFeedStorage.OpenRead(filename);
+                    return LiveCatalog.Guide(input,DateTimeOffset.UtcNow,token);
+                },token);
+                if(parsed.Shows.Count==0)throw new InvalidDataException();
                 return parsed;
             }
             async Task<(TvGuide Guide, DateTimeOffset Updated)> Load(string url, string cache)
@@ -143,26 +147,28 @@ public sealed partial class MainWindow
                 var stamp = new DateTimeOffset(File.GetLastWriteTimeUtc(cache));
                 if (!refresh && DateTimeOffset.UtcNow - stamp < TimeSpan.FromHours(1))
                 {
-                    try { return (await Parse(await File.ReadAllBytesAsync(cache, token)), stamp); }
+                    try { return (await Parse(cache), stamp); }
                     catch (Exception) when (!token.IsCancellationRequested) { }
                 }
+                string? temporary=null;
                 try
                 {
-                    var bytes = await DownloadAsync(url, token);
-                    var parsed = await Parse(bytes);
+                    temporary=LiveFeedStorage.TempFor(cache);
+                    await DownloadLiveFileAsync(url,temporary,token);
+                    var parsed=await Parse(temporary);
                     try
                     {
-                        Directory.CreateDirectory(Path.GetDirectoryName(cache)!);
-                        await File.WriteAllBytesAsync(cache + ".tmp", bytes, token);
-                        File.Move(cache + ".tmp", cache, true);
+                        token.ThrowIfCancellationRequested();
+                        LiveFeedStorage.Replace(temporary,cache);
                     }
-                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
-                    return (parsed, DateTimeOffset.UtcNow);
+                    catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or InvalidDataException){}
+                    return(parsed,DateTimeOffset.UtcNow);
                 }
-                catch (Exception) when (!token.IsCancellationRequested && File.Exists(cache))
+                catch(Exception) when(!token.IsCancellationRequested&&File.Exists(cache))
                 {
-                    return (await Parse(await File.ReadAllBytesAsync(cache, token)), stamp);
+                    return(await Parse(cache),stamp);
                 }
+                finally{if(temporary!=null)LiveFeedStorage.DeleteTemp(temporary);}
             }
 
             var (primary, updated) = await Load("https://free-epg.de/api/epg/de.xml.gz", path);
