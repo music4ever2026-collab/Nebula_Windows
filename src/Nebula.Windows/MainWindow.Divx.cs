@@ -23,7 +23,8 @@ public sealed partial class MainWindow : Window
     private double _videoVolume=1;
     private MediaPlayer? _videoPlayer;
     private MediaSource? _videoSource;
-    private LocalVideo? _videoCurrent;
+    private LocalVideo? _videoCurrent,_videoFailedFile;
+    private bool _videoExternalBusy;
     private CancellationTokenSource? _videoScan;
     private readonly DispatcherTimer _videoResumeTimer=new(){Interval=TimeSpan.FromSeconds(15)};
     private string VideoPath=>Path.Combine(Path.GetDirectoryName(_liveCache)!,"video.json");
@@ -206,13 +207,18 @@ public sealed partial class MainWindow : Window
                 }
                 catch(Exception){DivxStatus.Text=_resources.GetString("RadioPlaybackError");}
             });
-            player.MediaFailed+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
+            player.MediaFailed+=(_,args)=>
             {
-                if(_videoPlayer!=player||request!=_videoRequest||_videoClosing)return;
-                LogDiagnostic(DiagnosticModule.Divx,DiagnosticCode.Failed);
-                StopDivx(false);
-                DivxStatus.Text=_resources.GetString("DivxCodecError");
-            });
+                // Capture only the technical enum and numeric HRESULT, not ErrorMessage or media paths.
+                string details=MediaFailureDetails(args);
+                DispatcherQueue.TryEnqueue(()=>
+                {
+                    if(_videoPlayer!=player||request!=_videoRequest||_videoClosing)return;
+                    LogDiagnostic(DiagnosticModule.Divx,DiagnosticCode.Failed);
+                    StopDivx(false);
+                    ShowDivxFailure(actual,details);
+                });
+            };
             player.MediaEnded+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
             {
                 if(_videoPlayer!=player||request!=_videoRequest||_videoClosing)return;
@@ -225,10 +231,66 @@ public sealed partial class MainWindow : Window
             player.Source=_videoSource;player.Play();LogDiagnostic(DiagnosticModule.Divx,DiagnosticCode.Started);
             UpdateDivxQueue();
         }
-        catch(Exception)
+        catch(Exception ex)
         {
             if(request==_videoRequest&&!_videoClosing)
-            {LogDiagnostic(DiagnosticModule.Divx,DiagnosticCode.Failed);StopDivx(false);DivxStatus.Text=_resources.GetString("DivxCodecError");}
+            {
+                LogDiagnostic(DiagnosticModule.Divx,DiagnosticCode.Failed);StopDivx(false);
+                ShowDivxFailure(video,$"0x{unchecked((uint)ex.HResult):X8}");
+            }
+        }
+    }
+
+    private static string MediaFailureDetails(MediaPlayerFailedEventArgs args)
+    {
+        try
+        {
+            string code=args.Error.ToString();
+            if(args.ExtendedErrorCode is {} ex)return code+$" · 0x{unchecked((uint)ex.HResult):X8}";
+            return code;
+        }
+        catch(Exception){return "";}
+    }
+
+    private void ShowDivxFailure(LocalVideo file,string technical)
+    {
+        _videoFailedFile=file;
+        DivxNow.Text=file.Name;
+        DivxStatus.Text=_resources.GetString("DivxCodecError")+
+            (technical.Length==0?"":" · "+technical)+"\n"+_resources.GetString("DivxExternalHint");
+        DivxExternalButton.Visibility=Visibility.Visible;
+        DivxExternalButton.IsEnabled=!_videoExternalBusy;
+    }
+
+    private async void DivxExternal_Click(object sender,RoutedEventArgs e)
+    {
+        if(_videoExternalBusy||!_videoPage||_videoClosing||_videoFailedFile is not {} expected)return;
+        long request=_videoRequest;
+        _videoExternalBusy=true;DivxExternalButton.IsEnabled=false;
+        try
+        {
+            if(VideoLibrary.InspectSameLocal(expected) is not {} actual)
+            {
+                DivxStatus.Text=_resources.GetString("DivxExternalChanged");return;
+            }
+            var file=await StorageFile.GetFileFromPathAsync(actual.File);
+            if(request!=_videoRequest||!_videoPage||_videoClosing||!ReferenceEquals(expected,_videoFailedFile))return;
+            if(VideoLibrary.InspectSameLocal(expected)==null)
+            {
+                DivxStatus.Text=_resources.GetString("DivxExternalChanged");return;
+            }
+            var options=new global::Windows.System.LauncherOptions{DisplayApplicationPicker=true};
+            WinRT.Interop.InitializeWithWindow.Initialize(options,WinRT.Interop.WindowNative.GetWindowHandle(this));
+            // No executable, URL, command line or installation chosen by NEBULA.
+            bool launched=await global::Windows.System.Launcher.LaunchFileAsync(file,options);
+            if(request==_videoRequest&&_videoPage&&!_videoClosing&&!launched)
+                DivxStatus.Text=_resources.GetString("DivxExternalUnavailable");
+        }
+        catch(Exception){if(request==_videoRequest&&!_videoClosing)DivxStatus.Text=_resources.GetString("DivxExternalUnavailable");}
+        finally
+        {
+            _videoExternalBusy=false;
+            if(!_videoClosing)DivxExternalButton.IsEnabled=_videoFailedFile!=null;
         }
     }
     private async void DivxPrevious_Click(object sender,RoutedEventArgs e)=>await MoveDivxAsync(-1);
@@ -346,7 +408,7 @@ public sealed partial class MainWindow : Window
         _videoResumeTimer.Stop();
         SaveVideoResume();
         var player=_videoPlayer;var source=_videoSource;
-        _videoPlayer=null;_videoSource=null;_videoCurrent=null;_videoOpened=false;
+        _videoPlayer=null;_videoSource=null;_videoCurrent=null;_videoOpened=false;_videoFailedFile=null;
         if(player!=null)
         {
             try{_videoVolume=VideoTransportMath.Volume(player.Volume);}catch(Exception){}
@@ -360,6 +422,7 @@ public sealed partial class MainWindow : Window
         if(!_videoClosing)
         {
             DivxNow.Text="";
+            DivxExternalButton.Visibility=Visibility.Collapsed;DivxExternalButton.IsEnabled=false;
             ApplyDivxAspect(VideoAspectMode.Fit);
             if(player!=null)DivxStatus.Text=_resources.GetString("RadioPlaybackStopped");
             UpdateDivxQueue();

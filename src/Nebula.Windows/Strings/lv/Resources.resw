@@ -479,4 +479,8 @@
   <data name="DivxCompact.Content" xml:space="preserve"><value>Attēls attēlā</value></data>
   <data name="DivxCompactExit" xml:space="preserve"><value>Iziet no mazā loga</value></data>
   <data name="DivxCompactError" xml:space="preserve"><value>Neizdevās droši pārslēgt attēla attēlā režīmu.</value></data>
+  <data name="DivxExternal.Content" xml:space="preserve"><value>Izvēlēties ārēju atskaņotāju</value></data>
+  <data name="DivxExternalHint" xml:space="preserve"><value>Ja nepieciešams, šim publiskajam failam izvēlieties citu Windows atskaņotāju. Tiks piemēroti tā vēstures iestatījumi.</value></data>
+  <data name="DivxExternalChanged" xml:space="preserve"><value>Fails mainīts vai vairs nav pieejams lokāli. Atlasiet to vēlreiz.</value></data>
+  <data name="DivxExternalUnavailable" xml:space="preserve"><value>Cits atskaņotājs netika palaists.</value></data>
 </root>

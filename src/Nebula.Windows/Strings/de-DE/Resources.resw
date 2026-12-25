@@ -479,4 +479,8 @@
   <data name="DivxCompact.Content" xml:space="preserve"><value>Bild-im-Bild</value></data>
   <data name="DivxCompactExit" xml:space="preserve"><value>Kleines Fenster verlassen</value></data>
   <data name="DivxCompactError" xml:space="preserve"><value>Bild-im-Bild konnte nicht sicher umgeschaltet werden.</value></data>
+  <data name="DivxExternal.Content" xml:space="preserve"><value>Externen Player wählen</value></data>
+  <data name="DivxExternalHint" xml:space="preserve"><value>Bei Bedarf kannst du für diese öffentliche Datei einen anderen Windows-Player auswählen. Dort gelten dessen eigene Verlaufseinstellungen.</value></data>
+  <data name="DivxExternalChanged" xml:space="preserve"><value>Die Datei wurde geändert oder ist nicht mehr lokal verfügbar. Bitte erneut auswählen.</value></data>
+  <data name="DivxExternalUnavailable" xml:space="preserve"><value>Kein anderer Player gestartet.</value></data>
 </root>

@@ -479,4 +479,8 @@
   <data name="DivxCompact.Content" xml:space="preserve"><value>Картинка в картинке</value></data>
   <data name="DivxCompactExit" xml:space="preserve"><value>Выйти из малого окна</value></data>
   <data name="DivxCompactError" xml:space="preserve"><value>Не удалось безопасно переключить режим «картинка в картинке».</value></data>
+  <data name="DivxExternal.Content" xml:space="preserve"><value>Выбрать внешний плеер</value></data>
+  <data name="DivxExternalHint" xml:space="preserve"><value>При необходимости выберите другой плеер Windows для этого общего файла. Будут действовать настройки истории этого плеера.</value></data>
+  <data name="DivxExternalChanged" xml:space="preserve"><value>Файл изменился или больше не доступен локально. Выберите его снова.</value></data>
+  <data name="DivxExternalUnavailable" xml:space="preserve"><value>Другой плеер не запущен.</value></data>
 </root>

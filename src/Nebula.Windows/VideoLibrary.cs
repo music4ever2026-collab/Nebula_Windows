@@ -50,6 +50,16 @@ public static class VideoLibrary
         { return null; }
     }
 
+    // External launch is a deliberate action on the same inspected local file.
+    // Re-selection is required if the file changed or is a UNC path.
+    public static LocalVideo? InspectSameLocal(LocalVideo expected)
+    {
+        if(expected.File.StartsWith(@"\\",StringComparison.Ordinal))return null;
+        return Inspect(expected.File) is {} actual&&
+            string.Equals(actual.File,expected.File,StringComparison.OrdinalIgnoreCase)&&
+            actual.Bytes==expected.Bytes&&actual.ModifiedTicks==expected.ModifiedTicks?actual:null;
+    }
+
     public static List<string> Roots(IEnumerable<string> roots)
     {
         var result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

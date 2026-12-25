@@ -479,4 +479,8 @@
   <data name="DivxCompact.Content" xml:space="preserve"><value>በምስል ውስጥ ምስል</value></data>
   <data name="DivxCompactExit" xml:space="preserve"><value>ትንሹን መስኮት ውጣ</value></data>
   <data name="DivxCompactError" xml:space="preserve"><value>የምስል ውስጥ ምስልን በደህና መቀየር አልተቻለም።</value></data>
+  <data name="DivxExternal.Content" xml:space="preserve"><value>ውጫዊ ማጫወቻ ምረጥ</value></data>
+  <data name="DivxExternalHint" xml:space="preserve"><value>ካስፈለገ ለዚህ የሕዝብ ፋይል ሌላ የWindows ማጫወቻ ይምረጡ። የዚያ ማጫወቻ የታሪክ ቅንብር ይተገበራል።</value></data>
+  <data name="DivxExternalChanged" xml:space="preserve"><value>ፋይሉ ተለውጧል ወይም በአካባቢው አይገኝም። እንደገና ይምረጡ።</value></data>
+  <data name="DivxExternalUnavailable" xml:space="preserve"><value>ሌላ ማጫወቻ አልተጀመረም።</value></data>
 </root>

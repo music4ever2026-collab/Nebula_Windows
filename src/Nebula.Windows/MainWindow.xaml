@@ -187,6 +187,7 @@
         <Button x:Uid="MusicScan" Click="DivxScan_Click" HorizontalAlignment="Stretch"/>
         <Button Grid.Column="1" x:Name="DivxCodecButton" x:Uid="DeviceCodecs" Click="DivxCodecs_Click" HorizontalAlignment="Stretch"/>
       </Grid>
+      <Button x:Name="DivxExternalButton" x:Uid="DivxExternal" Click="DivxExternal_Click" Visibility="Collapsed" IsEnabled="False" HorizontalAlignment="Stretch"/>
     </StackPanel>
     <StackPanel Grid.Row="1" Spacing="6">
       <ComboBox x:Name="DivxFolders" HorizontalAlignment="Stretch" SelectionChanged="DivxFolders_Changed"/>

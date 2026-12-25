@@ -479,4 +479,8 @@
   <data name="DivxCompact.Content" xml:space="preserve"><value>Суьрта чохь суьрт</value></data>
   <data name="DivxCompactExit" xml:space="preserve"><value>Жима кора тӀера аравала</value></data>
   <data name="DivxCompactError" xml:space="preserve"><value>Суьрта чохь суьрт кхерамза хийца йиш яц.</value></data>
+  <data name="DivxExternal.Content" xml:space="preserve"><value>Арахьара плеер харжа</value></data>
+  <data name="DivxExternalHint" xml:space="preserve"><value>Оьшуш хилча, хӀара йукъара файллан Windows-ин кхин плеер харжа. Цу плееран шен историн настройки лелало.</value></data>
+  <data name="DivxExternalChanged" xml:space="preserve"><value>Файл хийцина я локалехь яц. Юха харжа.</value></data>
+  <data name="DivxExternalUnavailable" xml:space="preserve"><value>Кхин плеер ца йолаяьккхина.</value></data>
 </root>

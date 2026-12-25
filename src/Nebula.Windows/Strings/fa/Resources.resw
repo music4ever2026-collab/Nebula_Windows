@@ -479,4 +479,8 @@
   <data name="DivxCompact.Content" xml:space="preserve"><value>تصویر در تصویر</value></data>
   <data name="DivxCompactExit" xml:space="preserve"><value>خروج از پنجره کوچک</value></data>
   <data name="DivxCompactError" xml:space="preserve"><value>تغییر ایمن حالت تصویر در تصویر ممکن نبود.</value></data>
+  <data name="DivxExternal.Content" xml:space="preserve"><value>انتخاب پخش‌کننده خارجی</value></data>
+  <data name="DivxExternalHint" xml:space="preserve"><value>در صورت نیاز، پخش‌کننده دیگری در ویندوز برای این فایل عمومی انتخاب کنید. تنظیمات تاریخچه همان پخش‌کننده اعمال می‌شود.</value></data>
+  <data name="DivxExternalChanged" xml:space="preserve"><value>فایل تغییر کرده یا دیگر به‌صورت محلی موجود نیست. لطفاً دوباره انتخاب کنید.</value></data>
+  <data name="DivxExternalUnavailable" xml:space="preserve"><value>پخش‌کننده دیگری اجرا نشد.</value></data>
 </root>

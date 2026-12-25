@@ -479,4 +479,8 @@
   <data name="DivxCompact.Content" xml:space="preserve"><value>Resim içinde resim</value></data>
   <data name="DivxCompactExit" xml:space="preserve"><value>Küçük pencereden çık</value></data>
   <data name="DivxCompactError" xml:space="preserve"><value>Resim içinde resim güvenli biçimde değiştirilemedi.</value></data>
+  <data name="DivxExternal.Content" xml:space="preserve"><value>Harici oynatıcı seç</value></data>
+  <data name="DivxExternalHint" xml:space="preserve"><value>Gerekirse bu genel dosya için başka bir Windows oynatıcısı seçin. O oynatıcının geçmiş ayarları geçerli olur.</value></data>
+  <data name="DivxExternalChanged" xml:space="preserve"><value>Dosya değişti veya artık yerel olarak kullanılamıyor. Lütfen yeniden seçin.</value></data>
+  <data name="DivxExternalUnavailable" xml:space="preserve"><value>Başka bir oynatıcı başlatılmadı.</value></data>
 </root>

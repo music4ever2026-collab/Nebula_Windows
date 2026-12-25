@@ -219,6 +219,11 @@ try
     File.WriteAllText(path,"{broken");
     try{VideoLibrary.Read(path);throw new Exception("Corrupt index was accepted");}
     catch(System.Text.Json.JsonException){Check(File.ReadAllText(path)=="{broken","malformed video index preserved");}
+    Check(VideoLibrary.InspectSameLocal(one)==one,"external video fallback accepts same inspected file");
+    Check(VideoLibrary.InspectSameLocal(new LocalVideo(@"\\unverified-host\share\movie.mp4",1,1))==null&&
+        VideoLibrary.InspectSameLocal(one with {File="relative.mp4"})==null,"external video fallback rejects UNC and relative path without network");
+    File.AppendAllText(first,"changed");
+    Check(VideoLibrary.InspectSameLocal(one)==null,"external video fallback rejects changed file identity");
 }
 finally {videoRoot.Delete(true);}
 

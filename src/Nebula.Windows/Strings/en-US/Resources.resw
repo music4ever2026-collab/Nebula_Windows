@@ -479,4 +479,8 @@
   <data name="DivxCompact.Content" xml:space="preserve"><value>Picture-in-picture</value></data>
   <data name="DivxCompactExit" xml:space="preserve"><value>Exit small window</value></data>
   <data name="DivxCompactError" xml:space="preserve"><value>Could not switch picture-in-picture safely.</value></data>
+  <data name="DivxExternal.Content" xml:space="preserve"><value>Choose external player</value></data>
+  <data name="DivxExternalHint" xml:space="preserve"><value>If needed, choose another Windows player for this public file. That player's own history settings apply.</value></data>
+  <data name="DivxExternalChanged" xml:space="preserve"><value>The file changed or is no longer available locally. Please select it again.</value></data>
+  <data name="DivxExternalUnavailable" xml:space="preserve"><value>No other player was launched.</value></data>
 </root>

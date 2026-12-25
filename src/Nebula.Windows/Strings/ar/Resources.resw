@@ -479,4 +479,8 @@
   <data name="DivxCompact.Content" xml:space="preserve"><value>صورة داخل صورة</value></data>
   <data name="DivxCompactExit" xml:space="preserve"><value>مغادرة النافذة الصغيرة</value></data>
   <data name="DivxCompactError" xml:space="preserve"><value>تعذر تبديل وضع صورة داخل صورة بأمان.</value></data>
+  <data name="DivxExternal.Content" xml:space="preserve"><value>اختيار مشغل خارجي</value></data>
+  <data name="DivxExternalHint" xml:space="preserve"><value>يمكنك عند الحاجة اختيار مشغل Windows آخر لهذا الملف العام. تنطبق إعدادات السجل الخاصة بذلك المشغل.</value></data>
+  <data name="DivxExternalChanged" xml:space="preserve"><value>تغير الملف أو لم يعد متاحاً محلياً. يرجى اختياره مرة أخرى.</value></data>
+  <data name="DivxExternalUnavailable" xml:space="preserve"><value>لم يتم تشغيل مشغل آخر.</value></data>
 </root>

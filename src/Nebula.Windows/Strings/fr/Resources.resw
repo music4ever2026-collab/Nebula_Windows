@@ -479,4 +479,8 @@
   <data name="DivxCompact.Content" xml:space="preserve"><value>Image dans l’image</value></data>
   <data name="DivxCompactExit" xml:space="preserve"><value>Quitter la petite fenêtre</value></data>
   <data name="DivxCompactError" xml:space="preserve"><value>Impossible de changer le mode image dans l’image en toute sécurité.</value></data>
+  <data name="DivxExternal.Content" xml:space="preserve"><value>Choisir un lecteur externe</value></data>
+  <data name="DivxExternalHint" xml:space="preserve"><value>Au besoin, choisissez un autre lecteur Windows pour ce fichier public. Les paramètres d’historique de ce lecteur s’appliquent.</value></data>
+  <data name="DivxExternalChanged" xml:space="preserve"><value>Le fichier a changé ou n’est plus disponible localement. Sélectionnez-le à nouveau.</value></data>
+  <data name="DivxExternalUnavailable" xml:space="preserve"><value>Aucun autre lecteur n’a été lancé.</value></data>
 </root>
