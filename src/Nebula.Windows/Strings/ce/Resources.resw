@@ -167,4 +167,35 @@
   <data name="DivxCodecError" xml:space="preserve"><value>Windows видео хьалха йаккха ца ло.</value></data>
   <data name="DivxFullScreen" xml:space="preserve"><value>Йуьзна экран</value></data>
   <data name="DivxExitFullScreen" xml:space="preserve"><value>Йуьзна экранора аравала</value></data>
+  <data name="NavCommander.Content" xml:space="preserve"><value>Commander</value></data>
+  <data name="PageCommander" xml:space="preserve"><value>NEBULA Commander</value></data>
+  <data name="CommanderLeft" xml:space="preserve"><value>Аьрру</value></data>
+  <data name="CommanderRight" xml:space="preserve"><value>Атту</value></data>
+  <data name="CommanderSource" xml:space="preserve"><value>ХЬОСТ</value></data>
+  <data name="CommanderTarget" xml:space="preserve"><value>ӀАЛАМ</value></data>
+  <data name="CommanderUp" xml:space="preserve"><value>Лакхахь</value></data>
+  <data name="CommanderRefresh" xml:space="preserve"><value>Карладаккха</value></data>
+  <data name="CommanderFolder" xml:space="preserve"><value>Папка</value></data>
+  <data name="CommanderDrive" xml:space="preserve"><value>Диск</value></data>
+  <data name="CommanderSearch" xml:space="preserve"><value>Лаха</value></data>
+  <data name="CommanderName" xml:space="preserve"><value>ЦӀе</value></data>
+  <data name="CommanderSize" xml:space="preserve"><value>Барам</value></data>
+  <data name="CommanderDate" xml:space="preserve"><value>Терахь</value></data>
+  <data name="CommanderType" xml:space="preserve"><value>Тайпа</value></data>
+  <data name="CommanderOrder" xml:space="preserve"><value>РогӀалла</value></data>
+  <data name="CommanderOpen" xml:space="preserve"><value>ДӀаелла</value></data>
+  <data name="CommanderInfo" xml:space="preserve"><value>Хаам</value></data>
+  <data name="CommanderSelected" xml:space="preserve"><value>Хаьржина</value></data>
+  <data name="CommanderLimit" xml:space="preserve"><value>10 000 элементал сов ца гойту.</value></data>
+  <data name="CommanderSkipped" xml:space="preserve"><value>Еша ца ло:</value></data>
+  <data name="CommanderReadError" xml:space="preserve"><value>Папка ца каро. Бакъо талла.</value></data>
+  <data name="CommanderOpenError" xml:space="preserve"><value>Файл схьа ца елла.</value></data>
+  <data name="CommanderLink" xml:space="preserve"><value>ТӀеувзаран хьажорг ца юьйлу.</value></data>
+  <data name="CommanderSettingsError" xml:space="preserve"><value>Меттигаш Ӏалашъян ца йели.</value></data>
+  <data name="CommanderOpenAction.Content" xml:space="preserve"><value>F3 ДӀаелла</value></data>
+  <data name="CommanderInfoAction.Content" xml:space="preserve"><value>Хаам</value></data>
+  <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 ГӀо</value></data>
+  <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Юха</value></data>
+  <data name="CommanderHelp" xml:space="preserve"><value>Commander гӀо</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>Ши къаьсттина кора. Хаьржинарг хьост бу, вукхарг Ӏалам бу. F3 хаьржина папка я файл йоьллу. F10 коьрта агӀоне юхавуьйлу.</value></data>
 </root>

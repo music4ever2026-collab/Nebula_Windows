@@ -167,4 +167,35 @@
   <data name="DivxCodecError" xml:space="preserve"><value>Windows kann dieses Video nicht wiedergeben. Codec prüfen.</value></data>
   <data name="DivxFullScreen" xml:space="preserve"><value>Vollbild</value></data>
   <data name="DivxExitFullScreen" xml:space="preserve"><value>Vollbild verlassen</value></data>
+  <data name="NavCommander.Content" xml:space="preserve"><value>Commander</value></data>
+  <data name="PageCommander" xml:space="preserve"><value>NEBULA Commander</value></data>
+  <data name="CommanderLeft" xml:space="preserve"><value>Links</value></data>
+  <data name="CommanderRight" xml:space="preserve"><value>Rechts</value></data>
+  <data name="CommanderSource" xml:space="preserve"><value>QUELLE</value></data>
+  <data name="CommanderTarget" xml:space="preserve"><value>ZIEL</value></data>
+  <data name="CommanderUp" xml:space="preserve"><value>Hoch</value></data>
+  <data name="CommanderRefresh" xml:space="preserve"><value>Aktualisieren</value></data>
+  <data name="CommanderFolder" xml:space="preserve"><value>Ordner</value></data>
+  <data name="CommanderDrive" xml:space="preserve"><value>Laufwerk</value></data>
+  <data name="CommanderSearch" xml:space="preserve"><value>Suchen</value></data>
+  <data name="CommanderName" xml:space="preserve"><value>Name</value></data>
+  <data name="CommanderSize" xml:space="preserve"><value>Größe</value></data>
+  <data name="CommanderDate" xml:space="preserve"><value>Datum</value></data>
+  <data name="CommanderType" xml:space="preserve"><value>Typ</value></data>
+  <data name="CommanderOrder" xml:space="preserve"><value>Sortierrichtung</value></data>
+  <data name="CommanderOpen" xml:space="preserve"><value>Öffnen</value></data>
+  <data name="CommanderInfo" xml:space="preserve"><value>Info</value></data>
+  <data name="CommanderSelected" xml:space="preserve"><value>Markiert</value></data>
+  <data name="CommanderLimit" xml:space="preserve"><value>Maximal 10.000 Einträge angezeigt.</value></data>
+  <data name="CommanderSkipped" xml:space="preserve"><value>Nicht lesbar:</value></data>
+  <data name="CommanderReadError" xml:space="preserve"><value>Ordner nicht erreichbar. Berechtigungen prüfen.</value></data>
+  <data name="CommanderOpenError" xml:space="preserve"><value>Datei kann nicht geöffnet werden.</value></data>
+  <data name="CommanderLink" xml:space="preserve"><value>Verknüpfung oder Reparse Point – wird nicht verfolgt.</value></data>
+  <data name="CommanderSettingsError" xml:space="preserve"><value>Speicherorte konnten nicht gespeichert werden.</value></data>
+  <data name="CommanderOpenAction.Content" xml:space="preserve"><value>F3 Öffnen</value></data>
+  <data name="CommanderInfoAction.Content" xml:space="preserve"><value>Info</value></data>
+  <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 Hilfe</value></data>
+  <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Zurück</value></data>
+  <data name="CommanderHelp" xml:space="preserve"><value>Commander-Hilfe</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>Zwei unabhängige Fenster. Eine Auswahl bestimmt die Quelle, das andere Fenster ist das Ziel. F3 öffnet den markierten Ordner oder die Datei. F10 kehrt zur Startseite zurück.</value></data>
 </root>

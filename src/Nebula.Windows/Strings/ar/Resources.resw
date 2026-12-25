@@ -167,4 +167,35 @@
   <data name="DivxCodecError" xml:space="preserve"><value>لا يستطيع Windows تشغيل هذا الفيديو. تحقق من برنامج الترميز.</value></data>
   <data name="DivxFullScreen" xml:space="preserve"><value>ملء الشاشة</value></data>
   <data name="DivxExitFullScreen" xml:space="preserve"><value>الخروج من ملء الشاشة</value></data>
+  <data name="NavCommander.Content" xml:space="preserve"><value>Commander</value></data>
+  <data name="PageCommander" xml:space="preserve"><value>NEBULA Commander</value></data>
+  <data name="CommanderLeft" xml:space="preserve"><value>يسار</value></data>
+  <data name="CommanderRight" xml:space="preserve"><value>يمين</value></data>
+  <data name="CommanderSource" xml:space="preserve"><value>المصدر</value></data>
+  <data name="CommanderTarget" xml:space="preserve"><value>الوجهة</value></data>
+  <data name="CommanderUp" xml:space="preserve"><value>أعلى</value></data>
+  <data name="CommanderRefresh" xml:space="preserve"><value>تحديث</value></data>
+  <data name="CommanderFolder" xml:space="preserve"><value>مجلد</value></data>
+  <data name="CommanderDrive" xml:space="preserve"><value>محرك الأقراص</value></data>
+  <data name="CommanderSearch" xml:space="preserve"><value>بحث</value></data>
+  <data name="CommanderName" xml:space="preserve"><value>الاسم</value></data>
+  <data name="CommanderSize" xml:space="preserve"><value>الحجم</value></data>
+  <data name="CommanderDate" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="CommanderType" xml:space="preserve"><value>النوع</value></data>
+  <data name="CommanderOrder" xml:space="preserve"><value>اتجاه الفرز</value></data>
+  <data name="CommanderOpen" xml:space="preserve"><value>فتح</value></data>
+  <data name="CommanderInfo" xml:space="preserve"><value>معلومات</value></data>
+  <data name="CommanderSelected" xml:space="preserve"><value>المحدد</value></data>
+  <data name="CommanderLimit" xml:space="preserve"><value>عرض 10000 عنصر كحد أقصى.</value></data>
+  <data name="CommanderSkipped" xml:space="preserve"><value>غير قابل للقراءة:</value></data>
+  <data name="CommanderReadError" xml:space="preserve"><value>المجلد غير متاح. تحقق من الأذونات.</value></data>
+  <data name="CommanderOpenError" xml:space="preserve"><value>تعذر فتح الملف.</value></data>
+  <data name="CommanderLink" xml:space="preserve"><value>لا يتم تتبع الرابط أو نقطة إعادة التحليل.</value></data>
+  <data name="CommanderSettingsError" xml:space="preserve"><value>تعذر حفظ المواقع.</value></data>
+  <data name="CommanderOpenAction.Content" xml:space="preserve"><value>F3 فتح</value></data>
+  <data name="CommanderInfoAction.Content" xml:space="preserve"><value>معلومات</value></data>
+  <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 مساعدة</value></data>
+  <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 رجوع</value></data>
+  <data name="CommanderHelp" xml:space="preserve"><value>مساعدة Commander</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>لوحتان مستقلتان. يحدد الاختيار المصدر واللوحة الأخرى الوجهة. يفتح F3 المجلد أو الملف المحدد. يعود F10 إلى الصفحة الرئيسية.</value></data>
 </root>

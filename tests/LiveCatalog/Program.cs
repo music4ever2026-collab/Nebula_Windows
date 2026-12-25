@@ -221,3 +221,40 @@ try
     catch(System.Text.Json.JsonException){Check(File.ReadAllText(path)=="{broken","malformed video index preserved");}
 }
 finally {videoRoot.Delete(true);}
+
+var commanderRoot=Directory.CreateTempSubdirectory("nebula-commander-");
+try
+{
+    var dir=commanderRoot.CreateSubdirectory("Folder");
+    File.WriteAllText(Path.Combine(dir.FullName,"nested.txt"),"nested");
+    var aFile=Path.Combine(commanderRoot.FullName,"alpha.txt");
+    var bFile=Path.Combine(commanderRoot.FullName,"beta.mkv");
+    File.WriteAllText(aFile,"a");File.WriteAllText(bFile,"abcdef");
+    var list=CommanderLibrary.List(commanderRoot.FullName,default);
+    Check(list.Entries.Count==3&&list.Entries.Count(e=>e.IsFolder)==1&&!list.Limited&&list.Skipped==0,"Commander single-level listing");
+    var visible=CommanderLibrary.View(list,commanderRoot.FullName,"",CommanderSort.Name,false);
+    Check(visible[0].IsParent&&visible[1].Name=="Folder"&&visible[2].Name=="alpha.txt","Commander parent first and directories first");
+    Check(CommanderLibrary.View(list,commanderRoot.FullName,"ALPHA",CommanderSort.Name,false).Skip(1).Single().Name=="alpha.txt","Commander case-insensitive search");
+    Check(CommanderLibrary.View(list,commanderRoot.FullName,"",CommanderSort.Size,true)[2].Name=="beta.mkv","Commander descending sizes without losing directory grouping");
+    Check(CommanderLibrary.View(list,commanderRoot.FullName,"",CommanderSort.Type,false)[2].Name=="beta.mkv","Commander extension sort");
+    Check(CommanderLibrary.Parent(Path.GetPathRoot(commanderRoot.FullName)!)==null&&CommanderLibrary.Parent(dir.FullName)==commanderRoot.FullName,"Commander root and parent boundaries");
+    Check(CommanderLibrary.List(commanderRoot.FullName,default,1).Limited,"Commander listing bound");
+    Check(CommanderLibrary.List(dir.FullName,default).Entries.Single().Name=="nested.txt","Commander directory navigation");
+    var listedFile=list.Entries.Single(x=>x.FullPath==aFile);
+    Check(CommanderLibrary.CanOpenFile(listedFile)&&!CommanderLibrary.CanOpenFile(listedFile with {IsLink=true})&&!CommanderLibrary.CanOpenFile(list.Entries.Single(x=>x.IsFolder)),"Commander explicit regular-file opening only");
+    File.Delete(aFile);
+    Check(!CommanderLibrary.CanOpenFile(listedFile),"Commander revalidate missing file");
+    using var canceled=new CancellationTokenSource();canceled.Cancel();
+    try{CommanderLibrary.List(commanderRoot.FullName,canceled.Token);throw new Exception("Cancellation ignored");}
+    catch(OperationCanceledException){Check(true,"Commander cancellation");}
+    try{CommanderLibrary.List(Path.Combine(commanderRoot.FullName,"absent"),default);throw new Exception("Missing folder accepted");}
+    catch(IOException){Check(true,"Commander inaccessible folder distinct from empty");}
+    var statePath=Path.Combine(commanderRoot.FullName,"locations.json");
+    var state=new CommanderLocations(commanderRoot.FullName,dir.FullName);
+    CommanderLibrary.Save(statePath,state);
+    Check(CommanderLibrary.Read(statePath,dir.FullName)==state,"Commander independent pane locations persisted");
+    File.WriteAllText(statePath,"{broken");
+    try{CommanderLibrary.Read(statePath,dir.FullName);throw new Exception("Malformed state accepted");}
+    catch(System.Text.Json.JsonException){Check(File.ReadAllText(statePath)=="{broken","Commander malformed settings preserved");}
+}
+finally{commanderRoot.Delete(true);}

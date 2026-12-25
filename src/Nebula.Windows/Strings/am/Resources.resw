@@ -167,4 +167,35 @@
   <data name="DivxCodecError" xml:space="preserve"><value>Windows ቪዲዮውን መጫወት አልቻለም።</value></data>
   <data name="DivxFullScreen" xml:space="preserve"><value>ሙሉ ማያ</value></data>
   <data name="DivxExitFullScreen" xml:space="preserve"><value>ከሙሉ ማያ ውጣ</value></data>
+  <data name="NavCommander.Content" xml:space="preserve"><value>Commander</value></data>
+  <data name="PageCommander" xml:space="preserve"><value>NEBULA Commander</value></data>
+  <data name="CommanderLeft" xml:space="preserve"><value>ግራ</value></data>
+  <data name="CommanderRight" xml:space="preserve"><value>ቀኝ</value></data>
+  <data name="CommanderSource" xml:space="preserve"><value>ምንጭ</value></data>
+  <data name="CommanderTarget" xml:space="preserve"><value>መድረሻ</value></data>
+  <data name="CommanderUp" xml:space="preserve"><value>ወደ ላይ</value></data>
+  <data name="CommanderRefresh" xml:space="preserve"><value>አድስ</value></data>
+  <data name="CommanderFolder" xml:space="preserve"><value>አቃፊ</value></data>
+  <data name="CommanderDrive" xml:space="preserve"><value>ድራይቭ</value></data>
+  <data name="CommanderSearch" xml:space="preserve"><value>ፈልግ</value></data>
+  <data name="CommanderName" xml:space="preserve"><value>ስም</value></data>
+  <data name="CommanderSize" xml:space="preserve"><value>መጠን</value></data>
+  <data name="CommanderDate" xml:space="preserve"><value>ቀን</value></data>
+  <data name="CommanderType" xml:space="preserve"><value>ዓይነት</value></data>
+  <data name="CommanderOrder" xml:space="preserve"><value>የመደርደር አቅጣጫ</value></data>
+  <data name="CommanderOpen" xml:space="preserve"><value>ክፈት</value></data>
+  <data name="CommanderInfo" xml:space="preserve"><value>መረጃ</value></data>
+  <data name="CommanderSelected" xml:space="preserve"><value>የተመረጡ</value></data>
+  <data name="CommanderLimit" xml:space="preserve"><value>እስከ 10,000 ንጥሎች ይታያሉ።</value></data>
+  <data name="CommanderSkipped" xml:space="preserve"><value>የማይነበቡ፦</value></data>
+  <data name="CommanderReadError" xml:space="preserve"><value>አቃፊው አይገኝም። ፈቃድን ያረጋግጡ።</value></data>
+  <data name="CommanderOpenError" xml:space="preserve"><value>ፋይሉን መክፈት አልተቻለም።</value></data>
+  <data name="CommanderLink" xml:space="preserve"><value>አገናኝ ወይም reparse point አይከተልም።</value></data>
+  <data name="CommanderSettingsError" xml:space="preserve"><value>ቦታዎችን ማስቀመጥ አልተቻለም።</value></data>
+  <data name="CommanderOpenAction.Content" xml:space="preserve"><value>F3 ክፈት</value></data>
+  <data name="CommanderInfoAction.Content" xml:space="preserve"><value>መረጃ</value></data>
+  <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 እገዛ</value></data>
+  <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 ተመለስ</value></data>
+  <data name="CommanderHelp" xml:space="preserve"><value>Commander እገዛ</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>ሁለት ነጻ መስኮቶች። ምርጫው ምንጭ ሲሆን ሌላው መድረሻ ነው። F3 የተመረጠውን ይከፍታል። F10 ወደ መነሻ ይመልሳል።</value></data>
 </root>

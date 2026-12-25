@@ -167,4 +167,35 @@
   <data name="DivxCodecError" xml:space="preserve"><value>Windows nevar atskaņot šo video. Pārbaudiet kodeku.</value></data>
   <data name="DivxFullScreen" xml:space="preserve"><value>Pilnekrāns</value></data>
   <data name="DivxExitFullScreen" xml:space="preserve"><value>Iziet no pilnekrāna</value></data>
+  <data name="NavCommander.Content" xml:space="preserve"><value>Commander</value></data>
+  <data name="PageCommander" xml:space="preserve"><value>NEBULA Commander</value></data>
+  <data name="CommanderLeft" xml:space="preserve"><value>Kreisā</value></data>
+  <data name="CommanderRight" xml:space="preserve"><value>Labā</value></data>
+  <data name="CommanderSource" xml:space="preserve"><value>AVOTS</value></data>
+  <data name="CommanderTarget" xml:space="preserve"><value>MĒRĶIS</value></data>
+  <data name="CommanderUp" xml:space="preserve"><value>Augšup</value></data>
+  <data name="CommanderRefresh" xml:space="preserve"><value>Atjaunot</value></data>
+  <data name="CommanderFolder" xml:space="preserve"><value>Mape</value></data>
+  <data name="CommanderDrive" xml:space="preserve"><value>Disks</value></data>
+  <data name="CommanderSearch" xml:space="preserve"><value>Meklēt</value></data>
+  <data name="CommanderName" xml:space="preserve"><value>Nosaukums</value></data>
+  <data name="CommanderSize" xml:space="preserve"><value>Izmērs</value></data>
+  <data name="CommanderDate" xml:space="preserve"><value>Datums</value></data>
+  <data name="CommanderType" xml:space="preserve"><value>Tips</value></data>
+  <data name="CommanderOrder" xml:space="preserve"><value>Kārtošanas virziens</value></data>
+  <data name="CommanderOpen" xml:space="preserve"><value>Atvērt</value></data>
+  <data name="CommanderInfo" xml:space="preserve"><value>Informācija</value></data>
+  <data name="CommanderSelected" xml:space="preserve"><value>Atlasīts</value></data>
+  <data name="CommanderLimit" xml:space="preserve"><value>Parādīti ne vairāk kā 10 000 ierakstu.</value></data>
+  <data name="CommanderSkipped" xml:space="preserve"><value>Nelasāmi:</value></data>
+  <data name="CommanderReadError" xml:space="preserve"><value>Mape nav pieejama. Pārbaudiet atļaujas.</value></data>
+  <data name="CommanderOpenError" xml:space="preserve"><value>Failu nevar atvērt.</value></data>
+  <data name="CommanderLink" xml:space="preserve"><value>Saite vai atkārtotas analīzes punkts netiek atvērts.</value></data>
+  <data name="CommanderSettingsError" xml:space="preserve"><value>Neizdevās saglabāt atrašanās vietas.</value></data>
+  <data name="CommanderOpenAction.Content" xml:space="preserve"><value>F3 Atvērt</value></data>
+  <data name="CommanderInfoAction.Content" xml:space="preserve"><value>Informācija</value></data>
+  <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 Palīdzība</value></data>
+  <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Atpakaļ</value></data>
+  <data name="CommanderHelp" xml:space="preserve"><value>Commander palīdzība</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>Divas neatkarīgas rūtis. Atlase nosaka avotu, otra rūts ir mērķis. F3 atver atlasīto mapi vai failu. F10 atgriežas sākumlapā.</value></data>
 </root>

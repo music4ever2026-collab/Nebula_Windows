@@ -7,11 +7,12 @@
 <NavigationViewItem x:Uid="NavRadio" Tag="radio"><NavigationViewItem.Icon><SymbolIcon Symbol="Audio"/></NavigationViewItem.Icon></NavigationViewItem>
 <NavigationViewItem x:Uid="NavMusic" Tag="music"><NavigationViewItem.Icon><SymbolIcon Symbol="MusicInfo"/></NavigationViewItem.Icon></NavigationViewItem>
 <NavigationViewItem x:Uid="NavDivx" Tag="divx"><NavigationViewItem.Icon><SymbolIcon Symbol="Video"/></NavigationViewItem.Icon></NavigationViewItem>
+<NavigationViewItem x:Uid="NavCommander" Tag="commander"><NavigationViewItem.Icon><SymbolIcon Symbol="Folder"/></NavigationViewItem.Icon></NavigationViewItem>
 <NavigationViewItem x:Uid="NavBrowser" Tag="browser"><NavigationViewItem.Icon><SymbolIcon Symbol="Globe"/></NavigationViewItem.Icon></NavigationViewItem>
 <NavigationViewItem x:Uid="NavSettings" Tag="settings"><NavigationViewItem.Icon><SymbolIcon Symbol="Setting"/></NavigationViewItem.Icon></NavigationViewItem>
 </NavigationView.MenuItems>
 <Grid x:Name="PageLayout" Padding="32" RowSpacing="20">
-<Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
 <TextBlock x:Name="PageTitle" FontSize="13" FontWeight="SemiBold" Opacity="0.65"/>
 <Grid x:Name="HomeContent" Grid.Row="1" RowSpacing="20">
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
@@ -169,6 +170,34 @@
     <TextBlock Grid.Row="3" x:Name="DivxStatus" TextWrapping="Wrap"/>
   </Grid>
 </Grid>
+<Grid Grid.Row="1" x:Name="CommanderContent" Visibility="Collapsed" RequestedTheme="Dark" RowSpacing="6" Background="#000000">
+  <Grid.Resources>
+    <DataTemplate x:Key="CommanderEntryTemplate">
+      <Grid ColumnSpacing="8" Padding="4">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="{Binding Glyph}" Foreground="#00A8FF" FontSize="20"/>
+        <StackPanel Grid.Column="1" Spacing="2">
+          <TextBlock Text="{Binding Name}" FontSize="16" TextWrapping="Wrap" Foreground="White"/>
+          <TextBlock Text="{Binding Details}" FontSize="12" TextWrapping="Wrap" Foreground="#9AA9B8"/>
+        </StackPanel>
+      </Grid>
+    </DataTemplate>
+  </Grid.Resources>
+  <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Grid ColumnSpacing="8">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Grid x:Name="CommanderLeftHost"/>
+    <Grid Grid.Column="1" x:Name="CommanderRightHost"/>
+  </Grid>
+  <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+    <StackPanel x:Name="CommanderActionBar" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+      <Button x:Name="CommanderHelpAction" x:Uid="CommanderHelpAction" Click="CommanderHelpAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F1"/></Button.KeyboardAccelerators></Button>
+      <Button x:Name="CommanderOpenAction" x:Uid="CommanderOpenAction" Click="CommanderOpenAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F3"/></Button.KeyboardAccelerators></Button>
+      <Button x:Name="CommanderInfoAction" x:Uid="CommanderInfoAction" Click="CommanderInfoAction_Click"/>
+      <Button x:Name="CommanderExitAction" x:Uid="CommanderExitAction" Click="CommanderExitAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F10"/></Button.KeyboardAccelerators></Button>
+    </StackPanel>
+  </ScrollViewer>
+</Grid>
 <Grid Grid.Row="1" x:Name="BrowserContent" Visibility="Collapsed" RowSpacing="6">
   <Grid.RowDefinitions>
     <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
@@ -240,4 +269,17 @@
   <TextBlock Grid.Column="1" x:Uid="Footer" Opacity="0.55" HorizontalAlignment="Right" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
 </Grid>
 
+<ScrollViewer Grid.Row="3" x:Name="CommanderBottomNav" Visibility="Collapsed" RequestedTheme="Dark" Background="#0B1420"
+    HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+  <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" Padding="4">
+    <Button x:Uid="NavHome" Tag="home" Click="CommanderNavigate_Click"/>
+    <Button x:Uid="NavLive" Tag="live" Click="CommanderNavigate_Click"/>
+    <Button x:Uid="NavRadio" Tag="radio" Click="CommanderNavigate_Click"/>
+    <Button x:Uid="NavMusic" Tag="music" Click="CommanderNavigate_Click"/>
+    <Button x:Uid="NavDivx" Tag="divx" Click="CommanderNavigate_Click"/>
+    <Button x:Uid="NavCommander" IsEnabled="False"/>
+    <Button x:Uid="NavBrowser" Tag="browser" Click="CommanderNavigate_Click"/>
+    <Button x:Uid="NavSettings" Tag="settings" Click="CommanderNavigate_Click"/>
+  </StackPanel>
+</ScrollViewer>
 </Grid></NavigationView></Grid></Window>

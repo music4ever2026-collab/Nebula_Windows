@@ -167,4 +167,35 @@
   <data name="DivxCodecError" xml:space="preserve"><value>Windows bu videoyu oynatamıyor. Codec'i kontrol edin.</value></data>
   <data name="DivxFullScreen" xml:space="preserve"><value>Tam ekran</value></data>
   <data name="DivxExitFullScreen" xml:space="preserve"><value>Tam ekrandan çık</value></data>
+  <data name="NavCommander.Content" xml:space="preserve"><value>Commander</value></data>
+  <data name="PageCommander" xml:space="preserve"><value>NEBULA Commander</value></data>
+  <data name="CommanderLeft" xml:space="preserve"><value>Sol</value></data>
+  <data name="CommanderRight" xml:space="preserve"><value>Sağ</value></data>
+  <data name="CommanderSource" xml:space="preserve"><value>KAYNAK</value></data>
+  <data name="CommanderTarget" xml:space="preserve"><value>HEDEF</value></data>
+  <data name="CommanderUp" xml:space="preserve"><value>Üst</value></data>
+  <data name="CommanderRefresh" xml:space="preserve"><value>Yenile</value></data>
+  <data name="CommanderFolder" xml:space="preserve"><value>Klasör</value></data>
+  <data name="CommanderDrive" xml:space="preserve"><value>Sürücü</value></data>
+  <data name="CommanderSearch" xml:space="preserve"><value>Ara</value></data>
+  <data name="CommanderName" xml:space="preserve"><value>Ad</value></data>
+  <data name="CommanderSize" xml:space="preserve"><value>Boyut</value></data>
+  <data name="CommanderDate" xml:space="preserve"><value>Tarih</value></data>
+  <data name="CommanderType" xml:space="preserve"><value>Tür</value></data>
+  <data name="CommanderOrder" xml:space="preserve"><value>Sıralama yönü</value></data>
+  <data name="CommanderOpen" xml:space="preserve"><value>Aç</value></data>
+  <data name="CommanderInfo" xml:space="preserve"><value>Bilgi</value></data>
+  <data name="CommanderSelected" xml:space="preserve"><value>Seçili</value></data>
+  <data name="CommanderLimit" xml:space="preserve"><value>En fazla 10.000 öğe gösteriliyor.</value></data>
+  <data name="CommanderSkipped" xml:space="preserve"><value>Okunamayan:</value></data>
+  <data name="CommanderReadError" xml:space="preserve"><value>Klasöre erişilemiyor. İzinleri kontrol edin.</value></data>
+  <data name="CommanderOpenError" xml:space="preserve"><value>Dosya açılamıyor.</value></data>
+  <data name="CommanderLink" xml:space="preserve"><value>Bağlantı veya yeniden ayrıştırma noktası izlenmez.</value></data>
+  <data name="CommanderSettingsError" xml:space="preserve"><value>Konumlar kaydedilemedi.</value></data>
+  <data name="CommanderOpenAction.Content" xml:space="preserve"><value>F3 Aç</value></data>
+  <data name="CommanderInfoAction.Content" xml:space="preserve"><value>Bilgi</value></data>
+  <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 Yardım</value></data>
+  <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Geri</value></data>
+  <data name="CommanderHelp" xml:space="preserve"><value>Commander yardımı</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>İki bağımsız panel. Seçim kaynağı, diğer panel hedefi belirler. F3 seçili klasörü veya dosyayı açar. F10 ana sayfaya döner.</value></data>
 </root>

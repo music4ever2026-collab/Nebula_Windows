@@ -167,4 +167,35 @@
   <data name="DivxCodecError" xml:space="preserve"><value>Windows نمی‌تواند این ویدیو را پخش کند. کدک را بررسی کنید.</value></data>
   <data name="DivxFullScreen" xml:space="preserve"><value>تمام‌صفحه</value></data>
   <data name="DivxExitFullScreen" xml:space="preserve"><value>خروج از تمام‌صفحه</value></data>
+  <data name="NavCommander.Content" xml:space="preserve"><value>Commander</value></data>
+  <data name="PageCommander" xml:space="preserve"><value>NEBULA Commander</value></data>
+  <data name="CommanderLeft" xml:space="preserve"><value>چپ</value></data>
+  <data name="CommanderRight" xml:space="preserve"><value>راست</value></data>
+  <data name="CommanderSource" xml:space="preserve"><value>مبدأ</value></data>
+  <data name="CommanderTarget" xml:space="preserve"><value>مقصد</value></data>
+  <data name="CommanderUp" xml:space="preserve"><value>بالا</value></data>
+  <data name="CommanderRefresh" xml:space="preserve"><value>تازه‌سازی</value></data>
+  <data name="CommanderFolder" xml:space="preserve"><value>پوشه</value></data>
+  <data name="CommanderDrive" xml:space="preserve"><value>درایو</value></data>
+  <data name="CommanderSearch" xml:space="preserve"><value>جستجو</value></data>
+  <data name="CommanderName" xml:space="preserve"><value>نام</value></data>
+  <data name="CommanderSize" xml:space="preserve"><value>اندازه</value></data>
+  <data name="CommanderDate" xml:space="preserve"><value>تاریخ</value></data>
+  <data name="CommanderType" xml:space="preserve"><value>نوع</value></data>
+  <data name="CommanderOrder" xml:space="preserve"><value>جهت مرتب‌سازی</value></data>
+  <data name="CommanderOpen" xml:space="preserve"><value>باز کردن</value></data>
+  <data name="CommanderInfo" xml:space="preserve"><value>اطلاعات</value></data>
+  <data name="CommanderSelected" xml:space="preserve"><value>انتخاب‌شده</value></data>
+  <data name="CommanderLimit" xml:space="preserve"><value>حداکثر ۱۰۰۰۰ مورد نمایش داده می‌شود.</value></data>
+  <data name="CommanderSkipped" xml:space="preserve"><value>ناخوانا:</value></data>
+  <data name="CommanderReadError" xml:space="preserve"><value>پوشه در دسترس نیست. مجوزها را بررسی کنید.</value></data>
+  <data name="CommanderOpenError" xml:space="preserve"><value>فایل باز نمی‌شود.</value></data>
+  <data name="CommanderLink" xml:space="preserve"><value>پیوند یا نقطه پردازش مجدد دنبال نمی‌شود.</value></data>
+  <data name="CommanderSettingsError" xml:space="preserve"><value>ذخیره مکان‌ها ممکن نبود.</value></data>
+  <data name="CommanderOpenAction.Content" xml:space="preserve"><value>F3 باز کردن</value></data>
+  <data name="CommanderInfoAction.Content" xml:space="preserve"><value>اطلاعات</value></data>
+  <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 راهنما</value></data>
+  <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 بازگشت</value></data>
+  <data name="CommanderHelp" xml:space="preserve"><value>راهنمای Commander</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>دو پنجره مستقل. انتخاب مبدأ و پنجره دیگر مقصد است. F3 پوشه یا فایل انتخاب‌شده را باز می‌کند. F10 به صفحه اصلی بازمی‌گردد.</value></data>
 </root>
