@@ -165,4 +165,6 @@
   <data name="DivxMissing" xml:space="preserve"><value>የቪዲዮ ፋይል አይገኝም።</value></data>
   <data name="DivxLimit" xml:space="preserve"><value>እስከ 20,000 ቪዲዮዎች።</value></data>
   <data name="DivxCodecError" xml:space="preserve"><value>Windows ቪዲዮውን መጫወት አልቻለም።</value></data>
+  <data name="DivxFullScreen" xml:space="preserve"><value>ሙሉ ማያ</value></data>
+  <data name="DivxExitFullScreen" xml:space="preserve"><value>ከሙሉ ማያ ውጣ</value></data>
 </root>

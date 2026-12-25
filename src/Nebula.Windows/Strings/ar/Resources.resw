@@ -165,4 +165,6 @@
   <data name="DivxMissing" xml:space="preserve"><value>ملف الفيديو غير متاح.</value></data>
   <data name="DivxLimit" xml:space="preserve"><value>الفهرس محدود بـ 20,000 فيديو.</value></data>
   <data name="DivxCodecError" xml:space="preserve"><value>لا يستطيع Windows تشغيل هذا الفيديو. تحقق من برنامج الترميز.</value></data>
+  <data name="DivxFullScreen" xml:space="preserve"><value>ملء الشاشة</value></data>
+  <data name="DivxExitFullScreen" xml:space="preserve"><value>الخروج من ملء الشاشة</value></data>
 </root>

@@ -165,4 +165,6 @@
   <data name="DivxMissing" xml:space="preserve"><value>Videodatei nicht verfügbar.</value></data>
   <data name="DivxLimit" xml:space="preserve"><value>Maximal 20.000 Videos eingelesen.</value></data>
   <data name="DivxCodecError" xml:space="preserve"><value>Windows kann dieses Video nicht wiedergeben. Codec prüfen.</value></data>
+  <data name="DivxFullScreen" xml:space="preserve"><value>Vollbild</value></data>
+  <data name="DivxExitFullScreen" xml:space="preserve"><value>Vollbild verlassen</value></data>
 </root>

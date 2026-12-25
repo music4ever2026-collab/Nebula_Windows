@@ -165,4 +165,6 @@
   <data name="DivxMissing" xml:space="preserve"><value>Fichier vidéo indisponible.</value></data>
   <data name="DivxLimit" xml:space="preserve"><value>Index limité à 20 000 vidéos.</value></data>
   <data name="DivxCodecError" xml:space="preserve"><value>Windows ne peut pas lire cette vidéo. Vérifiez le codec.</value></data>
+  <data name="DivxFullScreen" xml:space="preserve"><value>Plein écran</value></data>
+  <data name="DivxExitFullScreen" xml:space="preserve"><value>Quitter le plein écran</value></data>
 </root>

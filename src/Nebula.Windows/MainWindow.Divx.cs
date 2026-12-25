@@ -1,3 +1,4 @@
+using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Windows.Media.Core;
@@ -13,7 +14,7 @@ public sealed partial class MainWindow : Window
     private List<LocalVideo> _videos=[],_visibleVideos=[],_videoQueue=[];
     private string? _videoFolder;
     private bool _videoPage,_videoLoaded,_videoUpdating,_videoCanSave=true,_videoOpened,_videoClosing,_videoPickerBusy;
-    private bool _videoLimited;
+    private bool _videoLimited,_videoFullScreen,_videoPaneWasOpen;
     private int _videoIndex=-1;
     private long _videoRequest;
     private MediaPlayer? _videoPlayer;
@@ -28,6 +29,7 @@ public sealed partial class MainWindow : Window
         _videoResumeTimer.Tick+=(_,_)=>SaveVideoResume();
         Closed+=(_,_)=>{_videoClosing=true;_videoPage=false;_videoScan?.Cancel();StopDivx();};
         DivxMessage.Text=_resources.GetString("DivxHint");
+        DivxFullScreenButton.Content=_resources.GetString("DivxFullScreen");
         UpdateDivxQueue();
     }
 
@@ -162,8 +164,6 @@ public sealed partial class MainWindow : Window
             DivxPlayer.SetMediaPlayer(player);
             DivxPlayer.TransportControls.IsPlaybackRateButtonVisible=true;
             DivxPlayer.TransportControls.IsPlaybackRateEnabled=true;
-            DivxPlayer.TransportControls.IsFullWindowButtonVisible=true;
-            DivxPlayer.TransportControls.IsFullWindowEnabled=true;
             DivxNow.Text=actual.Name;
             DivxStatus.Text=_resources.GetString("LiveLoading");
             player.MediaOpened+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
@@ -177,7 +177,7 @@ public sealed partial class MainWindow : Window
                     if(resume>0&&player.PlaybackSession.CanSeek)
                         player.PlaybackSession.Position=TimeSpan.FromMilliseconds(resume);
                     DivxStatus.Text=_resources.GetString("RadioPlaybackPlaying");
-                    DivxPlayer.IsFullWindow=true;
+                    SetDivxFullScreen(true);
                     _videoResumeTimer.Start();
                 }
                 catch(Exception){DivxStatus.Text=_resources.GetString("RadioPlaybackError");}
@@ -216,20 +216,46 @@ public sealed partial class MainWindow : Window
     }
     private void UpdateDivxQueue()
     {
+        DivxFullScreenButton.IsEnabled=_videoPlayer!=null;
         DivxPrevious.IsEnabled=VideoLibrary.MoveIndex(_videoIndex,_videoQueue.Count,-1)>=0;
         DivxNext.IsEnabled=VideoLibrary.MoveIndex(_videoIndex,_videoQueue.Count,1)>=0;
+    }
+    private void DivxFullScreen_Click(object sender,RoutedEventArgs e)
+    {
+        if(_videoPlayer!=null&&_videoPage)
+            SetDivxFullScreen(!_videoFullScreen);
+    }
+    private void SetDivxFullScreen(bool enabled)
+    {
+        if(_videoFullScreen==enabled||_videoClosing)return;
+        if(enabled)_videoPaneWasOpen=AppNavigation.IsPaneOpen;
+        _videoFullScreen=enabled;
+        AppNavigation.IsPaneOpen=!enabled&&_videoPaneWasOpen;
+        AppNavigation.IsPaneVisible=!enabled;
+        PageTitle.Visibility=FooterLabel.Visibility=DivxListPane.Visibility=
+            enabled?Visibility.Collapsed:Visibility.Visible;
+        PageLayout.Padding=new Thickness(enabled?0:32);
+        PageLayout.RowSpacing=enabled?0:20;
+        DivxContent.ColumnSpacing=enabled?0:12;
+        DivxListColumn.MinWidth=enabled?0:180;
+        DivxListColumn.Width=enabled?new GridLength(0):new GridLength(2,GridUnitType.Star);
+        DivxFullScreenButton.Content=_resources.GetString(enabled?"DivxExitFullScreen":"DivxFullScreen");
+        // Use the desktop window presenter, not removed UWP transport properties.
+        // Our exit button stays visible in the normal layout tree.
+        AppWindow.SetPresenter(enabled?AppWindowPresenterKind.FullScreen:AppWindowPresenterKind.Default);
     }
     private void DivxStop_Click(object sender,RoutedEventArgs e)=>StopDivx();
     private void StopDivx(bool resetQueue=true)
     {
         ++_videoRequest;
+        if(_videoFullScreen&&!_videoClosing)try{SetDivxFullScreen(false);}catch(Exception){}
         _videoResumeTimer.Stop();
         SaveVideoResume();
         var player=_videoPlayer;var source=_videoSource;
         _videoPlayer=null;_videoSource=null;_videoCurrent=null;_videoOpened=false;
         if(player!=null)
         {
-            try{DivxPlayer.IsFullWindow=false;player.Pause();player.Source=null;DivxPlayer.SetMediaPlayer(null);}
+            try{player.Pause();player.Source=null;DivxPlayer.SetMediaPlayer(null);}
             catch(Exception){}
             finally{try{player.Dispose();}catch(Exception){}}
         }

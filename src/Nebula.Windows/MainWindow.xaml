@@ -134,8 +134,8 @@
   <MediaPlayerElement Grid.Row="5" x:Name="MusicPlayerView" Height="110" AreTransportControlsEnabled="True"/>
 </Grid>
 <Grid Grid.Row="1" x:Name="DivxContent" Visibility="Collapsed" ColumnSpacing="12">
-  <Grid.ColumnDefinitions><ColumnDefinition Width="2*" MinWidth="180"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
-  <Grid RowSpacing="8">
+  <Grid.ColumnDefinitions><ColumnDefinition x:Name="DivxListColumn" Width="2*" MinWidth="180"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
+  <Grid x:Name="DivxListPane" RowSpacing="8">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <StackPanel x:Name="DivxListActions" Spacing="6">
       <Button x:Uid="DivxOpenFile" Click="DivxOpen_Click" HorizontalAlignment="Stretch"/>
@@ -164,6 +164,7 @@
       <Button x:Name="DivxPrevious" x:Uid="DivxPrevious" Click="DivxPrevious_Click"/>
       <Button x:Name="DivxNext" x:Uid="DivxNext" Click="DivxNext_Click"/>
       <Button x:Uid="RadioStopButton" Click="DivxStop_Click"/>
+      <Button x:Name="DivxFullScreenButton" Click="DivxFullScreen_Click" IsEnabled="False"/>
     </StackPanel>
     <TextBlock Grid.Row="3" x:Name="DivxStatus" TextWrapping="Wrap"/>
   </Grid>

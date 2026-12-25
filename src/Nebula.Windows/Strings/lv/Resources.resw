@@ -165,4 +165,6 @@
   <data name="DivxMissing" xml:space="preserve"><value>Video fails nav pieejams.</value></data>
   <data name="DivxLimit" xml:space="preserve"><value>Indeksā līdz 20 000 video.</value></data>
   <data name="DivxCodecError" xml:space="preserve"><value>Windows nevar atskaņot šo video. Pārbaudiet kodeku.</value></data>
+  <data name="DivxFullScreen" xml:space="preserve"><value>Pilnekrāns</value></data>
+  <data name="DivxExitFullScreen" xml:space="preserve"><value>Iziet no pilnekrāna</value></data>
 </root>

@@ -165,4 +165,6 @@
   <data name="DivxMissing" xml:space="preserve"><value>فایل ویدیو در دسترس نیست.</value></data>
   <data name="DivxLimit" xml:space="preserve"><value>فهرست حداکثر ۲۰٬۰۰۰ ویدیو دارد.</value></data>
   <data name="DivxCodecError" xml:space="preserve"><value>Windows نمی‌تواند این ویدیو را پخش کند. کدک را بررسی کنید.</value></data>
+  <data name="DivxFullScreen" xml:space="preserve"><value>تمام‌صفحه</value></data>
+  <data name="DivxExitFullScreen" xml:space="preserve"><value>خروج از تمام‌صفحه</value></data>
 </root>

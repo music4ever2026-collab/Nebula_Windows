@@ -165,4 +165,6 @@
   <data name="DivxMissing" xml:space="preserve"><value>Видео файл ца карийра.</value></data>
   <data name="DivxLimit" xml:space="preserve"><value>20 000 видео тӀекхочуш.</value></data>
   <data name="DivxCodecError" xml:space="preserve"><value>Windows видео хьалха йаккха ца ло.</value></data>
+  <data name="DivxFullScreen" xml:space="preserve"><value>Йуьзна экран</value></data>
+  <data name="DivxExitFullScreen" xml:space="preserve"><value>Йуьзна экранора аравала</value></data>
 </root>

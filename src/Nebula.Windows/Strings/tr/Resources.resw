@@ -165,4 +165,6 @@
   <data name="DivxMissing" xml:space="preserve"><value>Video dosyası kullanılamıyor.</value></data>
   <data name="DivxLimit" xml:space="preserve"><value>En fazla 20.000 video listelendi.</value></data>
   <data name="DivxCodecError" xml:space="preserve"><value>Windows bu videoyu oynatamıyor. Codec'i kontrol edin.</value></data>
+  <data name="DivxFullScreen" xml:space="preserve"><value>Tam ekran</value></data>
+  <data name="DivxExitFullScreen" xml:space="preserve"><value>Tam ekrandan çık</value></data>
 </root>

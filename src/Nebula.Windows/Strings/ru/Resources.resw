@@ -165,4 +165,6 @@
   <data name="DivxMissing" xml:space="preserve"><value>Видеофайл недоступен.</value></data>
   <data name="DivxLimit" xml:space="preserve"><value>В списке не более 20 000 видео.</value></data>
   <data name="DivxCodecError" xml:space="preserve"><value>Windows не может воспроизвести это видео. Проверьте кодек.</value></data>
+  <data name="DivxFullScreen" xml:space="preserve"><value>Полный экран</value></data>
+  <data name="DivxExitFullScreen" xml:space="preserve"><value>Выйти из полноэкранного режима</value></data>
 </root>
