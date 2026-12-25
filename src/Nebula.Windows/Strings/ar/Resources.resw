@@ -244,4 +244,20 @@
   <data name="Commander7zLevel" xml:space="preserve"><value>7z LZMA2، المستوى 1–9</value></data>
   <data name="CommanderOtherArchiveHint" xml:space="preserve"><value>7z: ضغط دون كلمة مرور؛ استخراج البيانات المشفرة إذا كان الرأس مفتوحًا. RAR: استخراج دون تشفير. لا أرشيفات متعددة الأجزاء.</value></data>
   <data name="CommanderArchiveEncryptionUnsupported" xml:space="preserve"><value>كلمة المرور غير مدعومة لهذا التنسيق أو الإجراء. لا يوجد بديل غير مشفر.</value></data>
+  <data name="NavEbook.Content" xml:space="preserve"><value>الكتب الإلكترونية</value></data>
+  <data name="PageEbook" xml:space="preserve"><value>رف الكتب</value></data>
+  <data name="EbookImport.Content" xml:space="preserve"><value>إضافة كتب</value></data>
+  <data name="EbookOpen.Content" xml:space="preserve"><value>قراءة</value></data>
+  <data name="EbookCover.Content" xml:space="preserve"><value>تغيير الغلاف</value></data>
+  <data name="EbookClearCover.Content" xml:space="preserve"><value>إزالة الغلاف</value></data>
+  <data name="EbookRemove.Content" xml:space="preserve"><value>إزالة</value></data>
+  <data name="EbookBack.Content" xml:space="preserve"><value>العودة إلى الرف</value></data>
+  <data name="EbookPrevious.Content" xml:space="preserve"><value>الصفحة السابقة</value></data>
+  <data name="EbookNext.Content" xml:space="preserve"><value>الصفحة التالية</value></data>
+  <data name="EbookEmpty" xml:space="preserve"><value>رف الكتب فارغ. أضف ملفات PDF أو EPUB.</value></data>
+  <data name="EbookCount" xml:space="preserve"><value>الكتب:</value></data>
+  <data name="EbookError" xml:space="preserve"><value>تعذرت العملية: تحقق من الملف أو التنسيق أو مساحة التخزين.</value></data>
+  <data name="EbookRemove" xml:space="preserve"><value>إزالة الكتاب</value></data>
+  <data name="EbookRemoveConfirm" xml:space="preserve"><value>تُزال نسخة NEBULA وغلافها فقط. يبقى الملف الأصلي.</value></data>
+  <data name="EbookEpubPending" xml:space="preserve"><value>تم حفظ EPUB على الرف؛ سيأتي قارئ EPUB في الحزمة التالية.</value></data>
 </root>

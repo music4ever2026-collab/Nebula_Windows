@@ -244,4 +244,20 @@
   <data name="Commander7zLevel" xml:space="preserve"><value>7z LZMA2, līmenis 1–9</value></data>
   <data name="CommanderOtherArchiveHint" xml:space="preserve"><value>7z: arhivēt bez paroles; atarhivēt ar paroli, ja galvene nav šifrēta. RAR: nešifrēta atarhivēšana. Nav daudzsējumu arhīvu.</value></data>
   <data name="CommanderArchiveEncryptionUnsupported" xml:space="preserve"><value>Parole šim formātam vai darbībai nav atbalstīta. Nav nešifrēta aizstājēja.</value></data>
+  <data name="NavEbook.Content" xml:space="preserve"><value>E-grāmatas</value></data>
+  <data name="PageEbook" xml:space="preserve"><value>Grāmatu plaukts</value></data>
+  <data name="EbookImport.Content" xml:space="preserve"><value>Pievienot grāmatas</value></data>
+  <data name="EbookOpen.Content" xml:space="preserve"><value>Lasīt</value></data>
+  <data name="EbookCover.Content" xml:space="preserve"><value>Mainīt vāku</value></data>
+  <data name="EbookClearCover.Content" xml:space="preserve"><value>Noņemt vāku</value></data>
+  <data name="EbookRemove.Content" xml:space="preserve"><value>Noņemt</value></data>
+  <data name="EbookBack.Content" xml:space="preserve"><value>Atpakaļ uz plauktu</value></data>
+  <data name="EbookPrevious.Content" xml:space="preserve"><value>Iepriekšējā lapa</value></data>
+  <data name="EbookNext.Content" xml:space="preserve"><value>Nākamā lapa</value></data>
+  <data name="EbookEmpty" xml:space="preserve"><value>Plaukts ir tukšs. Pievienojiet PDF vai EPUB failus.</value></data>
+  <data name="EbookCount" xml:space="preserve"><value>Grāmatas:</value></data>
+  <data name="EbookError" xml:space="preserve"><value>Darbība neizdevās: pārbaudiet failu, formātu vai krātuvi.</value></data>
+  <data name="EbookRemove" xml:space="preserve"><value>Noņemt grāmatu</value></data>
+  <data name="EbookRemoveConfirm" xml:space="preserve"><value>Tiek noņemta tikai NEBULA kopija un tās vāks. Oriģināls paliek neskarts.</value></data>
+  <data name="EbookEpubPending" xml:space="preserve"><value>EPUB saglabāts plauktā; EPUB lasītājs būs nākamajā pakotnē.</value></data>
 </root>

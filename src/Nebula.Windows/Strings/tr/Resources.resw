@@ -244,4 +244,20 @@
   <data name="Commander7zLevel" xml:space="preserve"><value>7z LZMA2, seviye 1–9</value></data>
   <data name="CommanderOtherArchiveHint" xml:space="preserve"><value>7z: parolasız paketle; başlık açıksa parolalı veriyi çıkar. RAR: şifresiz çıkar. Çok parçalı arşiv yok.</value></data>
   <data name="CommanderArchiveEncryptionUnsupported" xml:space="preserve"><value>Bu biçim veya işlemde parola desteklenmez. Şifresiz yedekleme yapılmaz.</value></data>
+  <data name="NavEbook.Content" xml:space="preserve"><value>eKitaplar</value></data>
+  <data name="PageEbook" xml:space="preserve"><value>Kitaplık</value></data>
+  <data name="EbookImport.Content" xml:space="preserve"><value>Kitap ekle</value></data>
+  <data name="EbookOpen.Content" xml:space="preserve"><value>Oku</value></data>
+  <data name="EbookCover.Content" xml:space="preserve"><value>Kapağı değiştir</value></data>
+  <data name="EbookClearCover.Content" xml:space="preserve"><value>Kapağı kaldır</value></data>
+  <data name="EbookRemove.Content" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="EbookBack.Content" xml:space="preserve"><value>Kitaplığa dön</value></data>
+  <data name="EbookPrevious.Content" xml:space="preserve"><value>Önceki sayfa</value></data>
+  <data name="EbookNext.Content" xml:space="preserve"><value>Sonraki sayfa</value></data>
+  <data name="EbookEmpty" xml:space="preserve"><value>Kitaplık boş. PDF veya EPUB dosyası ekleyin.</value></data>
+  <data name="EbookCount" xml:space="preserve"><value>Kitaplar:</value></data>
+  <data name="EbookError" xml:space="preserve"><value>İşlem başarısız: dosya, biçim veya depolamayı kontrol edin.</value></data>
+  <data name="EbookRemove" xml:space="preserve"><value>Kitabı kaldır</value></data>
+  <data name="EbookRemoveConfirm" xml:space="preserve"><value>Yalnızca NEBULA kopyası ve kapağı silinir. Orijinal dosya korunur.</value></data>
+  <data name="EbookEpubPending" xml:space="preserve"><value>EPUB kitaplığa kaydedildi; EPUB okuyucu sonraki pakette gelecek.</value></data>
 </root>

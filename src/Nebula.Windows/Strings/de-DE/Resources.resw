@@ -244,4 +244,20 @@
   <data name="Commander7zLevel" xml:space="preserve"><value>7z LZMA2, Stufe 1–9</value></data>
   <data name="CommanderOtherArchiveHint" xml:space="preserve"><value>7z: Packen ohne Passwort; Entpacken mit Passwort bei offenem Header. RAR: unverschlüsselt entpacken. Keine mehrteiligen Archive.</value></data>
   <data name="CommanderArchiveEncryptionUnsupported" xml:space="preserve"><value>Passwort für dieses Format bzw. diese Aktion nicht unterstützt. Kein unverschlüsselter Ersatz.</value></data>
+  <data name="NavEbook.Content" xml:space="preserve"><value>eBooks</value></data>
+  <data name="PageEbook" xml:space="preserve"><value>eBook-Regal</value></data>
+  <data name="EbookImport.Content" xml:space="preserve"><value>Bücher hinzufügen</value></data>
+  <data name="EbookOpen.Content" xml:space="preserve"><value>Lesen</value></data>
+  <data name="EbookCover.Content" xml:space="preserve"><value>Cover ändern</value></data>
+  <data name="EbookClearCover.Content" xml:space="preserve"><value>Cover entfernen</value></data>
+  <data name="EbookRemove.Content" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="EbookBack.Content" xml:space="preserve"><value>Zum Regal</value></data>
+  <data name="EbookPrevious.Content" xml:space="preserve"><value>Vorherige Seite</value></data>
+  <data name="EbookNext.Content" xml:space="preserve"><value>Nächste Seite</value></data>
+  <data name="EbookEmpty" xml:space="preserve"><value>Dein Bücherregal ist leer. Füge PDF- oder EPUB-Dateien hinzu.</value></data>
+  <data name="EbookCount" xml:space="preserve"><value>Bücher:</value></data>
+  <data name="EbookError" xml:space="preserve"><value>Vorgang fehlgeschlagen: Datei, Format oder Speicher prüfen.</value></data>
+  <data name="EbookRemove" xml:space="preserve"><value>Buch entfernen</value></data>
+  <data name="EbookRemoveConfirm" xml:space="preserve"><value>Nur die NEBULA-Kopie und ihr Cover werden entfernt. Die Originaldatei bleibt erhalten.</value></data>
+  <data name="EbookEpubPending" xml:space="preserve"><value>EPUB ist im Regal gespeichert; der EPUB-Reader folgt im nächsten Paket.</value></data>
 </root>

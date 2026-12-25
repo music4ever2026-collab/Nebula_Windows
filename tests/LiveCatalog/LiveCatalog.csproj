@@ -21,5 +21,6 @@
     <PackageReference Include="SharpCompress" Version="[0.50.12]" />
     <Compile Include="../../src/Nebula.Windows/CommanderSevenZipGuard.cs" Link="CommanderSevenZipGuard.cs" />
     <Compile Include="../../src/Nebula.Windows/CommanderOtherArchives.cs" Link="CommanderOtherArchives.cs" />
+    <Compile Include="../../src/Nebula.Windows/EbookLibrary.cs" Link="EbookLibrary.cs" />
   </ItemGroup>
 </Project>

@@ -244,4 +244,20 @@
   <data name="Commander7zLevel" xml:space="preserve"><value>7z LZMA2, level 1–9</value></data>
   <data name="CommanderOtherArchiveHint" xml:space="preserve"><value>7z: pack without password; extract password-protected data with an open header. RAR: extract unencrypted. No multi-volume archives.</value></data>
   <data name="CommanderArchiveEncryptionUnsupported" xml:space="preserve"><value>Password not supported for this format or action. No unencrypted fallback.</value></data>
+  <data name="NavEbook.Content" xml:space="preserve"><value>eBooks</value></data>
+  <data name="PageEbook" xml:space="preserve"><value>Bookshelf</value></data>
+  <data name="EbookImport.Content" xml:space="preserve"><value>Add books</value></data>
+  <data name="EbookOpen.Content" xml:space="preserve"><value>Read</value></data>
+  <data name="EbookCover.Content" xml:space="preserve"><value>Change cover</value></data>
+  <data name="EbookClearCover.Content" xml:space="preserve"><value>Remove cover</value></data>
+  <data name="EbookRemove.Content" xml:space="preserve"><value>Remove</value></data>
+  <data name="EbookBack.Content" xml:space="preserve"><value>Back to shelf</value></data>
+  <data name="EbookPrevious.Content" xml:space="preserve"><value>Previous page</value></data>
+  <data name="EbookNext.Content" xml:space="preserve"><value>Next page</value></data>
+  <data name="EbookEmpty" xml:space="preserve"><value>Your bookshelf is empty. Add PDF or EPUB files.</value></data>
+  <data name="EbookCount" xml:space="preserve"><value>Books:</value></data>
+  <data name="EbookError" xml:space="preserve"><value>Operation failed: check the file, format or storage.</value></data>
+  <data name="EbookRemove" xml:space="preserve"><value>Remove book</value></data>
+  <data name="EbookRemoveConfirm" xml:space="preserve"><value>Only the NEBULA copy and its cover are removed. Your original stays intact.</value></data>
+  <data name="EbookEpubPending" xml:space="preserve"><value>EPUB is stored on the shelf; the EPUB reader follows in the next package.</value></data>
 </root>

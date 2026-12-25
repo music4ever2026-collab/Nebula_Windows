@@ -637,3 +637,53 @@ try
     catch(CommanderArchiveException ex){Check(ex.Temporary==null&&!Directory.Exists(Path.Combine(targetDir.FullName,"RarCorrupt")),"Commander RAR CRC failure rolls back");}
 }
 finally{otherArchiveRoot.Delete(true);}
+
+
+// Local synthetic bookshelf fixtures, no real books downloaded.
+var ebookTestRoot=Directory.CreateTempSubdirectory("nebula-books-");
+try
+{
+    var ebookDir=Path.Combine(ebookTestRoot.FullName,"library");
+    var source=Path.Combine(ebookTestRoot.FullName,"Example.pdf");
+    File.WriteAllText(source,"%PDF-1.7\nSynthetic fixture");
+    var library=new EbookLibrary(ebookDir);
+    var book=library.Import(source,default);
+    Check(book.Title=="Example"&&book.Format=="PDF"&&File.ReadAllText(library.PathFor(book.Id))==File.ReadAllText(source),"eBook internal copy and title");
+    Check(library.Import(source,default).Id==book.Id&&library.Books.Count==1,"eBook duplicate content does not overwrite");
+    library.SetPosition(book.Id,12,5);
+    library=new EbookLibrary(ebookDir);
+    Check(library.Books.Single().Position==4&&EbookLibrary.ClampPosition(-8,5)==0,"eBook reading position persisted and clamped");
+    var invalid=Path.Combine(ebookTestRoot.FullName,"bad.pdf");
+    File.WriteAllText(invalid,"not a PDF");
+    try{library.Import(invalid,default);throw new Exception("Invalid PDF accepted");}
+    catch(InvalidDataException){Check(library.Books.Count==1&&!Directory.GetFiles(ebookDir,"*.tmp").Any(),"eBook invalid PDF rejected and staging removed");}
+    using(var cancelled=new CancellationTokenSource())
+    {
+        cancelled.Cancel();
+        try{library.Import(source,cancelled.Token);throw new Exception("Cancellation ignored");}
+        catch(OperationCanceledException){Check(library.Books.Count==1&&!Directory.GetFiles(ebookDir,"*.tmp").Any(),"eBook cancellation preserves shelf");}
+    }
+    var epub=Path.Combine(ebookTestRoot.FullName,"Sample.epub");
+    using(var archive=ZipFile.Open(epub,ZipArchiveMode.Create))
+    {
+        using(var writer=new StreamWriter(archive.CreateEntry("mimetype",CompressionLevel.NoCompression).Open(),new System.Text.UTF8Encoding(false)))writer.Write("application/epub+zip");
+        using(var writer=new StreamWriter(archive.CreateEntry("META-INF/container.xml").Open()))writer.Write("<container/>");
+    }
+    var epubBook=library.Import(epub,default);
+    Check(epubBook.Format=="EPUB"&&library.Books.Count==2,"eBook EPUB package signature accepted to shelf");
+    var cover=Path.Combine(ebookTestRoot.FullName,"cover.png");
+    File.WriteAllBytes(cover,new byte[]{137,80,78,71,13,10,26,10,1});
+    library.SetCover(book.Id,cover,default);
+    var copiedCover=library.CoverFor(book.Id)!;
+    Check(copiedCover!=cover&&File.ReadAllBytes(copiedCover).SequenceEqual(File.ReadAllBytes(cover)),"eBook cover copied to owned path");
+    library.ClearCover(book.Id);
+    Check(library.CoverFor(book.Id)==null&&!File.Exists(copiedCover)&&File.Exists(cover),"eBook clear cover preserves source");
+    string internalBook=library.PathFor(book.Id);
+    library.Remove(book.Id);library=new EbookLibrary(ebookDir);
+    Check(!File.Exists(internalBook)&&File.Exists(source)&&library.Books.Single().Id==epubBook.Id,"eBook removal preserves original file");
+    var index=Path.Combine(ebookDir,"library.json");
+    File.WriteAllText(index,File.ReadAllText(index).Replace(".epub","../outside.epub"));
+    try{_ = new EbookLibrary(ebookDir);throw new Exception("Unsafe index accepted");}
+    catch(InvalidDataException){Check(File.Exists(source)&&File.Exists(epub),"eBook malformed index rejected without touching original files");}
+}
+finally{ebookTestRoot.Delete(true);}

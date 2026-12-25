@@ -244,4 +244,20 @@
   <data name="Commander7zLevel" xml:space="preserve"><value>7z LZMA2, уровень 1–9</value></data>
   <data name="CommanderOtherArchiveHint" xml:space="preserve"><value>7z: упаковка без пароля; извлечение данных с паролем при открытом заголовке. RAR: без шифрования. Многотомные архивы не поддерживаются.</value></data>
   <data name="CommanderArchiveEncryptionUnsupported" xml:space="preserve"><value>Пароль не поддерживается для этого формата или действия. Незашифрованной замены нет.</value></data>
+  <data name="NavEbook.Content" xml:space="preserve"><value>Книги</value></data>
+  <data name="PageEbook" xml:space="preserve"><value>Книжная полка</value></data>
+  <data name="EbookImport.Content" xml:space="preserve"><value>Добавить книги</value></data>
+  <data name="EbookOpen.Content" xml:space="preserve"><value>Читать</value></data>
+  <data name="EbookCover.Content" xml:space="preserve"><value>Изменить обложку</value></data>
+  <data name="EbookClearCover.Content" xml:space="preserve"><value>Убрать обложку</value></data>
+  <data name="EbookRemove.Content" xml:space="preserve"><value>Удалить</value></data>
+  <data name="EbookBack.Content" xml:space="preserve"><value>К полке</value></data>
+  <data name="EbookPrevious.Content" xml:space="preserve"><value>Предыдущая страница</value></data>
+  <data name="EbookNext.Content" xml:space="preserve"><value>Следующая страница</value></data>
+  <data name="EbookEmpty" xml:space="preserve"><value>Полка пуста. Добавьте PDF или EPUB.</value></data>
+  <data name="EbookCount" xml:space="preserve"><value>Книги:</value></data>
+  <data name="EbookError" xml:space="preserve"><value>Ошибка: проверьте файл, формат или хранилище.</value></data>
+  <data name="EbookRemove" xml:space="preserve"><value>Удалить книгу</value></data>
+  <data name="EbookRemoveConfirm" xml:space="preserve"><value>Удаляются только копия NEBULA и её обложка. Исходный файл сохраняется.</value></data>
+  <data name="EbookEpubPending" xml:space="preserve"><value>EPUB сохранён на полке; чтение EPUB появится в следующем пакете.</value></data>
 </root>

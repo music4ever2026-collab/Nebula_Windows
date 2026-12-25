@@ -244,4 +244,20 @@
   <data name="Commander7zLevel" xml:space="preserve"><value>7z LZMA2, niveau 1–9</value></data>
   <data name="CommanderOtherArchiveHint" xml:space="preserve"><value>7z : compresser sans mot de passe ; extraire les données protégées si l’en-tête est ouvert. RAR : extraction non chiffrée. Pas d’archives multivolumes.</value></data>
   <data name="CommanderArchiveEncryptionUnsupported" xml:space="preserve"><value>Mot de passe non pris en charge pour ce format ou cette action. Aucun remplacement non chiffré.</value></data>
+  <data name="NavEbook.Content" xml:space="preserve"><value>eBooks</value></data>
+  <data name="PageEbook" xml:space="preserve"><value>Bibliothèque</value></data>
+  <data name="EbookImport.Content" xml:space="preserve"><value>Ajouter des livres</value></data>
+  <data name="EbookOpen.Content" xml:space="preserve"><value>Lire</value></data>
+  <data name="EbookCover.Content" xml:space="preserve"><value>Changer la couverture</value></data>
+  <data name="EbookClearCover.Content" xml:space="preserve"><value>Retirer la couverture</value></data>
+  <data name="EbookRemove.Content" xml:space="preserve"><value>Retirer</value></data>
+  <data name="EbookBack.Content" xml:space="preserve"><value>Vers la bibliothèque</value></data>
+  <data name="EbookPrevious.Content" xml:space="preserve"><value>Page précédente</value></data>
+  <data name="EbookNext.Content" xml:space="preserve"><value>Page suivante</value></data>
+  <data name="EbookEmpty" xml:space="preserve"><value>Votre bibliothèque est vide. Ajoutez des PDF ou EPUB.</value></data>
+  <data name="EbookCount" xml:space="preserve"><value>Livres :</value></data>
+  <data name="EbookError" xml:space="preserve"><value>Échec : vérifiez le fichier, le format ou le stockage.</value></data>
+  <data name="EbookRemove" xml:space="preserve"><value>Retirer le livre</value></data>
+  <data name="EbookRemoveConfirm" xml:space="preserve"><value>Seuls la copie NEBULA et sa couverture sont supprimées. L’original reste intact.</value></data>
+  <data name="EbookEpubPending" xml:space="preserve"><value>EPUB enregistré ; le lecteur EPUB arrive dans le prochain lot.</value></data>
 </root>

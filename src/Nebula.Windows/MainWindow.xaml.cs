@@ -39,6 +39,7 @@ public sealed partial class MainWindow : Window
         InitializeBrowser();
         InitializeDivx();
         InitializeCommander();
+        InitializeEbook();
         InitializeSleep();
         LoadRadioFavorites();
         RadioPlaybackStatus.Text = _resources.GetString("RadioPlaybackReady");
@@ -60,6 +61,7 @@ public sealed partial class MainWindow : Window
     private void ShowPage(string page)
     {
         if (page != "commander") LeaveCommanderPage();
+        if (page != "ebook") LeaveEbookPage();
         var isHome = page == "home";
         var isSettings = page == "settings";
         var isRadio = page == "radio";
@@ -77,10 +79,12 @@ public sealed partial class MainWindow : Window
         if (page != "browser" && _web != null) CloseWeb();
         CommanderContent.Visibility = page == "commander" ? Visibility.Visible : Visibility.Collapsed;
         if (page == "commander") OpenCommanderPage();
+        EbookContent.Visibility = page == "ebook" ? Visibility.Visible : Visibility.Collapsed;
+        if (page == "ebook") OpenEbookPage();
         var resourceKey = page switch
         {
             "home" => "PageHome", "live" => "PageLive", "radio" => "PageRadio",
-            "music" => "PageMusic", "divx" => "PageDivx", "commander" => "PageCommander", "browser" => "PageBrowser", "settings" => "PageSettings",
+            "music" => "PageMusic", "divx" => "PageDivx", "commander" => "PageCommander", "ebook" => "PageEbook", "browser" => "PageBrowser", "settings" => "PageSettings",
             _ => "PageDefault"
         };
         PageTitle.Text = _resources.GetString(resourceKey);

@@ -8,6 +8,7 @@
 <NavigationViewItem x:Uid="NavMusic" Tag="music"><NavigationViewItem.Icon><SymbolIcon Symbol="MusicInfo"/></NavigationViewItem.Icon></NavigationViewItem>
 <NavigationViewItem x:Uid="NavDivx" Tag="divx"><NavigationViewItem.Icon><SymbolIcon Symbol="Video"/></NavigationViewItem.Icon></NavigationViewItem>
 <NavigationViewItem x:Uid="NavCommander" Tag="commander"><NavigationViewItem.Icon><SymbolIcon Symbol="Folder"/></NavigationViewItem.Icon></NavigationViewItem>
+<NavigationViewItem x:Uid="NavEbook" Tag="ebook"><NavigationViewItem.Icon><SymbolIcon Symbol="Library"/></NavigationViewItem.Icon></NavigationViewItem>
 <NavigationViewItem x:Uid="NavBrowser" Tag="browser"><NavigationViewItem.Icon><SymbolIcon Symbol="Globe"/></NavigationViewItem.Icon></NavigationViewItem>
 <NavigationViewItem x:Uid="NavSettings" Tag="settings"><NavigationViewItem.Icon><SymbolIcon Symbol="Setting"/></NavigationViewItem.Icon></NavigationViewItem>
 </NavigationView.MenuItems>
@@ -250,6 +251,58 @@
     </ListView>
   </Grid>
 </Grid>
+<Grid x:Name="EbookContent" Grid.Row="1" Visibility="Collapsed" RequestedTheme="Dark">
+  <Grid x:Name="EbookShelfPanel" RowSpacing="10">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <ScrollViewer HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled">
+      <StackPanel x:Name="EbookShelfActions" Orientation="Horizontal" Spacing="8">
+        <Button x:Uid="EbookImport" Click="EbookImport_Click"/>
+        <Button x:Name="EbookOpenButton" x:Uid="EbookOpen" Click="EbookOpen_Click" IsEnabled="False"/>
+        <Button x:Name="EbookCoverButton" x:Uid="EbookCover" Click="EbookCover_Click" IsEnabled="False"/>
+        <Button x:Name="EbookClearCoverButton" x:Uid="EbookClearCover" Click="EbookClearCover_Click" IsEnabled="False"/>
+        <Button x:Name="EbookRemoveButton" x:Uid="EbookRemove" Click="EbookRemove_Click" IsEnabled="False"/>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="1" Background="#17110E" CornerRadius="5" Padding="8">
+      <GridView x:Name="EbookShelf" SelectionMode="Single" SelectionChanged="EbookSelection_Changed" IsItemClickEnabled="True" ItemClick="EbookShelf_Click">
+        <GridView.ItemsPanel><ItemsPanelTemplate><ItemsWrapGrid Orientation="Horizontal"/></ItemsPanelTemplate></GridView.ItemsPanel>
+        <GridView.ItemTemplate><DataTemplate>
+          <Grid Width="145" Height="206" Margin="4">
+            <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="13"/></Grid.RowDefinitions>
+            <Border CornerRadius="4,4,0,0" Background="#173247" Margin="1,3,1,0" Padding="7">
+              <Grid RowSpacing="5">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <TextBlock Text="{Binding Format}" Foreground="#E1C5A2" HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                <Image Grid.Row="1" Source="{Binding Cover}" Stretch="UniformToFill" MaxWidth="125" MaxHeight="116"/>
+                <TextBlock Grid.Row="2" Text="{Binding Title}" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" Foreground="White" FontSize="13"/>
+              </Grid>
+            </Border>
+            <Border Grid.Row="1"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#C28A50" Offset="0"/><GradientStop Color="#8A512C" Offset=".45"/><GradientStop Color="#4A2818" Offset="1"/></LinearGradientBrush></Border.Background></Border>
+          </Grid>
+        </DataTemplate></GridView.ItemTemplate>
+      </GridView>
+    </Border>
+    <TextBlock Grid.Row="2" x:Name="EbookMessage" TextWrapping="Wrap" Foreground="#D8B995"/>
+  </Grid>
+  <Grid x:Name="EbookReaderPanel" Visibility="Collapsed" RowSpacing="10" Background="#101722">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Grid ColumnSpacing="10" Padding="8">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <Button x:Uid="EbookBack" Click="EbookBack_Click"/>
+      <TextBlock Grid.Column="1" x:Name="EbookTitle" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+      <TextBlock Grid.Column="2" x:Name="EbookPageNumber" VerticalAlignment="Center"/>
+    </Grid>
+    <ScrollViewer x:Name="EbookPdfScroll" Grid.Row="1" ZoomMode="Enabled" MinZoomFactor="1" MaxZoomFactor="4" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto">
+      <Image x:Name="EbookPdfImage" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Top" MaxWidth="1500"/>
+    </ScrollViewer>
+    <Grid Grid.Row="2" Padding="8" ColumnSpacing="8">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <Button x:Name="EbookPrevButton" x:Uid="EbookPrevious" Click="EbookPrevious_Click" IsEnabled="False"/>
+      <TextBlock Grid.Column="1" x:Name="EbookReaderMessage" TextWrapping="Wrap" VerticalAlignment="Center"/>
+      <Button Grid.Column="2" x:Name="EbookNextButton" x:Uid="EbookNext" Click="EbookNext_Click" IsEnabled="False"/>
+    </Grid>
+  </Grid>
+</Grid>
 <ScrollViewer x:Name="SettingsContent" Grid.Row="1" Visibility="Collapsed"><StackPanel Spacing="12" MaxWidth="760" HorizontalAlignment="Left"><TextBlock x:Uid="SettingsLanguage" FontSize="22" FontWeight="SemiBold"/><ComboBox x:Name="LanguageSelector" MinWidth="260" SelectedValuePath="Tag" SelectionChanged="LanguageSelector_SelectionChanged"><ComboBoxItem x:Uid="LanguageGerman" Tag="de-DE"/><ComboBoxItem x:Uid="LanguageEnglish" Tag="en-US"/><ComboBoxItem x:Uid="LanguageArabic" Tag="ar"/><ComboBoxItem x:Uid="LanguageFrench" Tag="fr"/><ComboBoxItem x:Uid="LanguageTurkish" Tag="tr"/><ComboBoxItem x:Uid="LanguageAmharic" Tag="am"/><ComboBoxItem x:Uid="LanguageRussian" Tag="ru"/><ComboBoxItem x:Uid="LanguageChechen" Tag="ce"/><ComboBoxItem x:Uid="LanguagePersian" Tag="fa"/><ComboBoxItem x:Uid="LanguageLatvian" Tag="lv"/></ComboBox><TextBlock x:Uid="SettingsLanguageHint" TextWrapping="Wrap" Opacity="0.75"/><TextBlock x:Uid="SettingsLanguageRestartHint" TextWrapping="Wrap" Opacity="0.75"/></StackPanel></ScrollViewer>
 <Grid Grid.Row="2" x:Name="FooterLabel" ColumnSpacing="10">
   <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -287,6 +340,7 @@
     <Button x:Uid="NavMusic" Tag="music" Click="CommanderNavigate_Click"/>
     <Button x:Uid="NavDivx" Tag="divx" Click="CommanderNavigate_Click"/>
     <Button x:Uid="NavCommander" IsEnabled="False"/>
+    <Button x:Uid="NavEbook" Tag="ebook" Click="CommanderNavigate_Click"/>
     <Button x:Uid="NavBrowser" Tag="browser" Click="CommanderNavigate_Click"/>
     <Button x:Uid="NavSettings" Tag="settings" Click="CommanderNavigate_Click"/>
   </StackPanel>
