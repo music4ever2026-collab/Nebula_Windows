@@ -183,7 +183,10 @@
     <StackPanel x:Name="DivxListActions" Spacing="6">
       <Button x:Uid="DivxOpenFile" Click="DivxOpen_Click" HorizontalAlignment="Stretch"/>
       <Button x:Uid="MusicFolder" Click="DivxFolder_Click" HorizontalAlignment="Stretch"/>
-      <Button x:Uid="MusicScan" Click="DivxScan_Click" HorizontalAlignment="Stretch"/>
+      <Grid ColumnSpacing="6"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Button x:Uid="MusicScan" Click="DivxScan_Click" HorizontalAlignment="Stretch"/>
+        <Button Grid.Column="1" x:Name="DivxCodecButton" x:Uid="DeviceCodecs" Click="DivxCodecs_Click" HorizontalAlignment="Stretch"/>
+      </Grid>
     </StackPanel>
     <StackPanel Grid.Row="1" Spacing="6">
       <ComboBox x:Name="DivxFolders" HorizontalAlignment="Stretch" SelectionChanged="DivxFolders_Changed"/>

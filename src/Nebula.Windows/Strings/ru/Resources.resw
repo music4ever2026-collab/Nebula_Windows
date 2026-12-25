@@ -424,4 +424,10 @@
   <data name="MiniAlwaysTop" xml:space="preserve"><value>Поверх всех окон</value></data>
   <data name="MiniMinutes" xml:space="preserve"><value>Минуты</value></data>
   <data name="MiniTimerNote" xml:space="preserve"><value>Таймер останавливает только это воспроизведение. NEBULA должна оставаться открытой.</value></data>
+  <data name="DeviceCodecs.Content" xml:space="preserve"><value>Кодеки</value></data>
+  <data name="DeviceCodecTitle" xml:space="preserve"><value>Установленные декодеры</value></data>
+  <data name="DeviceCodecNote" xml:space="preserve"><value>Windows показывает установленные аудио- и видеодекодеры. Это не гарантирует воспроизведение каждого файла или аппаратное ускорение.</value></data>
+  <data name="DeviceCodecNone" xml:space="preserve"><value>Декодеры не обнаружены.</value></data>
+  <data name="DeviceCodecError" xml:space="preserve"><value>Запрос декодеров недоступен.</value></data>
+  <data name="DeviceCodecLimited" xml:space="preserve"><value>Отображение ограничено; могут быть установлены другие декодеры.</value></data>
 </root>

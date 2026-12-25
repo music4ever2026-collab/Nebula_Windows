@@ -424,4 +424,10 @@
   <data name="MiniAlwaysTop" xml:space="preserve"><value>Toujours au premier plan</value></data>
   <data name="MiniMinutes" xml:space="preserve"><value>Minutes</value></data>
   <data name="MiniTimerNote" xml:space="preserve"><value>Le minuteur arrête uniquement cette lecture. NEBULA doit rester ouvert.</value></data>
+  <data name="DeviceCodecs.Content" xml:space="preserve"><value>Codecs</value></data>
+  <data name="DeviceCodecTitle" xml:space="preserve"><value>Décodeurs installés</value></data>
+  <data name="DeviceCodecNote" xml:space="preserve"><value>Windows indique les décodeurs audio et vidéo installés. Cela ne garantit ni la lecture de chaque fichier ni l’accélération matérielle.</value></data>
+  <data name="DeviceCodecNone" xml:space="preserve"><value>Aucun décodeur signalé.</value></data>
+  <data name="DeviceCodecError" xml:space="preserve"><value>Interrogation des décodeurs indisponible.</value></data>
+  <data name="DeviceCodecLimited" xml:space="preserve"><value>Affichage limité ; d’autres éléments peuvent être installés.</value></data>
 </root>

@@ -424,4 +424,10 @@
   <data name="MiniAlwaysTop" xml:space="preserve"><value>Her zaman üstte</value></data>
   <data name="MiniMinutes" xml:space="preserve"><value>Dakika</value></data>
   <data name="MiniTimerNote" xml:space="preserve"><value>Zamanlayıcı yalnızca bu oynatmayı durdurur. NEBULA açık kalmalıdır.</value></data>
+  <data name="DeviceCodecs.Content" xml:space="preserve"><value>Kodekler</value></data>
+  <data name="DeviceCodecTitle" xml:space="preserve"><value>Yüklü kod çözücüler</value></data>
+  <data name="DeviceCodecNote" xml:space="preserve"><value>Windows yüklü ses ve video kod çözücülerini bildirir. Bu, her dosyanın oynatılmasını veya donanım hızlandırmasını garanti etmez.</value></data>
+  <data name="DeviceCodecNone" xml:space="preserve"><value>Kod çözücü bildirilmedi.</value></data>
+  <data name="DeviceCodecError" xml:space="preserve"><value>Kod çözücü sorgusu kullanılamıyor.</value></data>
+  <data name="DeviceCodecLimited" xml:space="preserve"><value>Görüntüleme sınırlı; başka öğeler de yüklü olabilir.</value></data>
 </root>

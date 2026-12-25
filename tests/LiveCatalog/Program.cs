@@ -1186,6 +1186,17 @@ Check(miniTimers.Cancel(MiniPlayback.Music)&&!miniTimers.Any,"mini timer cancel 
 try{miniTimers.Start(MiniPlayback.Radio,721,miniNow);throw new Exception("Invalid timer accepted");}
 catch(ArgumentOutOfRangeException){Check(!miniTimers.Any,"mini timer duration bounded");}
 
+var inventory=CodecInventory.Build([("Z decoder",new[]{"H264","h264"," ","HEVC"}),("A decoder",new[]{"AAC"}),(" ",Array.Empty<string>())]);
+Check(inventory.Count==2&&!inventory.Limited&&inventory.Text.StartsWith("A decoder")&&inventory.Text.Contains("H264 · HEVC")&&!inventory.Text.Contains("h264"),"codec inventory orders entries and deduplicates subtypes");
+var emptyInventory=CodecInventory.Build([]);
+Check(emptyInventory.Count==0&&emptyInventory.Text==""&&!emptyInventory.Limited,"codec inventory empty is honest");
+var hugeInventory=CodecInventory.Build(Enumerable.Range(0,200).Select(i=>("Decoder "+i,(IEnumerable<string>)new[]{"H264"})));
+Check(hugeInventory.Count==CodecInventory.MaxCodecs&&hugeInventory.Limited,"codec inventory row limit");
+var largeSubtypes=CodecInventory.Build([("Decoder",Enumerable.Range(0,25).Select(i=>"type"+i))]);
+Check(largeSubtypes.Limited&&!largeSubtypes.Text.Contains("type16"),"codec inventory subtype limit");
+var largeNames=CodecInventory.Build([(new string('a',1000),new[]{new string('b',1000)})]);
+Check(largeNames.Limited&&largeNames.Text.Length<200,"codec inventory display text bounded");
+
 sealed class EqFixtureWave : NAudio.Wave.IWaveProvider
 {
     private readonly byte[] input;

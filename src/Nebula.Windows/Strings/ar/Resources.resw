@@ -424,4 +424,10 @@
   <data name="MiniAlwaysTop" xml:space="preserve"><value>دائمًا في المقدمة</value></data>
   <data name="MiniMinutes" xml:space="preserve"><value>دقائق</value></data>
   <data name="MiniTimerNote" xml:space="preserve"><value>يوقف المؤقت هذا التشغيل فقط. يجب أن يظل NEBULA مفتوحًا.</value></data>
+  <data name="DeviceCodecs.Content" xml:space="preserve"><value>الترميزات</value></data>
+  <data name="DeviceCodecTitle" xml:space="preserve"><value>وحدات فك الترميز المثبتة</value></data>
+  <data name="DeviceCodecNote" xml:space="preserve"><value>يعرض Windows وحدات فك ترميز الصوت والفيديو المثبتة. لا يضمن ذلك تشغيل كل ملف أو تسريع الأجهزة.</value></data>
+  <data name="DeviceCodecNone" xml:space="preserve"><value>لم يتم الإبلاغ عن وحدات فك ترميز.</value></data>
+  <data name="DeviceCodecError" xml:space="preserve"><value>استعلام وحدات فك الترميز غير متاح.</value></data>
+  <data name="DeviceCodecLimited" xml:space="preserve"><value>العرض محدود؛ قد توجد عناصر أخرى مثبتة.</value></data>
 </root>

@@ -424,4 +424,10 @@
   <data name="MiniAlwaysTop" xml:space="preserve"><value>همیشه در بالا</value></data>
   <data name="MiniMinutes" xml:space="preserve"><value>دقیقه</value></data>
   <data name="MiniTimerNote" xml:space="preserve"><value>زمان‌سنج فقط همین پخش را متوقف می‌کند. NEBULA باید باز بماند.</value></data>
+  <data name="DeviceCodecs.Content" xml:space="preserve"><value>کدک‌ها</value></data>
+  <data name="DeviceCodecTitle" xml:space="preserve"><value>رمزگشاهای نصب‌شده</value></data>
+  <data name="DeviceCodecNote" xml:space="preserve"><value>ویندوز رمزگشاهای صوتی و تصویری نصب‌شده را گزارش می‌کند. این فهرست پخش همه فایل‌ها یا شتاب سخت‌افزاری را تضمین نمی‌کند.</value></data>
+  <data name="DeviceCodecNone" xml:space="preserve"><value>هیچ رمزگشایی گزارش نشده است.</value></data>
+  <data name="DeviceCodecError" xml:space="preserve"><value>پرس‌وجوی رمزگشا در دسترس نیست.</value></data>
+  <data name="DeviceCodecLimited" xml:space="preserve"><value>نمایش محدود است؛ ممکن است موارد بیشتری نصب شده باشند.</value></data>
 </root>

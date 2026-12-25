@@ -424,4 +424,10 @@
   <data name="MiniAlwaysTop" xml:space="preserve"><value>ሁልጊዜ ከላይ</value></data>
   <data name="MiniMinutes" xml:space="preserve"><value>ደቂቃዎች</value></data>
   <data name="MiniTimerNote" xml:space="preserve"><value>ሰዓት ቆጣሪው ይህንን ማጫወቻ ብቻ ያቆማል። NEBULA ክፍት መሆን አለበት።</value></data>
+  <data name="DeviceCodecs.Content" xml:space="preserve"><value>ኮዴኮች</value></data>
+  <data name="DeviceCodecTitle" xml:space="preserve"><value>የተጫኑ ዲኮደሮች</value></data>
+  <data name="DeviceCodecNote" xml:space="preserve"><value>Windows የተጫኑ የድምፅ እና የቪዲዮ ዲኮደሮችን ያሳያል። ይህ ሁሉም ፋይሎች መጫወታቸውን ወይም የሃርድዌር ማፋጠንን አያረጋግጥም።</value></data>
+  <data name="DeviceCodecNone" xml:space="preserve"><value>ምንም ዲኮደር አልተገኘም።</value></data>
+  <data name="DeviceCodecError" xml:space="preserve"><value>የዲኮደር ጥያቄ አይገኝም።</value></data>
+  <data name="DeviceCodecLimited" xml:space="preserve"><value>ማሳያው የተገደበ ነው፤ ሌሎች ዲኮደሮች ሊኖሩ ይችላሉ።</value></data>
 </root>

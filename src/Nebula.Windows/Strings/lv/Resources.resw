@@ -424,4 +424,10 @@
   <data name="MiniAlwaysTop" xml:space="preserve"><value>Vienmēr priekšplānā</value></data>
   <data name="MiniMinutes" xml:space="preserve"><value>Minūtes</value></data>
   <data name="MiniTimerNote" xml:space="preserve"><value>Taimeris aptur tikai šo atskaņošanu. NEBULA jāpaliek atvērtai.</value></data>
+  <data name="DeviceCodecs.Content" xml:space="preserve"><value>Kodeki</value></data>
+  <data name="DeviceCodecTitle" xml:space="preserve"><value>Instalētie dekoderi</value></data>
+  <data name="DeviceCodecNote" xml:space="preserve"><value>Windows uzrāda instalētos audio un video dekoderus. Tas negarantē katra faila atskaņošanu vai aparatūras paātrinājumu.</value></data>
+  <data name="DeviceCodecNone" xml:space="preserve"><value>Nav norādīts neviens dekoderis.</value></data>
+  <data name="DeviceCodecError" xml:space="preserve"><value>Dekoderu vaicājums nav pieejams.</value></data>
+  <data name="DeviceCodecLimited" xml:space="preserve"><value>Attēlojums ierobežots; var būt instalēti vēl citi ieraksti.</value></data>
 </root>

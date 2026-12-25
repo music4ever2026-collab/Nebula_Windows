@@ -424,4 +424,10 @@
   <data name="MiniAlwaysTop" xml:space="preserve"><value>Дайм а лакхахь</value></data>
   <data name="MiniMinutes" xml:space="preserve"><value>Миноташ</value></data>
   <data name="MiniTimerNote" xml:space="preserve"><value>Таймеро хӀара локхар бен ца соцу. NEBULA дӀадийна хила деза.</value></data>
+  <data name="DeviceCodecs.Content" xml:space="preserve"><value>Кодекш</value></data>
+  <data name="DeviceCodecTitle" xml:space="preserve"><value>ДӀахӀиттийна декодераш</value></data>
+  <data name="DeviceCodecNote" xml:space="preserve"><value>Windows-о дӀахӀиттийна аудио- а, видео-декодераш гайта. ХӀара фаьйл хӀора дӀаяларан я аппаратни сихо гаранти яц.</value></data>
+  <data name="DeviceCodecNone" xml:space="preserve"><value>Декодераш ца карийна.</value></data>
+  <data name="DeviceCodecError" xml:space="preserve"><value>Декодераш лахар ца ло.</value></data>
+  <data name="DeviceCodecLimited" xml:space="preserve"><value>Гайтар дозаца ду; кхин декодераш хила тарло.</value></data>
 </root>
