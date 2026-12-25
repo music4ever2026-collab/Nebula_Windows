@@ -34,6 +34,12 @@ public sealed partial class MainWindow
         _musicPage=true;RefreshMusicEqControls();
         if(_queue.Current is {} current)RequestMusicCover(current);
         if(_musicLoaded||_musicLoading||_musicClosing){if(_musicLoaded&&!_musicClosing&&_musicPlayer==null&&_musicEqPlayer==null&&_queue.Current!=null)PrepareMusicCurrent(false,_musicResumePosition);return;}
+        await EnsureMusicLibraryAsync();
+    }
+
+    private async Task EnsureMusicLibraryAsync()
+    {
+        if(_musicLoaded||_musicLoading||_musicClosing)return;
         _musicLoading=true;MusicContent.IsHitTestVisible=false;
         try
         {
@@ -60,7 +66,7 @@ public sealed partial class MainWindow
     }
     private void LeaveMusicPage()
     {
-        if(!_musicPage)return;_musicPage=false;_musicEqUiTimer.Stop();_musicScan?.Cancel();ClearMusicCover();
+        if(!_musicPage)return;_musicPage=false;_musicEqUiTimer.Stop();_musicScan?.Cancel();if(!MusicMiniVisible)ClearMusicCover();
     }
     private void MusicCancelScan_Click(object sender,RoutedEventArgs e)=>_musicScan?.Cancel();
 
@@ -280,11 +286,12 @@ public sealed partial class MainWindow
         if ((MusicTracks.SelectedItems.OfType<Song>().FirstOrDefault() ?? _tracks.FirstOrDefault()) is { } song)
             StartMusic(song);
     }
-    private void StartMusic(Song song)
+    private void StartMusic(Song song)=>StartMusicQueue(_tracks,song);
+    private void StartMusicQueue(List<Song> tracks,Song song)
     {
         if(_musicClosing||!_musicLoaded)return;
         SaveMusicProgress(true);ReleaseMusicPlayer();_musicSessionResolved=true;
-        _queue.Start(_tracks,song,MusicShuffle.IsChecked==true);
+        _queue.Start(tracks,song,MusicShuffle.IsChecked==true);
         if(_queue.Current==null)return;
         _musicResumePosition=0;
         PersistMusicQueue();

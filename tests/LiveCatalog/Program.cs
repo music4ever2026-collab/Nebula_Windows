@@ -1173,6 +1173,19 @@ Check(await RadioLogoClient.ReadRasterAsync(new MemoryStream(logoHeader),Cancell
 byte[] bigLogo=new byte[RadioLogoPolicy.MaxBytes+1];logoHeader.CopyTo(bigLogo,0);
 Check(await RadioLogoClient.ReadRasterAsync(new MemoryStream(bigLogo),CancellationToken.None)==null,"radio logo streaming hard size cap");
 
+
+var miniTimers=new MiniPlayerTimers();
+var miniNow=new DateTimeOffset(2026,12,25,12,0,0,TimeSpan.Zero);
+Check(!miniTimers.Any&&miniTimers.Remaining(MiniPlayback.Radio,miniNow)==TimeSpan.Zero,"mini timers start inactive");
+miniTimers.Start(MiniPlayback.Radio,30,miniNow);miniTimers.Start(MiniPlayback.Music,60,miniNow);
+Check(miniTimers.Remaining(MiniPlayback.Radio,miniNow.AddMinutes(10))==TimeSpan.FromMinutes(20)&&miniTimers.Remaining(MiniPlayback.Music,miniNow.AddMinutes(10))==TimeSpan.FromMinutes(50),"mini timers independent countdowns");
+Check(miniTimers.TakeExpired(MiniPlayback.Radio,miniNow.AddMinutes(30))&&!miniTimers.TakeExpired(MiniPlayback.Radio,miniNow.AddMinutes(31))&&miniTimers.Remaining(MiniPlayback.Music,miniNow.AddMinutes(30))==TimeSpan.FromMinutes(30),"mini timer one-shot expiration only matching playback");
+miniTimers.Extend(MiniPlayback.Music,15,miniNow.AddMinutes(30));
+Check(miniTimers.Remaining(MiniPlayback.Music,miniNow.AddMinutes(30))==TimeSpan.FromMinutes(45),"mini timer extend active remaining");
+Check(miniTimers.Cancel(MiniPlayback.Music)&&!miniTimers.Any,"mini timer cancel never expires");
+try{miniTimers.Start(MiniPlayback.Radio,721,miniNow);throw new Exception("Invalid timer accepted");}
+catch(ArgumentOutOfRangeException){Check(!miniTimers.Any,"mini timer duration bounded");}
+
 sealed class EqFixtureWave : NAudio.Wave.IWaveProvider
 {
     private readonly byte[] input;

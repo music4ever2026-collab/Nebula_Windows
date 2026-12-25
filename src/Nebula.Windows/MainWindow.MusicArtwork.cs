@@ -12,19 +12,22 @@ namespace Nebula.Windows;
 public sealed partial class MainWindow : Window
 {
     private Song? _musicCoverPending;
+    private string? _musicCoverFile;
+    private bool ShowMusicArtwork=>_musicPage||MusicMiniVisible;
     private long _musicCoverVersion;
     private bool _musicCoverLoading;
     private void ClearMusicCover()
     {
-        ++_musicCoverVersion;_musicCoverPending=null;
+        ++_musicCoverVersion;_musicCoverPending=null;_musicCoverFile=null;
         if(_musicClosing||MusicCoverImage==null)return;
         MusicCoverImage.Source=null;MusicCoverImage.Visibility=Visibility.Collapsed;
         MusicCoverFallback.Visibility=Visibility.Visible;
     }
     private void RequestMusicCover(Song song)
     {
-        ClearMusicCover();if(!_musicPage||_musicClosing)return;
-        _musicCoverPending=song;
+        if(!ShowMusicArtwork||_musicClosing)return;
+        if(string.Equals(_musicCoverFile,song.File,StringComparison.OrdinalIgnoreCase))return;
+        ClearMusicCover();_musicCoverFile=song.File;_musicCoverPending=song;
         if(!_musicCoverLoading)_=LoadPendingMusicCoverAsync();
     }
     private async Task LoadPendingMusicCoverAsync()
@@ -32,13 +35,13 @@ public sealed partial class MainWindow : Window
         _musicCoverLoading=true;
         try
         {
-            while(!_musicClosing&&_musicPage&&_musicCoverPending is {} song)
+            while(!_musicClosing&&ShowMusicArtwork&&_musicCoverPending is {} song)
             {
                 _musicCoverPending=null;long version=_musicCoverVersion;
                 BitmapImage? picture=null;
                 try{picture=await ReadLocalMusicCoverAsync(song);}
                 catch(Exception){}
-                if(_musicClosing||!_musicPage||version!=_musicCoverVersion)continue;
+                if(_musicClosing||!ShowMusicArtwork||version!=_musicCoverVersion)continue;
                 if(picture!=null)
                 {
                     MusicCoverImage.Source=picture;MusicCoverImage.Visibility=Visibility.Visible;
@@ -49,7 +52,7 @@ public sealed partial class MainWindow : Window
         finally
         {
             _musicCoverLoading=false;
-            if(!_musicClosing&&_musicPage&&_musicCoverPending!=null)_=LoadPendingMusicCoverAsync();
+            if(!_musicClosing&&ShowMusicArtwork&&_musicCoverPending!=null)_=LoadPendingMusicCoverAsync();
         }
     }
     private static async Task<BitmapImage?> DecodeMusicCoverAsync(IRandomAccessStream stream)

@@ -113,7 +113,7 @@ public sealed partial class MainWindow
         var skin=_cockpitSkin;if(skin==null)return;
         string title=CockpitTrackTitle(),details=CockpitTrackDetails();
         DisableCockpitAnalyzer();
-        if(choice!="DAB SPACE")ClearRadioLogo();
+        if(choice!="DAB SPACE"&&!RadioMiniVisible)ClearRadioLogo();
         if(_cockpitMode=="radio"&&!RadioSkinCatalog.UsesSpectrum(choice))LeaveRadioSpectrum();
         SetVikingControls(choice=="NEBULA VIKING");
         try{await skin.SetSkinAsync(choice,title,details);}
@@ -251,7 +251,7 @@ public sealed partial class MainWindow
 
     private void CloseCockpit()
     {
-        SetVikingControls(false);ClearRadioLogo();
+        SetVikingControls(false);if(!RadioMiniVisible)ClearRadioLogo();
         if(_cockpitMode=="radio")LeaveRadioSpectrum();
         _cockpitClock.Stop();DisableCockpitAnalyzer();
         if(_cockpitSelect!=null)_cockpitSelect.SelectionChanged-=CockpitSelectionChanged;

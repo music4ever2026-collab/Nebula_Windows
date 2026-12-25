@@ -415,4 +415,13 @@
   <data name="RadioSpectrumDisable" xml:space="preserve"><value>خاموش کردن طیف زنده</value></data>
   <data name="RadioSpectrumStarting" xml:space="preserve"><value>در حال اتصال طیف رادیو…</value></data>
   <data name="RadioSpectrumFallback" xml:space="preserve"><value>طیف زنده در دسترس نیست – پخش‌کننده استاندارد</value></data>
+  <data name="MiniRadioOpen.Content" xml:space="preserve"><value>رادیوی کوچک</value></data>
+  <data name="MiniMusicOpen.Content" xml:space="preserve"><value>موسیقی کوچک</value></data>
+  <data name="MiniRadioTitle" xml:space="preserve"><value>NEBULA رادیوی کوچک</value></data>
+  <data name="MiniMusicTitle" xml:space="preserve"><value>NEBULA موسیقی کوچک</value></data>
+  <data name="MiniFavorites" xml:space="preserve"><value>ایستگاه‌های محبوب</value></data>
+  <data name="MiniPlaylists" xml:space="preserve"><value>فهرست‌های پخش</value></data>
+  <data name="MiniAlwaysTop" xml:space="preserve"><value>همیشه در بالا</value></data>
+  <data name="MiniMinutes" xml:space="preserve"><value>دقیقه</value></data>
+  <data name="MiniTimerNote" xml:space="preserve"><value>زمان‌سنج فقط همین پخش را متوقف می‌کند. NEBULA باید باز بماند.</value></data>
 </root>

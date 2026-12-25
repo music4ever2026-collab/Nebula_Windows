@@ -415,4 +415,13 @@
   <data name="RadioSpectrumDisable" xml:space="preserve"><value>Жима спектр дӀаяй</value></data>
   <data name="RadioSpectrumStarting" xml:space="preserve"><value>Радион спектр йолуш…</value></data>
   <data name="RadioSpectrumFallback" xml:space="preserve"><value>Жима спектр ца кхочуш – стандартан плеер</value></data>
+  <data name="MiniRadioOpen.Content" xml:space="preserve"><value>Радио-мини</value></data>
+  <data name="MiniMusicOpen.Content" xml:space="preserve"><value>Музыка-мини</value></data>
+  <data name="MiniRadioTitle" xml:space="preserve"><value>NEBULA Радио-мини</value></data>
+  <data name="MiniMusicTitle" xml:space="preserve"><value>NEBULA Музыка-мини</value></data>
+  <data name="MiniFavorites" xml:space="preserve"><value>Харжина радиостанцеш</value></data>
+  <data name="MiniPlaylists" xml:space="preserve"><value>Плейлисташ</value></data>
+  <data name="MiniAlwaysTop" xml:space="preserve"><value>Дайм а лакхахь</value></data>
+  <data name="MiniMinutes" xml:space="preserve"><value>Миноташ</value></data>
+  <data name="MiniTimerNote" xml:space="preserve"><value>Таймеро хӀара локхар бен ца соцу. NEBULA дӀадийна хила деза.</value></data>
 </root>

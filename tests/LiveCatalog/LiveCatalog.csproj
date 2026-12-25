@@ -31,6 +31,7 @@
     <Compile Include="../../src/Nebula.Windows/MusicPlaylistImport.cs" Link="MusicPlaylistImport.cs" />
     <Compile Include="../../src/Nebula.Windows/MusicPlaybackStore.cs" Link="MusicPlaybackStore.cs" />
     <PackageReference Include="NAudio.Core" Version="[3.4.0]" />
+    <Compile Include="../../src/Nebula.Windows/MiniPlayerTimers.cs" Link="MiniPlayerTimers.cs" />
     <Compile Include="../../src/Nebula.Windows/RadioLogoClient.cs" Link="RadioLogoClient.cs" />
     <Compile Include="../../src/Nebula.Windows/RadioRouteState.cs" Link="RadioRouteState.cs" />
     <Compile Include="../../src/Nebula.Windows/RadioPcmAnalysis.cs" Link="RadioPcmAnalysis.cs" />

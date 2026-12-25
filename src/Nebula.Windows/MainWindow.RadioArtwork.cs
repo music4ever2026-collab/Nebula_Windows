@@ -12,9 +12,11 @@ public sealed partial class MainWindow
     private Task _radioLogoTask=Task.CompletedTask;
     private long _radioLogoGeneration;
 
+    private bool ShowRadioArtwork=>!_cockpitClosing&&!_miniClosing&&(RadioMiniVisible||(_cockpitMode=="radio"&&_cockpitSkin?.Skin=="DAB SPACE"));
+
     private void SyncRadioLogo()
     {
-        var uri=_cockpitMode=="radio"&&_cockpitSkin?.Skin=="DAB SPACE"&&!_cockpitClosing?
+        var uri=ShowRadioArtwork?
             RadioLogoPolicy.Parse(_currentStation?.Favicon):null;
         string? key=uri?.AbsoluteUri;
         if(string.Equals(key,_radioLogoKey,StringComparison.Ordinal))return;
@@ -34,7 +36,7 @@ public sealed partial class MainWindow
     }
     private bool RadioLogoCurrent(long version,CancellationTokenSource cancel)=>
         !_cockpitClosing&&!cancel.IsCancellationRequested&&version==_radioLogoGeneration&&
-        _cockpitMode=="radio"&&_cockpitSkin?.Skin=="DAB SPACE";
+        ShowRadioArtwork;
 
     private async Task LoadRadioLogoAsync(Task previous,Uri uri,long version,CancellationTokenSource cancel)
     {
@@ -60,7 +62,7 @@ public sealed partial class MainWindow
             if(RadioLogoCurrent(version,cancel))
             {
                 _radioLogo=bitmap;
-                _cockpitSkin?.SetMetadata(CockpitTrackTitle(),CockpitTrackDetails(),bitmap);
+                if(_cockpitMode=="radio"&&_cockpitSkin?.Skin=="DAB SPACE")_cockpitSkin.SetMetadata(CockpitTrackTitle(),CockpitTrackDetails(),bitmap);
             }
         }
         catch(Exception){/* an unavailable image is not a radio playback failure */}

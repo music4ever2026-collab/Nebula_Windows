@@ -415,4 +415,13 @@
   <data name="RadioSpectrumDisable" xml:space="preserve"><value>Canlı spektrumu kapat</value></data>
   <data name="RadioSpectrumStarting" xml:space="preserve"><value>Radyo spektrumu bağlanıyor…</value></data>
   <data name="RadioSpectrumFallback" xml:space="preserve"><value>Canlı spektrum kullanılamıyor – standart oynatıcı</value></data>
+  <data name="MiniRadioOpen.Content" xml:space="preserve"><value>Radyo mini</value></data>
+  <data name="MiniMusicOpen.Content" xml:space="preserve"><value>Müzik mini</value></data>
+  <data name="MiniRadioTitle" xml:space="preserve"><value>NEBULA Radyo mini</value></data>
+  <data name="MiniMusicTitle" xml:space="preserve"><value>NEBULA Müzik mini</value></data>
+  <data name="MiniFavorites" xml:space="preserve"><value>Radyo favorileri</value></data>
+  <data name="MiniPlaylists" xml:space="preserve"><value>Çalma listeleri</value></data>
+  <data name="MiniAlwaysTop" xml:space="preserve"><value>Her zaman üstte</value></data>
+  <data name="MiniMinutes" xml:space="preserve"><value>Dakika</value></data>
+  <data name="MiniTimerNote" xml:space="preserve"><value>Zamanlayıcı yalnızca bu oynatmayı durdurur. NEBULA açık kalmalıdır.</value></data>
 </root>

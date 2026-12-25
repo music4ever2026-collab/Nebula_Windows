@@ -415,4 +415,13 @@
   <data name="RadioSpectrumDisable" xml:space="preserve"><value>Выключить спектр</value></data>
   <data name="RadioSpectrumStarting" xml:space="preserve"><value>Подключение спектра радио…</value></data>
   <data name="RadioSpectrumFallback" xml:space="preserve"><value>Живой спектр недоступен – стандартный плеер</value></data>
+  <data name="MiniRadioOpen.Content" xml:space="preserve"><value>Радио-мини</value></data>
+  <data name="MiniMusicOpen.Content" xml:space="preserve"><value>Музыка-мини</value></data>
+  <data name="MiniRadioTitle" xml:space="preserve"><value>NEBULA Радио-мини</value></data>
+  <data name="MiniMusicTitle" xml:space="preserve"><value>NEBULA Музыка-мини</value></data>
+  <data name="MiniFavorites" xml:space="preserve"><value>Избранные станции</value></data>
+  <data name="MiniPlaylists" xml:space="preserve"><value>Плейлисты</value></data>
+  <data name="MiniAlwaysTop" xml:space="preserve"><value>Поверх всех окон</value></data>
+  <data name="MiniMinutes" xml:space="preserve"><value>Минуты</value></data>
+  <data name="MiniTimerNote" xml:space="preserve"><value>Таймер останавливает только это воспроизведение. NEBULA должна оставаться открытой.</value></data>
 </root>

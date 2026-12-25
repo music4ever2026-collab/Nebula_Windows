@@ -415,4 +415,13 @@
   <data name="RadioSpectrumDisable" xml:space="preserve"><value>Disable live spectrum</value></data>
   <data name="RadioSpectrumStarting" xml:space="preserve"><value>Connecting radio spectrum…</value></data>
   <data name="RadioSpectrumFallback" xml:space="preserve"><value>Live spectrum unavailable – standard player</value></data>
+  <data name="MiniRadioOpen.Content" xml:space="preserve"><value>Radio mini</value></data>
+  <data name="MiniMusicOpen.Content" xml:space="preserve"><value>Music mini</value></data>
+  <data name="MiniRadioTitle" xml:space="preserve"><value>NEBULA Radio mini</value></data>
+  <data name="MiniMusicTitle" xml:space="preserve"><value>NEBULA Music mini</value></data>
+  <data name="MiniFavorites" xml:space="preserve"><value>Radio favorites</value></data>
+  <data name="MiniPlaylists" xml:space="preserve"><value>Playlists</value></data>
+  <data name="MiniAlwaysTop" xml:space="preserve"><value>Always on top</value></data>
+  <data name="MiniMinutes" xml:space="preserve"><value>Minutes</value></data>
+  <data name="MiniTimerNote" xml:space="preserve"><value>The timer stops only this playback. NEBULA must remain open.</value></data>
 </root>

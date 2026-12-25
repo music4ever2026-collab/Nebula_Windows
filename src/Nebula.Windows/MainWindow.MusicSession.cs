@@ -143,7 +143,7 @@ public sealed partial class MainWindow : Window
             {
                 // Restore the queue and offset without opening an audio endpoint.
                 if(!play&&!prepareEqPaused){_musicActive=false;_musicLoadedSong=null;RefreshMusicNowControls();return;}
-                if(TryPrepareEq(song,generation,play)){RefreshMusicNowControls();SaveMusicProgress(true);return;}
+                if(TryPrepareEq(song,generation,play)){if(ShowMusicArtwork)RequestMusicCover(song);RefreshMusicNowControls();SaveMusicProgress(true);return;}
                 _musicEqFallback=true;
             }
             var player=new MediaPlayer{AutoPlay=false,Volume=Math.Clamp(MusicVolume.Value/100,0,1)};
@@ -208,7 +208,7 @@ public sealed partial class MainWindow : Window
             {if(MusicPlayerCurrent(player,generation)&&_musicOpened){_musicSeekPending=false;QueueMusicOptionsSave();}});
             // Only explicit user navigation/Play invokes playback after MediaOpened.
             player.Source=source;
-            if(_musicPage)RequestMusicCover(song);
+            if(ShowMusicArtwork)RequestMusicCover(song);
             RefreshMusicNowControls();SaveMusicProgress(true);
         }
         catch(Exception)

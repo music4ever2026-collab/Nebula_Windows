@@ -415,4 +415,13 @@
   <data name="RadioSpectrumDisable" xml:space="preserve"><value>Izslēgt tiešo spektru</value></data>
   <data name="RadioSpectrumStarting" xml:space="preserve"><value>Savieno radio spektru…</value></data>
   <data name="RadioSpectrumFallback" xml:space="preserve"><value>Tiešais spektrs nav pieejams – standarta atskaņotājs</value></data>
+  <data name="MiniRadioOpen.Content" xml:space="preserve"><value>Radio mini</value></data>
+  <data name="MiniMusicOpen.Content" xml:space="preserve"><value>Mūzikas mini</value></data>
+  <data name="MiniRadioTitle" xml:space="preserve"><value>NEBULA radio mini</value></data>
+  <data name="MiniMusicTitle" xml:space="preserve"><value>NEBULA mūzikas mini</value></data>
+  <data name="MiniFavorites" xml:space="preserve"><value>Radio favorīti</value></data>
+  <data name="MiniPlaylists" xml:space="preserve"><value>Atskaņošanas saraksti</value></data>
+  <data name="MiniAlwaysTop" xml:space="preserve"><value>Vienmēr priekšplānā</value></data>
+  <data name="MiniMinutes" xml:space="preserve"><value>Minūtes</value></data>
+  <data name="MiniTimerNote" xml:space="preserve"><value>Taimeris aptur tikai šo atskaņošanu. NEBULA jāpaliek atvērtai.</value></data>
 </root>
