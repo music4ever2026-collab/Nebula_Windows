@@ -15,7 +15,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  artwork:
+    name: Prepare original public skin artwork
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Reuse exact public artwork cache
+        uses: actions/cache@v4
+        with:
+          path: src/Nebula.Windows/Assets/RadioSkins
+          key: public-radio-assets-${{ hashFiles('build/public-radio-assets.json') }}
+
+      - name: Prepare verified public radio artwork
+        shell: pwsh
+        run: ./build/RadioAssets.ps1 -Mode Prepare -Directory src/Nebula.Windows/Assets/RadioSkins
+
+      - name: Share checked artwork with build matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: nebula-public-radio-artwork
+          path: src/Nebula.Windows/Assets/RadioSkins/
+          if-no-files-found: error
+          retention-days: 1
+
   build:
+    needs: artwork
     name: Build Windows ${{ matrix.platform }}
     runs-on: windows-latest
     strategy:
@@ -32,39 +58,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Prepare verified public radio artwork
+      - name: Download verified public artwork
+        uses: actions/download-artifact@v4
+        with:
+          name: nebula-public-radio-artwork
+          path: src/Nebula.Windows/Assets/RadioSkins
+
+      - name: Verify artwork before build
         shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $ref = 'ff3798bf9970ed236ce3d80d8561c8537d32d56b'
-          $base = "https://raw.githubusercontent.com/music4ever2026-collab/Nebula2026/$ref/app/src/main/res/drawable-nodpi"
-          $target = 'src/Nebula.Windows/Assets/RadioSkins'
-          New-Item -ItemType Directory -Force -Path $target | Out-Null
-          $assets = @(
-            @{ Name = 'nebula_radio_landscape_background.png'; Bytes = 1642229; Sha = 'c47de4967f7066a5bb0026ab19ff516879025a99' },
-            @{ Name = 'nebula_radio_placeholder.png'; Bytes = 2106442; Sha = '346368e9a48307f63cc52a9bf4733029e033afc8' },
-            @{ Name = 'nebula_skull_bass.png'; Bytes = 2066911; Sha = 'e9f2fdf86680e030bfd88f652ab7f41a08da7f4f' }
-          )
-          foreach ($asset in $assets) {
-            $file = Join-Path $target $asset.Name
-            # Transient CDN errors must not drop an architecture or relax validation.
-            for ($attempt = 1; $attempt -le 4; $attempt++) {
-              try {
-                Invoke-WebRequest -Uri "$base/$($asset.Name)" -OutFile $file -TimeoutSec 60 -ErrorAction Stop
-                break
-              } catch {
-                if (Test-Path $file) { Remove-Item -LiteralPath $file -Force }
-                if ($attempt -eq 4) { throw }
-                Write-Warning "Artwork download attempt $attempt failed for $($asset.Name); retrying."
-                Start-Sleep -Seconds (5 * $attempt + (Get-Random -Minimum 1 -Maximum 5))
-              }
-            }
-            $actual = (& git hash-object -- $file).Trim()
-            if ($LASTEXITCODE -ne 0 -or $actual -ne $asset.Sha -or (Get-Item $file).Length -ne $asset.Bytes) {
-              throw "Public radio artwork validation failed: $($asset.Name)"
-            }
-            Write-Host "Verified public artwork: $($asset.Name) / $actual"
-          }
+        run: ./build/RadioAssets.ps1 -Mode Verify -Directory src/Nebula.Windows/Assets/RadioSkins
 
       - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
@@ -85,14 +87,8 @@ jobs:
         shell: pwsh
         run: |
           $output = 'src/Nebula.Windows/bin/${{ matrix.platform }}/Release/net10.0-windows10.0.19041.0/${{ matrix.rid }}/Assets/RadioSkins'
-          foreach ($name in @('nebula_radio_landscape_background.png','nebula_radio_placeholder.png','nebula_skull_bass.png')) {
-            $expected = (& git hash-object -- "src/Nebula.Windows/Assets/RadioSkins/$name").Trim()
-            $file = Join-Path $output $name
-            if (!(Test-Path $file)) { throw "Missing offline artwork: $name" }
-            $actual = (& git hash-object -- $file).Trim()
-            if ($LASTEXITCODE -ne 0 -or $actual -ne $expected) { throw "Different artwork in output: $name" }
-            Write-Host "Packaged and verified: $name"
-          }
+          ./build/RadioAssets.ps1 -Mode Verify -Directory $output
+          Write-Host "Packaged and verified: all manifest public artwork"
 
       - name: Upload build output
         if: success()
