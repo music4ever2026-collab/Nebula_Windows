@@ -17,7 +17,9 @@
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <Content Include="Assets/Brand/NEBULA.png" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Branding is addressed by an absolute disk path, not by PRI. -->
+    <None Remove="Assets/Brand/**" />
+    <Content Remove="Assets/Brand/**" />
     <Content Include="Assets/RadioSkins/*.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets/RadioSkins/*.mp4" CopyToOutputDirectory="PreserveNewest" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.250907003" />
@@ -31,10 +33,10 @@
     <Content Include="../../THIRD_PARTY_NOTICES/SharpCompress-LICENSE.txt" Link="THIRD_PARTY_NOTICES/SharpCompress-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../THIRD_PARTY_NOTICES/SharpZipLib-LICENSE.txt" Link="THIRD_PARTY_NOTICES/SharpZipLib-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
-  <!-- ApplicationIcon already contributes the ICO to WinUI resources. Copy the
-       identical standalone file after Build without inserting it a second time in PRI. -->
-  <Target Name="CopyNebulaBrandIcon" AfterTargets="Build">
+  <!-- Keep the identical standalone artwork next to the executable, without
+       duplicate WinUI PRI Content entries. ApplicationIcon remains embedded. -->
+  <Target Name="CopyNebulaBrandArtwork" AfterTargets="Build">
     <MakeDir Directories="$(TargetDir)Assets/Brand" />
-    <Copy SourceFiles="$(MSBuildProjectDirectory)/Assets/Brand/NEBULA.ico" DestinationFolder="$(TargetDir)Assets/Brand" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)/Assets/Brand/NEBULA.ico;$(MSBuildProjectDirectory)/Assets/Brand/NEBULA.png" DestinationFolder="$(TargetDir)Assets/Brand" SkipUnchangedFiles="true" />
   </Target>
 </Project>

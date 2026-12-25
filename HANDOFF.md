@@ -718,3 +718,8 @@ Run #41 auf f8c0c23 brach in allen drei Jobs im XamlCompiler ab (MSB3073 ohne De
 ## #93 Buildkorrektur (25.12.2026)
 
 - [x] #93 Run 51810178881, `ac0eaa316d57c58a4e037480abdea0d59fccb841`: 362 Funktionstests erfolgreich; C#-DLL erstellt, danach alle drei Builds rot durch WinAppSDK PRI175/PRI277 doppelte Resource `Files/Assets/Brand/NEBULA.ico`. `ApplicationIcon` und expliziter Content-Eintrag führten zur Doppelerfassung. Entfernt nur den expliziten ICO-Content-Eintrag; integriertes EXE-Symbol bleibt, freistehendes identisches Icon für AppWindow.SetIcon wird nach Build per MSBuild Copy in `Assets/Brand` ausgegeben, ohne erneuten PRI-Content-Eintrag. PNG und CI-Hashprüfung bleiben unverändert. Folge-CI offen. User über tatsächlichen Fehler informiert.
+
+
+## #94 Ressourcenindex-Korrektur fortgesetzt (25.12.2026)
+
+- [x] #94 Run 51811344620, `177e49f8e6438e655ee0329f56ef7e7971d1f099`: 362 Funktionstests erfolgreich; PRI175/PRI277 nun für `Files/Assets/Brand/NEBULA.png`, nicht mehr für ICO. Keine drei Artefakte. Das belegt doppelte Brand-Asset-Einträge durch WinUI-Standardaufnahme plus expliziten Content. Beide Brand-Dateien vom expliziten Content/None entfernt, da die App über absolute Dateipfade zugreift; `ApplicationIcon` als Compilerressource bleibt. Nach Build beide unveränderten Dateien per Copy ausgeben. CI prüft beide exakten Hashes weiterhin; keine Deaktivierung von PRI oder sonstigen Prüfungen. Folge-CI offen.

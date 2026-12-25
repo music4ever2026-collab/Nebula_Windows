@@ -62,3 +62,5 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 - [x] Originales Android-App-Symbol (als Windows ICO/PNG, genaue Herkunft und Hashes), native Fenster-/EXE-Kennung und Über-Dialog mit tatsächlicher Windows-Version, Architektur und öffentlichen Credits. 493 Schlüssel, Folge-CI offen; echte Darstellung und About-Test am PC ausstehend.
 
 - #93: 362 Funktionstests grün, PRI-Doppeleintrag des ICO; expliziten ICO-Content-Eintrag entfernt, EXE-Icon und nachgelagerte Kopie/Hashprüfung erhalten. Folge-CI offen.
+
+- #94: 362 Tests grün, PRI-Duplikat verschoben auf PNG. Beide Brand-Assets nur noch nach Build kopieren; EXE-Icon und exakte Hashprüfung bleiben. Folge-CI offen.
