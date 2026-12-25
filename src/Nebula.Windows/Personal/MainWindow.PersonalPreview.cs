@@ -112,6 +112,7 @@ public sealed partial class MainWindow
     private async Task RefreshPersonalPreviewAsync()
     {
         ClearPersonalPreview();
+        if(PersonalPlaylistMode){RefreshPersonalStreamSelection();return;}
         var selection=PersonalSelection();
         if(selection.Length!=1||_personalPreviewName==null||!PersonalCurrent(_personalViewRevision)||_personalOperationBusy)return;
         var item=selection[0];var format=PersonalPreviewPolicy.Format(item.Name);
@@ -180,6 +181,7 @@ public sealed partial class MainWindow
     {
         if(!PersonalCurrent(_personalViewRevision)||_personalOperationBusy)return;
         if(_personalPrivatePlayer!=null){try{_personalPrivatePlayer.Play();}catch(Exception){}return;}
+        if(PersonalPlaylistMode){PlayPersonalStream();return;}
         var items=PersonalSelection();if(items.Length!=1)return;
         var item=items[0];var format=PersonalPreviewPolicy.Format(item.Name);
         if(format.Kind is not (PersonalPreviewKind.Video or PersonalPreviewKind.Audio))return;
@@ -189,7 +191,7 @@ public sealed partial class MainWindow
         using var cts=CancellationTokenSource.CreateLinkedTokenSource(_liveLifetime.Token);
         _personalPreviewCancel=cts;cts.CancelAfter(TimeSpan.FromSeconds(15));
         var cancel=cts.Token;bool acquired=false;
-        IRandomAccessStream? stream=null;MediaSource? source=null;MediaPlayer? player=null;
+        IRandomAccessStream? stream=null;MediaSource? source=null;
         try
         {
             await _personalPreviewSerial.WaitAsync(cancel);acquired=true;
@@ -198,32 +200,10 @@ public sealed partial class MainWindow
             stream=await file.OpenReadAsync().AsTask(cancel);
             if(!PreviewCurrent(revision,view,cancel))return;
             _personalStore.OpenInternal(item);
-            StopRadio();StopMusic();StopDivx();if(_liveStation!=null)StopLive();
-            player=new MediaPlayer{AutoPlay=false};
-            // Built-in element transport depends on the system command manager.
-            // These controls are local buttons only, no SMTC publication.
-            player.CommandManager.IsEnabled=false;
-            player.SystemMediaTransportControls.IsEnabled=false;
             source=MediaSource.CreateFromStream(stream,format.Mime);
-            var captured=player;
-            player.MediaFailed+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
-            {
-                if(!ReferenceEquals(_personalPrivatePlayer,captured)||revision!=_personalPreviewRevision)return;
-                ReleasePersonalPlayer();UpdatePersonalPreviewControls(true,false);
-                _personalPreviewStatus!.Text=PT(PersonalLabel.PreviewUnavailable);
-            });
-            player.MediaEnded+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
-            {
-                if(ReferenceEquals(_personalPrivatePlayer,captured)&&revision==_personalPreviewRevision)_=RefreshPersonalPreviewAsync();
-            });
-            _personalPrivatePlayer=player;_personalPrivateSource=source;_personalPrivateStream=stream;
-            player=null;source=null;stream=null;
-            _personalPreviewMedia!.SetMediaPlayer(_personalPrivatePlayer);
-            _personalPreviewMedia.Visibility=Visibility.Visible;
-            _personalPreviewImage!.Visibility=Visibility.Collapsed;
-            _personalPrivatePlayer.Source=_personalPrivateSource;
-            _personalPrivatePlayer.Play();
-            _personalPreviewStatus.Text=PT(PersonalLabel.PreviewReady);UpdatePersonalPreviewControls(true,true);
+            var ownedSource=source;var ownedStream=stream;
+            source=null;stream=null;
+            StartPersonalPlayback(ownedSource,ownedStream,revision);
         }
         catch(Exception)
         {
@@ -232,12 +212,37 @@ public sealed partial class MainWindow
         }
         finally
         {
-            try{player?.Dispose();}catch(Exception){}
             try{source?.Dispose();}catch(Exception){}
             try{stream?.Dispose();}catch(Exception){}
             if(acquired)_personalPreviewSerial.Release();
             if(ReferenceEquals(_personalPreviewCancel,cts))_personalPreviewCancel=null;
         }
+    }
+
+    // Shared local player/controls for app-owned media and explicit Personal
+    // stream choices. Ownership of source and optional stream transfers here.
+    private void StartPersonalPlayback(MediaSource source,IRandomAccessStream? stream,long revision)
+    {
+        _personalPrivateSource=source;_personalPrivateStream=stream;
+        StopRadio();StopMusic();StopDivx();if(_liveStation!=null)StopLive();
+        var player=new MediaPlayer{AutoPlay=false};_personalPrivatePlayer=player;
+        player.CommandManager.IsEnabled=false;
+        player.SystemMediaTransportControls.IsEnabled=false;
+        player.MediaFailed+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
+        {
+            if(!ReferenceEquals(_personalPrivatePlayer,player)||revision!=_personalPreviewRevision)return;
+            ReleasePersonalPlayer();UpdatePersonalPreviewControls(true,false);
+            _personalPreviewStatus!.Text=PT(PersonalLabel.PreviewUnavailable);
+        });
+        player.MediaEnded+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
+        {
+            if(ReferenceEquals(_personalPrivatePlayer,player)&&revision==_personalPreviewRevision)_=RefreshPersonalPreviewAsync();
+        });
+        _personalPreviewMedia!.SetMediaPlayer(player);
+        _personalPreviewMedia.Visibility=Visibility.Visible;
+        _personalPreviewImage!.Visibility=Visibility.Collapsed;
+        player.Source=source;player.Play();
+        _personalPreviewStatus!.Text=PT(PersonalLabel.PreviewReady);UpdatePersonalPreviewControls(true,true);
     }
 
     private void SeekPersonalPreview(int delta)

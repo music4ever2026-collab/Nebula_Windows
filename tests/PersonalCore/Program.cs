@@ -37,6 +37,23 @@ Check(PersonalSkinCatalog.Normalize(PersonalSkinCatalog.Djane)==PersonalSkinCata
 Check(PersonalSkinCatalog.Band(new[]{float.NaN,-1f,2f,.5f},0)==0&&PersonalSkinCatalog.Band(new[]{float.NaN,-1f,2f,.5f},1)==0&&
     PersonalSkinCatalog.Band(new[]{float.NaN,-1f,2f,.5f},2)==1&&PersonalSkinCatalog.Band(ReadOnlySpan<float>.Empty,4)==0,"DJane invalid samples bounded and missing PCM remains zero");
 Check(Math.Abs(PersonalSkinCatalog.Mean(new[]{1f,.5f},0,6)-.25f)<.001f&&PersonalSkinCatalog.Mean(ReadOnlySpan<float>.Empty,16,8)==0,"DJane lighting derives only from actual bounded samples");
+var playlistText="#EXTM3U\r\n#EXTINF:-1 tvg-name=\"News, World\",World News\r\nhttps://unit.invalid/stream.m3u8\r\n#EXTINF:0,Music\nhttp://unit.invalid/radio?key=fixture\n";
+var parsedPrivate=PersonalPlaylistStore.Parse(playlistText,null,"Test",default);
+Check(parsedPrivate.Count==2&&parsedPrivate[0].Name=="World News"&&parsedPrivate[1].Url.Contains("key=fixture"),"Personal M3U parses quoted metadata and retains authorized URI");
+var relativePrivate=PersonalPlaylistStore.Parse("#EXTM3U\n#EXTINF:0,Relative\nstreams/abc.m3u8",new Uri("https://unit.invalid/lists/channels.m3u"),"Test",default);
+Check(relativePrivate.Count==1&&relativePrivate[0].Url=="https://unit.invalid/lists/streams/abc.m3u8","Personal M3U resolves remote relative stream against selected source");
+var hlsText="#EXTM3U\n#EXT-X-TARGETDURATION:6\n#EXTINF:6,\nsegment.ts";
+var hlsPrivate=PersonalPlaylistStore.Parse(hlsText,new Uri("https://unit.invalid/main.m3u8"),"HLS",default);
+Check(hlsPrivate.Count==1&&hlsPrivate[0].Url=="https://unit.invalid/main.m3u8","Personal HLS is one source, not a list of segments");
+try{PersonalPlaylistStore.Parse(hlsText,null,"Local",default);throw new Exception("local manifest accepted");}
+catch(InvalidDataException){Check(true,"Personal local HLS manifest without web base refused");}
+Check(new[]{"file:///C:/test.mp4","javascript:alert(1)","ftp://unit.invalid/x","https://user:pass@unit.invalid/stream"}.All(x=>!PersonalPlaylistStore.WebUri(x,out _)),"Personal M3U only allows HTTP(S) without embedded userinfo");
+try{PersonalPlaylistStore.Parse("#EXTM3U\nfile:///C:/secret.mp4",null,"Test",default);throw new Exception("file scheme accepted");}
+catch(InvalidDataException){Check(true,"Personal M3U refuses filesystem paths");}
+try{PersonalPlaylistStore.Parse("#EXTM3U\n"+new string('x',PersonalPlaylistStore.MaxLine+1),null,"Test",default);throw new Exception("oversize line accepted");}
+catch(InvalidDataException){Check(true,"Personal playlist line limit");}
+try{PersonalPlaylistStore.Parse(playlistText,null,"Test",new CancellationToken(true));throw new Exception("canceled parser accepted");}
+catch(OperationCanceledException){Check(true,"Personal playlist parsing cancels");}
 var temporary=Directory.CreateTempSubdirectory("nebula-personal-fixture-");
 try
 {
@@ -166,6 +183,28 @@ try
         session.Lock();
         Check(plan.Restore(default).Canceled&&session.SetupOrUnlock("123456"),"NFC restore lease invalidated by lock");
     }
+    var playlists=new PersonalPlaylistStore(root,session);
+    string fixturePlaylist=Path.Combine(temporary.FullName,"fixture.m3u");
+    File.WriteAllText(fixturePlaylist,playlistText);
+    var privateList=await playlists.ImportFileAsync(fixturePlaylist,"Test channels",default);
+    Check(playlists.List(default).Single().Name=="Test channels"&&File.Exists(fixturePlaylist)&&
+        !Directory.EnumerateFiles(Path.Combine(root,"files"),"*.playlist.json",SearchOption.AllDirectories).Any(),"Personal M3U stored separately from media and preserves import source");
+    var streams=await playlists.ReadAsync(privateList,default);
+    Check(streams.Count==2&&streams[0].Name=="World News","Personal M3U reopens stored channel list");
+    try{await playlists.ImportFileAsync(fixturePlaylist,"Test channels",default);throw new Exception("overwrite accepted");}
+    catch(IOException){Check(playlists.List(default).Count==1,"Personal playlist duplicate never overwrites");}
+    playlists.Rename(privateList,"Renamed channels",default);
+    var renamedList=playlists.List(default).Single();
+    Check(renamedList.Name=="Renamed channels"&&(await playlists.ReadAsync(renamedList,default)).SequenceEqual(streams),"Personal M3U rename preserves channels");
+    session.Lock();
+    try{await playlists.ReadAsync(renamedList,default);throw new Exception("locked playlist accessible");}
+    catch(InvalidOperationException){Check(true,"Personal M3U cannot be read after lock");}
+    Check(session.SetupOrUnlock("123456"),"Personal M3U session can unlock normally");
+    playlists.DeleteConfirmed(renamedList,default);
+    Check(playlists.List(default).Count==0&&File.Exists(fixturePlaylist),"Personal M3U deletion removes only selected list");
+    var playlistWithoutGate=Path.Combine(temporary.FullName,"PlaylistWithoutGate","playlists");
+    Directory.CreateDirectory(playlistWithoutGate);File.WriteAllText(Path.Combine(playlistWithoutGate,"saved.playlist.json"),"fixture");
+    Check(!new PersonalAccessStore(Path.GetDirectoryName(playlistWithoutGate)!).TryCreate("123456"),"Missing gate cannot reset existing private M3U data");
     long lease=session.Lease();
     session.Lock();
     Check(!session.Current(lease),"lock invalidates prior operation lease");

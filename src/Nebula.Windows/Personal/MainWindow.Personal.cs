@@ -130,10 +130,12 @@ public sealed partial class MainWindow
         _personalManager.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1,GridUnitType.Star)});
         _personalManager.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         _personalCategory=new ComboBox{HorizontalAlignment=HorizontalAlignment.Stretch,
-            ItemsSource=new[]{PT(PersonalLabel.Images),PT(PersonalLabel.Videos),PT(PersonalLabel.Files)},SelectedIndex=0,MinHeight=44};
-        _personalCategory.SelectionChanged+=async(_,_)=>await RefreshPersonalListAsync();
+            ItemsSource=new[]{PT(PersonalLabel.Images),PT(PersonalLabel.Videos),PT(PersonalLabel.Files),PT(PersonalLabel.Playlists)},SelectedIndex=0,MinHeight=44};
+        _personalCategory.SelectionChanged+=async(_,_)=>{ClearPersonalPlaylistNavigation();ConfigurePersonalPlaylistMode();await RefreshPersonalListAsync();};
         _personalManager.Children.Add(_personalCategory);
-        var actions=BuildPersonalActions();Grid.SetRow(actions,1);_personalManager.Children.Add(actions);
+        var actions=new Grid();_personalFileActions=BuildPersonalActions();actions.Children.Add(_personalFileActions);
+        _personalPlaylistActions=BuildPersonalPlaylistActions();actions.Children.Add(_personalPlaylistActions);
+        Grid.SetRow(actions,1);_personalManager.Children.Add(actions);
         _personalFiles=new ListView{SelectionMode=ListViewSelectionMode.Multiple,IsMultiSelectCheckBoxEnabled=true,DisplayMemberPath="Name"};
         _personalFiles.SelectionChanged+=(_,_)=>{UpdatePersonalActions();_ = RefreshPersonalPreviewAsync();};
         var previewLayout=BuildPersonalPreviewLayout(_personalFiles);
@@ -162,10 +164,10 @@ public sealed partial class MainWindow
     private void LockPersonalView()
     {
         ++_personalViewRevision;++_personalListRevision;
-        _personalSession?.Lock();CancelPersonalOperations();ClearPersonalPreview();
+        _personalSession?.Lock();CancelPersonalOperations();ClearPersonalPreview();ClearPersonalPlaylistNavigation();
         if(_personalPassword!=null)_personalPassword.Password="";
         if(_personalConfirm!=null)_personalConfirm.Password="";
-        if(_personalFiles!=null){_personalFiles.SelectedItems.Clear();_personalFiles.ItemsSource=null;}
+        if(_personalFiles!=null){_personalFiles.SelectedItem=null;if(_personalFiles.SelectionMode==ListViewSelectionMode.Multiple)_personalFiles.SelectedItems.Clear();_personalFiles.ItemsSource=null;}
         if(_personalListStatus!=null)_personalListStatus.Text="";
         UpdatePersonalActions();
         if(!_personalClosing&&_personalActive)ShowPersonalGate();
@@ -205,11 +207,12 @@ public sealed partial class MainWindow
         }
         if(!ok||!session.IsUnlocked){ShowPersonalGate(PT(failed?PersonalLabel.Unavailable:PersonalLabel.Failed));return;}
         _personalGate!.Visibility=Visibility.Collapsed;_personalManager!.Visibility=Visibility.Visible;
-        await RefreshPersonalListAsync();
+        ConfigurePersonalPlaylistMode();await RefreshPersonalListAsync();
     }
 
     private async Task RefreshPersonalListAsync()
     {
+        if(PersonalPlaylistMode){await RefreshPersonalPlaylistListAsync();return;}
         if(!_personalActive||_personalClosing||_personalSession?.IsUnlocked!=true||_personalStore==null||_personalCategory?.SelectedIndex is not (>=0 and <=2))return;
         var category=(PersonalCategory)_personalCategory.SelectedIndex;
         long revision=++_personalListRevision;

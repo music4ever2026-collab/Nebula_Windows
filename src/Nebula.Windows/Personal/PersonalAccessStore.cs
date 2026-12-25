@@ -55,11 +55,14 @@ internal sealed class PersonalAccessStore(string directory)
         PersonalFileStore.EnsureDirectory(directory,true);
         if(State()!=PersonalCredentialState.New)return false;
         // A missing gate must not silently unlock existing personal files.
-        var files=Path.Combine(directory,"files");
-        if(Directory.Exists(files))
+        foreach(var name in new[]{"files","playlists"})
         {
-            PersonalFileStore.CheckDirectory(files);
-            if(Directory.EnumerateFileSystemEntries(files,"*",SearchOption.TopDirectoryOnly).Any())return false;
+            var files=Path.Combine(directory,name);
+            if(Directory.Exists(files))
+            {
+                PersonalFileStore.CheckDirectory(files);
+                if(Directory.EnumerateFileSystemEntries(files,"*",SearchOption.TopDirectoryOnly).Any())return false;
+            }
         }
         var salt=RandomNumberGenerator.GetBytes(SaltLength);
         var hash=Rfc2898DeriveBytes.Pbkdf2(password,salt,Iterations,HashAlgorithmName.SHA256,HashLength);
