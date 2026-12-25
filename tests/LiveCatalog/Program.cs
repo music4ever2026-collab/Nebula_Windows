@@ -1536,6 +1536,32 @@ Check(TabletLayoutPolicy.CompactMusicFilters(559)&&!TabletLayoutPolicy.CompactMu
 Check(TabletLayoutPolicy.CompactLiveControls(439)&&!TabletLayoutPolicy.CompactLiveControls(440),"tablet live TV source label is kept on its own row in narrow pane");
 Check(TabletLayoutPolicy.ShellPadding(1280)==32&&TabletLayoutPolicy.ShellPadding(1000)==16&&TabletLayoutPolicy.ShellPadding(600)==10&&TabletLayoutPolicy.ShellGap(600)==8,"tablet shell uses smaller margins without smaller fonts");
 
+var sourceSnapshot=BrowserSourceSnapshot.DecodeDom(System.Text.Json.JsonSerializer.Serialize(new{Text="<html>ä &amp; مرحبا</html>",Truncated=false}));
+Check(sourceSnapshot.Text=="<html>ä &amp; مرحبا</html>"&&!sourceSnapshot.Truncated&&!sourceSnapshot.Original,"DOM source retains literal markup and Unicode, not original network HTML");
+var limitedSnapshot=BrowserSourceSnapshot.DecodeDom("""{"Text":"<html>partial","Truncated":true}""");
+Check(limitedSnapshot.Truncated&&limitedSnapshot.Text=="<html>partial","DOM marked truncated independent of preview size");
+try{BrowserSourceSnapshot.DecodeDom("null");throw new Exception("null DOM accepted");}
+catch(InvalidDataException){Check(true,"unavailable DOM rejected");}
+try{BrowserSourceSnapshot.DecodeDom("""{"Text":"x"}""");throw new Exception("missing DOM marker accepted");}
+catch(InvalidDataException){Check(true,"DOM result schema checked");}
+try{BrowserSourceSnapshot.DecodeDom(System.Text.Json.JsonSerializer.Serialize(new{Text=new string('x',BrowserSourceSnapshot.MaxCharacters+1),Truncated=false}));throw new Exception("oversized DOM accepted");}
+catch(InvalidDataException){Check(true,"DOM source size limit");}
+var pageSource=new BrowserSourceSnapshot(new string('a',BrowserSourceSnapshot.PageCharacters-1)+"😀"+new string('b',BrowserSourceSnapshot.PageCharacters),false);
+Check(pageSource.PageCount==3&&string.Concat(Enumerable.Range(0,pageSource.PageCount).Select(pageSource.Page))==pageSource.Text&&
+    pageSource.Page(1).StartsWith("😀",StringComparison.Ordinal),"source preview pages preserve Unicode pairs and complete capture");
+var sourceDir=Directory.CreateTempSubdirectory("nebula-page-source-");
+try
+{
+    var file=Path.Combine(sourceDir.FullName,"source.txt");
+    await pageSource.SaveTxtAsync(file,default);
+    Check(File.ReadAllText(file)==pageSource.Text,"source TXT export saves entire snapshot not visible page");
+    try{await pageSource.SaveTxtAsync(Path.Combine(sourceDir.FullName,"source.html"),default);throw new Exception("non-TXT source export accepted");}
+    catch(InvalidDataException){Check(!File.Exists(Path.Combine(sourceDir.FullName,"source.html")),"source export restricted to TXT");}
+    try{await sourceSnapshot.SaveTxtAsync(file,new CancellationToken(true));throw new Exception("canceled TXT export accepted");}
+    catch(OperationCanceledException){Check(File.ReadAllText(file)==pageSource.Text&&!Directory.EnumerateFiles(sourceDir.FullName,"*.tmp").Any(),"canceled source export preserves existing file");}
+}
+finally{sourceDir.Delete(true);}
+
 sealed class RadioFixtureNonSeekStream(byte[] data):MemoryStream(data)
 {
     public override bool CanSeek=>false;

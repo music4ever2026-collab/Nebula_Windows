@@ -493,4 +493,17 @@
   <data name="AboutThanks" xml:space="preserve"><value>با سپاس از پروژه‌های متن‌باز و نگه‌دارندگان آن‌ها</value></data>
   <data name="AboutNotices" xml:space="preserve"><value>متن مجوز کتابخانه‌های آزاد همراه برنامه در پوشه THIRD_PARTY_NOTICES است.</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>درباره NEBULA</value></data>
+  <data name="WebSourceAction.Content" xml:space="preserve"><value>کد صفحه</value></data>
+  <data name="WebSourceTitle" xml:space="preserve"><value>کد منبع صفحه</value></data>
+  <data name="WebSourceDom" xml:space="preserve"><value>ساختار فعلی HTML صفحه (DOM)</value></data>
+  <data name="WebSourceNote" xml:space="preserve"><value>صفحهٔ بارگیری‌شده ممکن است اطلاعات شخصی داشته باشد. با فایل TXT و نسخهٔ کپی‌شده با احتیاط رفتار کنید.</value></data>
+  <data name="WebSourceTruncated" xml:space="preserve"><value>نمایش به حدود ۵۱۲ هزار نویسه محدود شده است. فقط بخش دریافت‌شده ذخیره می‌شود.</value></data>
+  <data name="WebSourceUnavailable" xml:space="preserve"><value>کد منبع صفحه در دسترس نیست. ابتدا یک صفحهٔ وب بارگیری‌شده را باز کنید.</value></data>
+  <data name="WebSourcePrevious" xml:space="preserve"><value>بخش قبلی</value></data>
+  <data name="WebSourceNext" xml:space="preserve"><value>بخش بعدی</value></data>
+  <data name="WebSourceCopy" xml:space="preserve"><value>کپی همه</value></data>
+  <data name="WebSourceSave" xml:space="preserve"><value>ذخیره به صورت TXT</value></data>
+  <data name="WebSourceCopied" xml:space="preserve"><value>کد کپی شد.</value></data>
+  <data name="WebSourceSaved" xml:space="preserve"><value>فایل TXT ذخیره شد.</value></data>
+  <data name="WebSourceSaveError" xml:space="preserve"><value>کپی یا ذخیرهٔ کد ممکن نبود.</value></data>
 </root>

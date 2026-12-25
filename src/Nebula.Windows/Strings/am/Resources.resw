@@ -493,4 +493,17 @@
   <data name="AboutThanks" xml:space="preserve"><value>ለክፍት ምንጭ ፕሮጀክቶችና አስተዳዳሪዎቻቸው ምስጋና</value></data>
   <data name="AboutNotices" xml:space="preserve"><value>የክፍት ምንጭ ቤተ-መጻሕፍት የተካተቱ የፈቃድ ጽሑፎች በTHIRD_PARTY_NOTICES አቃፊ ውስጥ ይገኛሉ።</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>ስለ NEBULA</value></data>
+  <data name="WebSourceAction.Content" xml:space="preserve"><value>የገጽ ኮድ</value></data>
+  <data name="WebSourceTitle" xml:space="preserve"><value>የገጹ ምንጭ ኮድ</value></data>
+  <data name="WebSourceDom" xml:space="preserve"><value>የገጹ የአሁኑ HTML መዋቅር (DOM)</value></data>
+  <data name="WebSourceNote" xml:space="preserve"><value>የተጫነው ገጽ የግል መረጃ ሊይዝ ይችላል። የTXT ፋይሉንና ቅጂውን በጥንቃቄ ይጠቀሙ።</value></data>
+  <data name="WebSourceTruncated" xml:space="preserve"><value>ማሳያው በ512 Ki ቁምፊዎች ተገድቧል። የተወሰደው ክፍል ብቻ ይቀመጣል።</value></data>
+  <data name="WebSourceUnavailable" xml:space="preserve"><value>የገጹ ኮድ አልተገኘም። መጀመሪያ የተጫነ ድረ ገጽ ይክፈቱ።</value></data>
+  <data name="WebSourcePrevious" xml:space="preserve"><value>ቀዳሚ ክፍል</value></data>
+  <data name="WebSourceNext" xml:space="preserve"><value>ቀጣይ ክፍል</value></data>
+  <data name="WebSourceCopy" xml:space="preserve"><value>ሁሉንም ቅዳ</value></data>
+  <data name="WebSourceSave" xml:space="preserve"><value>እንደ TXT አስቀምጥ</value></data>
+  <data name="WebSourceCopied" xml:space="preserve"><value>ኮዱ ተቀድቷል።</value></data>
+  <data name="WebSourceSaved" xml:space="preserve"><value>TXT ተቀምጧል።</value></data>
+  <data name="WebSourceSaveError" xml:space="preserve"><value>ኮዱን መቅዳት ወይም ማስቀመጥ አልተቻለም።</value></data>
 </root>

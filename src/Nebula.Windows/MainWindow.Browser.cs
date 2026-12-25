@@ -33,6 +33,7 @@ public sealed partial class MainWindow
 
     private void CloseWeb()
     {
+        InvalidateBrowserSource();_browserDocumentReady=false;
         BrowserFullScreen(false);
         var web = _web;
         _web = null;
@@ -64,6 +65,7 @@ public sealed partial class MainWindow
                 args.Cancel = true;
                 return;
             }
+            InvalidateBrowserSource();_browserDocumentReady=false;_browserSourceNavigationId=args.NavigationId;
             WebAddress.Text = args.Uri;
             WebLoading.Visibility = Visibility.Visible;
             WebStatus.Text = "";
@@ -71,6 +73,8 @@ public sealed partial class MainWindow
         core.NavigationCompleted += (_, args) =>
         {
             if (web != _web) return;
+            if(args.NavigationId!=_browserSourceNavigationId)return;
+            _browserDocumentReady=args.IsSuccess;
             WebLoading.Visibility = Visibility.Collapsed;
             if (!args.IsSuccess && args.WebErrorStatus != CoreWebView2WebErrorStatus.OperationCanceled)
             {
@@ -78,6 +82,7 @@ public sealed partial class MainWindow
                 WebStatus.Text = _resources.GetString("WebError");
             }
         };
+        core.SourceChanged+=(_,_)=>{if(web==_web)InvalidateBrowserSource();};
         core.HistoryChanged += (_, _) =>
         {
             if (web != _web) return;

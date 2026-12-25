@@ -493,4 +493,17 @@
   <data name="AboutThanks" xml:space="preserve"><value>Açık kaynak projelerine ve bakımcılarına teşekkürler</value></data>
   <data name="AboutNotices" xml:space="preserve"><value>Birlikte verilen açık kaynak kitaplık lisansları THIRD_PARTY_NOTICES klasöründedir.</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>NEBULA hakkında</value></data>
+  <data name="WebSourceAction.Content" xml:space="preserve"><value>Kaynak kodu</value></data>
+  <data name="WebSourceTitle" xml:space="preserve"><value>Sayfa kaynak kodu</value></data>
+  <data name="WebSourceDom" xml:space="preserve"><value>Sayfanın güncel HTML yapısı (DOM)</value></data>
+  <data name="WebSourceNote" xml:space="preserve"><value>Yüklenen sayfa kişisel bilgiler içerebilir. TXT dosyasını ve kopyayı dikkatli kullanın.</value></data>
+  <data name="WebSourceTruncated" xml:space="preserve"><value>Görünüm 512 Ki karakterle sınırlandı. Yalnızca alınan bölüm kaydedilir.</value></data>
+  <data name="WebSourceUnavailable" xml:space="preserve"><value>Sayfa kaynak kodu kullanılamıyor. Önce yüklenmiş bir web sayfası açın.</value></data>
+  <data name="WebSourcePrevious" xml:space="preserve"><value>Önceki bölüm</value></data>
+  <data name="WebSourceNext" xml:space="preserve"><value>Sonraki bölüm</value></data>
+  <data name="WebSourceCopy" xml:space="preserve"><value>Tümünü kopyala</value></data>
+  <data name="WebSourceSave" xml:space="preserve"><value>TXT olarak kaydet</value></data>
+  <data name="WebSourceCopied" xml:space="preserve"><value>Kaynak kodu kopyalandı.</value></data>
+  <data name="WebSourceSaved" xml:space="preserve"><value>TXT kaydedildi.</value></data>
+  <data name="WebSourceSaveError" xml:space="preserve"><value>Kaynak kodu kopyalanamadı veya kaydedilemedi.</value></data>
 </root>

@@ -493,4 +493,17 @@
   <data name="AboutThanks" xml:space="preserve"><value>Pateicamies atvērtā pirmkoda projektiem un to uzturētājiem</value></data>
   <data name="AboutNotices" xml:space="preserve"><value>Pievienoto atvērtā pirmkoda bibliotēku licenču teksti ir mapē THIRD_PARTY_NOTICES.</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>Par NEBULA</value></data>
+  <data name="WebSourceAction.Content" xml:space="preserve"><value>Lapas kods</value></data>
+  <data name="WebSourceTitle" xml:space="preserve"><value>Lapas pirmkods</value></data>
+  <data name="WebSourceDom" xml:space="preserve"><value>Pašreizējā HTML struktūra (DOM)</value></data>
+  <data name="WebSourceNote" xml:space="preserve"><value>Ielādētā lapa var saturēt personas datus. Rīkojieties uzmanīgi ar TXT failu un kopiju.</value></data>
+  <data name="WebSourceTruncated" xml:space="preserve"><value>Skats ierobežots līdz 512 Ki rakstzīmēm. Tiks saglabāta tikai iegūtā daļa.</value></data>
+  <data name="WebSourceUnavailable" xml:space="preserve"><value>Lapas pirmkods nav pieejams. Vispirms atveriet ielādētu tīmekļa lapu.</value></data>
+  <data name="WebSourcePrevious" xml:space="preserve"><value>Iepriekšējā sadaļa</value></data>
+  <data name="WebSourceNext" xml:space="preserve"><value>Nākamā sadaļa</value></data>
+  <data name="WebSourceCopy" xml:space="preserve"><value>Kopēt visu</value></data>
+  <data name="WebSourceSave" xml:space="preserve"><value>Saglabāt kā TXT</value></data>
+  <data name="WebSourceCopied" xml:space="preserve"><value>Kods nokopēts.</value></data>
+  <data name="WebSourceSaved" xml:space="preserve"><value>TXT saglabāts.</value></data>
+  <data name="WebSourceSaveError" xml:space="preserve"><value>Neizdevās kopēt vai saglabāt kodu.</value></data>
 </root>

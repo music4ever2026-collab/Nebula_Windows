@@ -493,4 +493,17 @@
   <data name="AboutThanks" xml:space="preserve"><value>Thanks to the open-source projects and their maintainers</value></data>
   <data name="AboutNotices" xml:space="preserve"><value>The supplied open-source library license texts are in the THIRD_PARTY_NOTICES folder.</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>About NEBULA</value></data>
+  <data name="WebSourceAction.Content" xml:space="preserve"><value>Page source</value></data>
+  <data name="WebSourceTitle" xml:space="preserve"><value>Page source</value></data>
+  <data name="WebSourceDom" xml:space="preserve"><value>Current HTML document (DOM)</value></data>
+  <data name="WebSourceNote" xml:space="preserve"><value>The loaded page may contain personal information. Handle the TXT file and clipboard copy accordingly.</value></data>
+  <data name="WebSourceTruncated" xml:space="preserve"><value>Limited to 512 Ki characters. Only the captured portion will be saved.</value></data>
+  <data name="WebSourceUnavailable" xml:space="preserve"><value>Page source is unavailable. Open a loaded web page first.</value></data>
+  <data name="WebSourcePrevious" xml:space="preserve"><value>Previous section</value></data>
+  <data name="WebSourceNext" xml:space="preserve"><value>Next section</value></data>
+  <data name="WebSourceCopy" xml:space="preserve"><value>Copy all</value></data>
+  <data name="WebSourceSave" xml:space="preserve"><value>Save as TXT</value></data>
+  <data name="WebSourceCopied" xml:space="preserve"><value>Source copied.</value></data>
+  <data name="WebSourceSaved" xml:space="preserve"><value>TXT saved.</value></data>
+  <data name="WebSourceSaveError" xml:space="preserve"><value>Could not copy or save the source.</value></data>
 </root>

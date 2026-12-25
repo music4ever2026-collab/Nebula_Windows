@@ -493,4 +493,17 @@
   <data name="AboutThanks" xml:space="preserve"><value>Mit Dank an die Open-Source-Projekte und ihre Maintainer</value></data>
   <data name="AboutNotices" xml:space="preserve"><value>Die mitgelieferten Lizenztexte der freien Bibliotheken befinden sich im Ordner THIRD_PARTY_NOTICES.</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>Über NEBULA</value></data>
+  <data name="WebSourceAction.Content" xml:space="preserve"><value>Quellcode</value></data>
+  <data name="WebSourceTitle" xml:space="preserve"><value>Seitenquellcode</value></data>
+  <data name="WebSourceDom" xml:space="preserve"><value>Aktueller HTML-Seitenaufbau (DOM)</value></data>
+  <data name="WebSourceNote" xml:space="preserve"><value>Der geladene Seitenaufbau kann persönliche Inhalte enthalten. TXT und Kopie bitte entsprechend behandeln.</value></data>
+  <data name="WebSourceTruncated" xml:space="preserve"><value>Die Ansicht wurde bei 512 Ki Zeichen begrenzt. Es wird nur der erfasste Ausschnitt gespeichert.</value></data>
+  <data name="WebSourceUnavailable" xml:space="preserve"><value>Kein Seitenquellcode verfügbar. Bitte eine geladene Webseite öffnen.</value></data>
+  <data name="WebSourcePrevious" xml:space="preserve"><value>Vorheriger Abschnitt</value></data>
+  <data name="WebSourceNext" xml:space="preserve"><value>Nächster Abschnitt</value></data>
+  <data name="WebSourceCopy" xml:space="preserve"><value>Alles kopieren</value></data>
+  <data name="WebSourceSave" xml:space="preserve"><value>Als TXT speichern</value></data>
+  <data name="WebSourceCopied" xml:space="preserve"><value>Quellcode kopiert.</value></data>
+  <data name="WebSourceSaved" xml:space="preserve"><value>TXT gespeichert.</value></data>
+  <data name="WebSourceSaveError" xml:space="preserve"><value>Quellcode konnte nicht kopiert oder gespeichert werden.</value></data>
 </root>

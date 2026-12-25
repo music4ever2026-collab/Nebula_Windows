@@ -82,3 +82,7 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 - [x] #99 TV/M3U/EPG-Streaming 398 Tests und drei Builds grün.
 - [x] Low-End-Paket 5: adaptive native Navigation, schmalere Außenabstände, Home- und Radio-Panes 3/2/1 Spalten, scrollbare endliche Radio-Panes/Favoriten-Virtualisierung, responsive Musik- und TV-Steuerleisten; Commander- und Vollbildregeln bewahrt. Neun synthetische Layout-Regeltests; Folge-CI und reale Tablet-/RTL-Prüfung offen.
 - [x] Windows TSL1 bewusst nicht integrieren (Andre, 25.12.2026 18:10 MEZ). Android-Lizenzsystem unverändert.
+
+- [x] #100 adaptive Tablet-Regeln 407 Tests und drei Builds grün.
+- [x] Browser-Quellcode Windows Paket 1: explizite DOM-Ansicht (nicht HTTP-Originaltext), 512 Ki Zeichen / seitenweise Vorschau, vollständige erfasste Kopie und UTF-8-TXT-Dateiauswahl, Navigation invalidiert Ausgabe. 13 Schlüssel in zehn Katalogen, neun Tests, Folge-CI offen.
+- [ ] Windows Original-HTTP-Dokument optional bei tatsächlich verfügbarer Antwort, separat gekennzeichnet und bei erneutem GET nur ausdrücklich auf Nutzerwunsch. Android eigener DOM/Quellcode-Viewer und TXT-SAF-Export am Ende ebenfalls ausdrücklich gewünscht. Keine Umgehung serverseitiger Zugangsschranken, kein Hintergrundtracking. Reale Browser-/Gerätetests offen.

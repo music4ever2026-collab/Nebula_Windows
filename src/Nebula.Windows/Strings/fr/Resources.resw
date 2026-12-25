@@ -493,4 +493,17 @@
   <data name="AboutThanks" xml:space="preserve"><value>Merci aux projets open source et à leurs mainteneurs</value></data>
   <data name="AboutNotices" xml:space="preserve"><value>Les textes de licence des bibliothèques libres fournis se trouvent dans le dossier THIRD_PARTY_NOTICES.</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>À propos de NEBULA</value></data>
+  <data name="WebSourceAction.Content" xml:space="preserve"><value>Code source</value></data>
+  <data name="WebSourceTitle" xml:space="preserve"><value>Code source de la page</value></data>
+  <data name="WebSourceDom" xml:space="preserve"><value>Structure HTML actuelle (DOM)</value></data>
+  <data name="WebSourceNote" xml:space="preserve"><value>La page chargée peut contenir des informations personnelles. Manipulez le fichier TXT et la copie avec précaution.</value></data>
+  <data name="WebSourceTruncated" xml:space="preserve"><value>Limite de 512 Kio de caractères. Seule la partie capturée sera enregistrée.</value></data>
+  <data name="WebSourceUnavailable" xml:space="preserve"><value>Code source indisponible. Ouvrez d’abord une page web chargée.</value></data>
+  <data name="WebSourcePrevious" xml:space="preserve"><value>Section précédente</value></data>
+  <data name="WebSourceNext" xml:space="preserve"><value>Section suivante</value></data>
+  <data name="WebSourceCopy" xml:space="preserve"><value>Tout copier</value></data>
+  <data name="WebSourceSave" xml:space="preserve"><value>Enregistrer en TXT</value></data>
+  <data name="WebSourceCopied" xml:space="preserve"><value>Code copié.</value></data>
+  <data name="WebSourceSaved" xml:space="preserve"><value>TXT enregistré.</value></data>
+  <data name="WebSourceSaveError" xml:space="preserve"><value>Impossible de copier ou d’enregistrer le code.</value></data>
 </root>

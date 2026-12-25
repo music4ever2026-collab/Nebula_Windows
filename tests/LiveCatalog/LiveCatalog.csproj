@@ -14,6 +14,7 @@
     <Compile Include="../../src/Nebula.Windows/MusicLibrary.cs" Link="MusicLibrary.cs" />
     <Compile Include="../../src/Nebula.Windows/SleepClock.cs" Link="SleepClock.cs" />
     <Compile Include="../../src/Nebula.Windows/BrowserLibrary.cs" Link="BrowserLibrary.cs" />
+    <Compile Include="../../src/Nebula.Windows/BrowserSourceSnapshot.cs" Link="BrowserSourceSnapshot.cs" />
     <Compile Include="../../src/Nebula.Windows/DeferredSetup.cs" Link="DeferredSetup.cs" />
     <Compile Include="../../src/Nebula.Windows/BoundedPreferences.cs" Link="BoundedPreferences.cs" />
     <Compile Include="../../src/Nebula.Windows/PublicBackupStore.cs" Link="PublicBackupStore.cs" />

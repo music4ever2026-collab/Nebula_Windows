@@ -493,4 +493,17 @@
   <data name="AboutThanks" xml:space="preserve"><value>Дел реза хуьлда дӀайеллина код йолу проекташна а, уьш ларъеш болчарна а</value></data>
   <data name="AboutNotices" xml:space="preserve"><value>Йукъаяьхна библиотекашкахь лицензийн тексташ THIRD_PARTY_NOTICES папкехь ду.</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>NEBULA-н хьокъехь</value></data>
+  <data name="WebSourceAction.Content" xml:space="preserve"><value>АгӀонан код</value></data>
+  <data name="WebSourceTitle" xml:space="preserve"><value>АгӀонан код</value></data>
+  <data name="WebSourceDom" xml:space="preserve"><value>ХӀинца йолу HTML структура (DOM)</value></data>
+  <data name="WebSourceNote" xml:space="preserve"><value>Чуяьккхина агӀонехь шенна долу хаамаш хила тарло. TXT файл а, копи а ларвала.</value></data>
+  <data name="WebSourceTruncated" xml:space="preserve"><value>512 Ki символал дукха гайтар дац. Схьаэцна дакъа бен Ӏалашъяр дац.</value></data>
+  <data name="WebSourceUnavailable" xml:space="preserve"><value>АгӀонан код гучудаккха ца хуьлу. Веб-агӀо схьаелла.</value></data>
+  <data name="WebSourcePrevious" xml:space="preserve"><value>Хьалхара дакъа</value></data>
+  <data name="WebSourceNext" xml:space="preserve"><value>Кхочуш долу дакъа</value></data>
+  <data name="WebSourceCopy" xml:space="preserve"><value>Дерриге копи яккха</value></data>
+  <data name="WebSourceSave" xml:space="preserve"><value>TXT санна Ӏалашъян</value></data>
+  <data name="WebSourceCopied" xml:space="preserve"><value>Кодан копи йаьккхина.</value></data>
+  <data name="WebSourceSaved" xml:space="preserve"><value>TXT Ӏалашдина.</value></data>
+  <data name="WebSourceSaveError" xml:space="preserve"><value>Кодан копи яккха йа Ӏалашдан ца хилла.</value></data>
 </root>

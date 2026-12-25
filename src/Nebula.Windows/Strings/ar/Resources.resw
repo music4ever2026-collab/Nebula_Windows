@@ -493,4 +493,17 @@
   <data name="AboutThanks" xml:space="preserve"><value>شكراً لمشروعات المصادر المفتوحة والقائمين عليها</value></data>
   <data name="AboutNotices" xml:space="preserve"><value>توجد نصوص تراخيص المكتبات الحرة المرفقة في مجلد THIRD_PARTY_NOTICES.</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>حول NEBULA</value></data>
+  <data name="WebSourceAction.Content" xml:space="preserve"><value>شفرة الصفحة</value></data>
+  <data name="WebSourceTitle" xml:space="preserve"><value>شفرة الصفحة المصدرية</value></data>
+  <data name="WebSourceDom" xml:space="preserve"><value>بنية HTML الحالية للصفحة (DOM)</value></data>
+  <data name="WebSourceNote" xml:space="preserve"><value>قد تحتوي الصفحة المحمّلة على معلومات شخصية. تعامل مع ملف TXT والنسخة المنسوخة بعناية.</value></data>
+  <data name="WebSourceTruncated" xml:space="preserve"><value>تم تحديد العرض بـ 512 ألف حرف تقريبًا. سيُحفظ الجزء المُلتقط فقط.</value></data>
+  <data name="WebSourceUnavailable" xml:space="preserve"><value>شفرة الصفحة غير متاحة. افتح صفحة ويب محمّلة أولاً.</value></data>
+  <data name="WebSourcePrevious" xml:space="preserve"><value>القسم السابق</value></data>
+  <data name="WebSourceNext" xml:space="preserve"><value>القسم التالي</value></data>
+  <data name="WebSourceCopy" xml:space="preserve"><value>نسخ الكل</value></data>
+  <data name="WebSourceSave" xml:space="preserve"><value>حفظ بصيغة TXT</value></data>
+  <data name="WebSourceCopied" xml:space="preserve"><value>تم نسخ الشفرة.</value></data>
+  <data name="WebSourceSaved" xml:space="preserve"><value>تم حفظ ملف TXT.</value></data>
+  <data name="WebSourceSaveError" xml:space="preserve"><value>تعذر نسخ الشفرة أو حفظها.</value></data>
 </root>
