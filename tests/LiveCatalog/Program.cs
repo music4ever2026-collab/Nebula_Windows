@@ -1213,6 +1213,21 @@ Check(tvSlot.IsCurrent(tvSecond)&&!tvSlot.IsCurrent(tvFirst),"TV source switch r
 tvSlot.Clear();tvSlot.Clear();
 Check(tvSecond.Disposals==1&&tvSlot.Current==null,"TV repeated stop is harmless");
 
+var tvGallery=new TvLogoGalleryState(null);
+Check(tvGallery.Selected==null&&tvGallery.Visible.Length==9&&tvGallery.Count==TvLogos.Files.Length,"TV gallery first page bounded no implicit assignment");
+tvGallery.Move(int.MaxValue);
+Check(tvGallery.Index==tvGallery.Pages-1&&tvGallery.Visible.Length is >0 and <=9,"TV gallery last page clamped");
+tvGallery.Move(int.MinValue);
+Check(tvGallery.Index==0,"TV gallery previous clamps");
+tvGallery.Filter(" ZDF ");
+Check(tvGallery.Visible.Length>0&&tvGallery.Visible.All(x=>x.Contains("zdf",StringComparison.OrdinalIgnoreCase))&&tvGallery.Index==0,"TV gallery filename search case-insensitive trimmed");
+Check(tvGallery.Choose("ZDF.PNG")&&tvGallery.Selected=="zdf.png"&&TvLogos.ImageUri("ZDF.PNG")?.AbsolutePath.EndsWith("/zdf.png")==true,"TV gallery explicit canonical selection");
+tvGallery.Filter("not-an-existing-logo");
+Check(tvGallery.Count==0&&tvGallery.Visible.Length==0&&tvGallery.Selected=="zdf.png"&&!tvGallery.Choose("ard.png"),"TV gallery empty search retains explicit choice and rejects off-page choice");
+var restoredGallery=new TvLogoGalleryState("ZDF.PNG");
+Check(restoredGallery.Visible.Contains("zdf.png")&&restoredGallery.Selected=="zdf.png"&&TvLogos.Manual("zdf.de","ZDF",new Dictionary<string,string>{{"id:zdf-de","ZDF.PNG"}})=="zdf.png","TV gallery stored choice opened on correct page");
+Check(new TvLogoGalleryState("../other.png").Selected==null&&TvLogos.Manual("","ZDF",new Dictionary<string,string>{{"name:zdf","../other.png"}})==null,"TV gallery invalid filename never selected");
+
 sealed class LiveLeaseFixture:IDisposable
 {
     internal int Disposals {get;private set;}

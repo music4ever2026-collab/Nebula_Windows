@@ -5,7 +5,7 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 | Paket | Windows-Code vorhanden | Noch offen / Einschränkung |
 |---|---|---|
 | Radio | [x] Suche, eigene Sender, Favoriten, MediaPlayer, Android-Endpunkte | Gerätewiedergabe, tatsächlicher Bedienungsabgleich; öffentliche Skins #78/#79/#80 und Mini-Fenster #81 kompiliert |
-| Live TV / M3U / EPG | [x] Android-Quellen, Import, Playlists, Sprache/Medienfilter, Logos, TV-Zeitung und EPG-Fallback | Gerätewiedergabe/Codec/Fallback, vollständige Android-Galerie/weitere UI-Parität |
+| Live TV / M3U / EPG | [x] Android-Quellen, Import, Playlists, Sprache/Medienfilter, Logos, TV-Zeitung und EPG-Fallback | Gerätewiedergabe/Codec/Fallback; Android-Logo-Galerie als Windows-Kachelauswahl portiert (Folge-CI offen), weitere UI-Parität |
 | Musik | [x] lokale Bibliothek, Suche, Gruppen, Playlists/Favoriten, Export und Import, Transport, lokale Albumcover (Bedarf, nur aktueller Titel), begrenzter Scan | Paket 1 #68: 212 Tests und drei Builds/Artefakte grün. Paket 2 #69: 224 Tests und drei Builds grün. Paket 3a #70: 235 Tests und drei Builds grün. Paket 3b #71: 242 Tests, drei Builds grün. Paket 3c #72: 245 Tests und drei Builds grün; DSP-Player, EQ-Regler und Profil. Paket 4a echter optionaler PCM-Spektralkern (noch ohne sichtbare Anbindung); Folge-CI offen. Skins/Visualisierung und echte Laufzeittests verbleiben |
 | Browser | [x] WebView2, Suche/Navigation/Favoriten, Medienübersicht, Vollbild | native Medienwiedergabe/Browser-UI-Parität, reale Tests; keine Zertifikatsprüfung eigenmächtig lockern |
 | Einschlaftimer | [x] #48 CI grün | Reale Wiedergabe-/Standby-Prüfung |
@@ -42,4 +42,6 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 - [ ] Low-End-Optimierung: TV-Player erst bei Nutzung, Timer und Cache-Lebenszyklen, echte Tablet-Messungen und RTL abschließend prüfen.
 
 
-- [x] Low-End-TV-Lebenszyklus: leerer Player-Host bis zur Senderwahl, Single-Owner-Player/View/Source, Freigabe und veraltete Callback-Invalidierung, EPG-Timer nur sichtbare Ansicht. Sieben neue Lebenszyklus-Assertions; Folge-CI offen. Keine gemessenen Startzeit-/RAM-Werte vor Nutzertest.
+- [x] Low-End-TV-Lebenszyklus: leerer Player-Host bis zur Senderwahl, Single-Owner-Player/View/Source, Freigabe und veraltete Callback-Invalidierung, EPG-Timer nur sichtbare Ansicht. Sieben zusätzliche Lebenszyklus-Assertions; #83 295 Tests, drei Builds grün. Keine gemessenen Startzeit-/RAM-Werte vor Nutzertest.
+
+- [x] TV-Logo-Galerie: vorhandene 188 Pin-Logos, neun Kacheln je Seite, Suche, ausgewählte Zuordnung bestätigen oder automatisch zurücksetzen, kein Hintergrund-Massendownload; 8 neue Tests, 433 Schlüssel, Folge-CI offen.

@@ -430,4 +430,7 @@
   <data name="DeviceCodecNone" xml:space="preserve"><value>هیچ رمزگشایی گزارش نشده است.</value></data>
   <data name="DeviceCodecError" xml:space="preserve"><value>پرس‌وجوی رمزگشا در دسترس نیست.</value></data>
   <data name="DeviceCodecLimited" xml:space="preserve"><value>نمایش محدود است؛ ممکن است موارد بیشتری نصب شده باشند.</value></data>
+  <data name="TvLogoSearch" xml:space="preserve"><value>جستجوی لوگو</value></data>
+  <data name="TvLogoNoMatches" xml:space="preserve"><value>هیچ لوگوی مطابقی یافت نشد.</value></data>
+  <data name="TvLogoSelected" xml:space="preserve"><value>انتخاب‌شده:</value></data>
 </root>

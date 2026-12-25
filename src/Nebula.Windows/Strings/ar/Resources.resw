@@ -430,4 +430,7 @@
   <data name="DeviceCodecNone" xml:space="preserve"><value>لم يتم الإبلاغ عن وحدات فك ترميز.</value></data>
   <data name="DeviceCodecError" xml:space="preserve"><value>استعلام وحدات فك الترميز غير متاح.</value></data>
   <data name="DeviceCodecLimited" xml:space="preserve"><value>العرض محدود؛ قد توجد عناصر أخرى مثبتة.</value></data>
+  <data name="TvLogoSearch" xml:space="preserve"><value>البحث عن شعار</value></data>
+  <data name="TvLogoNoMatches" xml:space="preserve"><value>لا توجد شعارات مطابقة.</value></data>
+  <data name="TvLogoSelected" xml:space="preserve"><value>المحدد:</value></data>
 </root>

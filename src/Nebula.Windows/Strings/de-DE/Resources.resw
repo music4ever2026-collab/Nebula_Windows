@@ -430,4 +430,7 @@
   <data name="DeviceCodecNone" xml:space="preserve"><value>Keine Decoder gemeldet.</value></data>
   <data name="DeviceCodecError" xml:space="preserve"><value>Decoder-Abfrage nicht verfügbar.</value></data>
   <data name="DeviceCodecLimited" xml:space="preserve"><value>Anzeige begrenzt; weitere Einträge können installiert sein.</value></data>
+  <data name="TvLogoSearch" xml:space="preserve"><value>Logo suchen</value></data>
+  <data name="TvLogoNoMatches" xml:space="preserve"><value>Keine passenden Logos.</value></data>
+  <data name="TvLogoSelected" xml:space="preserve"><value>Ausgewählt:</value></data>
 </root>

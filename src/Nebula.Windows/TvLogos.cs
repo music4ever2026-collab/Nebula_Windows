@@ -213,8 +213,15 @@ internal static class TvLogos
         if (Slug(name).Length > 0) yield return "name:" + Slug(name);
     }
 
-    internal static Uri? ImageUri(string? file) => file != null && Available.Contains(file)
-        ? new Uri(Root + Uri.EscapeDataString(file)) : null;
+    internal static string? Canonical(string? file)=>file!=null&&Available.TryGetValue(file,out var actual)?actual:null;
+    internal static Uri? ImageUri(string? file)=>Canonical(file) is {} actual
+        ?new Uri(Root+Uri.EscapeDataString(actual)):null;
+    internal static string? Manual(string id,string name,IReadOnlyDictionary<string,string> manual)
+    {
+        foreach(var key in Keys(id,name))
+            if(manual.TryGetValue(key,out var file)&&Canonical(file) is {} actual)return actual;
+        return null;
+    }
 
     internal static string? Resolve(string id, string name, string hint, Dictionary<string, string> manual)
     {
@@ -233,5 +240,36 @@ internal static class TvLogos
                 if (Available.TryGetValue(candidate + ".png", out var found)) return found;
         }
         return null;
+    }
+}
+
+
+// Search/paging is independent of image loading, and never replaces an explicit choice.
+internal sealed class TvLogoGalleryState
+{
+    internal const int PageSize=9;
+    private string[] _matches=TvLogos.Files;
+    internal string? Selected {get;private set;}
+    internal int Index {get;private set;}
+    internal int Count=>_matches.Length;
+    internal int Pages=>Math.Max(1,(Count+PageSize-1)/PageSize);
+    internal string[] Visible=>_matches.Skip(Index*PageSize).Take(PageSize).ToArray();
+
+    internal TvLogoGalleryState(string? initial)
+    {
+        Selected=TvLogos.Canonical(initial);
+        if(Selected!=null)Index=Array.IndexOf(_matches,Selected)/PageSize;
+    }
+    internal void Filter(string? query)
+    {
+        string term=query?.Trim()??"";
+        _matches=TvLogos.Files.Where(file=>Path.GetFileNameWithoutExtension(file).Contains(term,StringComparison.OrdinalIgnoreCase)).ToArray();
+        Index=0;
+    }
+    internal void Move(int delta)=>Index=(int)Math.Clamp((long)Index+delta,0,Pages-1);
+    internal bool Choose(string? file)
+    {
+        if(TvLogos.Canonical(file) is not {} actual||!Visible.Contains(actual,StringComparer.Ordinal))return false;
+        Selected=actual;return true;
     }
 }

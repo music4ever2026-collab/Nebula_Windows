@@ -102,7 +102,7 @@ internal static class RadioLogoClient
         throw new HttpRequestException("Logo connection unavailable.");
     }
 
-    internal static async Task<byte[]?> FetchAsync(Uri initial,CancellationToken cancel)
+    internal static async Task<byte[]?> FetchAsync(Uri initial,CancellationToken cancel,bool allowRedirects=true)
     {
         var uri=RadioLogoPolicy.Parse(initial.AbsoluteUri);if(uri==null)return null;
         using var limit=CancellationTokenSource.CreateLinkedTokenSource(cancel);
@@ -115,6 +115,7 @@ internal static class RadioLogoClient
             using var response=await Http.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,token);
             if((int)response.StatusCode is 301 or 302 or 303 or 307 or 308)
             {
+                if(!allowRedirects)return null;
                 uri=RadioLogoPolicy.Redirect(uri,response.Headers.Location);
                 if(uri==null)return null;
                 continue;

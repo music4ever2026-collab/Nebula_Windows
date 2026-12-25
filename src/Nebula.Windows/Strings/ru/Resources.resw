@@ -430,4 +430,7 @@
   <data name="DeviceCodecNone" xml:space="preserve"><value>Декодеры не обнаружены.</value></data>
   <data name="DeviceCodecError" xml:space="preserve"><value>Запрос декодеров недоступен.</value></data>
   <data name="DeviceCodecLimited" xml:space="preserve"><value>Отображение ограничено; могут быть установлены другие декодеры.</value></data>
+  <data name="TvLogoSearch" xml:space="preserve"><value>Поиск логотипа</value></data>
+  <data name="TvLogoNoMatches" xml:space="preserve"><value>Подходящих логотипов нет.</value></data>
+  <data name="TvLogoSelected" xml:space="preserve"><value>Выбрано:</value></data>
 </root>

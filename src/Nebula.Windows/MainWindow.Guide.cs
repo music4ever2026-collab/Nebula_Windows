@@ -71,40 +71,32 @@ public sealed partial class MainWindow
         if (_liveStation is { } station) await ChooseLogoAsync(station.Id, station.Name);
     }
 
-    private async Task ChooseLogoAsync(string id, string name)
+    private bool _logoDialogOpen;
+    private async Task ChooseLogoAsync(string id,string name)
     {
-        var preview = new Image { Width = 100, Height = 100 };
-        var options = new ComboBox { ItemsSource = TvLogos.Files, HorizontalAlignment = HorizontalAlignment.Stretch };
-        options.SelectionChanged += (_, _) => preview.Source = LogoBitmap(options.SelectedItem as string);
-        options.SelectedItem = TvLogos.Resolve(id, name, "", _logoChoices);
-        var panel = new StackPanel { Spacing = 10 };
-        panel.Children.Add(preview);
-        panel.Children.Add(options);
-        var dialog = new ContentDialog
-        {
-            XamlRoot = RootLayout.XamlRoot, Title = name, Content = panel,
-            PrimaryButtonText = _resources.GetString("ChooseLogo"),
-            SecondaryButtonText = _resources.GetString("AutoLogo"),
-            CloseButtonText = _resources.GetString("RadioDialogCancel")
-        };
-        var result = await dialog.ShowAsync();
-        if (result == ContentDialogResult.None) return;
-        var updated = new Dictionary<string, string>(_logoChoices);
-        foreach (var key in TvLogos.Keys(id, name))
-        {
-            if (result == ContentDialogResult.Secondary) updated.Remove(key);
-            else if (options.SelectedItem is string file) updated[key] = file;
-        }
+        if(_logoDialogOpen||_liveClosing)return;
+        _logoDialogOpen=true;
         try
         {
+            var gallery=new TvLogoGalleryDialog(_resources,RootLayout.XamlRoot,name,TvLogos.Manual(id,name,_logoChoices),_liveLifetime.Token);
+            var result=await gallery.ShowAsync();
+            if(result==ContentDialogResult.None||_liveClosing)return;
+            if(result==ContentDialogResult.Primary&&gallery.Selected==null)return;
+            var updated=new Dictionary<string,string>(_logoChoices);
+            foreach(var key in TvLogos.Keys(id,name))
+            {
+                if(result==ContentDialogResult.Secondary)updated.Remove(key);
+                else if(gallery.Selected is {} file)updated[key]=file;
+            }
             Directory.CreateDirectory(Path.GetDirectoryName(LogoPath)!);
-            await File.WriteAllTextAsync(LogoPath + ".tmp", JsonSerializer.Serialize(updated));
-            File.Move(LogoPath + ".tmp", LogoPath, true);
-            _logoChoices = updated;
-            UpdateLiveLogo();
-            RenderGuide();
+            await File.WriteAllTextAsync(LogoPath+".tmp",JsonSerializer.Serialize(updated),_liveLifetime.Token);
+            if(_liveClosing)return;
+            File.Move(LogoPath+".tmp",LogoPath,true);
+            _logoChoices=updated;
+            UpdateLiveLogo();RenderGuide();
         }
-        catch (Exception) { GuideStatus.Text = LiveStatus.Text = _resources.GetString("LiveLoadError"); }
+        catch(Exception){if(!_liveClosing)GuideStatus.Text=LiveStatus.Text=_resources.GetString("LiveLoadError");}
+        finally{_logoDialogOpen=false;}
     }
 
     private async void LiveGuide_Click(object sender, RoutedEventArgs e)

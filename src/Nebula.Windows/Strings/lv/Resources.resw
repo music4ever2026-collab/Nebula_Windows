@@ -430,4 +430,7 @@
   <data name="DeviceCodecNone" xml:space="preserve"><value>Nav norādīts neviens dekoderis.</value></data>
   <data name="DeviceCodecError" xml:space="preserve"><value>Dekoderu vaicājums nav pieejams.</value></data>
   <data name="DeviceCodecLimited" xml:space="preserve"><value>Attēlojums ierobežots; var būt instalēti vēl citi ieraksti.</value></data>
+  <data name="TvLogoSearch" xml:space="preserve"><value>Meklēt logotipus</value></data>
+  <data name="TvLogoNoMatches" xml:space="preserve"><value>Nav atbilstošu logotipu.</value></data>
+  <data name="TvLogoSelected" xml:space="preserve"><value>Atlasīts:</value></data>
 </root>

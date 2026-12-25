@@ -430,4 +430,7 @@
   <data name="DeviceCodecNone" xml:space="preserve"><value>Kod çözücü bildirilmedi.</value></data>
   <data name="DeviceCodecError" xml:space="preserve"><value>Kod çözücü sorgusu kullanılamıyor.</value></data>
   <data name="DeviceCodecLimited" xml:space="preserve"><value>Görüntüleme sınırlı; başka öğeler de yüklü olabilir.</value></data>
+  <data name="TvLogoSearch" xml:space="preserve"><value>Logo ara</value></data>
+  <data name="TvLogoNoMatches" xml:space="preserve"><value>Eşleşen logo yok.</value></data>
+  <data name="TvLogoSelected" xml:space="preserve"><value>Seçilen:</value></data>
 </root>

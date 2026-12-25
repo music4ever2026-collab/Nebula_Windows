@@ -430,4 +430,7 @@
   <data name="DeviceCodecNone" xml:space="preserve"><value>ምንም ዲኮደር አልተገኘም።</value></data>
   <data name="DeviceCodecError" xml:space="preserve"><value>የዲኮደር ጥያቄ አይገኝም።</value></data>
   <data name="DeviceCodecLimited" xml:space="preserve"><value>ማሳያው የተገደበ ነው፤ ሌሎች ዲኮደሮች ሊኖሩ ይችላሉ።</value></data>
+  <data name="TvLogoSearch" xml:space="preserve"><value>አርማ ፈልግ</value></data>
+  <data name="TvLogoNoMatches" xml:space="preserve"><value>የሚዛመድ አርማ የለም።</value></data>
+  <data name="TvLogoSelected" xml:space="preserve"><value>የተመረጠው፦</value></data>
 </root>

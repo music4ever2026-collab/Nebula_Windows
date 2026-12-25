@@ -430,4 +430,7 @@
   <data name="DeviceCodecNone" xml:space="preserve"><value>Декодераш ца карийна.</value></data>
   <data name="DeviceCodecError" xml:space="preserve"><value>Декодераш лахар ца ло.</value></data>
   <data name="DeviceCodecLimited" xml:space="preserve"><value>Гайтар дозаца ду; кхин декодераш хила тарло.</value></data>
+  <data name="TvLogoSearch" xml:space="preserve"><value>Логотип лаха</value></data>
+  <data name="TvLogoNoMatches" xml:space="preserve"><value>ДогӀу логотипаш йоцуш ю.</value></data>
+  <data name="TvLogoSelected" xml:space="preserve"><value>Харжина:</value></data>
 </root>
