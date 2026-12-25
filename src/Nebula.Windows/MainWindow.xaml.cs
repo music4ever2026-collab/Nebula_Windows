@@ -27,6 +27,7 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        InitializeWindowPresentation();
         var language = LanguagePreferenceStore.Load() ?? LanguagePreferenceStore.GetSystemLanguage();
         LanguageSelector.SelectedValue = language;
         _isInitializingLanguageSelector = false;

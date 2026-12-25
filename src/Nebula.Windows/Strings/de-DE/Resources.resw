@@ -275,4 +275,7 @@
   <data name="EpubNextLabel" xml:space="preserve"><value>Nächstes Kapitel</value></data>
   <data name="EbookPdfPreviousLabel" xml:space="preserve"><value>Vorherige Seite</value></data>
   <data name="EbookPdfNextLabel" xml:space="preserve"><value>Nächste Seite</value></data>
+  <data name="WindowFullscreenEnter" xml:space="preserve"><value>Vollbild (F12)</value></data>
+  <data name="WindowFullscreenExit" xml:space="preserve"><value>Fenster (F12)</value></data>
+  <data name="WindowFullscreenError" xml:space="preserve"><value>Der Fenstermodus konnte nicht vollständig geändert werden.</value></data>
 </root>

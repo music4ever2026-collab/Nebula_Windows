@@ -275,4 +275,7 @@
   <data name="EpubNextLabel" xml:space="preserve"><value>Nākamā nodaļa</value></data>
   <data name="EbookPdfPreviousLabel" xml:space="preserve"><value>Iepriekšējā lapa</value></data>
   <data name="EbookPdfNextLabel" xml:space="preserve"><value>Nākamā lapa</value></data>
+  <data name="WindowFullscreenEnter" xml:space="preserve"><value>Pilnekrāns (F12)</value></data>
+  <data name="WindowFullscreenExit" xml:space="preserve"><value>Logs (F12)</value></data>
+  <data name="WindowFullscreenError" xml:space="preserve"><value>Loga režīmu nevarēja pilnībā mainīt.</value></data>
 </root>

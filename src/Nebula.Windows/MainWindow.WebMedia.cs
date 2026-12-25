@@ -9,13 +9,13 @@ namespace Nebula.Windows;
 
 public sealed partial class MainWindow
 {
-    private bool _webFullScreen;
+    private bool _webFullScreen=>_windowPresentation.Browser;
     private bool _paneWasOpen;
 
     private void BrowserFullScreen(bool enabled)
     {
         if (_webFullScreen == enabled) return;
-        _webFullScreen = enabled;
+        _windowPresentation=_windowPresentation.WithBrowser(enabled);
         if (enabled) _paneWasOpen = AppNavigation.IsPaneOpen;
         AppNavigation.IsPaneOpen = !enabled && _paneWasOpen;
         AppNavigation.IsPaneVisible = !enabled;
@@ -24,7 +24,7 @@ public sealed partial class MainWindow
         PageLayout.Padding = new Thickness(enabled ? 0 : 32);
         PageLayout.RowSpacing = enabled ? 0 : 20;
         BrowserContent.RowSpacing = enabled ? 0 : 6;
-        AppWindow.SetPresenter(enabled ? AppWindowPresenterKind.FullScreen : AppWindowPresenterKind.Default);
+        ApplyWindowPresentation();
     }
 
     private async void WebMedia_Click(object sender, RoutedEventArgs e)

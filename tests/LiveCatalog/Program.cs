@@ -756,3 +756,14 @@ try
     shelf.Remove(book.Id);Check(!File.Exists(embedded)&&File.Exists(valid)&&File.Exists(custom),"EPUB removal cleans embedded copy, original intact");
 }
 finally{epubTestRoot.Delete(true);}
+
+var defaultWindow=new WindowPresentationState();
+Check(!defaultWindow.FullScreen&&defaultWindow.WithApp(true).FullScreen,"window native normal or app fullscreen");
+var appWindowMode=defaultWindow.WithApp(true);
+Check(appWindowMode.WithVideo(true).WithVideo(false)==appWindowMode,"window app fullscreen survives DivX focus and exit");
+Check(appWindowMode.WithBrowser(true).WithBrowser(false)==appWindowMode,"window app fullscreen survives browser media and exit");
+Check(!defaultWindow.WithVideo(true).WithVideo(false).FullScreen&&!defaultWindow.WithBrowser(true).WithBrowser(false).FullScreen,"window media-only fullscreen returns to ordinary window");
+Check(!appWindowMode.WithVideo(true).WithBrowser(true).ExitAll().FullScreen,"window global exit clears all fullscreen requests");
+Check(WindowPresentationState.FitsWorkArea(-1700,50,1000,700,-1920,0,0,40,1920,1040),"window restore negative secondary-monitor coordinates");
+Check(!WindowPresentationState.FitsWorkArea(-1700,50,2000,700,-1920,0,0,40,1920,1040)&&
+    !WindowPresentationState.FitsWorkArea(10,10,0,500,0,0,0,0,1920,1080),"window unsafe saved bounds not restored");

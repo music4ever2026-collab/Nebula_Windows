@@ -14,7 +14,8 @@ public sealed partial class MainWindow : Window
     private List<LocalVideo> _videos=[],_visibleVideos=[],_videoQueue=[];
     private string? _videoFolder;
     private bool _videoPage,_videoLoaded,_videoUpdating,_videoCanSave=true,_videoOpened,_videoClosing,_videoPickerBusy;
-    private bool _videoLimited,_videoFullScreen,_videoPaneWasOpen;
+    private bool _videoLimited,_videoPaneWasOpen;
+    private bool _videoFullScreen=>_windowPresentation.Video;
     private int _videoIndex=-1;
     private long _videoRequest;
     private MediaPlayer? _videoPlayer;
@@ -229,7 +230,7 @@ public sealed partial class MainWindow : Window
     {
         if(_videoFullScreen==enabled||_videoClosing)return;
         if(enabled)_videoPaneWasOpen=AppNavigation.IsPaneOpen;
-        _videoFullScreen=enabled;
+        _windowPresentation=_windowPresentation.WithVideo(enabled);
         AppNavigation.IsPaneOpen=!enabled&&_videoPaneWasOpen;
         AppNavigation.IsPaneVisible=!enabled;
         PageTitle.Visibility=FooterLabel.Visibility=DivxListPane.Visibility=
@@ -242,7 +243,7 @@ public sealed partial class MainWindow : Window
         DivxFullScreenButton.Content=_resources.GetString(enabled?"DivxExitFullScreen":"DivxFullScreen");
         // Use the desktop window presenter, not removed UWP transport properties.
         // Our exit button stays visible in the normal layout tree.
-        AppWindow.SetPresenter(enabled?AppWindowPresenterKind.FullScreen:AppWindowPresenterKind.Default);
+        ApplyWindowPresentation();
     }
     private void DivxStop_Click(object sender,RoutedEventArgs e)=>StopDivx();
     private void StopDivx(bool resetQueue=true)

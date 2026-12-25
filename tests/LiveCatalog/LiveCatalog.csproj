@@ -23,5 +23,6 @@
     <Compile Include="../../src/Nebula.Windows/CommanderOtherArchives.cs" Link="CommanderOtherArchives.cs" />
     <Compile Include="../../src/Nebula.Windows/EbookLibrary.cs" Link="EbookLibrary.cs" />
     <Compile Include="../../src/Nebula.Windows/EpubReader.cs" Link="EpubReader.cs" />
+    <Compile Include="../../src/Nebula.Windows/WindowPresentationState.cs" Link="WindowPresentationState.cs" />
   </ItemGroup>
 </Project>

@@ -275,4 +275,7 @@
   <data name="EpubNextLabel" xml:space="preserve"><value>Следующая глава</value></data>
   <data name="EbookPdfPreviousLabel" xml:space="preserve"><value>Предыдущая страница</value></data>
   <data name="EbookPdfNextLabel" xml:space="preserve"><value>Следующая страница</value></data>
+  <data name="WindowFullscreenEnter" xml:space="preserve"><value>Полный экран (F12)</value></data>
+  <data name="WindowFullscreenExit" xml:space="preserve"><value>Окно (F12)</value></data>
+  <data name="WindowFullscreenError" xml:space="preserve"><value>Не удалось полностью изменить режим окна.</value></data>
 </root>

@@ -39,6 +39,7 @@ public sealed partial class MainWindow
     {
         if (_web != null) return _web;
         var web = new WebView2();
+        AddBrowserWindowAccelerator(web);
         _web = web;
         WebHost.Children.Add(web);
         await web.EnsureCoreWebView2Async();
