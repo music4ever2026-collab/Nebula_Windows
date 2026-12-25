@@ -1354,6 +1354,19 @@ try
 }
 finally{Directory.Delete(diagnosticDir,true);}
 
+Check(VideoTransportMath.Next(VideoAspectMode.Fit)==VideoAspectMode.Fill&&VideoTransportMath.Next(VideoAspectMode.Fill)==VideoAspectMode.Zoom&&
+    VideoTransportMath.Next(VideoAspectMode.Zoom)==VideoAspectMode.Fit&&VideoTransportMath.Next((VideoAspectMode)99)==VideoAspectMode.Fit,"video aspect cycles fit fill zoom safely");
+Check(VideoTransportMath.Volume(.4)==.4&&VideoTransportMath.Volume(-1)==0&&VideoTransportMath.Volume(2)==1&&VideoTransportMath.Volume(double.NaN)==1,"video per-player volume bounds");
+var vidDuration=TimeSpan.FromMinutes(2);
+Check(VideoTransportMath.TryStep(true,vidDuration,TimeSpan.FromSeconds(30),1,out var jump)&&jump==TimeSpan.FromSeconds(40),"video forward ten seconds");
+Check(VideoTransportMath.TryStep(true,vidDuration,TimeSpan.FromSeconds(30),-1,out jump)&&jump==TimeSpan.FromSeconds(20),"video backward ten seconds");
+Check(VideoTransportMath.TryStep(true,vidDuration,TimeSpan.FromSeconds(2),-1,out jump)&&jump==TimeSpan.Zero,"video seek clamps beginning");
+Check(VideoTransportMath.TryStep(true,vidDuration,TimeSpan.FromSeconds(117),1,out jump)&&jump==vidDuration,"video seek clamps end");
+Check(!VideoTransportMath.TryStep(false,vidDuration,TimeSpan.Zero,1,out _)&&!VideoTransportMath.TryStep(true,TimeSpan.Zero,TimeSpan.Zero,1,out _)&&
+    !VideoTransportMath.TryStep(true,vidDuration,TimeSpan.Zero,3,out _),"video seek rejects unsupported media duration and direction");
+Check(VideoTransportMath.TryStep(true,TimeSpan.MaxValue,TimeSpan.MaxValue-TimeSpan.FromSeconds(1),1,out jump)&&jump==TimeSpan.MaxValue&&
+    !VideoTransportMath.TryStep(true,vidDuration,vidDuration,1,out _),"video seek handles extreme duration without overflow");
+
 sealed class LiveLeaseFixture:IDisposable
 {
     internal int Disposals {get;private set;}

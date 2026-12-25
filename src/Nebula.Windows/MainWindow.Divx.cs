@@ -1,6 +1,7 @@
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -18,6 +19,8 @@ public sealed partial class MainWindow : Window
     private bool _videoFullScreen=>_windowPresentation.Video;
     private int _videoIndex=-1;
     private long _videoRequest;
+    private VideoAspectMode _videoAspect=VideoAspectMode.Fit;
+    private double _videoVolume=1;
     private MediaPlayer? _videoPlayer;
     private MediaSource? _videoSource;
     private LocalVideo? _videoCurrent;
@@ -31,6 +34,8 @@ public sealed partial class MainWindow : Window
         Closed+=(_,_)=>{_videoClosing=true;_videoPage=false;_videoScan?.Cancel();StopDivx();};
         DivxMessage.Text=_resources.GetString("DivxHint");
         DivxFullScreenButton.Content=_resources.GetString("DivxFullScreen");
+        ToolTipService.SetToolTip(DivxAspectButton,_resources.GetString("DivxAspectTip"));
+        ApplyDivxAspect(VideoAspectMode.Fit);
         UpdateDivxQueue();
     }
 
@@ -161,11 +166,27 @@ public sealed partial class MainWindow : Window
             if(request!=_videoRequest||!_videoPage||_videoClosing)return;
             StopRadio();StopMusic();if(_liveStation!=null)StopLive();
             if(_web!=null)CloseWeb();
-            var player=new MediaPlayer();
+            var player=new MediaPlayer{Volume=VideoTransportMath.Volume(_videoVolume)};
+            ApplyDivxAspect(VideoAspectMode.Fit);
             _videoPlayer=player;_videoCurrent=actual;_videoOpened=false;
             DivxPlayer.SetMediaPlayer(player);
             DivxPlayer.TransportControls.IsPlaybackRateButtonVisible=true;
             DivxPlayer.TransportControls.IsPlaybackRateEnabled=true;
+            DivxPlayer.TransportControls.IsVolumeButtonVisible=true;
+            DivxPlayer.TransportControls.IsVolumeEnabled=true;
+            // Keep the single explicit desktop fullscreen/aspect controls in sync.
+            DivxPlayer.TransportControls.IsZoomButtonVisible=false;
+            DivxPlayer.TransportControls.IsZoomEnabled=false;
+            DivxPlayer.TransportControls.IsFullWindowButtonVisible=false;
+            DivxPlayer.TransportControls.IsFullWindowEnabled=false;
+            player.PlaybackSession.NaturalDurationChanged+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
+            {
+                if(_videoPlayer==player&&request==_videoRequest&&!_videoClosing)UpdateDivxQueue();
+            });
+            player.PlaybackSession.SeekableRangesChanged+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
+            {
+                if(_videoPlayer==player&&request==_videoRequest&&!_videoClosing)UpdateDivxQueue();
+            });
             DivxNow.Text=actual.Name;
             DivxStatus.Text=_resources.GetString("LiveLoading");
             player.MediaOpened+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
@@ -182,6 +203,7 @@ public sealed partial class MainWindow : Window
                     DivxStatus.Text=_resources.GetString("RadioPlaybackPlaying");
                     SetDivxFullScreen(true);
                     _videoResumeTimer.Start();
+                    UpdateDivxQueue();
                 }
                 catch(Exception){DivxStatus.Text=_resources.GetString("RadioPlaybackError");}
             });
@@ -223,6 +245,48 @@ public sealed partial class MainWindow : Window
         DivxFullScreenButton.IsEnabled=_videoPlayer!=null;
         DivxPrevious.IsEnabled=VideoLibrary.MoveIndex(_videoIndex,_videoQueue.Count,-1)>=0;
         DivxNext.IsEnabled=VideoLibrary.MoveIndex(_videoIndex,_videoQueue.Count,1)>=0;
+        DivxAspectButton.IsEnabled=_videoPlayer!=null&&_videoOpened;
+        bool seek=false;
+        if(_videoOpened&&_videoPlayer is {} player)
+        {
+            try{seek=VideoTransportMath.CanStep(player.PlaybackSession.CanSeek,player.PlaybackSession.NaturalDuration);}
+            catch(Exception){}
+        }
+        DivxSeekBack.IsEnabled=DivxSeekForward.IsEnabled=seek;
+    }
+    private void ApplyDivxAspect(VideoAspectMode mode)
+    {
+        _videoAspect=mode;
+        DivxPlayer.Stretch=mode switch
+        {
+            VideoAspectMode.Fill=>Stretch.Fill,
+            VideoAspectMode.Zoom=>Stretch.UniformToFill,
+            _=>Stretch.Uniform
+        };
+        DivxAspectButton.Content=_resources.GetString(mode switch
+        {
+            VideoAspectMode.Fill=>"DivxAspectFill",
+            VideoAspectMode.Zoom=>"DivxAspectZoom",
+            _=>"DivxAspectFit"
+        });
+    }
+    private void DivxAspect_Click(object sender,RoutedEventArgs e)
+    {
+        if(_videoPlayer!=null&&_videoOpened&&_videoPage&&!_videoClosing)
+            ApplyDivxAspect(VideoTransportMath.Next(_videoAspect));
+    }
+    private void DivxSeekBack_Click(object sender,RoutedEventArgs e)=>StepDivx(-1);
+    private void DivxSeekForward_Click(object sender,RoutedEventArgs e)=>StepDivx(1);
+    private void StepDivx(int direction)
+    {
+        if(!_videoOpened||!_videoPage||_videoClosing||_videoPlayer is not {} player)return;
+        try
+        {
+            var session=player.PlaybackSession;
+            if(VideoTransportMath.TryStep(session.CanSeek,session.NaturalDuration,session.Position,direction,out var target))
+                session.Position=target;
+        }
+        catch(Exception){DivxStatus.Text=_resources.GetString("DivxSeekError");UpdateDivxQueue();}
     }
     private void DivxFullScreen_Click(object sender,RoutedEventArgs e)
     {
@@ -260,15 +324,18 @@ public sealed partial class MainWindow : Window
         _videoPlayer=null;_videoSource=null;_videoCurrent=null;_videoOpened=false;
         if(player!=null)
         {
-            try{player.Pause();player.Source=null;DivxPlayer.SetMediaPlayer(null);}
-            catch(Exception){}
-            finally{try{player.Dispose();}catch(Exception){}}
+            try{_videoVolume=VideoTransportMath.Volume(player.Volume);}catch(Exception){}
+            try{player.Pause();}catch(Exception){}
+            try{player.Source=null;}catch(Exception){}
+            try{DivxPlayer.SetMediaPlayer(null);}catch(Exception){}
+            try{player.Dispose();}catch(Exception){}
         }
         if(source!=null)try{source.Dispose();}catch(Exception){}
         if(resetQueue){_videoQueue=[];_videoIndex=-1;}
         if(!_videoClosing)
         {
             DivxNow.Text="";
+            ApplyDivxAspect(VideoAspectMode.Fit);
             if(player!=null)DivxStatus.Text=_resources.GetString("RadioPlaybackStopped");
             UpdateDivxQueue();
         }

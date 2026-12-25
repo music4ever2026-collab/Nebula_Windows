@@ -469,4 +469,11 @@
   <data name="DiagnosticClearTitle" xml:space="preserve"><value>Delete logs</value></data>
   <data name="DiagnosticConfirmClear" xml:space="preserve"><value>Delete both local diagnostic logs? Your settings will remain. If diagnostics are enabled, new events may appear afterwards.</value></data>
   <data name="DiagnosticCleared" xml:space="preserve"><value>Diagnostic logs deleted.</value></data>
+  <data name="DivxSeekBack.Content" xml:space="preserve"><value>−10 s</value></data>
+  <data name="DivxSeekForward.Content" xml:space="preserve"><value>+10 s</value></data>
+  <data name="DivxAspectTip" xml:space="preserve"><value>Change picture fit</value></data>
+  <data name="DivxAspectFit" xml:space="preserve"><value>Fit</value></data>
+  <data name="DivxAspectFill" xml:space="preserve"><value>Fill (stretch)</value></data>
+  <data name="DivxAspectZoom" xml:space="preserve"><value>Zoom (crop)</value></data>
+  <data name="DivxSeekError" xml:space="preserve"><value>Unable to seek.</value></data>
 </root>

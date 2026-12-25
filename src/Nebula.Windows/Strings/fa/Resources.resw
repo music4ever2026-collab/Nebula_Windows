@@ -469,4 +469,11 @@
   <data name="DiagnosticClearTitle" xml:space="preserve"><value>حذف گزارش‌ها</value></data>
   <data name="DiagnosticConfirmClear" xml:space="preserve"><value>هر دو گزارش تشخیص محلی حذف شوند؟ تنظیمات شما حفظ می‌شود. در صورت فعال بودن تشخیص، ممکن است رویدادهای جدید ظاهر شوند.</value></data>
   <data name="DiagnosticCleared" xml:space="preserve"><value>گزارش‌های تشخیص حذف شدند.</value></data>
+  <data name="DivxSeekBack.Content" xml:space="preserve"><value>−۱۰ ث</value></data>
+  <data name="DivxSeekForward.Content" xml:space="preserve"><value>+۱۰ ث</value></data>
+  <data name="DivxAspectTip" xml:space="preserve"><value>تغییر اندازه تصویر</value></data>
+  <data name="DivxAspectFit" xml:space="preserve"><value>برازش</value></data>
+  <data name="DivxAspectFill" xml:space="preserve"><value>پر کردن (کشیدن)</value></data>
+  <data name="DivxAspectZoom" xml:space="preserve"><value>بزرگ‌نمایی (برش)</value></data>
+  <data name="DivxSeekError" xml:space="preserve"><value>پرش به موقعیت ممکن نیست.</value></data>
 </root>

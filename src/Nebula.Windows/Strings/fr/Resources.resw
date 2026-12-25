@@ -469,4 +469,11 @@
   <data name="DiagnosticClearTitle" xml:space="preserve"><value>Supprimer les journaux</value></data>
   <data name="DiagnosticConfirmClear" xml:space="preserve"><value>Supprimer les deux journaux locaux ? Vos réglages seront conservés. Si le diagnostic reste activé, de nouveaux événements pourront apparaître.</value></data>
   <data name="DiagnosticCleared" xml:space="preserve"><value>Journaux supprimés.</value></data>
+  <data name="DivxSeekBack.Content" xml:space="preserve"><value>−10 s</value></data>
+  <data name="DivxSeekForward.Content" xml:space="preserve"><value>+10 s</value></data>
+  <data name="DivxAspectTip" xml:space="preserve"><value>Changer le format d’image</value></data>
+  <data name="DivxAspectFit" xml:space="preserve"><value>Ajuster</value></data>
+  <data name="DivxAspectFill" xml:space="preserve"><value>Remplir (étirer)</value></data>
+  <data name="DivxAspectZoom" xml:space="preserve"><value>Zoom (recadrer)</value></data>
+  <data name="DivxSeekError" xml:space="preserve"><value>Déplacement impossible.</value></data>
 </root>

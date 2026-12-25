@@ -469,4 +469,11 @@
   <data name="DiagnosticClearTitle" xml:space="preserve"><value>Protokolle löschen</value></data>
   <data name="DiagnosticConfirmClear" xml:space="preserve"><value>Beide lokalen Diagnoseprotokolle löschen? Deine Einstellungen bleiben erhalten. Ist die Diagnose aktiv, können danach neue Ereignisse erscheinen.</value></data>
   <data name="DiagnosticCleared" xml:space="preserve"><value>Diagnoseprotokolle gelöscht.</value></data>
+  <data name="DivxSeekBack.Content" xml:space="preserve"><value>−10 Sek.</value></data>
+  <data name="DivxSeekForward.Content" xml:space="preserve"><value>+10 Sek.</value></data>
+  <data name="DivxAspectTip" xml:space="preserve"><value>Bildformat wechseln</value></data>
+  <data name="DivxAspectFit" xml:space="preserve"><value>Anpassen</value></data>
+  <data name="DivxAspectFill" xml:space="preserve"><value>Füllen (strecken)</value></data>
+  <data name="DivxAspectZoom" xml:space="preserve"><value>Zoom (beschneiden)</value></data>
+  <data name="DivxSeekError" xml:space="preserve"><value>Positionssprung nicht möglich.</value></data>
 </root>

@@ -469,4 +469,11 @@
   <data name="DiagnosticClearTitle" xml:space="preserve"><value>መዝገቦችን ሰርዝ</value></data>
   <data name="DiagnosticConfirmClear" xml:space="preserve"><value>ሁለቱንም የምርመራ መዝገቦች ይሰረዙ? ቅንብሮችዎ ይቆያሉ። ምርመራ ከነቃ አዲስ ክስተቶች ሊታዩ ይችላሉ።</value></data>
   <data name="DiagnosticCleared" xml:space="preserve"><value>የምርመራ መዝገቦች ተሰርዘዋል።</value></data>
+  <data name="DivxSeekBack.Content" xml:space="preserve"><value>−10 ሰ</value></data>
+  <data name="DivxSeekForward.Content" xml:space="preserve"><value>+10 ሰ</value></data>
+  <data name="DivxAspectTip" xml:space="preserve"><value>የምስል መጠን ቀይር</value></data>
+  <data name="DivxAspectFit" xml:space="preserve"><value>አስማማ</value></data>
+  <data name="DivxAspectFill" xml:space="preserve"><value>ሙላ (ዘርጋ)</value></data>
+  <data name="DivxAspectZoom" xml:space="preserve"><value>አጉላ (ቁረጥ)</value></data>
+  <data name="DivxSeekError" xml:space="preserve"><value>ወደ ቦታው መዝለል አልተቻለም።</value></data>
 </root>

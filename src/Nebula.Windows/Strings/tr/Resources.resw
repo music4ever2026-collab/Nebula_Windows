@@ -469,4 +469,11 @@
   <data name="DiagnosticClearTitle" xml:space="preserve"><value>Günlükleri sil</value></data>
   <data name="DiagnosticConfirmClear" xml:space="preserve"><value>İki yerel tanılama günlüğü silinsin mi? Ayarlarınız korunur. Tanılama açıksa yeni olaylar oluşabilir.</value></data>
   <data name="DiagnosticCleared" xml:space="preserve"><value>Tanılama günlükleri silindi.</value></data>
+  <data name="DivxSeekBack.Content" xml:space="preserve"><value>−10 sn</value></data>
+  <data name="DivxSeekForward.Content" xml:space="preserve"><value>+10 sn</value></data>
+  <data name="DivxAspectTip" xml:space="preserve"><value>Görüntü oranını değiştir</value></data>
+  <data name="DivxAspectFit" xml:space="preserve"><value>Sığdır</value></data>
+  <data name="DivxAspectFill" xml:space="preserve"><value>Doldur (esnet)</value></data>
+  <data name="DivxAspectZoom" xml:space="preserve"><value>Yakınlaştır (kırp)</value></data>
+  <data name="DivxSeekError" xml:space="preserve"><value>Konuma atlanamıyor.</value></data>
 </root>

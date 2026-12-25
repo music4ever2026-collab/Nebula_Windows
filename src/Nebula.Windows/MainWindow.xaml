@@ -206,12 +206,20 @@
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <TextBlock x:Name="DivxNow" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
     <MediaPlayerElement Grid.Row="1" x:Name="DivxPlayer" AreTransportControlsEnabled="True" AutoPlay="False" Stretch="Uniform"/>
-    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
-      <Button x:Name="DivxPrevious" x:Uid="DivxPrevious" Click="DivxPrevious_Click"/>
-      <Button x:Name="DivxNext" x:Uid="DivxNext" Click="DivxNext_Click"/>
-      <Button x:Uid="RadioStopButton" Click="DivxStop_Click"/>
-      <Button x:Name="DivxFullScreenButton" Click="DivxFullScreen_Click" IsEnabled="False"/>
-    </StackPanel>
+    <Grid Grid.Row="2" ColumnSpacing="8">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <ScrollViewer HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button x:Name="DivxPrevious" x:Uid="DivxPrevious" Click="DivxPrevious_Click"/>
+          <Button x:Name="DivxNext" x:Uid="DivxNext" Click="DivxNext_Click"/>
+          <Button x:Name="DivxSeekBack" x:Uid="DivxSeekBack" Click="DivxSeekBack_Click" IsEnabled="False"/>
+          <Button x:Name="DivxSeekForward" x:Uid="DivxSeekForward" Click="DivxSeekForward_Click" IsEnabled="False"/>
+          <Button x:Name="DivxAspectButton" Click="DivxAspect_Click" IsEnabled="False"/>
+          <Button x:Uid="RadioStopButton" Click="DivxStop_Click"/>
+        </StackPanel>
+      </ScrollViewer>
+      <Button Grid.Column="1" x:Name="DivxFullScreenButton" Click="DivxFullScreen_Click" IsEnabled="False"/>
+    </Grid>
     <TextBlock Grid.Row="3" x:Name="DivxStatus" TextWrapping="Wrap"/>
   </Grid>
 </Grid>

@@ -469,4 +469,11 @@
   <data name="DiagnosticClearTitle" xml:space="preserve"><value>حذف السجلات</value></data>
   <data name="DiagnosticConfirmClear" xml:space="preserve"><value>حذف سجلي التشخيص المحليين؟ ستظل إعداداتك محفوظة. إذا كان التشخيص مفعلاً فقد تظهر أحداث جديدة لاحقاً.</value></data>
   <data name="DiagnosticCleared" xml:space="preserve"><value>تم حذف سجلات التشخيص.</value></data>
+  <data name="DivxSeekBack.Content" xml:space="preserve"><value>−10 ث</value></data>
+  <data name="DivxSeekForward.Content" xml:space="preserve"><value>+10 ث</value></data>
+  <data name="DivxAspectTip" xml:space="preserve"><value>تغيير ملاءمة الصورة</value></data>
+  <data name="DivxAspectFit" xml:space="preserve"><value>ملاءمة</value></data>
+  <data name="DivxAspectFill" xml:space="preserve"><value>ملء (تمديد)</value></data>
+  <data name="DivxAspectZoom" xml:space="preserve"><value>تكبير (اقتصاص)</value></data>
+  <data name="DivxSeekError" xml:space="preserve"><value>تعذر الانتقال إلى الموضع.</value></data>
 </root>

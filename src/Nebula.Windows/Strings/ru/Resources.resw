@@ -469,4 +469,11 @@
   <data name="DiagnosticClearTitle" xml:space="preserve"><value>Удалить журналы</value></data>
   <data name="DiagnosticConfirmClear" xml:space="preserve"><value>Удалить оба локальных журнала? Настройки сохранятся. Если диагностика включена, могут появиться новые события.</value></data>
   <data name="DiagnosticCleared" xml:space="preserve"><value>Журналы диагностики удалены.</value></data>
+  <data name="DivxSeekBack.Content" xml:space="preserve"><value>−10 с</value></data>
+  <data name="DivxSeekForward.Content" xml:space="preserve"><value>+10 с</value></data>
+  <data name="DivxAspectTip" xml:space="preserve"><value>Изменить формат изображения</value></data>
+  <data name="DivxAspectFit" xml:space="preserve"><value>Вписать</value></data>
+  <data name="DivxAspectFill" xml:space="preserve"><value>Заполнить (растянуть)</value></data>
+  <data name="DivxAspectZoom" xml:space="preserve"><value>Масштаб (обрезать)</value></data>
+  <data name="DivxSeekError" xml:space="preserve"><value>Перемотка недоступна.</value></data>
 </root>

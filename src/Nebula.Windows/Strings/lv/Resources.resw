@@ -469,4 +469,11 @@
   <data name="DiagnosticClearTitle" xml:space="preserve"><value>Dzēst žurnālus</value></data>
   <data name="DiagnosticConfirmClear" xml:space="preserve"><value>Dzēst abus vietējos diagnostikas žurnālus? Iestatījumi saglabāsies. Ja diagnostika ieslēgta, var parādīties jauni notikumi.</value></data>
   <data name="DiagnosticCleared" xml:space="preserve"><value>Diagnostikas žurnāli dzēsti.</value></data>
+  <data name="DivxSeekBack.Content" xml:space="preserve"><value>−10 s</value></data>
+  <data name="DivxSeekForward.Content" xml:space="preserve"><value>+10 s</value></data>
+  <data name="DivxAspectTip" xml:space="preserve"><value>Mainīt attēla formātu</value></data>
+  <data name="DivxAspectFit" xml:space="preserve"><value>Ietilpināt</value></data>
+  <data name="DivxAspectFill" xml:space="preserve"><value>Aizpildīt (izstiept)</value></data>
+  <data name="DivxAspectZoom" xml:space="preserve"><value>Tuvināt (apgriezt)</value></data>
+  <data name="DivxSeekError" xml:space="preserve"><value>Pāriet uz pozīciju neizdevās.</value></data>
 </root>

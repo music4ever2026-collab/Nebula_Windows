@@ -469,4 +469,11 @@
   <data name="DiagnosticClearTitle" xml:space="preserve"><value>Журналаш дӀадаха</value></data>
   <data name="DiagnosticConfirmClear" xml:space="preserve"><value>Ши локальни диагностикин журнал дӀадахий? Настройки ларйо. Диагностика йолуш керла хаамаш хила тарло.</value></data>
   <data name="DiagnosticCleared" xml:space="preserve"><value>Диагностикин журналаш дӀадаьхна.</value></data>
+  <data name="DivxSeekBack.Content" xml:space="preserve"><value>−10 сек.</value></data>
+  <data name="DivxSeekForward.Content" xml:space="preserve"><value>+10 сек.</value></data>
+  <data name="DivxAspectTip" xml:space="preserve"><value>Суьртан барам хийца</value></data>
+  <data name="DivxAspectFit" xml:space="preserve"><value>ДогӀаде</value></data>
+  <data name="DivxAspectFill" xml:space="preserve"><value>Дузаде (дӀасахьаьрчар)</value></data>
+  <data name="DivxAspectZoom" xml:space="preserve"><value>КӀордаде (дӀакъастор)</value></data>
+  <data name="DivxSeekError" xml:space="preserve"><value>Метте дала аьтто ца баьлла.</value></data>
 </root>
