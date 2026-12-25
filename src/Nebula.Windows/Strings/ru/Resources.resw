@@ -294,4 +294,34 @@
   <data name="CatalogDownloadLabel" xml:space="preserve"><value>Скачать EPUB</value></data>
   <data name="CatalogDownloading" xml:space="preserve"><value>Проверка и скачивание EPUB…</value></data>
   <data name="CatalogAdded" xml:space="preserve"><value>Книга добавлена на полку.</value></data>
+  <data name="AlarmRingingTitle.Text" xml:space="preserve"><value>Доброе утро!</value></data>
+  <data name="AlarmStop.Content" xml:space="preserve"><value>СТОП</value></data>
+  <data name="AlarmTitle.Text" xml:space="preserve"><value>Радиобудильник</value></data>
+  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>NEBULA должна оставаться открытой, а устройство — активным. Будильник не гарантирован при закрытом приложении, спящем или выключенном устройстве; не позволяйте таймеру сна закрывать приложение.</value></data>
+  <data name="AlarmNew.Content" xml:space="preserve"><value>Добавить будильник</value></data>
+  <data name="AlarmEdit.Content" xml:space="preserve"><value>Изменить</value></data>
+  <data name="AlarmDelete.Content" xml:space="preserve"><value>Удалить</value></data>
+  <data name="AlarmError" xml:space="preserve"><value>Ошибка будильника: проверьте настройки, станцию или звук.</value></data>
+  <data name="AlarmOnce" xml:space="preserve"><value>Однократно</value></data>
+  <data name="AlarmStation" xml:space="preserve"><value>Основная станция из избранного</value></data>
+  <data name="AlarmTime" xml:space="preserve"><value>Время будильника</value></data>
+  <data name="AlarmEnabled" xml:space="preserve"><value>Включён</value></data>
+  <data name="AlarmDisabled" xml:space="preserve"><value>Выключен</value></data>
+  <data name="AlarmEnable" xml:space="preserve"><value>Включить</value></data>
+  <data name="AlarmDisable" xml:space="preserve"><value>Выключить</value></data>
+  <data name="AlarmRepeat" xml:space="preserve"><value>Повтор</value></data>
+  <data name="AlarmDefaultTone" xml:space="preserve"><value>Сигнал NEBULA по умолчанию</value></data>
+  <data name="AlarmChooseTone" xml:space="preserve"><value>Выбрать аудиофайл</value></data>
+  <data name="AlarmRepeatHint" xml:space="preserve"><value>Без выбранных дней — однократно.</value></data>
+  <data name="AlarmNoFavorites" xml:space="preserve"><value>Сохраните или выберите радиостанцию в избранном.</value></data>
+  <data name="AlarmFallback" xml:space="preserve"><value>Резервный сигнал при сбое потока</value></data>
+  <data name="AlarmSave" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="AlarmSaved" xml:space="preserve"><value>Будильник сохранён.</value></data>
+  <data name="AlarmNewTitle" xml:space="preserve"><value>Новый будильник</value></data>
+  <data name="AlarmEditTitle" xml:space="preserve"><value>Изменить будильник</value></data>
+  <data name="AlarmDeleteTitle" xml:space="preserve"><value>Удалить будильник?</value></data>
+  <data name="AlarmConfirmDelete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="AlarmMissed" xml:space="preserve"><value>Будильник пропущен (более двух минут).</value></data>
+  <data name="AlarmRadioMode" xml:space="preserve"><value>Радиобудильник</value></data>
+  <data name="AlarmFallbackMode" xml:space="preserve"><value>Резервный сигнал</value></data>
 </root>

@@ -160,6 +160,7 @@ public sealed partial class MainWindow
     {
         int index = LiveSources.SelectedIndex;
         if (_liveStation == null || index < 0 || index >= _liveStation.Sources.Length) return;
+        if(_ringingAlarm!=null)StopAlarm();
         try
         {
             StopRadio();

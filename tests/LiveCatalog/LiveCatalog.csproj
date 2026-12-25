@@ -26,5 +26,6 @@
     <Compile Include="../../src/Nebula.Windows/WindowPresentationState.cs" Link="WindowPresentationState.cs" />
     <PackageReference Include="HtmlAgilityPack" Version="[1.13.2]" />
     <Compile Include="../../src/Nebula.Windows/MobileReadCatalog.cs" Link="MobileReadCatalog.cs" />
+    <Compile Include="../../src/Nebula.Windows/RadioAlarmClock.cs" Link="RadioAlarmClock.cs" />
   </ItemGroup>
 </Project>

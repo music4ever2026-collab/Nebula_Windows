@@ -266,6 +266,7 @@ public sealed partial class MainWindow
     }
     private void PlayCurrentSong()
     {
+        if(_ringingAlarm!=null)StopAlarm();
         if (_queue.Current is not { } song) return;
         try
         {

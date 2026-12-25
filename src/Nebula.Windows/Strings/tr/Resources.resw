@@ -294,4 +294,34 @@
   <data name="CatalogDownloadLabel" xml:space="preserve"><value>EPUB indir</value></data>
   <data name="CatalogDownloading" xml:space="preserve"><value>EPUB denetleniyor ve indiriliyor…</value></data>
   <data name="CatalogAdded" xml:space="preserve"><value>Kitap kitaplığa eklendi.</value></data>
+  <data name="AlarmRingingTitle.Text" xml:space="preserve"><value>Günaydın!</value></data>
+  <data name="AlarmStop.Content" xml:space="preserve"><value>DURDUR</value></data>
+  <data name="AlarmTitle.Text" xml:space="preserve"><value>Radyo alarmı</value></data>
+  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>NEBULA açık, cihaz uyanık kalmalıdır. Uygulama kapalı, cihaz uykuda veya kapalıyken alarm garanti edilmez; uyku zamanlayıcısı uygulamayı kapatmasın.</value></data>
+  <data name="AlarmNew.Content" xml:space="preserve"><value>Alarm ekle</value></data>
+  <data name="AlarmEdit.Content" xml:space="preserve"><value>Düzenle</value></data>
+  <data name="AlarmDelete.Content" xml:space="preserve"><value>Sil</value></data>
+  <data name="AlarmError" xml:space="preserve"><value>Alarm hatası: ayarları, istasyonu veya sesi kontrol edin.</value></data>
+  <data name="AlarmOnce" xml:space="preserve"><value>Bir kez</value></data>
+  <data name="AlarmStation" xml:space="preserve"><value>Favorilerden ana istasyon</value></data>
+  <data name="AlarmTime" xml:space="preserve"><value>Alarm saati</value></data>
+  <data name="AlarmEnabled" xml:space="preserve"><value>Etkin</value></data>
+  <data name="AlarmDisabled" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="AlarmEnable" xml:space="preserve"><value>Etkinleştir</value></data>
+  <data name="AlarmDisable" xml:space="preserve"><value>Devre dışı bırak</value></data>
+  <data name="AlarmRepeat" xml:space="preserve"><value>Tekrar</value></data>
+  <data name="AlarmDefaultTone" xml:space="preserve"><value>NEBULA varsayılan sesi</value></data>
+  <data name="AlarmChooseTone" xml:space="preserve"><value>Ses dosyası seç</value></data>
+  <data name="AlarmRepeatHint" xml:space="preserve"><value>Gün seçilmezse bir kez çalar.</value></data>
+  <data name="AlarmNoFavorites" xml:space="preserve"><value>Bir favori radyo istasyonu kaydedin veya seçin.</value></data>
+  <data name="AlarmFallback" xml:space="preserve"><value>Akış başarısızsa yedek ses</value></data>
+  <data name="AlarmSave" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="AlarmSaved" xml:space="preserve"><value>Alarm kaydedildi.</value></data>
+  <data name="AlarmNewTitle" xml:space="preserve"><value>Yeni alarm</value></data>
+  <data name="AlarmEditTitle" xml:space="preserve"><value>Alarmı düzenle</value></data>
+  <data name="AlarmDeleteTitle" xml:space="preserve"><value>Alarm silinsin mi?</value></data>
+  <data name="AlarmConfirmDelete" xml:space="preserve"><value>Sil</value></data>
+  <data name="AlarmMissed" xml:space="preserve"><value>Bir alarm kaçırıldı (iki dakikadan fazla).</value></data>
+  <data name="AlarmRadioMode" xml:space="preserve"><value>Radyo alarmı</value></data>
+  <data name="AlarmFallbackMode" xml:space="preserve"><value>Yedek ses</value></data>
 </root>

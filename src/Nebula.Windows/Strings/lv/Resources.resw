@@ -294,4 +294,34 @@
   <data name="CatalogDownloadLabel" xml:space="preserve"><value>Lejupielādēt EPUB</value></data>
   <data name="CatalogDownloading" xml:space="preserve"><value>Pārbauda un lejupielādē EPUB…</value></data>
   <data name="CatalogAdded" xml:space="preserve"><value>Grāmata pievienota plauktam.</value></data>
+  <data name="AlarmRingingTitle.Text" xml:space="preserve"><value>Labrīt!</value></data>
+  <data name="AlarmStop.Content" xml:space="preserve"><value>APTURĒT</value></data>
+  <data name="AlarmTitle.Text" xml:space="preserve"><value>Radio modinātājs</value></data>
+  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>NEBULA jāpaliek atvērtai un ierīcei nomodā. Modinātājs nav garantēts, ja lietotne ir aizvērta vai ierīce guļ/izslēgta; miega taimeris nedrīkst aizvērt lietotni.</value></data>
+  <data name="AlarmNew.Content" xml:space="preserve"><value>Pievienot modinātāju</value></data>
+  <data name="AlarmEdit.Content" xml:space="preserve"><value>Rediģēt</value></data>
+  <data name="AlarmDelete.Content" xml:space="preserve"><value>Dzēst</value></data>
+  <data name="AlarmError" xml:space="preserve"><value>Modinātāja kļūda: pārbaudiet iestatījumus, staciju vai skaņu.</value></data>
+  <data name="AlarmOnce" xml:space="preserve"><value>Vienreiz</value></data>
+  <data name="AlarmStation" xml:space="preserve"><value>Galvenā stacija no favorītiem</value></data>
+  <data name="AlarmTime" xml:space="preserve"><value>Modināšanas laiks</value></data>
+  <data name="AlarmEnabled" xml:space="preserve"><value>Ieslēgts</value></data>
+  <data name="AlarmDisabled" xml:space="preserve"><value>Izslēgts</value></data>
+  <data name="AlarmEnable" xml:space="preserve"><value>Ieslēgt</value></data>
+  <data name="AlarmDisable" xml:space="preserve"><value>Izslēgt</value></data>
+  <data name="AlarmRepeat" xml:space="preserve"><value>Atkārtot</value></data>
+  <data name="AlarmDefaultTone" xml:space="preserve"><value>NEBULA noklusējuma signāls</value></data>
+  <data name="AlarmChooseTone" xml:space="preserve"><value>Izvēlēties audio failu</value></data>
+  <data name="AlarmRepeatHint" xml:space="preserve"><value>Ja dienas nav atlasītas — vienreiz.</value></data>
+  <data name="AlarmNoFavorites" xml:space="preserve"><value>Saglabājiet vai atlasiet radio staciju favorītos.</value></data>
+  <data name="AlarmFallback" xml:space="preserve"><value>Rezerves signāls, ja straume nedarbojas</value></data>
+  <data name="AlarmSave" xml:space="preserve"><value>Saglabāt</value></data>
+  <data name="AlarmSaved" xml:space="preserve"><value>Modinātājs saglabāts.</value></data>
+  <data name="AlarmNewTitle" xml:space="preserve"><value>Jauns modinātājs</value></data>
+  <data name="AlarmEditTitle" xml:space="preserve"><value>Rediģēt modinātāju</value></data>
+  <data name="AlarmDeleteTitle" xml:space="preserve"><value>Dzēst modinātāju?</value></data>
+  <data name="AlarmConfirmDelete" xml:space="preserve"><value>Dzēst</value></data>
+  <data name="AlarmMissed" xml:space="preserve"><value>Modināšanas laiks nokavēts (vairāk nekā divas minūtes).</value></data>
+  <data name="AlarmRadioMode" xml:space="preserve"><value>Radio modinātājs</value></data>
+  <data name="AlarmFallbackMode" xml:space="preserve"><value>Rezerves signāls</value></data>
 </root>

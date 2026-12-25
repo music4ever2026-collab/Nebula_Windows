@@ -294,4 +294,34 @@
   <data name="CatalogDownloadLabel" xml:space="preserve"><value>EPUB herunterladen</value></data>
   <data name="CatalogDownloading" xml:space="preserve"><value>EPUB wird geprüft und heruntergeladen …</value></data>
   <data name="CatalogAdded" xml:space="preserve"><value>Buch zum Regal hinzugefügt.</value></data>
+  <data name="AlarmRingingTitle.Text" xml:space="preserve"><value>Guten Morgen!</value></data>
+  <data name="AlarmStop.Content" xml:space="preserve"><value>STOPP</value></data>
+  <data name="AlarmTitle.Text" xml:space="preserve"><value>Radio-Wecker</value></data>
+  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>NEBULA muss geöffnet bleiben. Das Gerät muss wach sein. Bei geschlossener App, Standby oder abgeschaltetem Gerät ist kein Weckruf garantiert; der Einschlaftimer darf die App nicht schließen.</value></data>
+  <data name="AlarmNew.Content" xml:space="preserve"><value>Wecker hinzufügen</value></data>
+  <data name="AlarmEdit.Content" xml:space="preserve"><value>Bearbeiten</value></data>
+  <data name="AlarmDelete.Content" xml:space="preserve"><value>Löschen</value></data>
+  <data name="AlarmError" xml:space="preserve"><value>Weckerfehler: Einstellungen, Sender oder Ton prüfen.</value></data>
+  <data name="AlarmOnce" xml:space="preserve"><value>Einmalig</value></data>
+  <data name="AlarmStation" xml:space="preserve"><value>Hauptsender aus Favoriten</value></data>
+  <data name="AlarmTime" xml:space="preserve"><value>Weckzeit</value></data>
+  <data name="AlarmEnabled" xml:space="preserve"><value>Aktiv</value></data>
+  <data name="AlarmDisabled" xml:space="preserve"><value>Aus</value></data>
+  <data name="AlarmEnable" xml:space="preserve"><value>Aktivieren</value></data>
+  <data name="AlarmDisable" xml:space="preserve"><value>Deaktivieren</value></data>
+  <data name="AlarmRepeat" xml:space="preserve"><value>Wiederholung</value></data>
+  <data name="AlarmDefaultTone" xml:space="preserve"><value>NEBULA-Standardton</value></data>
+  <data name="AlarmChooseTone" xml:space="preserve"><value>Audiodatei wählen</value></data>
+  <data name="AlarmRepeatHint" xml:space="preserve"><value>Keine Wochentage gewählt = einmalig.</value></data>
+  <data name="AlarmNoFavorites" xml:space="preserve"><value>Bitte einen vorhandenen Radiosender als Favoriten speichern oder auswählen.</value></data>
+  <data name="AlarmFallback" xml:space="preserve"><value>Ersatzton bei Stream-Ausfall</value></data>
+  <data name="AlarmSave" xml:space="preserve"><value>Speichern</value></data>
+  <data name="AlarmSaved" xml:space="preserve"><value>Wecker gespeichert.</value></data>
+  <data name="AlarmNewTitle" xml:space="preserve"><value>Neuer Wecker</value></data>
+  <data name="AlarmEditTitle" xml:space="preserve"><value>Wecker bearbeiten</value></data>
+  <data name="AlarmDeleteTitle" xml:space="preserve"><value>Wecker löschen?</value></data>
+  <data name="AlarmConfirmDelete" xml:space="preserve"><value>Löschen</value></data>
+  <data name="AlarmMissed" xml:space="preserve"><value>Ein Weckzeitpunkt wurde verpasst (mehr als zwei Minuten).</value></data>
+  <data name="AlarmRadioMode" xml:space="preserve"><value>Radio-Wecker</value></data>
+  <data name="AlarmFallbackMode" xml:space="preserve"><value>Ersatzton</value></data>
 </root>

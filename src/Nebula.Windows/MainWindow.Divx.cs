@@ -150,6 +150,7 @@ public sealed partial class MainWindow : Window
 
     private async Task PlayDivxAsync(LocalVideo video)
     {
+        if(_ringingAlarm!=null)StopAlarm();
         StopDivx(false);
         var request=_videoRequest;
         try

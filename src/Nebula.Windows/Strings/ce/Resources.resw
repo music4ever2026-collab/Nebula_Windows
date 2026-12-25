@@ -294,4 +294,34 @@
   <data name="CatalogDownloadLabel" xml:space="preserve"><value>EPUB юкъадаккха</value></data>
   <data name="CatalogDownloading" xml:space="preserve"><value>EPUB таллало а юкъадоьлху а…</value></data>
   <data name="CatalogAdded" xml:space="preserve"><value>Книжка полки тӀе тӀетоьхна.</value></data>
+  <data name="AlarmRingingTitle.Text" xml:space="preserve"><value>Ӏуьйре дика хуьлда!</value></data>
+  <data name="AlarmStop.Content" xml:space="preserve"><value>СОЦА</value></data>
+  <data name="AlarmTitle.Text" xml:space="preserve"><value>Радио-сахьт</value></data>
+  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>NEBULA схьайийлина, гӀирс гӀаттина хила беза. Программа дӀакъевлина, гӀирс наб йина я дӀабаьккхина делахь сахьт гӀора дац; наб таймеран программа дӀа ма къовла.</value></data>
+  <data name="AlarmNew.Content" xml:space="preserve"><value>Сахьт тӀетоха</value></data>
+  <data name="AlarmEdit.Content" xml:space="preserve"><value>Хийца</value></data>
+  <data name="AlarmDelete.Content" xml:space="preserve"><value>ДӀаяккха</value></data>
+  <data name="AlarmError" xml:space="preserve"><value>Сахьтан гӀалат: настройкаш, станци я аз таллая.</value></data>
+  <data name="AlarmOnce" xml:space="preserve"><value>Цкъа</value></data>
+  <data name="AlarmStation" xml:space="preserve"><value>Билгалдаьккхина радио станци</value></data>
+  <data name="AlarmTime" xml:space="preserve"><value>Сахьтан хан</value></data>
+  <data name="AlarmEnabled" xml:space="preserve"><value>Лело</value></data>
+  <data name="AlarmDisabled" xml:space="preserve"><value>ДӀадаьлла</value></data>
+  <data name="AlarmEnable" xml:space="preserve"><value>Лело</value></data>
+  <data name="AlarmDisable" xml:space="preserve"><value>ДӀадаккха</value></data>
+  <data name="AlarmRepeat" xml:space="preserve"><value>Йуха</value></data>
+  <data name="AlarmDefaultTone" xml:space="preserve"><value>NEBULA-н стандарт аз</value></data>
+  <data name="AlarmChooseTone" xml:space="preserve"><value>Аудио файл харжа</value></data>
+  <data name="AlarmRepeatHint" xml:space="preserve"><value>Денош хаьржадоцуш цкъа бен дац.</value></data>
+  <data name="AlarmNoFavorites" xml:space="preserve"><value>Йиш йолуш радио станци харжа.</value></data>
+  <data name="AlarmFallback" xml:space="preserve"><value>Стрим ца лелахь резерв аз</value></data>
+  <data name="AlarmSave" xml:space="preserve"><value>Ӏалашде</value></data>
+  <data name="AlarmSaved" xml:space="preserve"><value>Сахьт Ӏалашъина.</value></data>
+  <data name="AlarmNewTitle" xml:space="preserve"><value>Керла сахьт</value></data>
+  <data name="AlarmEditTitle" xml:space="preserve"><value>Сахьт хийца</value></data>
+  <data name="AlarmDeleteTitle" xml:space="preserve"><value>Сахьт дӀаяккха?</value></data>
+  <data name="AlarmConfirmDelete" xml:space="preserve"><value>ДӀаяккха</value></data>
+  <data name="AlarmMissed" xml:space="preserve"><value>Сахьт дӀадели (ши минот сов).</value></data>
+  <data name="AlarmRadioMode" xml:space="preserve"><value>Радио-сахьт</value></data>
+  <data name="AlarmFallbackMode" xml:space="preserve"><value>Резерв аз</value></data>
 </root>

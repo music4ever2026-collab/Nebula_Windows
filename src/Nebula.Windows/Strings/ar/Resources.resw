@@ -294,4 +294,34 @@
   <data name="CatalogDownloadLabel" xml:space="preserve"><value>تنزيل EPUB</value></data>
   <data name="CatalogDownloading" xml:space="preserve"><value>جارٍ التحقق من EPUB وتنزيله…</value></data>
   <data name="CatalogAdded" xml:space="preserve"><value>أُضيف الكتاب إلى الرف.</value></data>
+  <data name="AlarmRingingTitle.Text" xml:space="preserve"><value>صباح الخير!</value></data>
+  <data name="AlarmStop.Content" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="AlarmTitle.Text" xml:space="preserve"><value>منبه الراديو</value></data>
+  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>يجب أن يبقى NEBULA مفتوحًا والجهاز مستيقظًا. لا يُضمن المنبه عند إغلاق التطبيق أو سكون الجهاز أو إيقافه؛ لا تدع مؤقت النوم يغلق التطبيق.</value></data>
+  <data name="AlarmNew.Content" xml:space="preserve"><value>إضافة منبه</value></data>
+  <data name="AlarmEdit.Content" xml:space="preserve"><value>تعديل</value></data>
+  <data name="AlarmDelete.Content" xml:space="preserve"><value>حذف</value></data>
+  <data name="AlarmError" xml:space="preserve"><value>خطأ في المنبه: تحقق من الإعدادات والمحطة والصوت.</value></data>
+  <data name="AlarmOnce" xml:space="preserve"><value>مرة واحدة</value></data>
+  <data name="AlarmStation" xml:space="preserve"><value>المحطة الرئيسية من المفضلة</value></data>
+  <data name="AlarmTime" xml:space="preserve"><value>وقت المنبه</value></data>
+  <data name="AlarmEnabled" xml:space="preserve"><value>مُفعّل</value></data>
+  <data name="AlarmDisabled" xml:space="preserve"><value>متوقف</value></data>
+  <data name="AlarmEnable" xml:space="preserve"><value>تفعيل</value></data>
+  <data name="AlarmDisable" xml:space="preserve"><value>تعطيل</value></data>
+  <data name="AlarmRepeat" xml:space="preserve"><value>تكرار</value></data>
+  <data name="AlarmDefaultTone" xml:space="preserve"><value>نغمة NEBULA الافتراضية</value></data>
+  <data name="AlarmChooseTone" xml:space="preserve"><value>اختيار ملف صوتي</value></data>
+  <data name="AlarmRepeatHint" xml:space="preserve"><value>عدم اختيار أيام يعني مرة واحدة.</value></data>
+  <data name="AlarmNoFavorites" xml:space="preserve"><value>احفظ أو اختر محطة راديو مفضلة.</value></data>
+  <data name="AlarmFallback" xml:space="preserve"><value>نغمة بديلة عند تعطل البث</value></data>
+  <data name="AlarmSave" xml:space="preserve"><value>حفظ</value></data>
+  <data name="AlarmSaved" xml:space="preserve"><value>تم حفظ المنبه.</value></data>
+  <data name="AlarmNewTitle" xml:space="preserve"><value>منبه جديد</value></data>
+  <data name="AlarmEditTitle" xml:space="preserve"><value>تعديل المنبه</value></data>
+  <data name="AlarmDeleteTitle" xml:space="preserve"><value>حذف المنبه؟</value></data>
+  <data name="AlarmConfirmDelete" xml:space="preserve"><value>حذف</value></data>
+  <data name="AlarmMissed" xml:space="preserve"><value>تم تفويت منبه (أكثر من دقيقتين).</value></data>
+  <data name="AlarmRadioMode" xml:space="preserve"><value>منبه الراديو</value></data>
+  <data name="AlarmFallbackMode" xml:space="preserve"><value>نغمة بديلة</value></data>
 </root>

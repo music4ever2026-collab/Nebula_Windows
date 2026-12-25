@@ -294,4 +294,34 @@
   <data name="CatalogDownloadLabel" xml:space="preserve"><value>EPUB አውርድ</value></data>
   <data name="CatalogDownloading" xml:space="preserve"><value>EPUB በመፈተሽና በማውረድ ላይ…</value></data>
   <data name="CatalogAdded" xml:space="preserve"><value>መጽሐፉ ተጨምሯል።</value></data>
+  <data name="AlarmRingingTitle.Text" xml:space="preserve"><value>እንደምን አደሩ!</value></data>
+  <data name="AlarmStop.Content" xml:space="preserve"><value>አቁም</value></data>
+  <data name="AlarmTitle.Text" xml:space="preserve"><value>የሬዲዮ ማንቂያ</value></data>
+  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>NEBULA ክፍት እና መሣሪያው ንቁ መሆን አለበት። ሲዘጋ፣ ሲተኛ ወይም ሲጠፋ ማንቂያው አይረጋገጥም፤ የእንቅልፍ ጊዜ መለኪያው መተግበሪያውን አይዝጋ።</value></data>
+  <data name="AlarmNew.Content" xml:space="preserve"><value>ማንቂያ ጨምር</value></data>
+  <data name="AlarmEdit.Content" xml:space="preserve"><value>አርትዕ</value></data>
+  <data name="AlarmDelete.Content" xml:space="preserve"><value>ሰርዝ</value></data>
+  <data name="AlarmError" xml:space="preserve"><value>የማንቂያ ስህተት፤ ቅንብር፣ ጣቢያ ወይም ድምፅ ይመልከቱ።</value></data>
+  <data name="AlarmOnce" xml:space="preserve"><value>አንድ ጊዜ</value></data>
+  <data name="AlarmStation" xml:space="preserve"><value>ዋና ተወዳጅ ጣቢያ</value></data>
+  <data name="AlarmTime" xml:space="preserve"><value>የማንቂያ ሰዓት</value></data>
+  <data name="AlarmEnabled" xml:space="preserve"><value>ንቁ</value></data>
+  <data name="AlarmDisabled" xml:space="preserve"><value>ጠፍቷል</value></data>
+  <data name="AlarmEnable" xml:space="preserve"><value>አንቃ</value></data>
+  <data name="AlarmDisable" xml:space="preserve"><value>አሰናክል</value></data>
+  <data name="AlarmRepeat" xml:space="preserve"><value>ድገም</value></data>
+  <data name="AlarmDefaultTone" xml:space="preserve"><value>ነባሪ NEBULA ድምፅ</value></data>
+  <data name="AlarmChooseTone" xml:space="preserve"><value>የድምፅ ፋይል ምረጥ</value></data>
+  <data name="AlarmRepeatHint" xml:space="preserve"><value>ቀን ካልተመረጠ አንድ ጊዜ ብቻ።</value></data>
+  <data name="AlarmNoFavorites" xml:space="preserve"><value>ተወዳጅ ሬዲዮ ጣቢያ ያስቀምጡ ወይም ይምረጡ።</value></data>
+  <data name="AlarmFallback" xml:space="preserve"><value>ስርጭት ካልሰራ ተለዋጭ ድምፅ</value></data>
+  <data name="AlarmSave" xml:space="preserve"><value>አስቀምጥ</value></data>
+  <data name="AlarmSaved" xml:space="preserve"><value>ማንቂያው ተቀምጧል።</value></data>
+  <data name="AlarmNewTitle" xml:space="preserve"><value>አዲስ ማንቂያ</value></data>
+  <data name="AlarmEditTitle" xml:space="preserve"><value>ማንቂያ አርትዕ</value></data>
+  <data name="AlarmDeleteTitle" xml:space="preserve"><value>ማንቂያውን ይሰርዙ?</value></data>
+  <data name="AlarmConfirmDelete" xml:space="preserve"><value>ሰርዝ</value></data>
+  <data name="AlarmMissed" xml:space="preserve"><value>ማንቂያ አልፏል (ከሁለት ደቂቃ በላይ)።</value></data>
+  <data name="AlarmRadioMode" xml:space="preserve"><value>የሬዲዮ ማንቂያ</value></data>
+  <data name="AlarmFallbackMode" xml:space="preserve"><value>ተለዋጭ ድምፅ</value></data>
 </root>

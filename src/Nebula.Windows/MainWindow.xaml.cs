@@ -43,6 +43,7 @@ public sealed partial class MainWindow : Window
         InitializeEbook();
         InitializeSleep();
         LoadRadioFavorites();
+        InitializeAlarm();
         RadioPlaybackStatus.Text = _resources.GetString("RadioPlaybackReady");
         AppNavigation.SelectedItem = AppNavigation.MenuItems[0];
         ShowPage("home");
@@ -188,6 +189,7 @@ public sealed partial class MainWindow : Window
 
     private void PlayStation(RadioStation station)
     {
+        if(_ringingAlarm!=null){StopAlarm();}
         if (!Uri.TryCreate(station.Url, UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https"))
         { RadioErrorText.Text = _resources.GetString("RadioCustomInvalid"); return; }
         try

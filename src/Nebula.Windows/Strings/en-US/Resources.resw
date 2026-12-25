@@ -294,4 +294,34 @@
   <data name="CatalogDownloadLabel" xml:space="preserve"><value>Download EPUB</value></data>
   <data name="CatalogDownloading" xml:space="preserve"><value>Checking and downloading EPUB…</value></data>
   <data name="CatalogAdded" xml:space="preserve"><value>Book added to shelf.</value></data>
+  <data name="AlarmRingingTitle.Text" xml:space="preserve"><value>Good morning!</value></data>
+  <data name="AlarmStop.Content" xml:space="preserve"><value>STOP</value></data>
+  <data name="AlarmTitle.Text" xml:space="preserve"><value>Radio alarm</value></data>
+  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>NEBULA must remain open and the device awake. Alarms are not guaranteed when the app is closed, the device is asleep or switched off; don't let the sleep timer close the app.</value></data>
+  <data name="AlarmNew.Content" xml:space="preserve"><value>Add alarm</value></data>
+  <data name="AlarmEdit.Content" xml:space="preserve"><value>Edit</value></data>
+  <data name="AlarmDelete.Content" xml:space="preserve"><value>Delete</value></data>
+  <data name="AlarmError" xml:space="preserve"><value>Alarm error: check settings, station or sound.</value></data>
+  <data name="AlarmOnce" xml:space="preserve"><value>Once</value></data>
+  <data name="AlarmStation" xml:space="preserve"><value>Main station from favorites</value></data>
+  <data name="AlarmTime" xml:space="preserve"><value>Alarm time</value></data>
+  <data name="AlarmEnabled" xml:space="preserve"><value>Enabled</value></data>
+  <data name="AlarmDisabled" xml:space="preserve"><value>Off</value></data>
+  <data name="AlarmEnable" xml:space="preserve"><value>Enable</value></data>
+  <data name="AlarmDisable" xml:space="preserve"><value>Disable</value></data>
+  <data name="AlarmRepeat" xml:space="preserve"><value>Repeat</value></data>
+  <data name="AlarmDefaultTone" xml:space="preserve"><value>NEBULA default tone</value></data>
+  <data name="AlarmChooseTone" xml:space="preserve"><value>Choose audio file</value></data>
+  <data name="AlarmRepeatHint" xml:space="preserve"><value>No weekdays selected = once.</value></data>
+  <data name="AlarmNoFavorites" xml:space="preserve"><value>Save or select an existing favorite radio station.</value></data>
+  <data name="AlarmFallback" xml:space="preserve"><value>Fallback tone if stream fails</value></data>
+  <data name="AlarmSave" xml:space="preserve"><value>Save</value></data>
+  <data name="AlarmSaved" xml:space="preserve"><value>Alarm saved.</value></data>
+  <data name="AlarmNewTitle" xml:space="preserve"><value>New alarm</value></data>
+  <data name="AlarmEditTitle" xml:space="preserve"><value>Edit alarm</value></data>
+  <data name="AlarmDeleteTitle" xml:space="preserve"><value>Delete alarm?</value></data>
+  <data name="AlarmConfirmDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="AlarmMissed" xml:space="preserve"><value>An alarm was missed (more than two minutes).</value></data>
+  <data name="AlarmRadioMode" xml:space="preserve"><value>Radio alarm</value></data>
+  <data name="AlarmFallbackMode" xml:space="preserve"><value>Fallback tone</value></data>
 </root>

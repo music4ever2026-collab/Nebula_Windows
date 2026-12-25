@@ -839,3 +839,51 @@ try
     catch(IOException){Check(!File.Exists(temp)&&File.Exists(original),"MobileRead owned temporary cleanup cannot remove original");}
 }
 finally{catalogRoot.Delete(true);}
+
+
+// Pure fake-clock alarm tests; never trigger audio or create system schedules.
+var utcZone=TimeZoneInfo.Utc;
+var alarmNow=new DateTimeOffset(2026,12,25,6,30,0,TimeSpan.Zero);
+var alarmConfig=new RadioAlarm(Guid.NewGuid(),7,0,0,"radio-id","https://example.test/stream","Synthetic radio",null,false);
+var oneTime=RadioAlarmClock.Arm(alarmConfig,alarmNow,utcZone,true);
+Check(oneTime.Enabled&&oneTime.NextUtc==new DateTimeOffset(2026,12,25,7,0,0,TimeSpan.Zero),"alarm one-time today");
+Check(RadioAlarmClock.Next(alarmNow,utcZone,6,15,0)==new DateTimeOffset(2026,12,26,6,15,0,TimeSpan.Zero),"alarm passed time scheduled tomorrow");
+int mondayMask=1<<(int)DayOfWeek.Monday;
+var weekday=RadioAlarmClock.Arm(alarmConfig with{DaysMask=mondayMask},alarmNow,utcZone,true);
+Check(weekday.NextUtc==new DateTimeOffset(2026,12,28,7,0,0,TimeSpan.Zero),"alarm weekdays skip unselected dates");
+Check(!RadioAlarmClock.Evaluate(oneTime,alarmNow,utcZone).Ring,"alarm no early trigger");
+var fired=RadioAlarmClock.Evaluate(oneTime,oneTime.NextUtc!.Value.AddSeconds(5),utcZone);
+Check(fired.Ring&&!fired.Alarm.Enabled&&!RadioAlarmClock.Evaluate(fired.Alarm,oneTime.NextUtc.Value.AddSeconds(10),utcZone).Ring,"alarm one-time consumed exactly once");
+var repeated=RadioAlarmClock.Evaluate(weekday,weekday.NextUtc!.Value,utcZone);
+Check(repeated.Ring&&repeated.Alarm.Enabled&&repeated.Alarm.NextUtc==weekday.NextUtc.Value.AddDays(7),"alarm repeat schedules next occurrence");
+var missed=RadioAlarmClock.Evaluate(oneTime,oneTime.NextUtc!.Value.AddMinutes(3),utcZone);
+Check(!missed.Ring&&missed.Missed&&!missed.Alarm.Enabled,"alarm missed one-time without late ring");
+var missedRepeat=RadioAlarmClock.Evaluate(weekday,weekday.NextUtc!.Value.AddMinutes(3),utcZone);
+Check(!missedRepeat.Ring&&missedRepeat.Missed&&missedRepeat.Alarm.NextUtc==weekday.NextUtc.Value.AddDays(7),"alarm missed recurring time advances");
+var customZone=TimeZoneInfo.CreateCustomTimeZone("NEBULA-UTC+1",TimeSpan.FromHours(1),"UTC+1","UTC+1");
+var changedZone=RadioAlarmClock.Evaluate(oneTime,alarmNow,customZone);
+Check(!changedZone.Ring&&changedZone.Alarm.ZoneId==customZone.Id&&changedZone.Alarm.NextUtc==new DateTimeOffset(2026,12,26,6,0,0,TimeSpan.Zero),"alarm timezone change recalculates local clock");
+var startDst=TimeZoneInfo.TransitionTime.CreateFloatingDateRule(new DateTime(1,1,1,2,0,0),3,5,DayOfWeek.Sunday);
+var endDst=TimeZoneInfo.TransitionTime.CreateFloatingDateRule(new DateTime(1,1,1,3,0,0),10,5,DayOfWeek.Sunday);
+var adjustment=TimeZoneInfo.AdjustmentRule.CreateAdjustmentRule(new DateTime(2026,1,1),new DateTime(2026,12,31),TimeSpan.FromHours(1),startDst,endDst);
+var dst=TimeZoneInfo.CreateCustomTimeZone("NEBULA-DST",TimeSpan.FromHours(1),"DST","Standard","Summer",[adjustment]);
+Check(RadioAlarmClock.Next(new DateTimeOffset(2026,3,29,0,0,0,TimeSpan.Zero),dst,2,30,0)==new DateTimeOffset(2026,3,29,1,0,0,TimeSpan.Zero),"alarm DST gap moves to first valid minute");
+var fall=RadioAlarmClock.Next(new DateTimeOffset(2026,10,24,20,0,0,TimeSpan.Zero),dst,2,30,0);
+Check(fall==new DateTimeOffset(2026,10,25,0,30,0,TimeSpan.Zero)&&
+    RadioAlarmClock.Next(fall.AddMinutes(5),dst,2,30,0)>fall.AddHours(12),"alarm DST repeated hour fires only first occurrence");
+Check(RadioAlarmClock.StationMatches(alarmConfig,"radio-id","https://example.test/new")&&
+    RadioAlarmClock.StationMatches(alarmConfig,"other","https://example.test/stream")&&
+    !RadioAlarmClock.StationMatches(alarmConfig,"radio-id","file:///bad")&&!RadioAlarmClock.ValidStream("https://user:pass@example.test/"),"alarm requires valid current favorite URL");
+var alarmTestDir=Directory.CreateTempSubdirectory("nebula-alarm-");
+try
+{
+    var alarmFile=Path.Combine(alarmTestDir.FullName,"alarms.json");
+    RadioAlarmClock.Save(alarmFile,[oneTime,weekday]);
+    Check(RadioAlarmClock.Read(alarmFile).SequenceEqual(new[]{oneTime,weekday}),"alarm persisted UTC occurrence and weekday settings");
+    try{RadioAlarmClock.Save(alarmFile,[oneTime,oneTime]);throw new Exception("Duplicate alarm accepted");}
+    catch(InvalidDataException){Check(RadioAlarmClock.Read(alarmFile).Count==2,"alarm invalid edits cannot overwrite valid settings");}
+}
+finally{alarmTestDir.Delete(true);}
+byte[] alarmWave=RadioAlarmClock.StandardTone();
+Check(alarmWave.Length==64044&&alarmWave.AsSpan(0,4).SequenceEqual("RIFF"u8)&&alarmWave.AsSpan(8,4).SequenceEqual("WAVE"u8)&&
+    alarmWave.Skip(44).Any(b=>b!=0),"alarm functional PCM signal format");

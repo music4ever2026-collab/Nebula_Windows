@@ -38,6 +38,7 @@ public sealed partial class MainWindow
             {
                 var exit = _sleep.CloseApp;
                 SaveSleep(_sleep.Cancel());
+                StopAlarm();
                 StopRadio();
                 StopMusic();
                 StopLive();

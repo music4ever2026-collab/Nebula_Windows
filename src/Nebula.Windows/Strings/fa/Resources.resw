@@ -294,4 +294,34 @@
   <data name="CatalogDownloadLabel" xml:space="preserve"><value>دانلود EPUB</value></data>
   <data name="CatalogDownloading" xml:space="preserve"><value>در حال بررسی و دانلود EPUB…</value></data>
   <data name="CatalogAdded" xml:space="preserve"><value>کتاب به قفسه اضافه شد.</value></data>
+  <data name="AlarmRingingTitle.Text" xml:space="preserve"><value>صبح بخیر!</value></data>
+  <data name="AlarmStop.Content" xml:space="preserve"><value>توقف</value></data>
+  <data name="AlarmTitle.Text" xml:space="preserve"><value>زنگ رادیویی</value></data>
+  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>NEBULA باید باز و دستگاه بیدار بماند. هنگام بسته بودن برنامه، خواب یا خاموشی دستگاه، زنگ تضمین نمی‌شود؛ تایمر خواب نباید برنامه را ببندد.</value></data>
+  <data name="AlarmNew.Content" xml:space="preserve"><value>افزودن زنگ</value></data>
+  <data name="AlarmEdit.Content" xml:space="preserve"><value>ویرایش</value></data>
+  <data name="AlarmDelete.Content" xml:space="preserve"><value>حذف</value></data>
+  <data name="AlarmError" xml:space="preserve"><value>خطای زنگ: تنظیمات، ایستگاه یا صدا را بررسی کنید.</value></data>
+  <data name="AlarmOnce" xml:space="preserve"><value>یک‌بار</value></data>
+  <data name="AlarmStation" xml:space="preserve"><value>ایستگاه اصلی از علاقه‌مندی‌ها</value></data>
+  <data name="AlarmTime" xml:space="preserve"><value>زمان زنگ</value></data>
+  <data name="AlarmEnabled" xml:space="preserve"><value>فعال</value></data>
+  <data name="AlarmDisabled" xml:space="preserve"><value>خاموش</value></data>
+  <data name="AlarmEnable" xml:space="preserve"><value>فعال‌سازی</value></data>
+  <data name="AlarmDisable" xml:space="preserve"><value>غیرفعال‌سازی</value></data>
+  <data name="AlarmRepeat" xml:space="preserve"><value>تکرار</value></data>
+  <data name="AlarmDefaultTone" xml:space="preserve"><value>صدای پیش‌فرض NEBULA</value></data>
+  <data name="AlarmChooseTone" xml:space="preserve"><value>انتخاب فایل صوتی</value></data>
+  <data name="AlarmRepeatHint" xml:space="preserve"><value>بدون انتخاب روز یعنی یک‌بار.</value></data>
+  <data name="AlarmNoFavorites" xml:space="preserve"><value>یک ایستگاه محبوب رادیویی ذخیره یا انتخاب کنید.</value></data>
+  <data name="AlarmFallback" xml:space="preserve"><value>صدای جایگزین هنگام قطع پخش</value></data>
+  <data name="AlarmSave" xml:space="preserve"><value>ذخیره</value></data>
+  <data name="AlarmSaved" xml:space="preserve"><value>زنگ ذخیره شد.</value></data>
+  <data name="AlarmNewTitle" xml:space="preserve"><value>زنگ جدید</value></data>
+  <data name="AlarmEditTitle" xml:space="preserve"><value>ویرایش زنگ</value></data>
+  <data name="AlarmDeleteTitle" xml:space="preserve"><value>زنگ حذف شود؟</value></data>
+  <data name="AlarmConfirmDelete" xml:space="preserve"><value>حذف</value></data>
+  <data name="AlarmMissed" xml:space="preserve"><value>زنگی از دست رفت (بیش از دو دقیقه).</value></data>
+  <data name="AlarmRadioMode" xml:space="preserve"><value>زنگ رادیویی</value></data>
+  <data name="AlarmFallbackMode" xml:space="preserve"><value>صدای جایگزین</value></data>
 </root>

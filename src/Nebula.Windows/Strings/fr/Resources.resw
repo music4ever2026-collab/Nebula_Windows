@@ -294,4 +294,34 @@
   <data name="CatalogDownloadLabel" xml:space="preserve"><value>Télécharger l’EPUB</value></data>
   <data name="CatalogDownloading" xml:space="preserve"><value>Vérification et téléchargement de l’EPUB…</value></data>
   <data name="CatalogAdded" xml:space="preserve"><value>Livre ajouté à la bibliothèque.</value></data>
+  <data name="AlarmRingingTitle.Text" xml:space="preserve"><value>Bonjour !</value></data>
+  <data name="AlarmStop.Content" xml:space="preserve"><value>ARRÊT</value></data>
+  <data name="AlarmTitle.Text" xml:space="preserve"><value>Réveil radio</value></data>
+  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>NEBULA doit rester ouvert et l’appareil éveillé. Le réveil n’est pas garanti si l’application est fermée, l’appareil en veille ou éteint ; ne laissez pas la minuterie fermer l’application.</value></data>
+  <data name="AlarmNew.Content" xml:space="preserve"><value>Ajouter un réveil</value></data>
+  <data name="AlarmEdit.Content" xml:space="preserve"><value>Modifier</value></data>
+  <data name="AlarmDelete.Content" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="AlarmError" xml:space="preserve"><value>Erreur de réveil : vérifiez les réglages, la station ou le son.</value></data>
+  <data name="AlarmOnce" xml:space="preserve"><value>Une fois</value></data>
+  <data name="AlarmStation" xml:space="preserve"><value>Station principale des favoris</value></data>
+  <data name="AlarmTime" xml:space="preserve"><value>Heure du réveil</value></data>
+  <data name="AlarmEnabled" xml:space="preserve"><value>Activé</value></data>
+  <data name="AlarmDisabled" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="AlarmEnable" xml:space="preserve"><value>Activer</value></data>
+  <data name="AlarmDisable" xml:space="preserve"><value>Désactiver</value></data>
+  <data name="AlarmRepeat" xml:space="preserve"><value>Répéter</value></data>
+  <data name="AlarmDefaultTone" xml:space="preserve"><value>Son NEBULA par défaut</value></data>
+  <data name="AlarmChooseTone" xml:space="preserve"><value>Choisir un fichier audio</value></data>
+  <data name="AlarmRepeatHint" xml:space="preserve"><value>Aucun jour sélectionné = une fois.</value></data>
+  <data name="AlarmNoFavorites" xml:space="preserve"><value>Enregistrez ou sélectionnez une station radio favorite.</value></data>
+  <data name="AlarmFallback" xml:space="preserve"><value>Son de secours si le flux échoue</value></data>
+  <data name="AlarmSave" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="AlarmSaved" xml:space="preserve"><value>Réveil enregistré.</value></data>
+  <data name="AlarmNewTitle" xml:space="preserve"><value>Nouveau réveil</value></data>
+  <data name="AlarmEditTitle" xml:space="preserve"><value>Modifier le réveil</value></data>
+  <data name="AlarmDeleteTitle" xml:space="preserve"><value>Supprimer le réveil ?</value></data>
+  <data name="AlarmConfirmDelete" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="AlarmMissed" xml:space="preserve"><value>Un réveil a été manqué (plus de deux minutes).</value></data>
+  <data name="AlarmRadioMode" xml:space="preserve"><value>Réveil radio</value></data>
+  <data name="AlarmFallbackMode" xml:space="preserve"><value>Son de secours</value></data>
 </root>
