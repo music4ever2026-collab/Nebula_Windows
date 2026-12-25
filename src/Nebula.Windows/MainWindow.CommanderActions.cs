@@ -17,6 +17,8 @@ public sealed partial class MainWindow
             !string.Equals(pane.Path,_commander[1-pane.Index].Path,StringComparison.OrdinalIgnoreCase);
         CommanderRenameAction.IsEnabled=hasSource&&selected.Length==1&&MutableSelection(selected);
         CommanderCopyAction.IsEnabled=hasSource&&hasTarget&&MutableSelection(selected);
+        CommanderMoveAction.IsEnabled=CommanderCopyAction.IsEnabled;
+        CommanderRecycleAction.IsEnabled=hasSource&&MutableSelection(selected);
         CommanderNewFolderAction.IsEnabled=hasSource;
         CommanderCancelAction.IsEnabled=_commanderOperationCancel!=null&&!_commanderOperationCancel.IsCancellationRequested;
     }
@@ -59,7 +61,9 @@ public sealed partial class MainWindow
         finally{_commanderDialog=false;if(!_commanderClosing)UpdateAllCommanderButtons();}
     }
     private bool SameCommanderSession(long session)=>_commanderPage&&!_commanderClosing&&session==_commanderSession;
-    private async void CommanderCopyAction_Click(object sender,RoutedEventArgs e)
+    private async void CommanderCopyAction_Click(object sender,RoutedEventArgs e)=>await CommanderTransfer(false);
+    private async void CommanderMoveAction_Click(object sender,RoutedEventArgs e)=>await CommanderTransfer(true);
+    private async Task CommanderTransfer(bool move)
     {
         if(!_commanderPage||_commanderClosing||_commanderDialog)return;
         var source=_commander[_commanderActive];var target=_commander[1-_commanderActive];
@@ -72,14 +76,18 @@ public sealed partial class MainWindow
         {
             var summary=_resources.GetString("CommanderSource")+": "+from+"\n"+_resources.GetString("CommanderTarget")+": "+to+
                 "\n"+_resources.GetString("CommanderSelected")+": "+selected.Length+"\n"+string.Join("\n",selected.Take(12).Select(x=>x.Name))+
-                (selected.Length>12?"\n…":"")+"\n\n"+_resources.GetString("CommanderCopyConfirm");
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("CommanderCopyTitle"),
+                (selected.Length>12?"\n…":"")+"\n\n"+_resources.GetString(move?"CommanderMoveConfirm":"CommanderCopyConfirm");
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString(move?"CommanderMoveTitle":"CommanderCopyTitle"),
                 Content=new ScrollViewer{MaxHeight=380,Content=new TextBlock{Text=summary,TextWrapping=TextWrapping.Wrap}},
                 PrimaryButtonText=_resources.GetString("CommanderConfirm"),CloseButtonText=_resources.GetString("GuideClose"),DefaultButton=ContentDialogButton.Close};
             if(await dialog.ShowAsync()!=ContentDialogResult.Primary||!SameCommanderSession(session))return;
             string doneLabel=_resources.GetString("CommanderCopyDone"),workingLabel=_resources.GetString("CommanderWorking");
+            string kept=_resources.GetString("CommanderSourceKept"),unknown=_resources.GetString("CommanderRemovalUnknown");
+            var labels=RemovalLabels();
+            var owner=WinRT.Interop.WindowNative.GetWindowHandle(this);
             await RunCommanderAction(cancel=>
             {
+                var removal=move?CommanderFileOperations.PrepareRemoval(from,selected,cancel):null;
                 var plan=CommanderFileOperations.Prepare(from,to,selected,cancel);
                 var count=CommanderFileOperations.Copy(plan,cancel,(done,total)=>
                 {
@@ -87,7 +95,57 @@ public sealed partial class MainWindow
                     DispatcherQueue.TryEnqueue(()=>{if(SameCommanderSession(session)&&!cancel.IsCancellationRequested)
                         CommanderOperationStatus.Text=workingLabel+" "+done+" / "+total;});
                 });
-                return doneLabel+" "+count;
+                string result=doneLabel+" "+count;
+                if(removal==null)return result;
+                bool shellStarted=false;
+                try
+                {
+                    var recycled=CommanderFileOperations.CompleteMove(plan,removal,cancel,(r,copy,ct)=>
+                    {
+                        shellStarted=true;
+                        return CommanderRecycle.Run(r,copy,owner,ct);
+                    });
+                    return result+" · "+FormatRemoval(recycled,labels);
+                }
+                catch(Exception ex)
+                {
+                    // Verification failure is before the shell is called. A shell
+                    // exception, on the other hand, must not be reported as 'all kept'.
+                    return result+" · "+(shellStarted?unknown:kept)+" "+ex.Message;
+                }
+            });
+        }
+        catch(Exception ex){if(SameCommanderSession(session))CommanderOperationStatus.Text=_resources.GetString("CommanderOperationError")+" "+ex.Message;}
+        finally{_commanderDialog=false;if(!_commanderClosing)UpdateAllCommanderButtons();}
+    }
+    private sealed record CommanderRemovalLabels(string Recycled,string Removed,string Remaining,string Unknown);
+    private CommanderRemovalLabels RemovalLabels()=>new(_resources.GetString("CommanderRecycled"),_resources.GetString("CommanderRemoved"),_resources.GetString("CommanderRemaining"),_resources.GetString("CommanderRemovalUnknown"));
+    private static string FormatRemoval(CommanderRemovalOutcome result,CommanderRemovalLabels labels)
+        =>labels.Recycled+" "+result.Recycled+" · "+labels.Removed+" "+result.Removed+" · "+labels.Remaining+" "+result.Remaining+
+            (result.Error==null?"":" · "+result.Error)+(result.Removed!=result.Recycled?" · "+labels.Unknown:"");
+    private async void CommanderRecycleAction_Click(object sender,RoutedEventArgs e)
+    {
+        if(!_commanderPage||_commanderClosing||_commanderDialog)return;
+        var source=_commander[_commanderActive];var selected=Chosen(source);string folder=source.Path;
+        if(source.Load!=null||source.Listing==null||!MutableSelection(selected))return;
+        long session=_commanderSession;
+        _commanderDialog=true;UpdateAllCommanderButtons();
+        try
+        {
+            var summary=_resources.GetString("CommanderSource")+": "+folder+"\n"+_resources.GetString("CommanderSelected")+": "+selected.Length+
+                "\n"+string.Join("\n",selected.Take(12).Select(x=>x.Name))+(selected.Length>12?"\n…":"")+
+                "\n\n"+_resources.GetString("CommanderRecycleConfirm");
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("CommanderRecycleTitle"),
+                Content=new ScrollViewer{MaxHeight=380,Content=new TextBlock{Text=summary,TextWrapping=TextWrapping.Wrap}},
+                PrimaryButtonText=_resources.GetString("CommanderConfirm"),CloseButtonText=_resources.GetString("GuideClose"),DefaultButton=ContentDialogButton.Close};
+            if(await dialog.ShowAsync()!=ContentDialogResult.Primary||!SameCommanderSession(session))return;
+            var labels=RemovalLabels();
+            var owner=WinRT.Interop.WindowNative.GetWindowHandle(this);
+            await RunCommanderAction(cancel=>
+            {
+                var plan=CommanderFileOperations.PrepareRemoval(folder,selected,cancel);
+                try{return FormatRemoval(CommanderRecycle.Run(plan,null,owner,cancel),labels);}
+                catch(Exception ex){return labels.Unknown+" "+ex.Message;}
             });
         }
         catch(Exception ex){if(SameCommanderSession(session))CommanderOperationStatus.Text=_resources.GetString("CommanderOperationError")+" "+ex.Message;}

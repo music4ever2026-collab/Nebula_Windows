@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 مساعدة</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 رجوع</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>مساعدة Commander</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>لوحتان مستقلتان. يحدد الاختيار المصدر واللوحة الأخرى الوجهة. يفتح F3 المجلد أو الملف المحدد. يعود F10 إلى الصفحة الرئيسية.</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>لوحتان مستقلتان. يحدد الاختيار المصدر واللوحة الأخرى الوجهة. يفتح F3 المجلد أو الملف المحدد. يعود F10 إلى الصفحة الرئيسية. · F2 إعادة تسمية / F5 نسخ / F6 نقل / F7 جديد / F8 حذف</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 إعادة تسمية</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 نسخ</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 جديد</value></data>
@@ -216,4 +216,14 @@
   <data name="CommanderCancelPending" xml:space="preserve"><value>طُلب الإلغاء؛ جارٍ إنهاء الملف الحالي.</value></data>
   <data name="CommanderSourceKept" xml:space="preserve"><value>تم الاحتفاظ بالأصول.</value></data>
   <data name="CommanderTemporary" xml:space="preserve"><value>المجلد المؤقت المتبقي:</value></data>
+  <data name="CommanderMoveAction.Content" xml:space="preserve"><value>F6 نقل</value></data>
+  <data name="CommanderRecycleAction.Content" xml:space="preserve"><value>F8 حذف</value></data>
+  <data name="CommanderMoveTitle" xml:space="preserve"><value>نقل</value></data>
+  <data name="CommanderRecycleTitle" xml:space="preserve"><value>نقل إلى سلة المحذوفات</value></data>
+  <data name="CommanderMoveConfirm" xml:space="preserve"><value>تُنشأ جميع نسخ الوجهة وتُتحقق أولًا. ثم تُنقل الأصول إلى سلة المحذوفات (محرك محلي ثابت فقط). ألغِ العملية إذا اقترح Windows الحذف الدائم. تبقى النسخ المكتملة عند الإلغاء.</value></data>
+  <data name="CommanderRecycleConfirm" xml:space="preserve"><value>نقل الملفات والمجلدات المحددة إلى سلة محذوفات Windows؟ لمحركات الأقراص المحلية الثابتة فقط. ألغِ العملية إذا اقترح Windows الحذف الدائم.</value></data>
+  <data name="CommanderRecycled" xml:space="preserve"><value>تم تأكيد سلة المحذوفات:</value></data>
+  <data name="CommanderRemoved" xml:space="preserve"><value>أُزيل من المصدر:</value></data>
+  <data name="CommanderRemaining" xml:space="preserve"><value>المصدر باقٍ أو غير مؤكد:</value></data>
+  <data name="CommanderRemovalUnknown" xml:space="preserve"><value>الحالة غير مؤكدة. تحقق من المصدر والوجهة.</value></data>
 </root>

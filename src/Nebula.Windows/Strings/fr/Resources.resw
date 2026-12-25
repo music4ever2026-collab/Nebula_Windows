@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 Aide</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Retour</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Aide Commander</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>Deux panneaux indépendants. La sélection définit la source, l’autre panneau est la cible. F3 ouvre le dossier ou fichier sélectionné. F10 revient à l’accueil.</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>Deux panneaux indépendants. La sélection définit la source, l’autre panneau est la cible. F3 ouvre le dossier ou fichier sélectionné. F10 revient à l’accueil. · F2 Renommer / F5 Copier / F6 Déplacer / F7 Nouveau / F8 Supprimer</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Renommer</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Copier</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Nouveau</value></data>
@@ -216,4 +216,14 @@
   <data name="CommanderCancelPending" xml:space="preserve"><value>Annulation demandée ; fichier en cours traité.</value></data>
   <data name="CommanderSourceKept" xml:space="preserve"><value>Les originaux sont conservés.</value></data>
   <data name="CommanderTemporary" xml:space="preserve"><value>Dossier temporaire restant :</value></data>
+  <data name="CommanderMoveAction.Content" xml:space="preserve"><value>F6 Déplacer</value></data>
+  <data name="CommanderRecycleAction.Content" xml:space="preserve"><value>F8 Supprimer</value></data>
+  <data name="CommanderMoveTitle" xml:space="preserve"><value>Déplacer</value></data>
+  <data name="CommanderRecycleTitle" xml:space="preserve"><value>Déplacer vers la Corbeille</value></data>
+  <data name="CommanderMoveConfirm" xml:space="preserve"><value>Toutes les copies sont créées et vérifiées avant de déplacer les originaux dans la Corbeille (disque fixe local uniquement). Annulez si Windows propose une suppression définitive. Les copies terminées restent en cas d’annulation.</value></data>
+  <data name="CommanderRecycleConfirm" xml:space="preserve"><value>Déplacer les fichiers et dossiers sélectionnés vers la Corbeille Windows ? Disques fixes locaux uniquement. Annulez si Windows propose une suppression définitive.</value></data>
+  <data name="CommanderRecycled" xml:space="preserve"><value>Corbeille confirmée :</value></data>
+  <data name="CommanderRemoved" xml:space="preserve"><value>Retirés de la source :</value></data>
+  <data name="CommanderRemaining" xml:space="preserve"><value>Source conservée ou incertaine :</value></data>
+  <data name="CommanderRemovalUnknown" xml:space="preserve"><value>État non confirmé. Vérifiez la source et la cible.</value></data>
 </root>

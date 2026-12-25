@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 Help</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Back</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander help</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>Two independent panes. The selection defines the source, the other pane is the target. F3 opens the selected folder or file. F10 returns home.</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>Two independent panes. The selection defines the source, the other pane is the target. F3 opens the selected folder or file. F10 returns home. · F2 Rename / F5 Copy / F6 Move / F7 New / F8 Delete</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Rename</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Copy</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 New</value></data>
@@ -216,4 +216,14 @@
   <data name="CommanderCancelPending" xml:space="preserve"><value>Cancellation requested; finishing current file.</value></data>
   <data name="CommanderSourceKept" xml:space="preserve"><value>Originals are kept.</value></data>
   <data name="CommanderTemporary" xml:space="preserve"><value>Remaining temporary folder:</value></data>
+  <data name="CommanderMoveAction.Content" xml:space="preserve"><value>F6 Move</value></data>
+  <data name="CommanderRecycleAction.Content" xml:space="preserve"><value>F8 Delete</value></data>
+  <data name="CommanderMoveTitle" xml:space="preserve"><value>Move</value></data>
+  <data name="CommanderRecycleTitle" xml:space="preserve"><value>Move to Recycle Bin</value></data>
+  <data name="CommanderMoveConfirm" xml:space="preserve"><value>All target copies are completed and verified first. Only then are originals moved to the Recycle Bin (local fixed drive only). Cancel if Windows offers permanent deletion. Completed target copies remain if cancelled.</value></data>
+  <data name="CommanderRecycleConfirm" xml:space="preserve"><value>Move selected files and folders to the Windows Recycle Bin? Local fixed drives only. Cancel if Windows offers permanent deletion.</value></data>
+  <data name="CommanderRecycled" xml:space="preserve"><value>Recycle Bin confirmed:</value></data>
+  <data name="CommanderRemoved" xml:space="preserve"><value>Removed from source:</value></data>
+  <data name="CommanderRemaining" xml:space="preserve"><value>Source retained or uncertain:</value></data>
+  <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Status not confirmed. Check source and target.</value></data>
 </root>

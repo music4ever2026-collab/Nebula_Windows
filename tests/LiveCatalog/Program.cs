@@ -317,3 +317,50 @@ try
         "Commander source change before transfer preserves all files");}
 }
 finally{transferRoot.Delete(true);}
+
+var removalRoot=Directory.CreateTempSubdirectory("nebula-removal-");
+try
+{
+    var sourceDir=removalRoot.CreateSubdirectory("source");
+    var targetDir=removalRoot.CreateSubdirectory("target");
+    var first=Path.Combine(sourceDir.FullName,"one.txt");
+    var second=sourceDir.CreateSubdirectory("Two");
+    File.WriteAllText(first,"one");File.WriteAllText(Path.Combine(second.FullName,"two.txt"),"two");
+    var selection=CommanderLibrary.List(sourceDir.FullName,default).Entries.ToArray();
+    var removal=CommanderFileOperations.PrepareRemoval(sourceDir.FullName,selection,default);
+    Check(removal.Roots.Count==2&&removal.Roots.Sum(r=>r.Nodes.Count)==3,"Commander removal snapshot of exact selected roots");
+    try{CommanderFileOperations.PrepareRemoval(sourceDir.FullName,[selection[0] with{IsParent=true}],default);throw new Exception("Parent deletion accepted");}
+    catch(IOException){Check(true,"Commander removal rejects parent navigation");}
+    try{CommanderFileOperations.PrepareRemoval(sourceDir.FullName,[selection[0] with{IsLink=true}],default);throw new Exception("Link deletion accepted");}
+    catch(IOException){Check(true,"Commander removal rejects links");}
+    var plan=CommanderFileOperations.Prepare(sourceDir.FullName,targetDir.FullName,selection,default);
+    int invoked=0;
+    CommanderRemovalOutcome MockRecycle(CommanderRemovalPlan r,CommanderCopyPlan p,CancellationToken cancel)
+    {
+        invoked++;
+        Check(r.Roots.Count==2&&p.Roots.Count==2&&File.Exists(first)&&File.Exists(Path.Combine(targetDir.FullName,"one.txt")),"Commander move callback only receives verified full copy");
+        return new(0,0,r.Roots.Count,"Synthetic callback: no removal.");
+    }
+    try{CommanderFileOperations.CompleteMove(plan,removal,default,MockRecycle);throw new Exception("Removal without copies accepted");}
+    catch(IOException){Check(invoked==0&&File.Exists(first),"Commander move prevents removal before target copies");}
+    CommanderFileOperations.Copy(plan,default);
+    var result=CommanderFileOperations.CompleteMove(plan,removal,default,MockRecycle);
+    Check(invoked==1&&result.Remaining==2&&!result.Complete&&File.Exists(first),"Commander partial removal result retains existing target copies");
+    File.WriteAllText(Path.Combine(targetDir.FullName,"one.txt"),"bad");
+    try{CommanderFileOperations.CompleteMove(plan,removal,default,MockRecycle);throw new Exception("Damaged target accepted");}
+    catch(IOException){Check(invoked==1&&File.ReadAllText(first)=="one","Commander move refuses altered target before removal");}
+    File.WriteAllText(Path.Combine(targetDir.FullName,"one.txt"),"one");
+    using var cancelled=new CancellationTokenSource();cancelled.Cancel();
+    try{CommanderFileOperations.CompleteMove(plan,removal,cancelled.Token,MockRecycle);throw new Exception("Cancelled move accepted");}
+    catch(OperationCanceledException){Check(invoked==1&&File.Exists(first),"Commander cancelled move never removes sources");}
+    File.WriteAllText(first,"changed");
+    try{CommanderFileOperations.ValidateRemoval(removal,default);throw new Exception("Stale removal accepted");}
+    catch(IOException){Check(File.ReadAllText(first)=="changed","Commander removal refuses stale source");}
+    Check(!CommanderFileOperations.RecycleAllowed(0,true,false)&&!CommanderFileOperations.RecycleAllowed(0x80,false,false)&&
+        !CommanderFileOperations.RecycleAllowed(0x80,true,true)&&CommanderFileOperations.RecycleAllowed(0x80,true,false),
+        "Commander shell veto missing recycle flag, wrong item, cancellation");
+    Check(new CommanderRemovalOutcome(2,2,0,null).Complete&&!new CommanderRemovalOutcome(1,2,0,null).Complete&&
+        !new CommanderRemovalOutcome(1,1,1,"cancelled").Complete,
+        "Commander only confirmed full recycle is complete");
+}
+finally{removalRoot.Delete(true);}

@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 Справка</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Назад</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Справка Commander</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>Две независимые панели. Выбор задаёт источник, другая панель — назначение. F3 открывает выбранную папку или файл. F10 возвращает на главную.</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>Две независимые панели. Выбор задаёт источник, другая панель — назначение. F3 открывает выбранную папку или файл. F10 возвращает на главную. · F2 Имя / F5 Копировать / F6 Переместить / F7 Создать / F8 Удалить</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Имя</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Копировать</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Создать</value></data>
@@ -216,4 +216,14 @@
   <data name="CommanderCancelPending" xml:space="preserve"><value>Запрошена отмена; завершается текущий файл.</value></data>
   <data name="CommanderSourceKept" xml:space="preserve"><value>Оригиналы сохранены.</value></data>
   <data name="CommanderTemporary" xml:space="preserve"><value>Оставшаяся временная папка:</value></data>
+  <data name="CommanderMoveAction.Content" xml:space="preserve"><value>F6 Переместить</value></data>
+  <data name="CommanderRecycleAction.Content" xml:space="preserve"><value>F8 Удалить</value></data>
+  <data name="CommanderMoveTitle" xml:space="preserve"><value>Переместить</value></data>
+  <data name="CommanderRecycleTitle" xml:space="preserve"><value>В корзину</value></data>
+  <data name="CommanderMoveConfirm" xml:space="preserve"><value>Сначала все копии в назначении создаются и проверяются. Только затем оригиналы перемещаются в корзину (только локальный несъёмный диск). Отмените, если Windows предлагает безвозвратное удаление. Готовые копии при отмене сохраняются.</value></data>
+  <data name="CommanderRecycleConfirm" xml:space="preserve"><value>Переместить выбранные файлы и папки в корзину Windows? Только локальные несъёмные диски. Отмените, если Windows предлагает безвозвратное удаление.</value></data>
+  <data name="CommanderRecycled" xml:space="preserve"><value>Подтверждено в корзине:</value></data>
+  <data name="CommanderRemoved" xml:space="preserve"><value>Удалено из источника:</value></data>
+  <data name="CommanderRemaining" xml:space="preserve"><value>Источник сохранён или неясен:</value></data>
+  <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Статус не подтверждён. Проверьте источник и назначение.</value></data>
 </root>

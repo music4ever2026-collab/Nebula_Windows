@@ -195,7 +195,9 @@
       <Button x:Name="CommanderRenameAction" x:Uid="CommanderRenameAction" Click="CommanderRenameAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F2"/></Button.KeyboardAccelerators></Button>
       <Button x:Name="CommanderOpenAction" x:Uid="CommanderOpenAction" Click="CommanderOpenAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F3"/></Button.KeyboardAccelerators></Button>
       <Button x:Name="CommanderCopyAction" x:Uid="CommanderCopyAction" Click="CommanderCopyAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F5"/></Button.KeyboardAccelerators></Button>
+      <Button x:Name="CommanderMoveAction" x:Uid="CommanderMoveAction" Click="CommanderMoveAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F6"/></Button.KeyboardAccelerators></Button>
       <Button x:Name="CommanderNewFolderAction" x:Uid="CommanderNewFolderAction" Click="CommanderNewFolderAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F7"/></Button.KeyboardAccelerators></Button>
+      <Button x:Name="CommanderRecycleAction" x:Uid="CommanderRecycleAction" Click="CommanderRecycleAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F8"/></Button.KeyboardAccelerators></Button>
       <Button x:Name="CommanderInfoAction" x:Uid="CommanderInfoAction" Click="CommanderInfoAction_Click"/>
       <Button x:Name="CommanderCancelAction" x:Uid="CommanderCancelAction" Click="CommanderCancelAction_Click" Visibility="Collapsed"/>
       <Button x:Name="CommanderExitAction" x:Uid="CommanderExitAction" Click="CommanderExitAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F10"/></Button.KeyboardAccelerators></Button>

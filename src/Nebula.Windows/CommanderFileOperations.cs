@@ -9,6 +9,11 @@ namespace Nebula.Windows;
 public sealed record CommanderCopyNode(string Relative,bool Folder,long Bytes,DateTime ModifiedUtc);
 public sealed record CommanderCopyRoot(string Name,IReadOnlyList<CommanderCopyNode> Nodes);
 public sealed record CommanderCopyPlan(string Source,string Destination,IReadOnlyList<CommanderCopyRoot> Roots);
+public sealed record CommanderRemovalPlan(string Source,string Identity,IReadOnlyList<CommanderCopyRoot> Roots);
+public sealed record CommanderRemovalOutcome(int Recycled,int Removed,int Remaining,string? Error)
+{
+    public bool Complete=>Error==null&&Recycled==Removed&&Remaining==0;
+}
 public sealed class CommanderCopyException(string message,int published,string? leftover,Exception inner):IOException(message,inner)
 {
     public int Published {get;}=published;
@@ -246,6 +251,61 @@ public static class CommanderFileOperations
         }
         ValidateSource(plan,cancel);
     }
+    // Do not request permanent deletion on a provider without a local fixed-volume recycle path.
+    private static string RecycleDirectory(string source)
+    {
+        source=SafeDirectory(source);
+        if(OperatingSystem.IsWindows()&&new DriveInfo(Path.GetPathRoot(source)!).DriveType!=DriveType.Fixed)
+            throw new IOException("Recycle operations require a local fixed drive; use Copy on this source.");
+        return CanonicalDirectory(source);
+    }
+    public static CommanderRemovalPlan PrepareRemoval(string source,IReadOnlyList<CommanderEntry> selection,CancellationToken cancel)
+    {
+        cancel.ThrowIfCancellationRequested();
+        source=SafeDirectory(source);
+        string identity=RecycleDirectory(source);
+        if(selection.Count==0||selection.Count>256)throw new IOException("Select up to 256 regular entries.");
+        var names=new HashSet<string>(Names);
+        var roots=new List<CommanderCopyRoot>();int count=0;
+        foreach(var entry in selection)
+        {
+            cancel.ThrowIfCancellationRequested();
+            SelectedPath(source,entry);
+            if(!names.Add(entry.Name))throw new IOException("Duplicate selection.");
+            roots.Add(Snapshot(source,entry.Name,ref count,cancel));
+        }
+        return new(source,identity,roots);
+    }
+    public static void ValidateRemovalRoot(CommanderRemovalPlan plan,CommanderCopyRoot root,CancellationToken cancel)
+    {
+        cancel.ThrowIfCancellationRequested();
+        if(!Names.Equals(RecycleDirectory(plan.Source),plan.Identity)||!ValidName(root.Name)||
+            !plan.Roots.Any(r=>ReferenceEquals(r,root)))throw new IOException("Removal selection or location changed.");
+        int count=0;
+        var current=Snapshot(plan.Source,root.Name,ref count,cancel);
+        if(!current.Nodes.SequenceEqual(root.Nodes))throw new IOException("Source changed: "+root.Name);
+    }
+    public static void ValidateRemoval(CommanderRemovalPlan plan,CancellationToken cancel)
+    {
+        if(plan.Roots.Count==0||plan.Roots.Count>256||plan.Roots.Select(r=>r.Name).Distinct(Names).Count()!=plan.Roots.Count)
+            throw new IOException("Invalid removal plan.");
+        foreach(var root in plan.Roots)ValidateRemovalRoot(plan,root,cancel);
+    }
+    public static CommanderRemovalOutcome CompleteMove(CommanderCopyPlan plan,CommanderRemovalPlan original,CancellationToken cancel,
+        Func<CommanderRemovalPlan,CommanderCopyPlan,CancellationToken,CommanderRemovalOutcome> recycle)
+    {
+        if(!Names.Equals(plan.Source,original.Source)||plan.Roots.Count!=original.Roots.Count||
+            !plan.Roots.Zip(original.Roots).All(pair=>Names.Equals(pair.First.Name,pair.Second.Name)&&pair.First.Nodes.SequenceEqual(pair.Second.Nodes)))
+            throw new IOException("Move selection changed before copying.");
+        // No callback that removes originals is reachable until every target copy
+        // has been published and its manifest and regular-file hashes verified.
+        VerifyPublished(plan,cancel);
+        ValidateRemoval(original,cancel);
+        cancel.ThrowIfCancellationRequested();
+        return recycle(original,plan,cancel);
+    }
+    public static bool RecycleAllowed(uint flags,bool exactSelection,bool cancelled)
+        =>(flags&0x80)!=0&&exactSelection&&!cancelled;
     public static int Copy(CommanderCopyPlan plan,CancellationToken cancel,Action<int,int>? progress=null)
     {
         ValidateSource(plan,cancel);

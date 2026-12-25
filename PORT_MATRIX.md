@@ -10,7 +10,7 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 | Browser | [x] WebView2, Suche/Navigation/Favoriten, Medienübersicht, Vollbild | native Medienwiedergabe/Browser-UI-Parität, reale Tests; keine Zertifikatsprüfung eigenmächtig lockern |
 | Einschlaftimer | [x] #48 CI grün | Reale Wiedergabe-/Standby-Prüfung |
 | DivX | [x] Paket 1: lokale Dateien/Ordner, Liste, native Wiedergabe/Resume, Queue, Vollfenster, Sleep Stop | #50: 48 Regressionen, x86/x64/ARM64 und Artefakte grün; echtes Gerät offen; echte Windows-Codecs, LibVLC-Alternative, Codec-Inventar und Android-Gesten/PiP; Videothek-Regale erst Planung im Android-Handoff |
-| Commander Explorer | [x] Paket 1: zwei unabhängige Fenster, Quelle/Ziel, direkter Speicher, Laufwerks-/Ordnerwahl, `..`, Suche/Sortierung/Mehrfachauswahl, Öffnen/Info, Navigation unten, F1/F3/F10 |  #52: 62 Regressionen, alle drei Builds/Artefakte grün. Paket 2A: F2 Umbenennen, F5 Kopieren, F7 neuer Ordner implementiert, CI offen. Paket 2B: F6 Verschieben und F8 Papierkorb erst nach verifizierter Kopierbasis; Archivfunktionen & Gerätetest; kein SAF/iADB/Vault |
+| Commander Explorer | [x] Paket 1: zwei unabhängige Fenster, Quelle/Ziel, direkter Speicher, Laufwerks-/Ordnerwahl, `..`, Suche/Sortierung/Mehrfachauswahl, Öffnen/Info, Navigation unten, F1/F3/F10 |  #52: 62 Regressionen, alle drei Builds/Artefakte grün. Paket 2A: #53 76 Regressionen und drei Builds grün. Paket 2B: F6 Verschieben und F8 Papierkorb implementiert (lokale Festplatte, Shell-Recycle mit Veto), CI offen. Archivfunktionen & Gerätetest; kein SAF/iADB/Vault |
 | E-Book | [ ] | lokales Regal und Reader: Formate und Abhängigkeiten anhand Android-Quelle prüfen |
 | Wecker | [ ] | vereinbarte Funktionen, Windows-native Zeitplanung (Standby/geschlossene App unterscheiden) |
 | Discovery | [ ] | Anforderungen und Datenquellen gegen Android-Quelle prüfen, keine neue Telemetrie |
@@ -22,6 +22,6 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 
 - [x] Bestandsaufnahme Repo-Bäume, öffentliche Moduldateien und bestehende Windows-Handoffs; Nutzerwunsch und Ausschluss dokumentiert.
 - [x] DivX-Paket 1 umgesetzt; #49 alle 48 Regressionen grün, Kompilierung rot; Vollbild-API korrigiert.
-- [x] #50 DivX-Folgebuild auf 06ede6f grün; Commander Paket 1 umgesetzt; #52 62 Regressionen und drei Builds grün; Commander Paket 2A implementiert, CI ausstehend.
+- [x] #50 DivX-Folgebuild auf 06ede6f grün; Commander Paket 1 umgesetzt; #52 62 Regressionen und drei Builds grün; Commander Paket 2A #53 grün, Paket 2B implementiert, CI ausstehend.
 - [ ] Weitere Module **nacheinander**; vor jedem Paket aktuelle Android-Referenz/Windows-HEAD/Datei-SHAs abgleichen. Bereits implementierte Funktionen nicht doppeln. Kein manueller Build/Tests, nur Auto-CI und verifizierte Ergebnisse.
 - [ ] Geräteabnahme mit Windows-Tablet und Nutzer: UI, Medienformate, schwache Hardware, RTL, Netzwerk-/Dateizugriff. Fehlende Hardwaretests transparent.

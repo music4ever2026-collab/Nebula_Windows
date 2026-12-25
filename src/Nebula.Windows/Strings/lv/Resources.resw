@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 Palīdzība</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Atpakaļ</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander palīdzība</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>Divas neatkarīgas rūtis. Atlase nosaka avotu, otra rūts ir mērķis. F3 atver atlasīto mapi vai failu. F10 atgriežas sākumlapā.</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>Divas neatkarīgas rūtis. Atlase nosaka avotu, otra rūts ir mērķis. F3 atver atlasīto mapi vai failu. F10 atgriežas sākumlapā. · F2 Pārdēvēt / F5 Kopēt / F6 Pārvietot / F7 Jauns / F8 Dzēst</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Pārdēvēt</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Kopēt</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Jauns</value></data>
@@ -216,4 +216,14 @@
   <data name="CommanderCancelPending" xml:space="preserve"><value>Pieprasīta atcelšana; pabeidz pašreizējo failu.</value></data>
   <data name="CommanderSourceKept" xml:space="preserve"><value>Oriģināli saglabāti.</value></data>
   <data name="CommanderTemporary" xml:space="preserve"><value>Atlikusī pagaidu mape:</value></data>
+  <data name="CommanderMoveAction.Content" xml:space="preserve"><value>F6 Pārvietot</value></data>
+  <data name="CommanderRecycleAction.Content" xml:space="preserve"><value>F8 Dzēst</value></data>
+  <data name="CommanderMoveTitle" xml:space="preserve"><value>Pārvietot</value></data>
+  <data name="CommanderRecycleTitle" xml:space="preserve"><value>Pārvietot uz atkritni</value></data>
+  <data name="CommanderMoveConfirm" xml:space="preserve"><value>Vispirms visas mērķa kopijas tiek izveidotas un pārbaudītas. Tikai tad oriģināli tiek pārvietoti uz atkritni (tikai lokāls fiksēts disks). Atceliet, ja Windows piedāvā neatgriezenisku dzēšanu. Gatavās kopijas paliek.</value></data>
+  <data name="CommanderRecycleConfirm" xml:space="preserve"><value>Pārvietot atlasītos failus un mapes uz Windows atkritni? Tikai lokāli fiksētie diski. Atceliet, ja tiek piedāvāta neatgriezeniska dzēšana.</value></data>
+  <data name="CommanderRecycled" xml:space="preserve"><value>Atkritne apstiprināta:</value></data>
+  <data name="CommanderRemoved" xml:space="preserve"><value>Noņemti no avota:</value></data>
+  <data name="CommanderRemaining" xml:space="preserve"><value>Avots saglabāts vai neskaidrs:</value></data>
+  <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Statuss nav apstiprināts. Pārbaudiet avotu un mērķi.</value></data>
 </root>

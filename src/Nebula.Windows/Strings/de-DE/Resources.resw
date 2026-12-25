@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 Hilfe</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Zurück</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander-Hilfe</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>Zwei unabhängige Fenster. Eine Auswahl bestimmt die Quelle, das andere Fenster ist das Ziel. F3 öffnet den markierten Ordner oder die Datei. F10 kehrt zur Startseite zurück.</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>Zwei unabhängige Fenster. Eine Auswahl bestimmt die Quelle, das andere Fenster ist das Ziel. F3 öffnet den markierten Ordner oder die Datei. F10 kehrt zur Startseite zurück. · F2 Name / F5 Kopieren / F6 Verschieben / F7 Neu / F8 Löschen</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Name</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Kopieren</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Neu</value></data>
@@ -216,4 +216,14 @@
   <data name="CommanderCancelPending" xml:space="preserve"><value>Abbruch angefordert; aktuelle Datei wird beendet.</value></data>
   <data name="CommanderSourceKept" xml:space="preserve"><value>Originale bleiben erhalten.</value></data>
   <data name="CommanderTemporary" xml:space="preserve"><value>Verbleibender temporärer Ordner:</value></data>
+  <data name="CommanderMoveAction.Content" xml:space="preserve"><value>F6 Verschieben</value></data>
+  <data name="CommanderRecycleAction.Content" xml:space="preserve"><value>F8 Löschen</value></data>
+  <data name="CommanderMoveTitle" xml:space="preserve"><value>Verschieben</value></data>
+  <data name="CommanderRecycleTitle" xml:space="preserve"><value>In den Papierkorb</value></data>
+  <data name="CommanderMoveConfirm" xml:space="preserve"><value>Alle Zielkopien werden zuerst vollständig erstellt und geprüft. Erst danach werden die Originale in den Papierkorb verschoben (nur lokale Festplatte). Falls Windows endgültiges Löschen anbietet, abbrechen. Bei einem Abbruch bleiben fertige Zielkopien erhalten.</value></data>
+  <data name="CommanderRecycleConfirm" xml:space="preserve"><value>Ausgewählte Dateien und Ordner in den Windows-Papierkorb verschieben? Nur lokale Festplatten. Falls Windows endgültiges Löschen anbietet, abbrechen.</value></data>
+  <data name="CommanderRecycled" xml:space="preserve"><value>Papierkorb bestätigt:</value></data>
+  <data name="CommanderRemoved" xml:space="preserve"><value>Aus Quelle entfernt:</value></data>
+  <data name="CommanderRemaining" xml:space="preserve"><value>Quelle vorhanden/unklar:</value></data>
+  <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Status nicht sicher bestätigt. Quelle und Ziel prüfen.</value></data>
 </root>

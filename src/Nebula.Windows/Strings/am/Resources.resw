@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 እገዛ</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 ተመለስ</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander እገዛ</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>ሁለት ነጻ መስኮቶች። ምርጫው ምንጭ ሲሆን ሌላው መድረሻ ነው። F3 የተመረጠውን ይከፍታል። F10 ወደ መነሻ ይመልሳል።</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>ሁለት ነጻ መስኮቶች። ምርጫው ምንጭ ሲሆን ሌላው መድረሻ ነው። F3 የተመረጠውን ይከፍታል። F10 ወደ መነሻ ይመልሳል። · F2 ስም / F5 ቅዳ / F6 አንቀሳቅስ / F7 አዲስ / F8 ሰርዝ</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 ስም</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 ቅዳ</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 አዲስ</value></data>
@@ -216,4 +216,14 @@
   <data name="CommanderCancelPending" xml:space="preserve"><value>መሰረዝ ተጠይቋል፤ የአሁኑ ፋይል ይጠናቀቃል።</value></data>
   <data name="CommanderSourceKept" xml:space="preserve"><value>ዋናዎቹ ፋይሎች ተጠብቀዋል።</value></data>
   <data name="CommanderTemporary" xml:space="preserve"><value>የቀረ ጊዜያዊ አቃፊ፦</value></data>
+  <data name="CommanderMoveAction.Content" xml:space="preserve"><value>F6 አንቀሳቅስ</value></data>
+  <data name="CommanderRecycleAction.Content" xml:space="preserve"><value>F8 ሰርዝ</value></data>
+  <data name="CommanderMoveTitle" xml:space="preserve"><value>አንቀሳቅስ</value></data>
+  <data name="CommanderRecycleTitle" xml:space="preserve"><value>ወደ ሪሳይክል ቢን አንቀሳቅስ</value></data>
+  <data name="CommanderMoveConfirm" xml:space="preserve"><value>መጀመሪያ ሁሉም የመድረሻ ቅጂዎች ይፈጠራሉ እና ይረጋገጣሉ። ከዚያ ዋናዎቹ ወደ ሪሳይክል ቢን ይሄዳሉ (በአካባቢው ቋሚ ድራይቭ ብቻ)። Windows ቋሚ ስረዛ ካቀረበ ይሰርዙ። የተጠናቀቁት ቅጂዎች ይቀራሉ።</value></data>
+  <data name="CommanderRecycleConfirm" xml:space="preserve"><value>የተመረጡትን ፋይሎችና አቃፊዎች ወደ Windows ሪሳይክል ቢን ይውሰዱ? የአካባቢ ቋሚ ድራይቭ ብቻ። ቋሚ ስረዛ ከቀረበ ይሰርዙ።</value></data>
+  <data name="CommanderRecycled" xml:space="preserve"><value>ሪሳይክል ቢን ተረጋግጧል፦</value></data>
+  <data name="CommanderRemoved" xml:space="preserve"><value>ከምንጩ የተወገዱ፦</value></data>
+  <data name="CommanderRemaining" xml:space="preserve"><value>ምንጩ ቀርቷል ወይም አልተረጋገጠም፦</value></data>
+  <data name="CommanderRemovalUnknown" xml:space="preserve"><value>ሁኔታው አልተረጋገጠም። ምንጭና መድረሻን ያረጋግጡ።</value></data>
 </root>

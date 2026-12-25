@@ -44,7 +44,7 @@ public sealed partial class MainWindow
         foreach(var pane in _commander)BuildCommanderPane(pane);
         CommanderLeftHost.Children.Add(_commander[0].Frame);
         CommanderRightHost.Children.Add(_commander[1].Frame);
-        foreach(var b in new[]{CommanderOpenAction,CommanderHelpAction,CommanderExitAction,CommanderRenameAction,CommanderCopyAction,CommanderNewFolderAction})
+        foreach(var b in new[]{CommanderOpenAction,CommanderHelpAction,CommanderExitAction,CommanderRenameAction,CommanderCopyAction,CommanderMoveAction,CommanderNewFolderAction,CommanderRecycleAction})
             foreach(var key in b.KeyboardAccelerators)key.ScopeOwner=CommanderContent;
         ActivateCommander(_commander[0]);
         AppWindow.Closing+=(_,e)=>{if(_commanderOperationCancel!=null){e.Cancel=true;_commanderOperationCancel.Cancel();}};

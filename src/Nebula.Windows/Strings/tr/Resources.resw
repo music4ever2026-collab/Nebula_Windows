@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 Yardım</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Geri</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander yardımı</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>İki bağımsız panel. Seçim kaynağı, diğer panel hedefi belirler. F3 seçili klasörü veya dosyayı açar. F10 ana sayfaya döner.</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>İki bağımsız panel. Seçim kaynağı, diğer panel hedefi belirler. F3 seçili klasörü veya dosyayı açar. F10 ana sayfaya döner. · F2 Ad değiştir / F5 Kopyala / F6 Taşı / F7 Yeni / F8 Sil</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Ad değiştir</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Kopyala</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Yeni</value></data>
@@ -216,4 +216,14 @@
   <data name="CommanderCancelPending" xml:space="preserve"><value>İptal istendi; mevcut dosya tamamlanıyor.</value></data>
   <data name="CommanderSourceKept" xml:space="preserve"><value>Orijinaller korunuyor.</value></data>
   <data name="CommanderTemporary" xml:space="preserve"><value>Kalan geçici klasör:</value></data>
+  <data name="CommanderMoveAction.Content" xml:space="preserve"><value>F6 Taşı</value></data>
+  <data name="CommanderRecycleAction.Content" xml:space="preserve"><value>F8 Sil</value></data>
+  <data name="CommanderMoveTitle" xml:space="preserve"><value>Taşı</value></data>
+  <data name="CommanderRecycleTitle" xml:space="preserve"><value>Geri Dönüşüm Kutusuna taşı</value></data>
+  <data name="CommanderMoveConfirm" xml:space="preserve"><value>Önce tüm hedef kopyaları oluşturulur ve doğrulanır. Sonra orijinaller Geri Dönüşüm Kutusuna taşınır (yalnızca yerel sabit sürücüler). Windows kalıcı silme önerirse iptal edin. İptalde tamamlanmış kopyalar kalır.</value></data>
+  <data name="CommanderRecycleConfirm" xml:space="preserve"><value>Seçilen dosya ve klasörler Windows Geri Dönüşüm Kutusuna taşınsın mı? Yalnızca yerel sabit sürücüler. Kalıcı silme önerilirse iptal edin.</value></data>
+  <data name="CommanderRecycled" xml:space="preserve"><value>Kutu onaylandı:</value></data>
+  <data name="CommanderRemoved" xml:space="preserve"><value>Kaynaktan kaldırıldı:</value></data>
+  <data name="CommanderRemaining" xml:space="preserve"><value>Kaynak kaldı veya belirsiz:</value></data>
+  <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Durum doğrulanmadı. Kaynağı ve hedefi kontrol edin.</value></data>
 </root>

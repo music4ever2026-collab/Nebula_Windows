@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 راهنما</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 بازگشت</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>راهنمای Commander</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>دو پنجره مستقل. انتخاب مبدأ و پنجره دیگر مقصد است. F3 پوشه یا فایل انتخاب‌شده را باز می‌کند. F10 به صفحه اصلی بازمی‌گردد.</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>دو پنجره مستقل. انتخاب مبدأ و پنجره دیگر مقصد است. F3 پوشه یا فایل انتخاب‌شده را باز می‌کند. F10 به صفحه اصلی بازمی‌گردد. · F2 تغییر نام / F5 کپی / F6 انتقال / F7 جدید / F8 حذف</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 تغییر نام</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 کپی</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 جدید</value></data>
@@ -216,4 +216,14 @@
   <data name="CommanderCancelPending" xml:space="preserve"><value>لغو درخواست شد؛ فایل فعلی در حال تکمیل است.</value></data>
   <data name="CommanderSourceKept" xml:space="preserve"><value>فایل‌های اصلی حفظ شده‌اند.</value></data>
   <data name="CommanderTemporary" xml:space="preserve"><value>پوشه موقت باقی‌مانده:</value></data>
+  <data name="CommanderMoveAction.Content" xml:space="preserve"><value>F6 انتقال</value></data>
+  <data name="CommanderRecycleAction.Content" xml:space="preserve"><value>F8 حذف</value></data>
+  <data name="CommanderMoveTitle" xml:space="preserve"><value>انتقال</value></data>
+  <data name="CommanderRecycleTitle" xml:space="preserve"><value>انتقال به سطل بازیافت</value></data>
+  <data name="CommanderMoveConfirm" xml:space="preserve"><value>ابتدا تمام کپی‌های مقصد ایجاد و بررسی می‌شوند. سپس اصل‌ها به سطل بازیافت منتقل می‌شوند (فقط درایو ثابت محلی). اگر ویندوز حذف دائمی پیشنهاد داد لغو کنید. کپی‌های کامل هنگام لغو باقی می‌مانند.</value></data>
+  <data name="CommanderRecycleConfirm" xml:space="preserve"><value>فایل‌ها و پوشه‌های انتخاب‌شده به سطل بازیافت ویندوز منتقل شوند؟ فقط درایو ثابت محلی. اگر حذف دائمی پیشنهاد شد لغو کنید.</value></data>
+  <data name="CommanderRecycled" xml:space="preserve"><value>سطل بازیافت تأیید شد:</value></data>
+  <data name="CommanderRemoved" xml:space="preserve"><value>از مبدأ حذف شد:</value></data>
+  <data name="CommanderRemaining" xml:space="preserve"><value>مبدأ باقی مانده یا نامشخص:</value></data>
+  <data name="CommanderRemovalUnknown" xml:space="preserve"><value>وضعیت تأیید نشده است. مبدأ و مقصد را بررسی کنید.</value></data>
 </root>
