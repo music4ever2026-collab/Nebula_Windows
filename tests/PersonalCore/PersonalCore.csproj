@@ -11,5 +11,6 @@
     <Compile Include="../../src/Nebula.Windows/Personal/PersonalText.cs" Link="PersonalText.cs" />
     <Compile Include="../../src/Nebula.Windows/Personal/PersonalAccessStore.cs" Link="PersonalAccessStore.cs" />
     <Compile Include="../../src/Nebula.Windows/Personal/PersonalFileStore.cs" Link="PersonalFileStore.cs" />
+    <Compile Include="../../src/Nebula.Windows/Personal/PersonalPreviewPolicy.cs" Link="PersonalPreviewPolicy.cs" />
   </ItemGroup>
 </Project>

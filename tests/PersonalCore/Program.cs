@@ -18,6 +18,15 @@ Check(!entryGesture.Tap(entryTime.AddMilliseconds(500)),"Personal navigation res
 Check(new[]{"de-DE","en-US","ar","fr","tr","am","ru","ce","fa","lv"}.All(PersonalText.Complete)&&
     PersonalText.Get("unknown",PersonalLabel.Unlock)==PersonalText.Get("en-US",PersonalLabel.Unlock),"Personal-only UI has complete ten language catalogs and fallback");
 
+Check(PersonalPreviewPolicy.Format("PHOTO.JPG").Kind==PersonalPreviewKind.Image&&PersonalPreviewPolicy.Format("clip.MP4").Kind==PersonalPreviewKind.Video&&PersonalPreviewPolicy.Format("track.flac").Kind==PersonalPreviewKind.Audio,"Personal preview recognizes local media case-insensitively");
+Check(new[]{"list.m3u","link.url","page.html","drawing.svg","clip.mp4.exe","shortcut.lnk","file"}.All(x=>PersonalPreviewPolicy.Format(x).Kind==PersonalPreviewKind.None),"Personal preview excludes playlists shortcuts and nonmedia");
+Check(PersonalPreviewPolicy.TryDimensions(4000,3000,out uint w,out uint h)&&w==960&&h==720,"Personal landscape preview preserves ratio within edge limit");
+Check(PersonalPreviewPolicy.TryDimensions(1200,2400,out w,out h)&&w==480&&h==960,"Personal portrait preview preserves ratio within edge limit");
+Check(!PersonalPreviewPolicy.TryDimensions(0,100,out _,out _)&&!PersonalPreviewPolicy.TryDimensions(uint.MaxValue,uint.MaxValue,out _,out _)&&!PersonalPreviewPolicy.TryDimensions(9000,9000,out _,out _),"Personal rejects invalid and oversized image dimensions without overflow");
+Check(PersonalPreviewPolicy.TryDimensions(24,16,out w,out h)&&w==24&&h==16&&PersonalPreviewPolicy.TryDimensions(100000,1,out w,out h)&&w==960&&h==1,"Personal preview never enlarges and avoids zero scaled dimensions");
+Check(PersonalPreviewPolicy.ImageBytesAllowed(PersonalPreviewPolicy.MaxImageBytes)&&!PersonalPreviewPolicy.ImageBytesAllowed(PersonalPreviewPolicy.MaxImageBytes+1)&&!PersonalPreviewPolicy.ImageBytesAllowed(0),"Personal image file size bounded");
+Check(PersonalPreviewPolicy.ThumbnailTime(TimeSpan.FromMilliseconds(400))==TimeSpan.FromMilliseconds(100)&&PersonalPreviewPolicy.ThumbnailTime(TimeSpan.FromMinutes(1))==TimeSpan.FromSeconds(2)&&PersonalPreviewPolicy.ThumbnailTime(TimeSpan.Zero)==TimeSpan.Zero,"Personal video thumbnail offset bounded by clip duration");
+
 var temporary=Directory.CreateTempSubdirectory("nebula-personal-fixture-");
 try
 {

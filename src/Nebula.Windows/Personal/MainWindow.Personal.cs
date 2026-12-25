@@ -135,8 +135,9 @@ public sealed partial class MainWindow
         _personalManager.Children.Add(_personalCategory);
         var actions=BuildPersonalActions();Grid.SetRow(actions,1);_personalManager.Children.Add(actions);
         _personalFiles=new ListView{SelectionMode=ListViewSelectionMode.Multiple,IsMultiSelectCheckBoxEnabled=true,DisplayMemberPath="Name"};
-        _personalFiles.SelectionChanged+=(_,_)=>UpdatePersonalActions();
-        Grid.SetRow(_personalFiles,2);_personalManager.Children.Add(_personalFiles);
+        _personalFiles.SelectionChanged+=(_,_)=>{UpdatePersonalActions();_ = RefreshPersonalPreviewAsync();};
+        var previewLayout=BuildPersonalPreviewLayout(_personalFiles);
+        Grid.SetRow(previewLayout,2);_personalManager.Children.Add(previewLayout);
         _personalListStatus=new TextBlock{TextWrapping=TextWrapping.Wrap};Grid.SetRow(_personalListStatus,3);_personalManager.Children.Add(_personalListStatus);
         UpdatePersonalActions();
         Grid.SetRow(_personalManager,1);_personalHost.Children.Add(_personalManager);
@@ -161,7 +162,7 @@ public sealed partial class MainWindow
     private void LockPersonalView()
     {
         ++_personalViewRevision;++_personalListRevision;
-        _personalSession?.Lock();CancelPersonalOperations();
+        _personalSession?.Lock();CancelPersonalOperations();ClearPersonalPreview();
         if(_personalPassword!=null)_personalPassword.Password="";
         if(_personalConfirm!=null)_personalConfirm.Password="";
         if(_personalFiles!=null){_personalFiles.SelectedItems.Clear();_personalFiles.ItemsSource=null;}
@@ -212,7 +213,7 @@ public sealed partial class MainWindow
         if(!_personalActive||_personalClosing||_personalSession?.IsUnlocked!=true||_personalStore==null||_personalCategory?.SelectedIndex is not (>=0 and <=2))return;
         var category=(PersonalCategory)_personalCategory.SelectedIndex;
         long revision=++_personalListRevision;
-        _personalFiles!.ItemsSource=null;_personalListStatus!.Text=PT(PersonalLabel.Working);UpdatePersonalActions();
+        ClearPersonalPreview();_personalFiles!.ItemsSource=null;_personalListStatus!.Text=PT(PersonalLabel.Working);UpdatePersonalActions();
         try
         {
             var entries=await Task.Run(()=>_personalStore.List(category));
