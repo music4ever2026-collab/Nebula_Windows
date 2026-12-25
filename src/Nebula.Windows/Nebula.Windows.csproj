@@ -15,7 +15,25 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NebulaEdition Condition="'$(NebulaEdition)' == ''">Public</NebulaEdition>
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**;bin-personal/**;obj-personal/**</DefaultItemExcludes>
+    <AssemblyName Condition="'$(NebulaEdition)' == 'Personal'">Nebula.Windows.Personal</AssemblyName>
+    <DefineConstants Condition="'$(NebulaEdition)' == 'Personal'">$(DefineConstants);NEBULA_PERSONAL</DefineConstants>
   </PropertyGroup>
+  <!-- The public matrix physically excludes Personal sources and resources. -->
+  <ItemGroup Condition="'$(NebulaEdition)' != 'Personal'">
+    <Compile Remove="Personal/**" />
+    <None Remove="Personal/**" />
+    <Content Remove="Personal/**" />
+    <Page Remove="Personal/**" />
+    <EmbeddedResource Remove="Personal/**" />
+    <PRIResource Remove="Personal/**" />
+  </ItemGroup>
+  <Target Name="ValidateNebulaEdition" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(NebulaEdition)' != 'Public' and '$(NebulaEdition)' != 'Personal'" Text="Unknown NEBULA edition." />
+    <Error Condition="'$(NebulaEdition)' == 'Personal' and ('$(Platform)' != 'x64' or '$(RuntimeIdentifier)' != 'win-x64')" Text="Personal edition requires x64 and win-x64." />
+    <Error Condition="'$(NebulaEdition)' == 'Personal' and (('$(BaseOutputPath)' != 'bin-personal/' and '$(BaseOutputPath)' != 'bin-personal\') or ('$(BaseIntermediateOutputPath)' != 'obj-personal/' and '$(BaseIntermediateOutputPath)' != 'obj-personal\'))" Text="Personal edition requires separate build directories." />
+  </Target>
   <ItemGroup>
     <!-- Branding is addressed by an absolute disk path, not by PRI. -->
     <None Remove="Assets/Brand/**" />

@@ -83,6 +83,10 @@ jobs:
       - name: Build
         run: dotnet build src/Nebula.Windows/Nebula.Windows.csproj --configuration Release --no-restore -p:Platform=${{ matrix.platform }} -r ${{ matrix.rid }}
 
+      - name: Verify standard assembly excludes Personal
+        shell: pwsh
+        run: ./build/VerifyEdition.ps1 -Edition Public -Directory 'src/Nebula.Windows/bin/${{ matrix.platform }}/Release/net10.0-windows10.0.19041.0/${{ matrix.rid }}'
+
       - name: Verify offline artwork in output
         shell: pwsh
         run: |
@@ -107,3 +111,52 @@ jobs:
           path: src/Nebula.Windows/bin/${{ matrix.platform }}/Release/net10.0-windows10.0.19041.0/${{ matrix.rid }}/
           if-no-files-found: error
           retention-days: 14
+
+  personal-validation:
+    needs: artwork
+    name: Validate Personal x64 (no distribution)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download verified public artwork
+        uses: actions/download-artifact@v4
+        with:
+          name: nebula-public-radio-artwork
+          path: src/Nebula.Windows/Assets/RadioSkins
+
+      - name: Verify artwork before Personal build
+        shell: pwsh
+        run: ./build/RadioAssets.ps1 -Mode Verify -Directory src/Nebula.Windows/Assets/RadioSkins
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Verify Personal core on synthetic files only
+        run: dotnet run --project tests/PersonalCore/PersonalCore.csproj --configuration Release
+
+      - name: Restore separate Personal x64
+        run: dotnet restore src/Nebula.Windows/Nebula.Windows.csproj -p:NebulaEdition=Personal -p:Platform=x64 -r win-x64
+
+      - name: Build separate Personal x64
+        run: dotnet build src/Nebula.Windows/Nebula.Windows.csproj --configuration Release --no-restore -p:NebulaEdition=Personal -p:Platform=x64 -r win-x64
+
+      - name: Verify separate Personal assembly and artwork
+        shell: pwsh
+        run: |
+          $root = 'src/Nebula.Windows/bin-personal/x64/Release/net10.0-windows10.0.19041.0/win-x64'
+          ./build/VerifyEdition.ps1 -Edition Personal -Directory $root
+          ./build/RadioAssets.ps1 -Mode Verify -Directory (Join-Path $root 'Assets/RadioSkins')
+          $brand = Join-Path $root 'Assets/Brand'
+          $expected = @{"NEBULA.ico"="8ef53f4bc42eeaaafb13df282aa4ba2659012dd7";"NEBULA.png"="73cd63e92785445f3c99d3d4363e72e006fab6fe"}
+          foreach ($name in $expected.Keys) {
+            $path = Join-Path $brand $name
+            if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing brand asset: $name" }
+            $actual = git hash-object -- $path
+            if ($LASTEXITCODE -ne 0 -or $actual -ne $expected[$name]) { throw "Brand asset mismatch: $name" }
+            Write-Host "Verified NEBULA brand asset: $name / $actual"
+          }
+      # Deliberately no Personal artifact upload until distribution is decided.

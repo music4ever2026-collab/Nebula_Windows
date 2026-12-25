@@ -94,3 +94,6 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 
 - [x] #103 Windows Original-HTML/DOM und TXT: 428 Tests und drei Builds grün.
 - [x] Öffentlicher Sprach-/RTL-Abgleich: alle zehn 510-Schlüssel-Kataloge, 165 x:Uid (2 fehlende .Text-Bindungen verbessert), 263+ literale UI-Aufrufe und ausgewählte dynamische Schlüssel; kanonische gespeicherte Sprache, RTL-Dialoge und technische Felder LTR. 11 zusätzliche Tests und [Abnahmeliste](WINDOWS_ABNAHME.md); Folge-CI und reale Gerätetests offen.
+
+- [x] #104 öffentliche Portierung Code/Build: 439 Tests, alle drei Builds/Artefakte und zehn 510-Schlüssel-Sprachkataloge geprüft. Echte Geräteabnahme offen.
+- [x] Personal-x64 Paket 1: physisch getrennte Source-/Resource-/Buildkonfiguration, eigene Assembly, CI-Markerprüfung der drei öffentlichen Varianten und separater Personal-Validierungsjob (keine öffentliche Personal-Ausgabe bis Verteilungsentscheidung). Schlanker isolierter PIN-/Dateikern ohne TSL1 und ohne Container-Umpackung, 23 eigene synthetische Tests; Folge-CI, echte UI und Personal-only Inhalte/Assets offen.

@@ -6,7 +6,7 @@ Diese Checkliste ist für echte Gerätetests gemeinsam mit Andre gedacht. Automa
 
 ## Letzter verifizierter Ausgangspunkt
 
-- Entwicklungsbranch `development`, [#103 / Run 51823746143](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/51823746143): Commit `ef99ffb2ca0a817bc0ecb74fdc97d7fd92c7a07c`, 428 Funktionstests grün, x86/x64/ARM64 kompiliert und als separate Artefakte vorhanden. Die Original-Skins (inkl. stummem Viking) und Icon/PNG wurden exakt geprüft. Folge-CI für Sprach-/RTL-Paket ausstehend; nach grüner Prüfung die neueste passende Architektur verwenden.
+- Entwicklungsbranch `development`, [#103 / Run 51823746143](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/51823746143): Commit `ef99ffb2ca0a817bc0ecb74fdc97d7fd92c7a07c`, 428 Funktionstests grün, x86/x64/ARM64 kompiliert und als separate Artefakte vorhanden. Die Original-Skins (inkl. stummem Viking) und Icon/PNG wurden exakt geprüft. **#104** [Run 51825329993](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/51825329993), Commit `45b48a2087fc18d8117381a6673a96ec30cd4155`: 439 Funktionstests und alle drei Architektur-Builds grün, zehn 510-Schlüssel-Sprachkataloge und XAML-Prüfung bestätigt. #104 ist der öffentliche Abnahme-Ausgangspunkt.
 - Windows 10 ab Build 19041 / Windows 11; .NET 10 + WinUI 3. Aktuell nicht als MSIX gepackt. App-Ordner vollständig entpacken, nicht nur EXE herauskopieren. Die App besitzt derzeit kein Windows-TSL1-System (Nutzerentscheidung).
 - Normale Builds enthalten keinen Personal-Bereich; die separate Personal-x64-Version wird später geprüft. Main bleibt bis zur ausdrücklichen Entscheidung unangetastet.
 

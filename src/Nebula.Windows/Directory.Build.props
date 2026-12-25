@@ -1,0 +1,8 @@
+<Project>
+  <!-- Import before SDK intermediate-path calculation. A Personal build must
+       never share binaries or project.assets.json with any public build. -->
+  <PropertyGroup Condition="'$(NebulaEdition)' == 'Personal'">
+    <BaseOutputPath>bin-personal/</BaseOutputPath>
+    <BaseIntermediateOutputPath>obj-personal/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>
