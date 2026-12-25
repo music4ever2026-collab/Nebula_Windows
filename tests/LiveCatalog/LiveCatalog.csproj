@@ -23,6 +23,7 @@
     <Compile Include="../../src/Nebula.Windows/PublicDiagnosticLog.cs" Link="PublicDiagnosticLog.cs" />
     <Compile Include="../../src/Nebula.Windows/PublicDiagnosticService.cs" Link="PublicDiagnosticService.cs" />
     <Compile Include="../../src/Nebula.Windows/VideoLibrary.cs" Link="VideoLibrary.cs" />
+    <Compile Include="../../src/Nebula.Windows/MovieLibrary.cs" Link="MovieLibrary.cs" />
     <Compile Include="../../src/Nebula.Windows/VideoTransportMath.cs" Link="VideoTransportMath.cs" />
     <Compile Include="../../src/Nebula.Windows/CodecInventory.cs" Link="CodecInventory.cs" />
     <Compile Include="../../src/Nebula.Windows/CommanderLibrary.cs" Link="CommanderLibrary.cs" />

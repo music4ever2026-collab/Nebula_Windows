@@ -1657,6 +1657,62 @@ foreach(var file in PublicProjectFiles("*.xaml"))
     }
 }
 Check(xamlResourcesValid&&xamlResourceCount>=165,"every XAML x:Uid has its actual property resource");
+// Local movie shelf uses synthetic files only; original media is never copied/deleted.
+var movieFixture=Directory.CreateTempSubdirectory("nebula-movie-library-");
+try
+{
+    var sourceFolder=Path.Combine(movieFixture.FullName,"source");Directory.CreateDirectory(sourceFolder);
+    var root=Path.Combine(movieFixture.FullName,"shelf");
+    var firstMovie=Path.Combine(sourceFolder,"Zeta.mp4");var secondMovie=Path.Combine(sourceFolder,"Alpha.mkv");
+    File.WriteAllBytes(firstMovie,[1,2,3,4]);File.WriteAllBytes(secondMovie,[5,6,7,8]);
+    var movies=new MovieLibrary(root);long movieNow=DateTime.UtcNow.Ticks;
+    var imported=movies.Import([firstMovie,secondMovie,firstMovie,Path.Combine(sourceFolder,"missing.mp4")],movieNow,default);
+    Check(imported.Added==2&&imported.Existing==1&&imported.Unavailable==1&&movies.Count==2,"movie shelf registers unique local paths without copying");
+    Check(File.Exists(firstMovie)&&File.Exists(secondMovie)&&Directory.EnumerateFiles(root).All(f=>Path.GetExtension(f)==".json"),"movie shelf stores only metadata, original videos stay outside");
+    var zeta=movies.View(null,false,MovieSort.Title).Single(m=>m.Title=="Zeta");
+    var alpha=movies.View(null,false,MovieSort.Title).Single(m=>m.Title=="Alpha");
+    Check(movies.View(null,false,MovieSort.Title)[0].Id==alpha.Id&&movies.View(null,false,MovieSort.Title,"ZET").Single().Id==zeta.Id,"movie shelf title ordering and search");
+    movies.Rename(zeta.Id,"First film");
+    Check(movies.Get(zeta.Id).Title=="First film"&&movies.Get(zeta.Id).File==firstMovie&&movies.Resolve(zeta.Id)?.Bytes==4,"movie title edit preserves local identity");
+    var shelf1=movies.CreateShelf("Family");var shelf2=movies.CreateShelf("Favourite");
+    movies.Assign(zeta.Id,[shelf1.Id,shelf2.Id]);
+    Check(movies.View(shelf1.Id,false,MovieSort.Title).Single().Id==zeta.Id&&movies.View(shelf2.Id,false,MovieSort.Title).Single().Id==zeta.Id,"movie can belong to several custom shelves");
+    movies.RenameShelf(shelf1.Id,"Weekend");movies.DeleteShelf(shelf2.Id);
+    Check(movies.Count==2&&movies.Get(zeta.Id).ShelfIds.SequenceEqual([shelf1.Id])&&movies.Shelves.Single().Name=="Weekend","deleting shelf preserves films and other memberships");
+    try{movies.CreateShelf("weekend");throw new Exception("duplicate shelf accepted");}
+    catch(InvalidDataException){Check(movies.Shelves.Count==1,"movie shelf names must be distinct");}
+    var actual=movies.Resolve(zeta.Id)!;
+    Check(movies.Watch(actual,42000,120000,movieNow+100,true)&&movies.ResumeAt(actual,120000)==42000&&
+        movies.View(null,true,MovieSort.Watched).Single().Id==zeta.Id,"movie checkpoint enables continue watching");
+    Check(!movies.Watch(actual,43000,120000,movieNow+200)&&movies.Get(zeta.Id).PositionMs==42000,"movie checkpoint avoids unnecessary index writes");
+    movies.Watch(actual,120000,120000,movieNow+300,true);
+    Check(movies.View(null,true,MovieSort.Watched).Count==0&&movies.View(null,false,MovieSort.Watched)[0].Id==zeta.Id,"watched movie clears resume but retains last viewed sort");
+    string sidecar=Path.Combine(sourceFolder,"Zeta.jpg");File.WriteAllBytes(sidecar,[255,216,255,1,2,3,4,5]);
+    Check(movies.CoverFor(zeta.Id)==sidecar,"movie discovers matching sidecar cover without copying");
+    string chosen=Path.Combine(sourceFolder,"manual.png");File.WriteAllBytes(chosen,[137,80,78,71,13,10,26,10,1,2]);
+    movies.SetCover(zeta.Id,chosen,default);
+    string ownedCover=movies.CoverFor(zeta.Id)!;
+    Check(ownedCover!=chosen&&File.ReadAllBytes(ownedCover).SequenceEqual(File.ReadAllBytes(chosen))&&File.Exists(chosen),"movie manual cover copied into shelf without touching source");
+    movies.ClearCover(zeta.Id);
+    Check(!File.Exists(ownedCover)&&File.Exists(chosen)&&movies.CoverFor(zeta.Id)==sidecar,"movie clear cover returns to original sidecar");
+    movies.Watch(actual,25000,100000,movieNow+400,true);
+    var reopenedMovies=new MovieLibrary(root);
+    Check(reopenedMovies.Get(zeta.Id).Title=="First film"&&reopenedMovies.ResumeAt(actual,100000)==25000&&reopenedMovies.Shelves.Single().Id==shelf1.Id,"movie shelf metadata and resume survive restart");
+    string replacement=Path.Combine(sourceFolder,"Moved.mp4");File.Move(firstMovie,replacement);
+    Check(reopenedMovies.Resolve(zeta.Id)==null&&reopenedMovies.Count==2,"missing movie remains in shelf for explicit relink");
+    reopenedMovies.Relink(zeta.Id,replacement);
+    Check(reopenedMovies.Resolve(zeta.Id)?.File==replacement&&reopenedMovies.Get(zeta.Id).PositionMs==0&&reopenedMovies.Get(zeta.Id).Title=="First film","movie relink preserves shelf identity and resets stale resume");
+    reopenedMovies.Remove(zeta.Id);
+    Check(reopenedMovies.Count==1&&File.Exists(replacement)&&File.Exists(sidecar)&&File.Exists(secondMovie),"movie removal never deletes original or sidecar");
+    var before=File.ReadAllText(Path.Combine(root,"library.json"));
+    try{reopenedMovies.Import([replacement],movieNow,new CancellationToken(true));throw new Exception("canceled movie import accepted");}
+    catch(OperationCanceledException){Check(reopenedMovies.Count==1&&File.ReadAllText(Path.Combine(root,"library.json"))==before,"canceled movie import preserves metadata");}
+    File.WriteAllText(Path.Combine(root,"library.json"),"invalid");
+    try{_ = new MovieLibrary(root);throw new Exception("invalid movie index accepted");}
+    catch(System.Text.Json.JsonException){Check(File.ReadAllText(Path.Combine(root,"library.json"))=="invalid","corrupt movie index never silently overwritten");}
+}
+finally{movieFixture.Delete(true);}
+
 var settingsDocument=System.Xml.Linq.XDocument.Load(Path.Combine(resourceProjectDir,"MainWindow.xaml"));
 var settingsRoot=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="SettingsContent");
 var settingsExpanders=settingsRoot.Descendants().Where(n=>n.Name.LocalName=="Expander").ToArray();
