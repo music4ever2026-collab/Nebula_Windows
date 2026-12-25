@@ -452,4 +452,21 @@
   <data name="BackupCancelled" xml:space="preserve"><value>የታቀደው መልሶ ማስገባት ተሰርዟል።</value></data>
   <data name="BackupRecoveryRequired" xml:space="preserve"><value>መልሶ ማስገባት በደህና ሊጠናቀቅ አልቻለም። ሁሉንም NEBULA መስኮቶች ዝጋና እንደገና ጀምር። የቀድሞ ምትኬና መዝገብ ተጠብቀዋል። ቅንብሮችን ለመጠበቅ መደበኛው ክፍል አልተከፈተም።</value></data>
   <data name="BackupCancelActionLabel" xml:space="preserve"><value>መልሶ ማስገባት ሰርዝ</value></data>
+  <data name="DiagnosticHeading.Text" xml:space="preserve"><value>የምርመራ መዝገብ</value></data>
+  <data name="DiagnosticIntro.Text" xml:space="preserve"><value>አማራጭ ነው፣ በነባሪ ጠፍቷል። ቋሚ የሕዝብ ክፍልና ክስተት ኮዶች ከUTC ጊዜ ጋር ብቻ፣ አድራሻ፣ የፋይል ስም ወይም የግል ይዘት የለም። ቢበዛ 2 MiB በአካባቢው፣ ውሂብ አይላክም።</value></data>
+  <data name="DiagnosticEnable.Content" xml:space="preserve"><value>ምርመራ አንቃ</value></data>
+  <data name="DiagnosticPreview.Content" xml:space="preserve"><value>የቅርብ ጊዜ ክስተቶችን አሳይ</value></data>
+  <data name="DiagnosticExport.Content" xml:space="preserve"><value>መዝገብ አስወጣ</value></data>
+  <data name="DiagnosticClear.Content" xml:space="preserve"><value>መዝገቦችን ሰርዝ</value></data>
+  <data name="DiagnosticApp" xml:space="preserve"><value>መተግበሪያ</value></data>
+  <data name="DiagnosticBackup" xml:space="preserve"><value>ምትኬ</value></data>
+  <data name="DiagnosticFailed" xml:space="preserve"><value>ምርመራ አይገኝም ወይም ሂደቱ አልተሳካም።</value></data>
+  <data name="DiagnosticOn" xml:space="preserve"><value>ምርመራ ተነቅቷል።</value></data>
+  <data name="DiagnosticOff" xml:space="preserve"><value>ምርመራ ጠፍቷል። ያሉት መዝገቦች ይቆያሉ።</value></data>
+  <data name="DiagnosticEmpty" xml:space="preserve"><value>እስካሁን የምርመራ ክስተት የለም።</value></data>
+  <data name="DiagnosticPreviewTitle" xml:space="preserve"><value>የቅርብ ጊዜ ምርመራ ክስተቶች</value></data>
+  <data name="DiagnosticExported" xml:space="preserve"><value>መዝገቡ በአካባቢው ተቀምጧል።</value></data>
+  <data name="DiagnosticClearTitle" xml:space="preserve"><value>መዝገቦችን ሰርዝ</value></data>
+  <data name="DiagnosticConfirmClear" xml:space="preserve"><value>ሁለቱንም የምርመራ መዝገቦች ይሰረዙ? ቅንብሮችዎ ይቆያሉ። ምርመራ ከነቃ አዲስ ክስተቶች ሊታዩ ይችላሉ።</value></data>
+  <data name="DiagnosticCleared" xml:space="preserve"><value>የምርመራ መዝገቦች ተሰርዘዋል።</value></data>
 </root>

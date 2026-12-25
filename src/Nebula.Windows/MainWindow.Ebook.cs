@@ -176,6 +176,7 @@ public sealed partial class MainWindow : Window
     private async void EbookOpen_Click(object sender,RoutedEventArgs e)
     {
         if(_bookBusy||_books==null||EbookShelf.SelectedItem is not EbookTile tile)return;
+        LogDiagnostic(DiagnosticModule.Ebook,DiagnosticCode.Opened);
         if(tile.Book.Extension==".epub"){await OpenEpubAsync(tile.Book);return;}
         long generation=++_bookGeneration;
         _bookOpen=tile.Book.Id;_bookPdf=null;_epubPackage=null;_epubChapter=null;_bookBusy=true;
@@ -193,7 +194,7 @@ public sealed partial class MainWindow : Window
             _bookPdf=pdf;_bookPosition=EbookLibrary.ClampPosition(tile.Book.Position,(int)pdf.PageCount);
             await RenderBookPdfAsync(_bookPosition,generation);
         }
-        catch(Exception){if(BookCurrent(generation))EbookReaderMessage.Text=_resources.GetString("EbookError");}
+        catch(Exception){if(BookCurrent(generation)){LogDiagnostic(DiagnosticModule.Ebook,DiagnosticCode.Failed);EbookReaderMessage.Text=_resources.GetString("EbookError");}}
         finally{_bookBusy=false;if(!_bookClosing&&_bookPage){if(!BookCurrent(generation))RefreshBookShelf();UpdateBookControls();}}
     }
     private bool BookCurrent(long generation)=>_bookPage&&!_bookClosing&&_bookOpen.HasValue&&generation==_bookGeneration;
@@ -228,7 +229,7 @@ public sealed partial class MainWindow : Window
         if(target==_bookPosition)return;
         _bookBusy=true;UpdateBookControls();EbookReaderMessage.Text=_resources.GetString("LiveLoading");
         try{await RenderBookPdfAsync(target,generation);}
-        catch(Exception){if(BookCurrent(generation))EbookReaderMessage.Text=_resources.GetString("EbookError");}
+        catch(Exception){if(BookCurrent(generation)){LogDiagnostic(DiagnosticModule.Ebook,DiagnosticCode.Failed);EbookReaderMessage.Text=_resources.GetString("EbookError");}}
         finally{_bookBusy=false;if(!_bookClosing&&_bookPage){if(!BookCurrent(generation))RefreshBookShelf();UpdateBookControls();}}
     }
     private async void EbookPrevious_Click(object sender,RoutedEventArgs e)=>await ChangeBookPage(-1);

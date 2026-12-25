@@ -452,4 +452,21 @@
   <data name="BackupCancelled" xml:space="preserve"><value>Queued restore cancelled.</value></data>
   <data name="BackupRecoveryRequired" xml:space="preserve"><value>A restore could not be completed safely. Close all NEBULA windows and restart. The previous backup and restore journal are retained. The usual modules are not opened to protect settings.</value></data>
   <data name="BackupCancelActionLabel" xml:space="preserve"><value>Cancel restore</value></data>
+  <data name="DiagnosticHeading.Text" xml:space="preserve"><value>Diagnostic log</value></data>
+  <data name="DiagnosticIntro.Text" xml:space="preserve"><value>Optional and off by default. Fixed public module/event codes with UTC timestamps only; no URLs, file names or private content. At most 2 MiB locally, no telemetry.</value></data>
+  <data name="DiagnosticEnable.Content" xml:space="preserve"><value>Enable diagnostics</value></data>
+  <data name="DiagnosticPreview.Content" xml:space="preserve"><value>View recent events</value></data>
+  <data name="DiagnosticExport.Content" xml:space="preserve"><value>Export log</value></data>
+  <data name="DiagnosticClear.Content" xml:space="preserve"><value>Delete logs</value></data>
+  <data name="DiagnosticApp" xml:space="preserve"><value>App</value></data>
+  <data name="DiagnosticBackup" xml:space="preserve"><value>Backup</value></data>
+  <data name="DiagnosticFailed" xml:space="preserve"><value>Diagnostics unavailable or operation failed.</value></data>
+  <data name="DiagnosticOn" xml:space="preserve"><value>Diagnostics enabled.</value></data>
+  <data name="DiagnosticOff" xml:space="preserve"><value>Diagnostics disabled. Existing logs are retained.</value></data>
+  <data name="DiagnosticEmpty" xml:space="preserve"><value>No diagnostic events yet.</value></data>
+  <data name="DiagnosticPreviewTitle" xml:space="preserve"><value>Recent diagnostic events</value></data>
+  <data name="DiagnosticExported" xml:space="preserve"><value>Log saved locally.</value></data>
+  <data name="DiagnosticClearTitle" xml:space="preserve"><value>Delete logs</value></data>
+  <data name="DiagnosticConfirmClear" xml:space="preserve"><value>Delete both local diagnostic logs? Your settings will remain. If diagnostics are enabled, new events may appear afterwards.</value></data>
+  <data name="DiagnosticCleared" xml:space="preserve"><value>Diagnostic logs deleted.</value></data>
 </root>

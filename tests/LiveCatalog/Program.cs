@@ -1324,6 +1324,8 @@ try
         Check(log.LoadOptions().Enabled&&log.LoadOptions().Modules==DiagnosticModule.Radio,"diagnostics persists opt-in and module filter");
         Check(!service.Record(DiagnosticModule.Browser,DiagnosticCode.Opened)&&!service.Record(DiagnosticModule.Radio,(DiagnosticCode)999),"diagnostics drops disabled module and unknown event code");
         Check(service.Record(DiagnosticModule.Radio,DiagnosticCode.Started)&&service.Emergency(DiagnosticModule.Radio,DiagnosticCode.Failed),"diagnostics accepts explicitly enabled fixed event");
+        log.SaveOptions(new(false,DiagnosticModule.Radio));
+        Check(!service.Emergency(DiagnosticModule.Radio,DiagnosticCode.Failed),"diagnostics checks persisted opt-in before writing across instances");
         service.SetOptions(new(false,DiagnosticModule.Radio));await service.Completion;
         Check(!service.Record(DiagnosticModule.Radio,DiagnosticCode.Started)&&!log.LoadOptions().Enabled,"diagnostics disable immediately blocks new writes");
     }

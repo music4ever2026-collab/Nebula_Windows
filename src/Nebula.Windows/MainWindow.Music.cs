@@ -312,6 +312,7 @@ public sealed partial class MainWindow
     }
     private void StopMusic()
     {
+        if(_musicActive||_musicPlayer!=null||_musicEqPlayer!=null)LogDiagnostic(DiagnosticModule.Music,DiagnosticCode.Stopped);
         SaveMusicProgress(true);
         _musicActive=false;ReleaseMusicPlayer();_musicEqFallback=false;ClearMusicCover();RefreshMusicNowControls();
     }

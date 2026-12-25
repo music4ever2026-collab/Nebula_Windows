@@ -111,6 +111,7 @@ public sealed partial class MainWindow : Window
     {
         var term = RadioSearchBox.Text?.Trim();
         if (string.IsNullOrWhiteSpace(term)) { RadioErrorText.Text = _resources.GetString("RadioSearchEmpty"); return; }
+        LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Search);
         RadioErrorText.Text = string.Empty;
         _radioResults.Clear();
         var encoded = Uri.EscapeDataString(term);
@@ -148,6 +149,7 @@ public sealed partial class MainWindow : Window
                 // Try the next discovered mirror or stable fallback.
             }
         }
+        LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Failed);
         RadioErrorText.Text = _resources.GetString("RadioSearchError");
     }
 
@@ -203,6 +205,7 @@ public sealed partial class MainWindow : Window
         if(_ringingAlarm!=null)StopAlarm();
         StopMusic();StopDivx();if(_liveStation!=null)StopLive();
         _currentStation=station;
+        LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Started);
         RadioCurrentName.Text=station.Name;
         RadioCurrentDetails.Text=string.Join(" • ",new[]{station.Country,station.Bitrate}.Where(v=>!string.IsNullOrWhiteSpace(v)));
         RadioErrorText.Text=string.Empty;
@@ -215,6 +218,7 @@ public sealed partial class MainWindow : Window
 
     private void StopRadio()
     {
+        if(_currentStation!=null)LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Stopped);
         _currentStation=null;RequestRadioRoute(false,false);
         if(_radioClosing)return;
         RadioCurrentName.Text=string.Empty;RadioCurrentDetails.Text=string.Empty;RadioErrorText.Text=string.Empty;

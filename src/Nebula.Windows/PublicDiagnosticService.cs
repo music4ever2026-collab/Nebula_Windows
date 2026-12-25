@@ -39,7 +39,7 @@ internal sealed class PublicDiagnosticService:IDisposable
     {
         var current=Volatile.Read(ref _state);
         if(current==null||!current.Options.Accepts(module)||!Enum.IsDefined(code))return false;
-        try{return _store.Append(new(DateTimeOffset.UtcNow,module,code),current.Cancel.Token);}
+        try{return _store.Append(new(DateTimeOffset.UtcNow,module,code),current.Cancel.Token,requireOptIn:true);}
         catch(ObjectDisposedException){return false;}
     }
     private void Start()
@@ -54,7 +54,7 @@ internal sealed class PublicDiagnosticService:IDisposable
                 // A cancelled older worker must finish before the next may write.
                 try{await previous;}catch(Exception){}
                 await foreach(var entry in state.Queue.Reader.ReadAllAsync(state.Cancel.Token))
-                    _store.Append(entry,state.Cancel.Token);
+                    _store.Append(entry,state.Cancel.Token,requireOptIn:true);
             }
             catch(OperationCanceledException){}
             finally{state.Cancel.Dispose();}

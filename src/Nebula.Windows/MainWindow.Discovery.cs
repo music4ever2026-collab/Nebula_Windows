@@ -112,6 +112,7 @@ public sealed partial class MainWindow : Window
         if(!_discoveryPage||_discoveryClosing||_discoveryBusy||_discoveryRepository==null)return;
         string query=(input??"").Trim();
         if(query.Length==0){DiscoveryStatus.Text=_resources.GetString("DiscoveryStartHint");return;}
+        LogDiagnostic(DiagnosticModule.Discovery,DiagnosticCode.Search);
         _discoveryBusy=true;_discoveryShowingSaved=false;RefreshDiscoveryControls();
         _discoveryResults=[];RenderDiscoveryCards();
         DiscoveryStatus.Text=_resources.GetString("LiveLoading");
@@ -134,7 +135,7 @@ public sealed partial class MainWindow : Window
             DiscoveryStatus.Text=message;RenderDiscoveryCards();
         }
         catch(OperationCanceledException){if(_discoveryPage&&!_discoveryClosing&&generation==_discoveryGeneration)DiscoveryStatus.Text=_resources.GetString("DiscoveryCancelled");}
-        catch(Exception){if(_discoveryPage&&!_discoveryClosing&&generation==_discoveryGeneration)DiscoveryStatus.Text=_resources.GetString("DiscoveryError");}
+        catch(Exception){if(_discoveryPage&&!_discoveryClosing&&generation==_discoveryGeneration){LogDiagnostic(DiagnosticModule.Discovery,DiagnosticCode.Failed);DiscoveryStatus.Text=_resources.GetString("DiscoveryError");}}
         finally{_discoveryJob=null;job.Dispose();_discoveryBusy=false;if(!_discoveryClosing)RefreshDiscoveryControls();}
     }
     private async Task OpenDiscoveryInBrowser(string page)

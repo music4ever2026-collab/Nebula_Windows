@@ -101,7 +101,7 @@ public sealed partial class MainWindow
                 if(!RadioRequestCurrent(request,station)||cancel.IsCancellationRequested)return;
                 candidate.Failed+=OnRadioGraphFailed;
                 _radioGraph=candidate;candidate=null;
-                _radioGraph.Play();
+                _radioGraph.Play();LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Ready);
             }
             else StartNativeRadio(uri);
             _radioStarting=false;UpdateRadioRouteUi();
@@ -116,6 +116,7 @@ public sealed partial class MainWindow
                     ReleaseRadioGraph();candidate?.Dispose();candidate=null;
                     // One fallback only. Generation advances, so delayed
                     // graph callbacks cannot restart a stopped station.
+                    LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Fallback);
                     _radioIntent.Change(false,true);_radioSpectrumFallback=true;
                     try{StartNativeRadio(new Uri(station.Url));UpdateRadioRouteUi();}
                     catch(Exception){RadioOpenFailed();}
@@ -141,7 +142,7 @@ public sealed partial class MainWindow
         player.MediaOpened+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
         {
             if(_radioClosing||!ReferenceEquals(player,_radioPlayer))return;
-            _nativeRadioOpening=false;UpdateRadioRouteUi();
+            _nativeRadioOpening=false;LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Ready);UpdateRadioRouteUi();
         });
         player.MediaFailed+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
         {
@@ -153,6 +154,7 @@ public sealed partial class MainWindow
 
     private void RadioOpenFailed()
     {
+        LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Failed);
         ReleaseRadioGraph();ReleaseNativeRadio();_radioIntent.Change(false,false);_radioStarting=false;_radioSpectrumFallback=false;_radioPlaybackFailed=true;
         UpdateRadioRouteUi();
         if(!_radioClosing)
@@ -169,6 +171,7 @@ public sealed partial class MainWindow
         {
             if(_radioClosing||!ReferenceEquals(failed,_radioGraph)||!_radioIntent.Current.Graph)return;
             bool play=_radioIntent.Current.Play;
+            LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Fallback);
             RequestRadioRoute(false,play);
             if(!_radioPlaybackFailed)_radioSpectrumFallback=true;UpdateRadioRouteUi();
         });

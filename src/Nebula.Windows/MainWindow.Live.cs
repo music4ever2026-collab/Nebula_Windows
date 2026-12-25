@@ -174,14 +174,17 @@ public sealed partial class MainWindow
             session.Player.MediaFailed+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
             {
                 if(_liveClosing||!_livePlayback.IsCurrent(session))return;
+                LogDiagnostic(DiagnosticModule.LiveTv,DiagnosticCode.Failed);
                 ReleaseLivePlayback();
                 LiveStatus.Text=_resources.GetString("RadioPlaybackError");
             });
             session.Player.Source=session.Source;
             session.Player.Play();
+            LogDiagnostic(DiagnosticModule.LiveTv,DiagnosticCode.Started);
         }
         catch(Exception)
         {
+            LogDiagnostic(DiagnosticModule.LiveTv,DiagnosticCode.Failed);
             ReleaseLivePlayback();
             if(!_liveClosing)LiveStatus.Text=_resources.GetString("RadioPlaybackError");
         }
@@ -191,6 +194,7 @@ public sealed partial class MainWindow
 
     private void StopLive()
     {
+        if(_livePlayback.Current!=null)LogDiagnostic(DiagnosticModule.LiveTv,DiagnosticCode.Stopped);
         _liveStation = null;
         ReleaseLivePlayback();
         if(_liveClosing)return;

@@ -452,4 +452,21 @@
   <data name="BackupCancelled" xml:space="preserve"><value>Gaidošā atjaunošana atcelta.</value></data>
   <data name="BackupRecoveryRequired" xml:space="preserve"><value>Atjaunošanu nevarēja droši pabeigt. Aizveriet visus NEBULA logus un palaidiet vēlreiz. Iepriekšējais dublējums un žurnāls ir saglabāti. Iestatījumu aizsardzībai parastie moduļi nav atvērti.</value></data>
   <data name="BackupCancelActionLabel" xml:space="preserve"><value>Atcelt atjaunošanu</value></data>
+  <data name="DiagnosticHeading.Text" xml:space="preserve"><value>Diagnostikas žurnāls</value></data>
+  <data name="DiagnosticIntro.Text" xml:space="preserve"><value>Pēc noklusējuma izslēgts. Tikai fiksēti publisko moduļu/notikumu kodi un UTC laiks, bez URL, failu nosaukumiem vai privāta satura. Lokāli ne vairāk kā 2 MiB, bez telemetrijas.</value></data>
+  <data name="DiagnosticEnable.Content" xml:space="preserve"><value>Ieslēgt diagnostiku</value></data>
+  <data name="DiagnosticPreview.Content" xml:space="preserve"><value>Skatīt pēdējos notikumus</value></data>
+  <data name="DiagnosticExport.Content" xml:space="preserve"><value>Eksportēt žurnālu</value></data>
+  <data name="DiagnosticClear.Content" xml:space="preserve"><value>Dzēst žurnālus</value></data>
+  <data name="DiagnosticApp" xml:space="preserve"><value>Lietotne</value></data>
+  <data name="DiagnosticBackup" xml:space="preserve"><value>Dublējums</value></data>
+  <data name="DiagnosticFailed" xml:space="preserve"><value>Diagnostika nav pieejama vai darbība neizdevās.</value></data>
+  <data name="DiagnosticOn" xml:space="preserve"><value>Diagnostika ieslēgta.</value></data>
+  <data name="DiagnosticOff" xml:space="preserve"><value>Diagnostika izslēgta. Esošie žurnāli tiek saglabāti.</value></data>
+  <data name="DiagnosticEmpty" xml:space="preserve"><value>Vēl nav diagnostikas notikumu.</value></data>
+  <data name="DiagnosticPreviewTitle" xml:space="preserve"><value>Pēdējie diagnostikas notikumi</value></data>
+  <data name="DiagnosticExported" xml:space="preserve"><value>Žurnāls saglabāts lokāli.</value></data>
+  <data name="DiagnosticClearTitle" xml:space="preserve"><value>Dzēst žurnālus</value></data>
+  <data name="DiagnosticConfirmClear" xml:space="preserve"><value>Dzēst abus vietējos diagnostikas žurnālus? Iestatījumi saglabāsies. Ja diagnostika ieslēgta, var parādīties jauni notikumi.</value></data>
+  <data name="DiagnosticCleared" xml:space="preserve"><value>Diagnostikas žurnāli dzēsti.</value></data>
 </root>

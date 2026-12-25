@@ -6,6 +6,7 @@ public partial class App : Application
 {
     private Window? _window;
     private PublicBackupStartupScope? _backupScope;
+    private PublicDiagnosticService? _diagnostics;
     public App()
     {
         var savedLanguage = LanguagePreferenceStore.Load();
@@ -17,6 +18,7 @@ public partial class App : Application
             CultureInfo.DefaultThreadCurrentUICulture = culture;
         }
         InitializeComponent();
+        UnhandledException+=(_,_)=>_diagnostics?.Emergency(DiagnosticModule.App,DiagnosticCode.Unhandled);
     }
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
@@ -44,11 +46,21 @@ public partial class App : Application
         }
         else
         {
+            try
+            {
+                _diagnostics=new PublicDiagnosticService(new PublicDiagnosticLog(PublicBackupStartupScope.Root));
+                _diagnostics.Record(DiagnosticModule.App,DiagnosticCode.Started);
+                if(restore==PublicRestoreResult.Applied)_diagnostics.Record(DiagnosticModule.Backup,DiagnosticCode.Restored);
+                else if(restore is PublicRestoreResult.FailedRolledBack or PublicRestoreResult.PendingFailed)
+                    _diagnostics.Record(DiagnosticModule.Backup,DiagnosticCode.Failed);
+            }
+            catch(Exception){_diagnostics=null;}
             var main=new MainWindow();
             main.InitializePublicBackup(restore,_backupScope!=null);
+            main.InitializeDiagnostics(_diagnostics);
             _window=main;
         }
-        _window.Closed+=(_,_)=>{_backupScope?.Dispose();_backupScope=null;_window=null;};
+        _window.Closed+=(_,_)=>{_diagnostics?.Emergency(DiagnosticModule.App,DiagnosticCode.Closed);_diagnostics?.Dispose();_diagnostics=null;_backupScope?.Dispose();_backupScope=null;_window=null;};
         _window.Activate();
     }
 }

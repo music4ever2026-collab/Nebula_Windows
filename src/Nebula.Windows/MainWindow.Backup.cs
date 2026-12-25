@@ -56,9 +56,10 @@ public sealed partial class MainWindow
             if(selected==null||_liveClosing)return;
             BackupStatus.Text=_resources.GetString("LiveLoading");
             await Task.Run(()=>PublicBackupStore.Export(BackupRoot,selected.Path));
+            LogDiagnostic(DiagnosticModule.Backup,DiagnosticCode.Saved);
             if(!_liveClosing)BackupStatus.Text=_resources.GetString("BackupExported");
         }
-        catch(Exception){if(!_liveClosing)BackupStatus.Text=_resources.GetString("BackupFailed");}
+        catch(Exception){LogDiagnostic(DiagnosticModule.Backup,DiagnosticCode.Failed);if(!_liveClosing)BackupStatus.Text=_resources.GetString("BackupFailed");}
         finally{EndBackup();}
     }
     private async void BackupRestore_Click(object sender,RoutedEventArgs e)
@@ -73,14 +74,14 @@ public sealed partial class MainWindow
             if(selected==null||_liveClosing)return;
             await PreviewAndQueueBackup(selected.Path);
         }
-        catch(Exception){if(!_liveClosing)BackupStatus.Text=_resources.GetString("BackupFailed");}
+        catch(Exception){LogDiagnostic(DiagnosticModule.Backup,DiagnosticCode.Failed);if(!_liveClosing)BackupStatus.Text=_resources.GetString("BackupFailed");}
         finally{EndBackup();}
     }
     private async void BackupPrevious_Click(object sender,RoutedEventArgs e)
     {
         if(!BeginBackup())return;
         try{await PreviewAndQueueBackup(BackupPreviousPath);}
-        catch(Exception){if(!_liveClosing)BackupStatus.Text=_resources.GetString("BackupFailed");}
+        catch(Exception){LogDiagnostic(DiagnosticModule.Backup,DiagnosticCode.Failed);if(!_liveClosing)BackupStatus.Text=_resources.GetString("BackupFailed");}
         finally{EndBackup();}
     }
     private async Task PreviewAndQueueBackup(string file)
@@ -105,6 +106,7 @@ public sealed partial class MainWindow
             return;
         }
         await Task.Run(()=>PublicBackupStore.Queue(BackupRoot,backup));
+        LogDiagnostic(DiagnosticModule.Backup,DiagnosticCode.Saved);
         if(!_liveClosing)BackupStatus.Text=_resources.GetString("BackupQueued");
     }
 
@@ -123,7 +125,7 @@ public sealed partial class MainWindow
             bool cancelled=await Task.Run(()=>PublicBackupStore.CancelPending(BackupRoot));
             if(!_liveClosing)BackupStatus.Text=_resources.GetString(cancelled?"BackupCancelled":"BackupFailed");
         }
-        catch(Exception){if(!_liveClosing)BackupStatus.Text=_resources.GetString("BackupFailed");}
+        catch(Exception){LogDiagnostic(DiagnosticModule.Backup,DiagnosticCode.Failed);if(!_liveClosing)BackupStatus.Text=_resources.GetString("BackupFailed");}
         finally{EndBackup();}
     }
 }

@@ -452,4 +452,21 @@
   <data name="BackupCancelled" xml:space="preserve"><value>Планехь долу меттахӀоттар дӀадаьккхина.</value></data>
   <data name="BackupRecoveryRequired" xml:space="preserve"><value>МеттахӀоттар кхерамза кхочушдан ца делла. NEBULA массо кор дӀакъовла, юха йолае. Хьалхара копи а журнал а лардина. Настройки ларъян модулаш дӀа ца йелли.</value></data>
   <data name="BackupCancelActionLabel" xml:space="preserve"><value>МеттахӀоттар дӀадаккха</value></data>
+  <data name="DiagnosticHeading.Text" xml:space="preserve"><value>Диагностикин журнал</value></data>
+  <data name="DiagnosticIntro.Text" xml:space="preserve"><value>Волюнца, стандартехь дӀадаьккхина. UTC ханца йукъара модулийн/хиллачу хӀуманийн кодаш бен дац; URL, файлийн цӀераш, къайла хаамаш дац. Локалехь 2 MiB алсам дац, телеметри яц.</value></data>
+  <data name="DiagnosticEnable.Content" xml:space="preserve"><value>Диагностика дӀайолае</value></data>
+  <data name="DiagnosticPreview.Content" xml:space="preserve"><value>ТӀаьххьарчу хӀуманаш гайта</value></data>
+  <data name="DiagnosticExport.Content" xml:space="preserve"><value>Журнал арайаккха</value></data>
+  <data name="DiagnosticClear.Content" xml:space="preserve"><value>Журналаш дӀадаха</value></data>
+  <data name="DiagnosticApp" xml:space="preserve"><value>Приложени</value></data>
+  <data name="DiagnosticBackup" xml:space="preserve"><value>Резервни копи</value></data>
+  <data name="DiagnosticFailed" xml:space="preserve"><value>Диагностика яц я гӀуллакх ца кхочуш хилла.</value></data>
+  <data name="DiagnosticOn" xml:space="preserve"><value>Диагностика йолаелла.</value></data>
+  <data name="DiagnosticOff" xml:space="preserve"><value>Диагностика дӀаяьккхина. Карара журналаш лардина.</value></data>
+  <data name="DiagnosticEmpty" xml:space="preserve"><value>Карарчу хенахь диагностикин хаамаш бац.</value></data>
+  <data name="DiagnosticPreviewTitle" xml:space="preserve"><value>ТӀаьххьара диагностикин хаамаш</value></data>
+  <data name="DiagnosticExported" xml:space="preserve"><value>Журнал локалехь ларйина.</value></data>
+  <data name="DiagnosticClearTitle" xml:space="preserve"><value>Журналаш дӀадаха</value></data>
+  <data name="DiagnosticConfirmClear" xml:space="preserve"><value>Ши локальни диагностикин журнал дӀадахий? Настройки ларйо. Диагностика йолуш керла хаамаш хила тарло.</value></data>
+  <data name="DiagnosticCleared" xml:space="preserve"><value>Диагностикин журналаш дӀадаьхна.</value></data>
 </root>

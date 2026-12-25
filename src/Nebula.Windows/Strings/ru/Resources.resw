@@ -452,4 +452,21 @@
   <data name="BackupCancelled" xml:space="preserve"><value>Отложенное восстановление отменено.</value></data>
   <data name="BackupRecoveryRequired" xml:space="preserve"><value>Не удалось безопасно завершить восстановление. Закройте все окна NEBULA и перезапустите. Предыдущая копия и журнал сохранены. Обычные модули не открыты для защиты настроек.</value></data>
   <data name="BackupCancelActionLabel" xml:space="preserve"><value>Отменить восстановление</value></data>
+  <data name="DiagnosticHeading.Text" xml:space="preserve"><value>Журнал диагностики</value></data>
+  <data name="DiagnosticIntro.Text" xml:space="preserve"><value>Добровольно, по умолчанию выключено. Только фиксированные коды общих модулей и событий с временем UTC, без URL, имён файлов и личного содержимого. Не более 2 МиБ локально, без телеметрии.</value></data>
+  <data name="DiagnosticEnable.Content" xml:space="preserve"><value>Включить диагностику</value></data>
+  <data name="DiagnosticPreview.Content" xml:space="preserve"><value>Последние события</value></data>
+  <data name="DiagnosticExport.Content" xml:space="preserve"><value>Экспортировать журнал</value></data>
+  <data name="DiagnosticClear.Content" xml:space="preserve"><value>Удалить журналы</value></data>
+  <data name="DiagnosticApp" xml:space="preserve"><value>Приложение</value></data>
+  <data name="DiagnosticBackup" xml:space="preserve"><value>Резервная копия</value></data>
+  <data name="DiagnosticFailed" xml:space="preserve"><value>Диагностика недоступна или операция не удалась.</value></data>
+  <data name="DiagnosticOn" xml:space="preserve"><value>Диагностика включена.</value></data>
+  <data name="DiagnosticOff" xml:space="preserve"><value>Диагностика выключена. Существующие журналы сохранены.</value></data>
+  <data name="DiagnosticEmpty" xml:space="preserve"><value>Событий пока нет.</value></data>
+  <data name="DiagnosticPreviewTitle" xml:space="preserve"><value>Последние события диагностики</value></data>
+  <data name="DiagnosticExported" xml:space="preserve"><value>Журнал сохранён локально.</value></data>
+  <data name="DiagnosticClearTitle" xml:space="preserve"><value>Удалить журналы</value></data>
+  <data name="DiagnosticConfirmClear" xml:space="preserve"><value>Удалить оба локальных журнала? Настройки сохранятся. Если диагностика включена, могут появиться новые события.</value></data>
+  <data name="DiagnosticCleared" xml:space="preserve"><value>Журналы диагностики удалены.</value></data>
 </root>

@@ -452,4 +452,21 @@
   <data name="BackupCancelled" xml:space="preserve"><value>Bekleyen geri yükleme iptal edildi.</value></data>
   <data name="BackupRecoveryRequired" xml:space="preserve"><value>Geri yükleme güvenli biçimde tamamlanamadı. Tüm NEBULA pencerelerini kapatıp yeniden başlatın. Önceki yedek ve günlük korunuyor. Ayarları korumak için normal modüller açılmadı.</value></data>
   <data name="BackupCancelActionLabel" xml:space="preserve"><value>Geri yüklemeyi iptal et</value></data>
+  <data name="DiagnosticHeading.Text" xml:space="preserve"><value>Tanılama günlüğü</value></data>
+  <data name="DiagnosticIntro.Text" xml:space="preserve"><value>İsteğe bağlı ve varsayılan olarak kapalıdır. Yalnızca UTC zamanlı sabit genel modül/olay kodları; URL, dosya adı veya özel içerik yoktur. Yerel en fazla 2 MiB, telemetri yok.</value></data>
+  <data name="DiagnosticEnable.Content" xml:space="preserve"><value>Tanılamayı etkinleştir</value></data>
+  <data name="DiagnosticPreview.Content" xml:space="preserve"><value>Son olayları göster</value></data>
+  <data name="DiagnosticExport.Content" xml:space="preserve"><value>Günlüğü dışa aktar</value></data>
+  <data name="DiagnosticClear.Content" xml:space="preserve"><value>Günlükleri sil</value></data>
+  <data name="DiagnosticApp" xml:space="preserve"><value>Uygulama</value></data>
+  <data name="DiagnosticBackup" xml:space="preserve"><value>Yedekleme</value></data>
+  <data name="DiagnosticFailed" xml:space="preserve"><value>Tanılama kullanılamıyor veya işlem başarısız.</value></data>
+  <data name="DiagnosticOn" xml:space="preserve"><value>Tanılama etkin.</value></data>
+  <data name="DiagnosticOff" xml:space="preserve"><value>Tanılama kapalı. Mevcut günlükler korunur.</value></data>
+  <data name="DiagnosticEmpty" xml:space="preserve"><value>Henüz tanılama olayı yok.</value></data>
+  <data name="DiagnosticPreviewTitle" xml:space="preserve"><value>Son tanılama olayları</value></data>
+  <data name="DiagnosticExported" xml:space="preserve"><value>Günlük yerel olarak kaydedildi.</value></data>
+  <data name="DiagnosticClearTitle" xml:space="preserve"><value>Günlükleri sil</value></data>
+  <data name="DiagnosticConfirmClear" xml:space="preserve"><value>İki yerel tanılama günlüğü silinsin mi? Ayarlarınız korunur. Tanılama açıksa yeni olaylar oluşabilir.</value></data>
+  <data name="DiagnosticCleared" xml:space="preserve"><value>Tanılama günlükleri silindi.</value></data>
 </root>

@@ -452,4 +452,21 @@
   <data name="BackupCancelled" xml:space="preserve"><value>أُلغيت الاستعادة المعلقة.</value></data>
   <data name="BackupRecoveryRequired" xml:space="preserve"><value>تعذر إكمال الاستعادة بأمان. أغلق جميع نوافذ NEBULA وأعد التشغيل. حُفظت النسخة السابقة وسجل الاستعادة. لن تُفتح الوحدات العادية لحماية الإعدادات.</value></data>
   <data name="BackupCancelActionLabel" xml:space="preserve"><value>إلغاء الاستعادة</value></data>
+  <data name="DiagnosticHeading.Text" xml:space="preserve"><value>سجل التشخيص</value></data>
+  <data name="DiagnosticIntro.Text" xml:space="preserve"><value>اختياري ومعطل افتراضياً. رموز ثابتة للوحدات والأحداث العامة بتوقيت UTC فقط، دون روابط أو أسماء ملفات أو محتوى خاص. بحد أقصى 2 ميبيبايت محلياً، بلا إرسال بيانات.</value></data>
+  <data name="DiagnosticEnable.Content" xml:space="preserve"><value>تفعيل التشخيص</value></data>
+  <data name="DiagnosticPreview.Content" xml:space="preserve"><value>عرض الأحداث الأخيرة</value></data>
+  <data name="DiagnosticExport.Content" xml:space="preserve"><value>تصدير السجل</value></data>
+  <data name="DiagnosticClear.Content" xml:space="preserve"><value>حذف السجلات</value></data>
+  <data name="DiagnosticApp" xml:space="preserve"><value>التطبيق</value></data>
+  <data name="DiagnosticBackup" xml:space="preserve"><value>النسخ الاحتياطي</value></data>
+  <data name="DiagnosticFailed" xml:space="preserve"><value>التشخيص غير متاح أو فشلت العملية.</value></data>
+  <data name="DiagnosticOn" xml:space="preserve"><value>تم تفعيل التشخيص.</value></data>
+  <data name="DiagnosticOff" xml:space="preserve"><value>تم تعطيل التشخيص. تُحفظ السجلات الحالية.</value></data>
+  <data name="DiagnosticEmpty" xml:space="preserve"><value>لا توجد أحداث تشخيص بعد.</value></data>
+  <data name="DiagnosticPreviewTitle" xml:space="preserve"><value>أحداث التشخيص الأخيرة</value></data>
+  <data name="DiagnosticExported" xml:space="preserve"><value>تم حفظ السجل محلياً.</value></data>
+  <data name="DiagnosticClearTitle" xml:space="preserve"><value>حذف السجلات</value></data>
+  <data name="DiagnosticConfirmClear" xml:space="preserve"><value>حذف سجلي التشخيص المحليين؟ ستظل إعداداتك محفوظة. إذا كان التشخيص مفعلاً فقد تظهر أحداث جديدة لاحقاً.</value></data>
+  <data name="DiagnosticCleared" xml:space="preserve"><value>تم حذف سجلات التشخيص.</value></data>
 </root>

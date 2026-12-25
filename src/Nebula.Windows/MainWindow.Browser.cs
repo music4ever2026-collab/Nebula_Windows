@@ -65,7 +65,10 @@ public sealed partial class MainWindow
             if (web != _web) return;
             WebLoading.Visibility = Visibility.Collapsed;
             if (!args.IsSuccess && args.WebErrorStatus != CoreWebView2WebErrorStatus.OperationCanceled)
+            {
+                LogDiagnostic(DiagnosticModule.Browser,DiagnosticCode.Failed);
                 WebStatus.Text = _resources.GetString("WebError");
+            }
         };
         core.HistoryChanged += (_, _) =>
         {
@@ -95,10 +98,11 @@ public sealed partial class MainWindow
         {
             WebStart.Visibility = Visibility.Collapsed;
             var web = await EnsureBrowserAsync();
-            web?.CoreWebView2.Navigate(uri.AbsoluteUri);
+            if(web!=null){web.CoreWebView2.Navigate(uri.AbsoluteUri);LogDiagnostic(DiagnosticModule.Browser,DiagnosticCode.Opened);}
         }
         catch (Exception)
         {
+            LogDiagnostic(DiagnosticModule.Browser,DiagnosticCode.Failed);
             CloseWeb();
             WebStatus.Text = _resources.GetString("WebError");
         }

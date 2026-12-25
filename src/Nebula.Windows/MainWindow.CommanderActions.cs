@@ -158,25 +158,29 @@ public sealed partial class MainWindow
         var session=_commanderSession;
         var cancel=CancellationTokenSource.CreateLinkedTokenSource(_liveLifetime.Token);
         _commanderOperationCancel=cancel;
+        LogDiagnostic(DiagnosticModule.Commander,DiagnosticCode.Started);
         CommanderCancelAction.Visibility=Visibility.Visible;CommanderOperationStatus.Text=_resources.GetString("CommanderWorking");
         UpdateAllCommanderButtons();
         string result;
         try{result=await Task.Run(()=>action(cancel.Token),cancel.Token);}
         catch(CommanderCopyException ex)
         {
+            LogDiagnostic(DiagnosticModule.Commander,ex.InnerException is OperationCanceledException?DiagnosticCode.Cancelled:DiagnosticCode.Failed);
             result=(ex.InnerException is OperationCanceledException?_resources.GetString("CommanderCancelled"):_resources.GetString("CommanderOperationError")+" "+ex.Message)
                 +" "+_resources.GetString("CommanderCopyDone")+" "+ex.Published+". "+_resources.GetString("CommanderSourceKept")
                 +(ex.Leftover==null?"":" "+_resources.GetString("CommanderTemporary")+" "+ex.Leftover);
         }
         catch(CommanderArchiveException ex)
         {
+            LogDiagnostic(DiagnosticModule.Commander,ex.InnerException is OperationCanceledException?DiagnosticCode.Cancelled:DiagnosticCode.Failed);
             result=(ex.InnerException is OperationCanceledException?_resources.GetString("CommanderCancelled"):_resources.GetString("CommanderOperationError")+" "+ex.Message)
                 +" "+_resources.GetString("CommanderSourceKept")+(ex.Temporary==null?"":" "+_resources.GetString("CommanderTemporary")+" "+ex.Temporary);
         }
-        catch(OperationCanceledException){result=_resources.GetString("CommanderCancelled");}
-        catch(Exception ex){result=_resources.GetString("CommanderOperationError")+" "+ex.Message;}
+        catch(OperationCanceledException){LogDiagnostic(DiagnosticModule.Commander,DiagnosticCode.Cancelled);result=_resources.GetString("CommanderCancelled");}
+        catch(Exception ex){LogDiagnostic(DiagnosticModule.Commander,DiagnosticCode.Failed);result=_resources.GetString("CommanderOperationError")+" "+ex.Message;}
         finally
         {
+            LogDiagnostic(DiagnosticModule.Commander,DiagnosticCode.Stopped);
             _commanderOperationCancel=null;cancel.Dispose();
             if(!_commanderClosing){CommanderCancelAction.Visibility=Visibility.Collapsed;UpdateAllCommanderButtons();}
         }

@@ -172,6 +172,7 @@ public sealed partial class MainWindow : Window
             {
                 if(_videoPlayer!=player||request!=_videoRequest||_videoClosing)return;
                 _videoOpened=true;
+                LogDiagnostic(DiagnosticModule.Divx,DiagnosticCode.Ready);
                 try
                 {
                     long duration=(long)player.PlaybackSession.NaturalDuration.TotalMilliseconds;
@@ -187,6 +188,7 @@ public sealed partial class MainWindow : Window
             player.MediaFailed+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
             {
                 if(_videoPlayer!=player||request!=_videoRequest||_videoClosing)return;
+                LogDiagnostic(DiagnosticModule.Divx,DiagnosticCode.Failed);
                 StopDivx(false);
                 DivxStatus.Text=_resources.GetString("DivxCodecError");
             });
@@ -199,13 +201,13 @@ public sealed partial class MainWindow : Window
                 StopDivx(false);
             });
             _videoSource=MediaSource.CreateFromStorageFile(file);
-            player.Source=_videoSource;player.Play();
+            player.Source=_videoSource;player.Play();LogDiagnostic(DiagnosticModule.Divx,DiagnosticCode.Started);
             UpdateDivxQueue();
         }
         catch(Exception)
         {
             if(request==_videoRequest&&!_videoClosing)
-            {StopDivx(false);DivxStatus.Text=_resources.GetString("DivxCodecError");}
+            {LogDiagnostic(DiagnosticModule.Divx,DiagnosticCode.Failed);StopDivx(false);DivxStatus.Text=_resources.GetString("DivxCodecError");}
         }
     }
     private async void DivxPrevious_Click(object sender,RoutedEventArgs e)=>await MoveDivxAsync(-1);
@@ -249,6 +251,7 @@ public sealed partial class MainWindow : Window
     private void DivxStop_Click(object sender,RoutedEventArgs e)=>StopDivx();
     private void StopDivx(bool resetQueue=true)
     {
+        if(_videoPlayer!=null)LogDiagnostic(DiagnosticModule.Divx,DiagnosticCode.Stopped);
         ++_videoRequest;
         if(_videoFullScreen&&!_videoClosing)try{SetDivxFullScreen(false);}catch(Exception){}
         _videoResumeTimer.Stop();

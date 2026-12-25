@@ -452,4 +452,21 @@
   <data name="BackupCancelled" xml:space="preserve"><value>بازیابی در انتظار لغو شد.</value></data>
   <data name="BackupRecoveryRequired" xml:space="preserve"><value>بازیابی با ایمنی کامل نشد. همه پنجره‌های NEBULA را ببندید و دوباره راه‌اندازی کنید. پشتیبان قبلی و گزارش بازیابی حفظ شده‌اند. برای محافظت از تنظیمات، بخش‌های معمول باز نشده‌اند.</value></data>
   <data name="BackupCancelActionLabel" xml:space="preserve"><value>لغو بازیابی</value></data>
+  <data name="DiagnosticHeading.Text" xml:space="preserve"><value>گزارش تشخیص</value></data>
+  <data name="DiagnosticIntro.Text" xml:space="preserve"><value>اختیاری و به‌طور پیش‌فرض خاموش است. فقط کدهای ثابت بخش‌ها و رویدادهای عمومی با زمان UTC، بدون نشانی، نام فایل یا محتوای خصوصی. حداکثر ۲ مِبی‌بایت محلی، بدون ارسال داده.</value></data>
+  <data name="DiagnosticEnable.Content" xml:space="preserve"><value>فعال کردن تشخیص</value></data>
+  <data name="DiagnosticPreview.Content" xml:space="preserve"><value>نمایش رویدادهای اخیر</value></data>
+  <data name="DiagnosticExport.Content" xml:space="preserve"><value>صدور گزارش</value></data>
+  <data name="DiagnosticClear.Content" xml:space="preserve"><value>حذف گزارش‌ها</value></data>
+  <data name="DiagnosticApp" xml:space="preserve"><value>برنامه</value></data>
+  <data name="DiagnosticBackup" xml:space="preserve"><value>پشتیبان‌گیری</value></data>
+  <data name="DiagnosticFailed" xml:space="preserve"><value>تشخیص در دسترس نیست یا عملیات ناموفق بود.</value></data>
+  <data name="DiagnosticOn" xml:space="preserve"><value>تشخیص فعال شد.</value></data>
+  <data name="DiagnosticOff" xml:space="preserve"><value>تشخیص غیرفعال شد. گزارش‌های موجود حفظ می‌شوند.</value></data>
+  <data name="DiagnosticEmpty" xml:space="preserve"><value>هنوز رویدادی ثبت نشده است.</value></data>
+  <data name="DiagnosticPreviewTitle" xml:space="preserve"><value>رویدادهای اخیر تشخیص</value></data>
+  <data name="DiagnosticExported" xml:space="preserve"><value>گزارش به‌صورت محلی ذخیره شد.</value></data>
+  <data name="DiagnosticClearTitle" xml:space="preserve"><value>حذف گزارش‌ها</value></data>
+  <data name="DiagnosticConfirmClear" xml:space="preserve"><value>هر دو گزارش تشخیص محلی حذف شوند؟ تنظیمات شما حفظ می‌شود. در صورت فعال بودن تشخیص، ممکن است رویدادهای جدید ظاهر شوند.</value></data>
+  <data name="DiagnosticCleared" xml:space="preserve"><value>گزارش‌های تشخیص حذف شدند.</value></data>
 </root>

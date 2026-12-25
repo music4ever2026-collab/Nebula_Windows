@@ -68,14 +68,18 @@ internal sealed class PublicDiagnosticLog
         {
             return Locked(()=>
             {
-                var path=PathFor(OptionsFile);
-                if(!File.Exists(path))return DiagnosticOptions.Default;
-                if(!SafeFile(path)||new FileInfo(path).Length>4096)return DiagnosticOptions.Default;
-                var value=JsonSerializer.Deserialize<DiagnosticOptions>(File.ReadAllBytes(path));
-                return ValidOptions(value)?value!:DiagnosticOptions.Default;
+                return ReadOptionsUnchecked();
             });
         }
         catch(Exception){return DiagnosticOptions.Default;}
+    }
+    private DiagnosticOptions ReadOptionsUnchecked()
+    {
+        var path=PathFor(OptionsFile);
+        if(!File.Exists(path))return DiagnosticOptions.Default;
+        if(!SafeFile(path)||new FileInfo(path).Length>4096)return DiagnosticOptions.Default;
+        var value=JsonSerializer.Deserialize<DiagnosticOptions>(File.ReadAllBytes(path));
+        return ValidOptions(value)?value!:DiagnosticOptions.Default;
     }
     internal void SaveOptions(DiagnosticOptions value)
     {
@@ -105,14 +109,14 @@ internal sealed class PublicDiagnosticLog
         return true;
     }
 
-    internal bool Append(DiagnosticEntry entry,CancellationToken cancel=default)
+    internal bool Append(DiagnosticEntry entry,CancellationToken cancel=default,bool requireOptIn=false)
     {
         if(!ValidEntry(entry)||cancel.IsCancellationRequested)return false;
         try
         {
             return Locked(()=>
             {
-                if(cancel.IsCancellationRequested)return false;
+                if(cancel.IsCancellationRequested||requireOptIn&&!ReadOptionsUnchecked().Accepts(entry.Module))return false;
                 string path=PathFor(CurrentFile),old=PathFor(PreviousFile);
                 if(!SafeFile(path)||!SafeFile(old))return false;
                 byte[] row=Encoding.UTF8.GetBytes(Format(entry)+"\n");

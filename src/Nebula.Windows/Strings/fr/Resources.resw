@@ -452,4 +452,21 @@
   <data name="BackupCancelled" xml:space="preserve"><value>Restauration en attente annulée.</value></data>
   <data name="BackupRecoveryRequired" xml:space="preserve"><value>Une restauration n’a pas pu aboutir en toute sécurité. Fermez toutes les fenêtres NEBULA et relancez. La sauvegarde précédente et le journal sont conservés. Les modules habituels restent fermés pour protéger les réglages.</value></data>
   <data name="BackupCancelActionLabel" xml:space="preserve"><value>Annuler la restauration</value></data>
+  <data name="DiagnosticHeading.Text" xml:space="preserve"><value>Journal de diagnostic</value></data>
+  <data name="DiagnosticIntro.Text" xml:space="preserve"><value>Facultatif et désactivé par défaut. Uniquement des codes fixes de modules/événements publics avec l’heure UTC, sans URL, noms de fichiers ni contenu privé. Maximum 2 Mio en local, aucune télémétrie.</value></data>
+  <data name="DiagnosticEnable.Content" xml:space="preserve"><value>Activer le diagnostic</value></data>
+  <data name="DiagnosticPreview.Content" xml:space="preserve"><value>Voir les événements récents</value></data>
+  <data name="DiagnosticExport.Content" xml:space="preserve"><value>Exporter le journal</value></data>
+  <data name="DiagnosticClear.Content" xml:space="preserve"><value>Supprimer les journaux</value></data>
+  <data name="DiagnosticApp" xml:space="preserve"><value>Application</value></data>
+  <data name="DiagnosticBackup" xml:space="preserve"><value>Sauvegarde</value></data>
+  <data name="DiagnosticFailed" xml:space="preserve"><value>Diagnostic indisponible ou opération échouée.</value></data>
+  <data name="DiagnosticOn" xml:space="preserve"><value>Diagnostic activé.</value></data>
+  <data name="DiagnosticOff" xml:space="preserve"><value>Diagnostic désactivé. Les journaux existants sont conservés.</value></data>
+  <data name="DiagnosticEmpty" xml:space="preserve"><value>Aucun événement de diagnostic.</value></data>
+  <data name="DiagnosticPreviewTitle" xml:space="preserve"><value>Événements récents</value></data>
+  <data name="DiagnosticExported" xml:space="preserve"><value>Journal enregistré localement.</value></data>
+  <data name="DiagnosticClearTitle" xml:space="preserve"><value>Supprimer les journaux</value></data>
+  <data name="DiagnosticConfirmClear" xml:space="preserve"><value>Supprimer les deux journaux locaux ? Vos réglages seront conservés. Si le diagnostic reste activé, de nouveaux événements pourront apparaître.</value></data>
+  <data name="DiagnosticCleared" xml:space="preserve"><value>Journaux supprimés.</value></data>
 </root>
