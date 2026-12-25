@@ -31,9 +31,20 @@ Check(PersonalPreviewPolicy.ThumbnailTime(TimeSpan.FromMilliseconds(400))==TimeS
 Check(PersonalBackupArchive.TryEntry("Bilder/foto.jpg",false,out var cat,out var filename)&&cat==PersonalCategory.Images&&filename=="foto.jpg"&&PersonalBackupArchive.TryEntry("Videos/",true,out cat,out _)&&cat==PersonalCategory.Videos,"NFC category paths follow Android format");
 Check(new[]{"../Dateien/x.txt","Dateien/../x.txt","Dateien/sub/x.txt","C:/Dateien/x.txt","/Videos/x.mp4","Videos\\x.mp4","Files/x.txt","Dateien/NUL.txt","Dateien/x.personal-part"}.All(x=>!PersonalBackupArchive.TryEntry(x,false,out _,out _)),"NFC rejects nested unsafe and unknown paths");
 Check(!PersonalBackupArchive.ValidPassword("short",true)&&PersonalBackupArchive.ValidPassword("fixture pass12",true)&&PersonalBackupArchive.ValidPassword("old",false),"new NFC backups need 12 characters while existing passwords may differ");
+Check(PersonalSkinCatalog.Names.Count==Nebula.Windows.RadioSkinCatalog.Names.Count+1&&PersonalSkinCatalog.Names.Contains(PersonalSkinCatalog.Djane)&&
+    !Nebula.Windows.RadioSkinCatalog.Names.Contains(PersonalSkinCatalog.Djane)&&Nebula.Windows.RadioSkinCatalog.Normalize(PersonalSkinCatalog.Djane)=="DAB SPACE","DJane appears only in Personal catalog");
+Check(PersonalSkinCatalog.Normalize(PersonalSkinCatalog.Djane)==PersonalSkinCatalog.Djane&&PersonalSkinCatalog.UsesSpectrum(PersonalSkinCatalog.Djane)&&!PersonalSkinCatalog.UsesSpectrum("NEBULA VIKING"),"DJane uses measured FFT but silent Viking does not");
+Check(PersonalSkinCatalog.Band(new[]{float.NaN,-1f,2f,.5f},0)==0&&PersonalSkinCatalog.Band(new[]{float.NaN,-1f,2f,.5f},1)==0&&
+    PersonalSkinCatalog.Band(new[]{float.NaN,-1f,2f,.5f},2)==1&&PersonalSkinCatalog.Band(ReadOnlySpan<float>.Empty,4)==0,"DJane invalid samples bounded and missing PCM remains zero");
+Check(Math.Abs(PersonalSkinCatalog.Mean(new[]{1f,.5f},0,6)-.25f)<.001f&&PersonalSkinCatalog.Mean(ReadOnlySpan<float>.Empty,16,8)==0,"DJane lighting derives only from actual bounded samples");
 var temporary=Directory.CreateTempSubdirectory("nebula-personal-fixture-");
 try
 {
+    string standardSkin=Path.Combine(temporary.FullName,"radio-skin.txt");
+    Nebula.Windows.RadioSkinCatalog.Save(standardSkin,"NEBULA VIKING");
+    Check(PersonalSkinCatalog.Read(standardSkin)=="NEBULA VIKING","Personal first use inherits public skin preference");
+    PersonalSkinCatalog.Save(standardSkin,PersonalSkinCatalog.Djane);
+    Check(PersonalSkinCatalog.Read(standardSkin)==PersonalSkinCatalog.Djane&&Nebula.Windows.RadioSkinCatalog.Read(standardSkin)=="NEBULA VIKING","DJane preference separated from normal edition");
     var root=Path.Combine(temporary.FullName,"Personal");
     var access=new PersonalAccessStore(root);
     Check(access.State()==PersonalCredentialState.New,"new Personal root does not imply unlocked");

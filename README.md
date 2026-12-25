@@ -40,3 +40,6 @@ Die [Windows-Abnahme- und Leistungstestliste](WINDOWS_ABNAHME.md) unterscheidet 
 ## Hinweise zur Kompatibilität
 
 Die Anwendung verwendet WinUI 3 und das Windows App SDK. Die konkrete Mindestversion wird mit den CI-Builds und Tests auf Windows 10/11 abgesichert. Windows 8/8.1 ist kein Ziel.
+
+
+> Geplante Abschlussarbeiten (25.12.2026): Einstellungen für Android und Windows in kompakte Rubriken gliedern, gespeicherte M3U-Listen umbenennbar machen, separate Personal-M3U-Verwaltung mit internem Videoplayer in beiden Systemen. Entwicklung ausschließlich auf dem vereinbarten Entwicklungsbranch.
