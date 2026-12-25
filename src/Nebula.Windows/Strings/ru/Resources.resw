@@ -382,4 +382,21 @@
   <data name="MusicNowUnfavorite" xml:space="preserve"><value>Убрать из избранного</value></data>
   <data name="MusicNowFavoriteLabel" xml:space="preserve"><value>Добавить в избранное</value></data>
   <data name="MusicQueueTitle" xml:space="preserve"><value>Текущая очередь</value></data>
+  <data name="MusicEqOpen.Content" xml:space="preserve"><value>Эквалайзер</value></data>
+  <data name="MusicEqTitle" xml:space="preserve"><value>Параметрический эквалайзер</value></data>
+  <data name="MusicEqEnable" xml:space="preserve"><value>Включить воспроизведение с DSP</value></data>
+  <data name="MusicEqBands" xml:space="preserve"><value>Включить 6 полос EQ</value></data>
+  <data name="MusicEqPreamp" xml:space="preserve"><value>Предусиление</value></data>
+  <data name="MusicEqManual" xml:space="preserve"><value>Вручную</value></data>
+  <data name="MusicEqLimiter" xml:space="preserve"><value>Лимитер</value></data>
+  <data name="MusicEqOn" xml:space="preserve"><value>Вкл.</value></data>
+  <data name="MusicEqOff" xml:space="preserve"><value>Выкл.</value></data>
+  <data name="MusicEqBoost" xml:space="preserve"><value>Усиление</value></data>
+  <data name="MusicEqPause" xml:space="preserve"><value>Пауза</value></data>
+  <data name="MusicEqSeekAction.Content" xml:space="preserve"><value>Перейти</value></data>
+  <data name="MusicEqFallback" xml:space="preserve"><value>EQ недоступен – стандартный плеер</value></data>
+  <data name="MusicEqActive" xml:space="preserve"><value>EQ активен</value></data>
+  <data name="MusicEqReady" xml:space="preserve"><value>EQ готов</value></data>
+  <data name="MusicEqNative" xml:space="preserve"><value>Стандартный плеер</value></data>
+  <data name="MusicEqPlay" xml:space="preserve"><value>Воспроизвести</value></data>
 </root>

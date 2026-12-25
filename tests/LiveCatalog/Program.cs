@@ -1086,6 +1086,19 @@ changingEqSource.WaveFormat=NAudio.Wave.WaveFormat.CreateIeeeFloatWaveFormat(441
 try{_=changingEqWave.Read(new byte[8].AsSpan());throw new Exception("Format change ignored");}
 catch(NotSupportedException){Check(true,"EQ provider rejects sample-rate changes");}
 
+var routeDir=Directory.CreateTempSubdirectory("nebula-eq-route-");
+try
+{
+    var routeFile=Path.Combine(routeDir.FullName,"route.json");
+    Check(!EqPlaybackSettingsStore.Read(routeFile).Active,"EQ route defaults to native playback");
+    EqPlaybackSettingsStore.Save(routeFile,new EqPlaybackSettings(true,eqBoost));
+    var route=EqPlaybackSettingsStore.Read(routeFile);
+    Check(route.Active&&route.Profile.Bands[3]==eqBands[3],"EQ route and complete profile persist together");
+    EqPlaybackSettingsStore.Save(routeFile,route with{Active=false});
+    Check(!EqPlaybackSettingsStore.Read(routeFile).Active&&EqPlaybackSettingsStore.Read(routeFile).Profile.Bands[3]==eqBands[3],"EQ bypass retains the filter profile");
+}
+finally{routeDir.Delete(true);}
+
 sealed class EqFixtureWave : NAudio.Wave.IWaveProvider
 {
     private readonly byte[] input;

@@ -382,4 +382,21 @@
   <data name="MusicNowUnfavorite" xml:space="preserve"><value>Хаьржинарна тӀера дӀадаккха</value></data>
   <data name="MusicNowFavoriteLabel" xml:space="preserve"><value>Хаьржинчу тӀе тӀетоха</value></data>
   <data name="MusicQueueTitle" xml:space="preserve"><value>Карара рогӀ</value></data>
+  <data name="MusicEqOpen.Content" xml:space="preserve"><value>Эквалайзер</value></data>
+  <data name="MusicEqTitle" xml:space="preserve"><value>Параметрийн эквалайзер</value></data>
+  <data name="MusicEqEnable" xml:space="preserve"><value>DSP дӀайала</value></data>
+  <data name="MusicEqBands" xml:space="preserve"><value>6 EQ полос дӀаяла</value></data>
+  <data name="MusicEqPreamp" xml:space="preserve"><value>Хьалхара чӀагӀдар</value></data>
+  <data name="MusicEqManual" xml:space="preserve"><value>Куьйгаца</value></data>
+  <data name="MusicEqLimiter" xml:space="preserve"><value>Лимитер</value></data>
+  <data name="MusicEqOn" xml:space="preserve"><value>ДӀаяла</value></data>
+  <data name="MusicEqOff" xml:space="preserve"><value>ДӀаяй</value></data>
+  <data name="MusicEqBoost" xml:space="preserve"><value>ЧӀагӀдар</value></data>
+  <data name="MusicEqPause" xml:space="preserve"><value>Саттийна</value></data>
+  <data name="MusicEqSeekAction.Content" xml:space="preserve"><value>Дехьа вала</value></data>
+  <data name="MusicEqFallback" xml:space="preserve"><value>EQ ца кхочуш – стандартан плеер</value></data>
+  <data name="MusicEqActive" xml:space="preserve"><value>EQ болх беш бу</value></data>
+  <data name="MusicEqReady" xml:space="preserve"><value>EQ кийча бу</value></data>
+  <data name="MusicEqNative" xml:space="preserve"><value>Стандартан плеер</value></data>
+  <data name="MusicEqPlay" xml:space="preserve"><value>ДӀайала</value></data>
 </root>

@@ -26,14 +26,14 @@ public sealed partial class MainWindow
     {
         MusicPlayerView.TransportControls.IsCompact=true;
         InitializeMusicSession();
-        Closed+=(_,_)=>{SaveMusicProgress(true);_musicClosing=true;_musicPage=false;_musicScan?.Cancel();ClearMusicCover();ReleaseMusicPlayer();_musicCheckpointTimer.Stop();_musicOptionTimer.Stop();};
+        Closed+=(_,_)=>{SaveMusicProgress(true);_musicClosing=true;_musicPage=false;_musicEqUiTimer.Stop();_musicScan?.Cancel();ClearMusicCover();ReleaseMusicPlayer();_musicCheckpointTimer.Stop();_musicOptionTimer.Stop();};
     }
 
     private async void OpenMusicPage()
     {
-        _musicPage=true;
+        _musicPage=true;RefreshMusicEqControls();
         if(_queue.Current is {} current)RequestMusicCover(current);
-        if(_musicLoaded||_musicLoading||_musicClosing){if(_musicLoaded&&!_musicClosing&&_musicPlayer==null&&_queue.Current!=null)PrepareMusicCurrent(false,_musicResumePosition);return;}
+        if(_musicLoaded||_musicLoading||_musicClosing){if(_musicLoaded&&!_musicClosing&&_musicPlayer==null&&_musicEqPlayer==null&&_queue.Current!=null)PrepareMusicCurrent(false,_musicResumePosition);return;}
         _musicLoading=true;MusicContent.IsHitTestVisible=false;
         try
         {
@@ -60,7 +60,7 @@ public sealed partial class MainWindow
     }
     private void LeaveMusicPage()
     {
-        if(!_musicPage)return;_musicPage=false;_musicScan?.Cancel();ClearMusicCover();
+        if(!_musicPage)return;_musicPage=false;_musicEqUiTimer.Stop();_musicScan?.Cancel();ClearMusicCover();
     }
     private void MusicCancelScan_Click(object sender,RoutedEventArgs e)=>_musicScan?.Cancel();
 
@@ -306,7 +306,7 @@ public sealed partial class MainWindow
     private void StopMusic()
     {
         SaveMusicProgress(true);
-        _musicActive=false;ReleaseMusicPlayer();ClearMusicCover();RefreshMusicNowControls();
+        _musicActive=false;ReleaseMusicPlayer();_musicEqFallback=false;ClearMusicCover();RefreshMusicNowControls();
     }
     private void PlayCurrentSong()
     {

@@ -382,4 +382,21 @@
   <data name="MusicNowUnfavorite" xml:space="preserve"><value>ከተወዳጅ አስወግድ</value></data>
   <data name="MusicNowFavoriteLabel" xml:space="preserve"><value>ወደ ተወዳጅ ጨምር</value></data>
   <data name="MusicQueueTitle" xml:space="preserve"><value>የአሁኑ ተራ</value></data>
+  <data name="MusicEqOpen.Content" xml:space="preserve"><value>ኢኳላይዘር</value></data>
+  <data name="MusicEqTitle" xml:space="preserve"><value>ፓራሜትሪክ ኢኳላይዘር</value></data>
+  <data name="MusicEqEnable" xml:space="preserve"><value>የ DSP ማጫወቻ አንቃ</value></data>
+  <data name="MusicEqBands" xml:space="preserve"><value>6 የ EQ ባንዶችን አንቃ</value></data>
+  <data name="MusicEqPreamp" xml:space="preserve"><value>ቅድመ ማጉያ</value></data>
+  <data name="MusicEqManual" xml:space="preserve"><value>በእጅ</value></data>
+  <data name="MusicEqLimiter" xml:space="preserve"><value>ገዳቢ</value></data>
+  <data name="MusicEqOn" xml:space="preserve"><value>በርቷል</value></data>
+  <data name="MusicEqOff" xml:space="preserve"><value>ጠፍቷል</value></data>
+  <data name="MusicEqBoost" xml:space="preserve"><value>ማጉያ</value></data>
+  <data name="MusicEqPause" xml:space="preserve"><value>ለጊዜው አቁም</value></data>
+  <data name="MusicEqSeekAction.Content" xml:space="preserve"><value>ወደ ቦታ ሂድ</value></data>
+  <data name="MusicEqFallback" xml:space="preserve"><value>EQ አይገኝም – መደበኛ ማጫወቻ</value></data>
+  <data name="MusicEqActive" xml:space="preserve"><value>EQ ነቅቷል</value></data>
+  <data name="MusicEqReady" xml:space="preserve"><value>EQ ዝግጁ</value></data>
+  <data name="MusicEqNative" xml:space="preserve"><value>መደበኛ ማጫወቻ</value></data>
+  <data name="MusicEqPlay" xml:space="preserve"><value>አጫውት</value></data>
 </root>

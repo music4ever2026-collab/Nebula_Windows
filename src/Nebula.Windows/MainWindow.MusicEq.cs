@@ -1,0 +1,190 @@
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
+using Windows.Media.Playback;
+
+namespace Nebula.Windows;
+
+public sealed partial class MainWindow
+{
+    private EqPlaybackSettings _musicEqSettings=EqPlaybackSettings.Default();
+    private EqLocalPlayback? _musicEqPlayer;
+    private bool _musicEqFallback,_musicEqUserPlaying,_musicEqSeekDirty,_musicEqInternal,_musicEqDialogOpen;
+    private readonly DispatcherTimer _musicEqUiTimer=new(){Interval=TimeSpan.FromMilliseconds(500)};
+    private string MusicEqSettingsPath=>Path.Combine(Path.GetDirectoryName(MusicPath)!,"music-eq-settings.json");
+    private void InitializeMusicEq()
+    {
+        try{_musicEqSettings=EqPlaybackSettingsStore.Read(MusicEqSettingsPath);}
+        catch(Exception){_musicEqSettings=EqPlaybackSettings.Default();MusicMessage.Text=_resources.GetString("MusicStateError");}
+        _musicEqUiTimer.Tick+=(_,_)=>RefreshMusicEqTransport();
+    }
+    private bool TryPrepareEq(Song song,long generation,bool play)
+    {
+        try
+        {
+            var eq=EqLocalPlayback.Open(song.File,_musicEqSettings.Profile,_musicResumePosition,MusicVolume.Value/100);
+            _musicEqPlayer=eq;_musicOpened=true;_musicEqSeekDirty=false;
+            eq.Ended+=(_,args)=>DispatcherQueue.TryEnqueue(()=>
+            {
+                if(_musicClosing||_musicEqPlayer!=eq||_musicGeneration!=generation)return;
+                bool resumePlaying=_musicEqUserPlaying;
+                if(args.Exception!=null)
+                {
+                    long pos=MusicProgress.ClampPosition(eq.PositionMs,eq.DurationMs);
+                    PrepareMusicCurrent(resumePlaying,pos,true);
+                    MusicMessage.Text=_resources.GetString("MusicEqFallback");
+                    return;
+                }
+                _musicResumePosition=0;
+                ReleaseMusicPlayer();
+                if(resumePlaying&&_queue.Move(1,MusicRepeat.SelectedIndex,true))PlayCurrentSong();
+                else{SaveMusicProgress(true);RefreshMusicNowControls();}
+            });
+            if(play)StartEqPlayback(eq);
+            return true;
+        }
+        catch(Exception)
+        {
+            // On device/codec failure release all EQ resources before opening native.
+            ReleaseMusicEq();_musicOpened=false;
+            MusicMessage.Text=_resources.GetString("MusicEqFallback");
+            return false;
+        }
+    }
+
+    private void StartEqPlayback(EqLocalPlayback eq)
+    {
+        if(_musicEqPlayer!=eq||_musicClosing)return;
+        MakeMusicExclusive();
+        eq.Play();_musicEqUserPlaying=true;
+        if(!_musicCheckpointTimer.IsEnabled)_musicCheckpointTimer.Start();
+        RefreshMusicEqControls();
+    }
+
+    private void ReleaseMusicEq()
+    {
+        _musicEqUiTimer.Stop();_musicEqSeekDirty=false;_musicEqUserPlaying=false;
+        var eq=_musicEqPlayer;_musicEqPlayer=null;
+        if(eq!=null)try{eq.Dispose();}catch(Exception){}
+    }
+
+    private void RefreshMusicEqControls()
+    {
+        if(_musicClosing||MusicEqTransport==null)return;
+        MusicEqStatus.Text=_resources.GetString(_musicEqFallback?"MusicEqFallback":
+            _musicEqPlayer!=null?"MusicEqActive":_musicEqSettings.Active?"MusicEqReady":"MusicEqNative");
+        bool active=_musicEqPlayer!=null;
+        MusicEqTransport.Visibility=active?Visibility.Visible:Visibility.Collapsed;
+        MusicPlayerView.Visibility=active?Visibility.Collapsed:Visibility.Visible;
+        if(active&&_musicPage){if(!_musicEqUiTimer.IsEnabled)_musicEqUiTimer.Start();RefreshMusicEqTransport();}
+        else _musicEqUiTimer.Stop();
+    }
+
+    private static string EqTime(long ms)=>TimeSpan.FromMilliseconds(Math.Max(0,ms)).ToString(@"hh\:mm\:ss");
+    private void RefreshMusicEqTransport()
+    {
+        if(_musicClosing||!_musicPage||_musicEqPlayer is not {} eq)return;
+        MusicEqPlayPause.Content=_resources.GetString(_musicEqUserPlaying?"MusicEqPause":"MusicEqPlay");
+        MusicEqTime.Text=EqTime(eq.PositionMs)+" / "+EqTime(eq.DurationMs);
+        _musicEqInternal=true;
+        try
+        {
+            MusicEqSeek.Maximum=Math.Max(1,Math.Ceiling(eq.DurationMs/1000d));
+            if(!_musicEqSeekDirty)MusicEqSeek.Value=Math.Clamp(eq.PositionMs/1000d,0,MusicEqSeek.Maximum);
+        }
+        finally{_musicEqInternal=false;}
+        MusicEqSeekButton.IsEnabled=_musicEqSeekDirty;
+        MusicEqSeekTarget.Text=_musicEqSeekDirty?EqTime((long)(MusicEqSeek.Value*1000)):"";
+    }
+    private void MusicEqSeek_Changed(object sender,RangeBaseValueChangedEventArgs e)
+    {
+        if(_musicEqInternal||_musicEqPlayer==null||MusicEqSeekButton==null)return;
+        _musicEqSeekDirty=true;MusicEqSeekButton.IsEnabled=true;MusicEqSeekTarget.Text=EqTime((long)(e.NewValue*1000));
+    }
+    private void MusicEqSeek_Click(object sender,RoutedEventArgs e)
+    {
+        if(_musicEqPlayer is not {} eq||!_musicEqSeekDirty)return;
+        long pos=MusicProgress.ClampPosition((long)(MusicEqSeek.Value*1000),eq.DurationMs);
+        bool play=_musicEqUserPlaying;
+        PrepareMusicCurrent(play,pos,prepareEqPaused:true);
+    }
+    private void MusicEqPlayPause_Click(object sender,RoutedEventArgs e)
+    {
+        if(_musicEqPlayer is not {} eq)return;
+        try
+        {
+            if(_musicEqUserPlaying){eq.Pause();_musicEqUserPlaying=false;_musicCheckpointTimer.Stop();SaveMusicProgress(true);}
+            else StartEqPlayback(eq);
+            RefreshMusicEqTransport();
+        }
+        catch(Exception){PrepareMusicCurrent(_musicEqUserPlaying,ActualMusicPosition(),true);}
+    }
+
+    private async void MusicEqOpen_Click(object sender,RoutedEventArgs e)
+    {
+        if(_musicEqDialogOpen||_musicClosing)return;
+        _musicEqDialogOpen=true;
+        try
+        {
+            var profile=_musicEqSettings.Profile.Normalize();
+            string T(string key)=>_resources.GetString(key);
+            var active=new CheckBox{Content=T("MusicEqEnable"),IsChecked=_musicEqSettings.Active};
+            var bandsEnabled=new CheckBox{Content=T("MusicEqBands"),IsChecked=profile.Enabled};
+            var bassEnabled=new CheckBox{Content="Bass Lab",IsChecked=profile.BassEnabled};
+            var panel=new StackPanel{Spacing=8};
+            panel.Children.Add(active);
+            panel.Children.Add(bandsEnabled);
+            NumberBox Number(string label,double value,double min,double max,double step)=>new()
+            {Header=label,Value=value,Minimum=min,Maximum=max,SmallChange=step,SpinButtonPlacementMode=NumberBoxSpinButtonPlacementMode.Inline,MinWidth=88};
+            var bandControls=new List<(CheckBox Enable,NumberBox Hz,NumberBox Db,NumberBox Q)>();
+            for(int i=0;i<profile.Bands.Length;i++)
+            {
+                var band=profile.Bands[i];
+                var bandOn=new CheckBox{Content=(i+1).ToString(),IsChecked=band.Enabled};
+                var hz=Number("Hz",band.FrequencyHz,10,40000,10);
+                var db=Number("dB",band.GainDb,-12,12,.5);
+                var q=Number("Q",band.Q,.3,10,.1);
+                var row=new StackPanel{Orientation=Orientation.Horizontal,Spacing=4};
+                row.Children.Add(bandOn);row.Children.Add(hz);row.Children.Add(db);row.Children.Add(q);
+                panel.Children.Add(row);bandControls.Add((bandOn,hz,db,q));
+            }
+            panel.Children.Add(bassEnabled);
+            var bassControls=new List<(CheckBox Enable,NumberBox Db)>();
+            foreach(var band in profile.BassBands)
+            {
+                var row=new StackPanel{Orientation=Orientation.Horizontal,Spacing=8};
+                var on=new CheckBox{Content=band.FrequencyHz+" Hz",IsChecked=band.Enabled};
+                var db=Number("dB",band.GainDb,-6,9,.5);
+                row.Children.Add(on);row.Children.Add(db);panel.Children.Add(row);bassControls.Add((on,db));
+            }
+            var preamp=new ComboBox{Header=T("MusicEqPreamp"),ItemsSource=new[]{T("AutoLogo"),T("MusicEqManual"),T("MusicEqOff")},SelectedIndex=profile.PreampMode=="manual"?1:profile.PreampMode=="off"?2:0};
+            var preampGain=Number(T("MusicEqPreamp")+" (dB)",profile.ManualPreampDb,-12,12,.5);
+            var limiter=new ComboBox{Header=T("MusicEqLimiter"),ItemsSource=new[]{T("AutoLogo"),T("MusicEqOn"),T("MusicEqOff")},SelectedIndex=profile.LimiterMode=="on"?1:profile.LimiterMode=="off"?2:0};
+            var boost=Number(T("MusicEqBoost")+" (%)",profile.BoostPercent,0,200,5);
+            panel.Children.Add(preamp);panel.Children.Add(preampGain);panel.Children.Add(limiter);panel.Children.Add(boost);
+            var scroll=new ScrollViewer{Content=panel,MaxHeight=460,HorizontalScrollMode=ScrollMode.Enabled,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=T("MusicEqTitle"),Content=scroll,
+                PrimaryButtonText=T("EpubApply"),CloseButtonText=T("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close};
+            if(await dialog.ShowAsync()!=ContentDialogResult.Primary||_musicClosing)return;
+            var newProfile=new EqProfile(bandsEnabled.IsChecked==true,
+                bandControls.Select(c=>new EqBand(c.Hz.Value,c.Db.Value,c.Q.Value,c.Enable.IsChecked==true)).ToArray(),
+                bassEnabled.IsChecked==true,bassControls.Select((c,i)=>profile.BassBands[i] with{GainDb=c.Db.Value,Enabled=c.Enable.IsChecked==true}).ToArray(),
+                new[]{"auto","manual","off"}[Math.Clamp(preamp.SelectedIndex,0,2)],preampGain.Value,
+                new[]{"auto","on","off"}[Math.Clamp(limiter.SelectedIndex,0,2)],double.IsFinite(boost.Value)?(int)boost.Value:100).Normalize();
+            var next=new EqPlaybackSettings(active.IsChecked==true,newProfile);
+            EqPlaybackSettingsStore.Save(MusicEqSettingsPath,next);
+            bool routeChanged=next.Active!=_musicEqSettings.Active;
+            _musicEqSettings=next;
+            if(routeChanged&&_queue.Current!=null)
+            {
+                long pos=ActualMusicPosition();
+                bool play=_musicEqPlayer!=null?_musicEqUserPlaying:_musicPlayer?.PlaybackSession.PlaybackState==MediaPlaybackState.Playing;
+                PrepareMusicCurrent(play,pos);
+            }
+            else if(_musicEqPlayer!=null)_musicEqPlayer.Update(next.Profile);
+            RefreshMusicEqControls();
+        }
+        catch(Exception){if(!_musicClosing)MusicMessage.Text=_resources.GetString("MusicStateError");}
+        finally{_musicEqDialogOpen=false;}
+    }
+}

@@ -382,4 +382,21 @@
   <data name="MusicNowUnfavorite" xml:space="preserve"><value>Aus Favoriten</value></data>
   <data name="MusicNowFavoriteLabel" xml:space="preserve"><value>Zu Favoriten</value></data>
   <data name="MusicQueueTitle" xml:space="preserve"><value>Aktuelle Wiedergabeliste</value></data>
+  <data name="MusicEqOpen.Content" xml:space="preserve"><value>Equalizer</value></data>
+  <data name="MusicEqTitle" xml:space="preserve"><value>Parametrischer Equalizer</value></data>
+  <data name="MusicEqEnable" xml:space="preserve"><value>DSP-Audioausgabe aktivieren</value></data>
+  <data name="MusicEqBands" xml:space="preserve"><value>6 EQ-Bänder aktivieren</value></data>
+  <data name="MusicEqPreamp" xml:space="preserve"><value>Vorverstärkung</value></data>
+  <data name="MusicEqManual" xml:space="preserve"><value>Manuell</value></data>
+  <data name="MusicEqLimiter" xml:space="preserve"><value>Limiter</value></data>
+  <data name="MusicEqOn" xml:space="preserve"><value>Ein</value></data>
+  <data name="MusicEqOff" xml:space="preserve"><value>Aus</value></data>
+  <data name="MusicEqBoost" xml:space="preserve"><value>Verstärkung</value></data>
+  <data name="MusicEqPause" xml:space="preserve"><value>Pause</value></data>
+  <data name="MusicEqSeekAction.Content" xml:space="preserve"><value>Springen</value></data>
+  <data name="MusicEqFallback" xml:space="preserve"><value>EQ nicht verfügbar – Standardplayer</value></data>
+  <data name="MusicEqActive" xml:space="preserve"><value>EQ aktiv</value></data>
+  <data name="MusicEqReady" xml:space="preserve"><value>EQ bereit</value></data>
+  <data name="MusicEqNative" xml:space="preserve"><value>Standardplayer</value></data>
+  <data name="MusicEqPlay" xml:space="preserve"><value>Wiedergabe</value></data>
 </root>

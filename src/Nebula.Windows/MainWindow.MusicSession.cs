@@ -24,8 +24,9 @@ public sealed partial class MainWindow : Window
     {
         MusicRepeat.ItemsSource=new[]{_resources.GetString("RepeatOff"),_resources.GetString("RepeatAll"),_resources.GetString("RepeatOne")};
         RestoreMusicPreferencesOnly();
+        InitializeMusicEq();
         MusicRepeat.SelectionChanged+=(_,_)=>{if(!_musicRestoringOptions)QueueMusicOptionsSave();};
-        MusicVolume.ValueChanged+=(_,_)=>{if(!_musicRestoringOptions){if(_musicPlayer!=null)_musicPlayer.Volume=MusicVolume.Value/100;QueueMusicOptionsSave();}};
+        MusicVolume.ValueChanged+=(_,_)=>{if(!_musicRestoringOptions){if(_musicPlayer!=null)_musicPlayer.Volume=MusicVolume.Value/100;_musicEqPlayer?.SetVolume(MusicVolume.Value/100);QueueMusicOptionsSave();}};
         _musicCheckpointTimer.Tick+=(_,_)=>SaveMusicProgress();
         _musicOptionTimer.Tick+=(_,_)=>{_musicOptionTimer.Stop();SaveMusicProgress(true);};
         RefreshMusicNowControls();
@@ -83,6 +84,8 @@ public sealed partial class MainWindow : Window
     }
     private long ActualMusicPosition()
     {
+        if(_musicEqPlayer is {} eq&&_musicLoadedSong is {} eqSong&&_queue.Current is {} eqCurrent&&string.Equals(eqSong.File,eqCurrent.File,StringComparison.OrdinalIgnoreCase))
+            return MusicProgress.ClampPosition(eq.PositionMs,eq.DurationMs);
         if(_musicSeekPending){if(DateTimeOffset.UtcNow<_musicSeekUntil)return _musicResumePosition;_musicSeekPending=false;}
         if(_musicOpened&&_musicPlayer is {} player&&_musicLoadedSong is {} current&&_queue.Current is {} queued&&
             string.Equals(current.File,queued.File,StringComparison.OrdinalIgnoreCase))
@@ -124,10 +127,11 @@ public sealed partial class MainWindow : Window
         }
         catch(Exception){_musicSessionId=Guid.Empty;MusicMessage.Text=_resources.GetString("MusicStateError");}
     }
-    private void PrepareMusicCurrent(bool play,long resume)
+    private void PrepareMusicCurrent(bool play,long resume,bool bypassEq=false,bool prepareEqPaused=false)
     {
         if(_musicClosing||_queue.Current is not {} song)return;
         ReleaseMusicPlayer();
+        _musicEqFallback=bypassEq&&_musicEqSettings.Active;
         _musicResumePosition=MusicProgress.ClampPosition(resume,song.Seconds*1000);
         _musicLoadedSong=song;_musicActive=true;_musicOpened=false;
         long generation=++_musicGeneration;
@@ -135,6 +139,13 @@ public sealed partial class MainWindow : Window
         {
             if(!MusicLibrary.ValidTrack(song)||!File.Exists(song.File)||(File.GetAttributes(song.File)&FileAttributes.ReparsePoint)!=0)
                 throw new FileNotFoundException();
+            if(_musicEqSettings.Active&&!bypassEq)
+            {
+                // Restore the queue and offset without opening an audio endpoint.
+                if(!play&&!prepareEqPaused){_musicActive=false;_musicLoadedSong=null;RefreshMusicNowControls();return;}
+                if(TryPrepareEq(song,generation,play)){RefreshMusicNowControls();SaveMusicProgress(true);return;}
+                _musicEqFallback=true;
+            }
             var player=new MediaPlayer{AutoPlay=false,Volume=Math.Clamp(MusicVolume.Value/100,0,1)};
             _musicPlayer=player;var source=MediaSource.CreateFromUri(new Uri(song.File));_musicSource=source;
             MusicPlayerView.SetMediaPlayer(player);
@@ -212,6 +223,7 @@ public sealed partial class MainWindow : Window
     private void ReleaseMusicPlayer()
     {
         ++_musicGeneration;_musicCheckpointTimer.Stop();
+        ReleaseMusicEq();
         var player=_musicPlayer;var source=_musicSource;
         _musicPlayer=null;_musicSource=null;_musicLoadedSong=null;_musicActive=false;_musicOpened=false;_musicSeekPending=false;
         if(player!=null)
@@ -230,16 +242,22 @@ public sealed partial class MainWindow : Window
         bool favorite=current!=null&&_music.Favorites.Contains(current.File,StringComparer.OrdinalIgnoreCase);
         MusicNowFavorite.Content=_resources.GetString(favorite?"MusicNowUnfavorite":"MusicNowFavoriteLabel");
         MusicNow.Text=current?.ToString()??"";
+        RefreshMusicEqControls();
     }
     private void MusicResume_Click(object sender,RoutedEventArgs e)
     {
         if(_queue.Current==null||_musicClosing)return;
         try
         {
-            if(_musicPlayer is {} player){MakeMusicExclusive();player.Play();}
+            if(_musicEqPlayer is {} eq){StartEqPlayback(eq);}
+            else if(_musicPlayer is {} player){MakeMusicExclusive();player.Play();}
             else PrepareMusicCurrent(true,_musicResumePosition);
         }
-        catch(Exception){MusicMessage.Text=_resources.GetString("RadioPlaybackError");}
+        catch(Exception)
+        {
+            if(_musicEqPlayer!=null)PrepareMusicCurrent(true,ActualMusicPosition(),true);
+            else MusicMessage.Text=_resources.GetString("RadioPlaybackError");
+        }
     }
     private async void MusicQueue_Click(object sender,RoutedEventArgs e)
     {

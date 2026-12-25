@@ -382,4 +382,21 @@
   <data name="MusicNowUnfavorite" xml:space="preserve"><value>إزالة من المفضلة</value></data>
   <data name="MusicNowFavoriteLabel" xml:space="preserve"><value>إضافة إلى المفضلة</value></data>
   <data name="MusicQueueTitle" xml:space="preserve"><value>قائمة التشغيل الحالية</value></data>
+  <data name="MusicEqOpen.Content" xml:space="preserve"><value>معادل الصوت</value></data>
+  <data name="MusicEqTitle" xml:space="preserve"><value>معادل الصوت البارامتري</value></data>
+  <data name="MusicEqEnable" xml:space="preserve"><value>تفعيل التشغيل بمعالجة DSP</value></data>
+  <data name="MusicEqBands" xml:space="preserve"><value>تفعيل نطاقات EQ الستة</value></data>
+  <data name="MusicEqPreamp" xml:space="preserve"><value>التضخيم المسبق</value></data>
+  <data name="MusicEqManual" xml:space="preserve"><value>يدوي</value></data>
+  <data name="MusicEqLimiter" xml:space="preserve"><value>محدد الذروة</value></data>
+  <data name="MusicEqOn" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="MusicEqOff" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="MusicEqBoost" xml:space="preserve"><value>تعزيز</value></data>
+  <data name="MusicEqPause" xml:space="preserve"><value>إيقاف مؤقت</value></data>
+  <data name="MusicEqSeekAction.Content" xml:space="preserve"><value>انتقال</value></data>
+  <data name="MusicEqFallback" xml:space="preserve"><value>EQ غير متاح – المشغل القياسي</value></data>
+  <data name="MusicEqActive" xml:space="preserve"><value>EQ نشط</value></data>
+  <data name="MusicEqReady" xml:space="preserve"><value>EQ جاهز</value></data>
+  <data name="MusicEqNative" xml:space="preserve"><value>المشغل القياسي</value></data>
+  <data name="MusicEqPlay" xml:space="preserve"><value>تشغيل</value></data>
 </root>

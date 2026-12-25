@@ -185,3 +185,34 @@ public static class EqProfileStore
         finally{if(owned)File.Delete(temporary);}
     }
 }
+
+
+// The playback-route choice is separate from the six-band enable switch.
+public sealed record EqPlaybackSettings(bool Active,EqProfile Profile)
+{
+    public static EqPlaybackSettings Default()=>new(false,EqProfile.Default());
+    public EqPlaybackSettings Normalize()=>new(Active,(Profile??EqProfile.Default()).Normalize());
+}
+public static class EqPlaybackSettingsStore
+{
+    private const int MaxBytes=64*1024;
+    public static EqPlaybackSettings Read(string path)
+    {
+        if(!File.Exists(path))return EqPlaybackSettings.Default();
+        using var input=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
+        if(input.Length<=0||input.Length>MaxBytes)throw new InvalidDataException("EQ settings size.");
+        return (JsonSerializer.Deserialize<EqPlaybackSettings>(input)??throw new InvalidDataException("EQ settings missing.")).Normalize();
+    }
+    public static void Save(string path,EqPlaybackSettings settings)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        string temporary=path+"."+Guid.NewGuid().ToString("N")+".tmp";bool owned=false;
+        try
+        {
+            using(var output=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None))
+            {owned=true;JsonSerializer.Serialize(output,settings.Normalize());output.Flush(true);}
+            File.Move(temporary,path,true);owned=false;
+        }
+        finally{if(owned)File.Delete(temporary);}
+    }
+}

@@ -382,4 +382,21 @@
   <data name="MusicNowUnfavorite" xml:space="preserve"><value>حذف از علاقه‌مندی‌ها</value></data>
   <data name="MusicNowFavoriteLabel" xml:space="preserve"><value>افزودن به علاقه‌مندی‌ها</value></data>
   <data name="MusicQueueTitle" xml:space="preserve"><value>صف پخش فعلی</value></data>
+  <data name="MusicEqOpen.Content" xml:space="preserve"><value>اکولایزر</value></data>
+  <data name="MusicEqTitle" xml:space="preserve"><value>اکولایزر پارامتریک</value></data>
+  <data name="MusicEqEnable" xml:space="preserve"><value>فعال‌سازی پخش DSP</value></data>
+  <data name="MusicEqBands" xml:space="preserve"><value>فعال‌سازی ۶ باند EQ</value></data>
+  <data name="MusicEqPreamp" xml:space="preserve"><value>پیش‌تقویت</value></data>
+  <data name="MusicEqManual" xml:space="preserve"><value>دستی</value></data>
+  <data name="MusicEqLimiter" xml:space="preserve"><value>محدودکننده</value></data>
+  <data name="MusicEqOn" xml:space="preserve"><value>روشن</value></data>
+  <data name="MusicEqOff" xml:space="preserve"><value>خاموش</value></data>
+  <data name="MusicEqBoost" xml:space="preserve"><value>تقویت</value></data>
+  <data name="MusicEqPause" xml:space="preserve"><value>مکث</value></data>
+  <data name="MusicEqSeekAction.Content" xml:space="preserve"><value>رفتن به موقعیت</value></data>
+  <data name="MusicEqFallback" xml:space="preserve"><value>EQ در دسترس نیست – پخش‌کننده استاندارد</value></data>
+  <data name="MusicEqActive" xml:space="preserve"><value>EQ فعال</value></data>
+  <data name="MusicEqReady" xml:space="preserve"><value>EQ آماده</value></data>
+  <data name="MusicEqNative" xml:space="preserve"><value>پخش‌کننده استاندارد</value></data>
+  <data name="MusicEqPlay" xml:space="preserve"><value>پخش</value></data>
 </root>

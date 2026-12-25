@@ -382,4 +382,21 @@
   <data name="MusicNowUnfavorite" xml:space="preserve"><value>Favorilerden çıkar</value></data>
   <data name="MusicNowFavoriteLabel" xml:space="preserve"><value>Favorilere ekle</value></data>
   <data name="MusicQueueTitle" xml:space="preserve"><value>Geçerli oynatma sırası</value></data>
+  <data name="MusicEqOpen.Content" xml:space="preserve"><value>Ekolayzer</value></data>
+  <data name="MusicEqTitle" xml:space="preserve"><value>Parametrik ekolayzer</value></data>
+  <data name="MusicEqEnable" xml:space="preserve"><value>DSP oynatmayı etkinleştir</value></data>
+  <data name="MusicEqBands" xml:space="preserve"><value>6 EQ bandını etkinleştir</value></data>
+  <data name="MusicEqPreamp" xml:space="preserve"><value>Ön kazanç</value></data>
+  <data name="MusicEqManual" xml:space="preserve"><value>Elle</value></data>
+  <data name="MusicEqLimiter" xml:space="preserve"><value>Sınırlayıcı</value></data>
+  <data name="MusicEqOn" xml:space="preserve"><value>Açık</value></data>
+  <data name="MusicEqOff" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="MusicEqBoost" xml:space="preserve"><value>Güçlendirme</value></data>
+  <data name="MusicEqPause" xml:space="preserve"><value>Duraklat</value></data>
+  <data name="MusicEqSeekAction.Content" xml:space="preserve"><value>Konuma git</value></data>
+  <data name="MusicEqFallback" xml:space="preserve"><value>EQ kullanılamıyor – standart oynatıcı</value></data>
+  <data name="MusicEqActive" xml:space="preserve"><value>EQ etkin</value></data>
+  <data name="MusicEqReady" xml:space="preserve"><value>EQ hazır</value></data>
+  <data name="MusicEqNative" xml:space="preserve"><value>Standart oynatıcı</value></data>
+  <data name="MusicEqPlay" xml:space="preserve"><value>Oynat</value></data>
 </root>

@@ -382,4 +382,21 @@
   <data name="MusicNowUnfavorite" xml:space="preserve"><value>Noņemt no izlases</value></data>
   <data name="MusicNowFavoriteLabel" xml:space="preserve"><value>Pievienot izlasei</value></data>
   <data name="MusicQueueTitle" xml:space="preserve"><value>Pašreizējā atskaņošanas rinda</value></data>
+  <data name="MusicEqOpen.Content" xml:space="preserve"><value>Ekvalaizers</value></data>
+  <data name="MusicEqTitle" xml:space="preserve"><value>Parametriskais ekvalaizers</value></data>
+  <data name="MusicEqEnable" xml:space="preserve"><value>Iespējot DSP atskaņošanu</value></data>
+  <data name="MusicEqBands" xml:space="preserve"><value>Iespējot 6 EQ joslas</value></data>
+  <data name="MusicEqPreamp" xml:space="preserve"><value>Priekšpastiprinājums</value></data>
+  <data name="MusicEqManual" xml:space="preserve"><value>Manuāli</value></data>
+  <data name="MusicEqLimiter" xml:space="preserve"><value>Ierobežotājs</value></data>
+  <data name="MusicEqOn" xml:space="preserve"><value>Ieslēgts</value></data>
+  <data name="MusicEqOff" xml:space="preserve"><value>Izslēgts</value></data>
+  <data name="MusicEqBoost" xml:space="preserve"><value>Pastiprinājums</value></data>
+  <data name="MusicEqPause" xml:space="preserve"><value>Pauze</value></data>
+  <data name="MusicEqSeekAction.Content" xml:space="preserve"><value>Pāriet</value></data>
+  <data name="MusicEqFallback" xml:space="preserve"><value>EQ nav pieejams – standarta atskaņotājs</value></data>
+  <data name="MusicEqActive" xml:space="preserve"><value>EQ aktīvs</value></data>
+  <data name="MusicEqReady" xml:space="preserve"><value>EQ gatavs</value></data>
+  <data name="MusicEqNative" xml:space="preserve"><value>Standarta atskaņotājs</value></data>
+  <data name="MusicEqPlay" xml:space="preserve"><value>Atskaņot</value></data>
 </root>
