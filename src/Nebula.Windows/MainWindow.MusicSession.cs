@@ -1,0 +1,269 @@
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Windows.Media.Core;
+using Windows.Media.Playback;
+
+namespace Nebula.Windows;
+
+public sealed partial class MainWindow : Window
+{
+    private Guid _musicSessionId;
+    private MusicProgress _musicProgress=MusicProgress.Default;
+    private MusicProgress? _musicLastWritten;
+    private long _musicResumePosition;
+    private bool _musicRestoringOptions,_musicOpened,_musicOptionsReady,_musicSessionResolved,_musicSeekPending,_musicQueueDialogOpen;
+    private DateTimeOffset _musicSeekUntil;
+    private long _musicGeneration;
+    private Song? _musicLoadedSong;
+    private MediaSource? _musicSource;
+    private readonly DispatcherTimer _musicCheckpointTimer=new(){Interval=TimeSpan.FromSeconds(15)};
+    private readonly DispatcherTimer _musicOptionTimer=new(){Interval=TimeSpan.FromMilliseconds(800)};
+    private string MusicSessionPath=>Path.Combine(Path.GetDirectoryName(MusicPath)!,"music-session.json");
+    private string MusicProgressPath=>Path.Combine(Path.GetDirectoryName(MusicPath)!,"music-progress.json");
+    private void InitializeMusicSession()
+    {
+        MusicRepeat.ItemsSource=new[]{_resources.GetString("RepeatOff"),_resources.GetString("RepeatAll"),_resources.GetString("RepeatOne")};
+        RestoreMusicPreferencesOnly();
+        MusicRepeat.SelectionChanged+=(_,_)=>{if(!_musicRestoringOptions)QueueMusicOptionsSave();};
+        MusicVolume.ValueChanged+=(_,_)=>{if(!_musicRestoringOptions){if(_musicPlayer!=null)_musicPlayer.Volume=MusicVolume.Value/100;QueueMusicOptionsSave();}};
+        _musicCheckpointTimer.Tick+=(_,_)=>SaveMusicProgress();
+        _musicOptionTimer.Tick+=(_,_)=>{_musicOptionTimer.Stop();SaveMusicProgress(true);};
+        RefreshMusicNowControls();
+    }
+    private void RestoreMusicPreferencesOnly()
+    {
+        _musicRestoringOptions=true;
+        try
+        {
+            _musicProgress=MusicPlaybackStore.ReadProgress(MusicProgressPath);
+            _musicLastWritten=_musicProgress;
+        }
+        catch(Exception){_musicProgress=MusicProgress.Default;MusicMessage.Text=_resources.GetString("MusicStateError");}
+        MusicRepeat.SelectedIndex=_musicProgress.Repeat;MusicShuffle.IsChecked=_musicProgress.Shuffle;
+        MusicVolume.Value=_musicProgress.Volume*100;
+        _musicRestoringOptions=false;_musicOptionsReady=true;
+    }
+    private async Task RestoreMusicSessionAsync()
+    {
+        if(_musicClosing||!_musicCanSave)return;
+        try
+        {
+            var session=await Task.Run(()=>MusicPlaybackStore.ReadSession(MusicSessionPath),_liveLifetime.Token);
+            if(_musicClosing)return;
+            if(session==null){_musicSessionResolved=true;return;}
+            var songs=_music.Songs.ToArray();
+            var available=await Task.Run(()=>
+            {
+                var wanted=session.Original.ToHashSet(StringComparer.OrdinalIgnoreCase);
+                var local=new List<Song>();
+                foreach(var song in songs)
+                {
+                    _liveLifetime.Token.ThrowIfCancellationRequested();
+                    if(!wanted.Contains(song.File)||song.File.StartsWith(@"\\",StringComparison.Ordinal)||!File.Exists(song.File))continue;
+                    try{if((File.GetAttributes(song.File)&FileAttributes.ReparsePoint)==0)local.Add(song);}catch(IOException){}catch(UnauthorizedAccessException){}
+                }
+                return local;
+            },_liveLifetime.Token);
+            if(_musicClosing||_liveLifetime.IsCancellationRequested)return;
+            _musicSessionResolved=true;
+            if(!_queue.Restore(session,_musicProgress,available,out _musicResumePosition))return;
+            _musicSessionId=session.Id;
+            _musicRestoringOptions=true;MusicShuffle.IsChecked=session.Shuffle;_musicRestoringOptions=false;
+            RefreshMusicNowControls();
+            if(_musicPage)PrepareMusicCurrent(false,_musicResumePosition);
+            MusicMessage.Text=_resources.GetString("MusicRestored");
+        }
+        catch(OperationCanceledException){}
+        catch(Exception){if(!_musicClosing)MusicMessage.Text=_resources.GetString("MusicStateError");}
+    }
+    private void QueueMusicOptionsSave()
+    {
+        if(_musicClosing||!_musicOptionsReady)return;
+        _musicOptionTimer.Stop();_musicOptionTimer.Start();
+    }
+    private long ActualMusicPosition()
+    {
+        if(_musicSeekPending){if(DateTimeOffset.UtcNow<_musicSeekUntil)return _musicResumePosition;_musicSeekPending=false;}
+        if(_musicOpened&&_musicPlayer is {} player&&_musicLoadedSong is {} current&&_queue.Current is {} queued&&
+            string.Equals(current.File,queued.File,StringComparison.OrdinalIgnoreCase))
+        {
+            try
+            {
+                var session=player.PlaybackSession;
+                return MusicProgress.ClampPosition((long)session.Position.TotalMilliseconds,(long)session.NaturalDuration.TotalMilliseconds);
+            }
+            catch(Exception){}
+        }
+        return _musicResumePosition;
+    }
+    private void SaveMusicProgress(bool force=false)
+    {
+        if(!_musicOptionsReady||_musicClosing)return;
+        if(_musicSessionResolved)_musicResumePosition=ActualMusicPosition();
+        var current=_queue.Current;
+        // A radio/TV action before first opening Music must not erase the
+        // earlier session's checkpoint. Only update user options until resolved.
+        var proposed=(_musicSessionResolved
+            ?new MusicProgress(_musicSessionId,_musicSessionId!=Guid.Empty?current?.File:null,_musicResumePosition,MusicRepeat.SelectedIndex,MusicVolume.Value/100,MusicShuffle.IsChecked==true)
+            :_musicProgress with{Repeat=MusicRepeat.SelectedIndex,Volume=MusicVolume.Value/100,Shuffle=MusicShuffle.IsChecked==true}).Normalize();
+        if(_musicLastWritten is {} old&&old.SessionId==proposed.SessionId&&old.File==proposed.File&&old.Repeat==proposed.Repeat&&
+            old.Volume==proposed.Volume&&old.Shuffle==proposed.Shuffle&&Math.Abs(old.PositionMs-proposed.PositionMs)<(force?1:5000))return;
+        try{MusicPlaybackStore.SaveProgress(MusicProgressPath,proposed);_musicLastWritten=_musicProgress=proposed;}
+        catch(Exception){if(!_musicClosing)MusicMessage.Text=_resources.GetString("MusicStateError");}
+    }
+    private void PersistMusicQueue()
+    {
+        if(_queue.Current==null){SaveMusicProgress(true);return;}
+        Guid id=Guid.NewGuid();
+        try
+        {
+            var session=_queue.Snapshot(id,MusicShuffle.IsChecked==true);
+            if(session==null)return;
+            MusicPlaybackStore.SaveSession(MusicSessionPath,session);_musicSessionId=id;_musicLastWritten=null;
+            SaveMusicProgress(true);
+        }
+        catch(Exception){_musicSessionId=Guid.Empty;MusicMessage.Text=_resources.GetString("MusicStateError");}
+    }
+    private void PrepareMusicCurrent(bool play,long resume)
+    {
+        if(_musicClosing||_queue.Current is not {} song)return;
+        ReleaseMusicPlayer();
+        _musicResumePosition=MusicProgress.ClampPosition(resume,song.Seconds*1000);
+        _musicLoadedSong=song;_musicActive=true;_musicOpened=false;
+        long generation=++_musicGeneration;
+        try
+        {
+            if(!MusicLibrary.ValidTrack(song)||!File.Exists(song.File)||(File.GetAttributes(song.File)&FileAttributes.ReparsePoint)!=0)
+                throw new FileNotFoundException();
+            var player=new MediaPlayer{AutoPlay=false,Volume=Math.Clamp(MusicVolume.Value/100,0,1)};
+            _musicPlayer=player;var source=MediaSource.CreateFromUri(new Uri(song.File));_musicSource=source;
+            MusicPlayerView.SetMediaPlayer(player);
+            player.MediaOpened+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
+            {
+                if(!MusicPlayerCurrent(player,generation))return;
+                try
+                {
+                    var session=player.PlaybackSession;
+                    if(_musicResumePosition>0&&session.CanSeek)
+                    {
+                        _musicResumePosition=MusicProgress.ClampPosition(_musicResumePosition,(long)session.NaturalDuration.TotalMilliseconds);
+                        _musicSeekPending=true;_musicSeekUntil=DateTimeOffset.UtcNow.AddSeconds(3);
+                        session.Position=TimeSpan.FromMilliseconds(_musicResumePosition);
+                    }
+                    else _musicResumePosition=0;
+                    _musicOpened=true;
+                    if(play){MakeMusicExclusive();player.Play();}
+                    SaveMusicProgress(true);
+                }
+                catch(Exception){MusicMessage.Text=_resources.GetString("RadioPlaybackError");}
+            });
+            player.MediaEnded+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
+            {
+                if(!MusicPlayerCurrent(player,generation))return;
+                _musicResumePosition=0;
+                if(_musicActive&&_queue.Move(1,MusicRepeat.SelectedIndex,true))PlayCurrentSong();
+                else{ReleaseMusicPlayer();SaveMusicProgress(true);RefreshMusicNowControls();}
+            });
+            player.MediaFailed+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
+            {
+                if(!MusicPlayerCurrent(player,generation))return;
+                SaveMusicProgress(true);ReleaseMusicPlayer();RefreshMusicNowControls();MusicMessage.Text=_resources.GetString("RadioPlaybackError");
+            });
+            player.VolumeChanged+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
+            {
+                if(!MusicPlayerCurrent(player,generation))return;
+                if(Math.Abs(MusicVolume.Value-player.Volume*100)>0.1)
+                {_musicRestoringOptions=true;MusicVolume.Value=Math.Clamp(player.Volume*100,0,100);_musicRestoringOptions=false;QueueMusicOptionsSave();}
+            });
+            player.PlaybackSession.PlaybackStateChanged+=(session,_)=>DispatcherQueue.TryEnqueue(()=>
+            {
+                if(!MusicPlayerCurrent(player,generation))return;
+                try
+                {
+                    if(session.PlaybackState==MediaPlaybackState.Playing)
+                    {
+                        MakeMusicExclusive();
+                        if(!_musicCheckpointTimer.IsEnabled)_musicCheckpointTimer.Start();
+                    }
+                    else
+                    {
+                        _musicCheckpointTimer.Stop();
+                        if(_musicOpened&&session.PlaybackState==MediaPlaybackState.Paused)SaveMusicProgress(true);
+                    }
+                }
+                catch(Exception){}
+            });
+            player.PlaybackSession.SeekCompleted+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
+            {if(MusicPlayerCurrent(player,generation)&&_musicOpened){_musicSeekPending=false;QueueMusicOptionsSave();}});
+            // Only explicit user navigation/Play invokes playback after MediaOpened.
+            player.Source=source;
+            if(_musicPage)RequestMusicCover(song);
+            RefreshMusicNowControls();SaveMusicProgress(true);
+        }
+        catch(Exception)
+        {ReleaseMusicPlayer();RefreshMusicNowControls();MusicMessage.Text=_resources.GetString("RadioPlaybackError");}
+    }
+    private bool MusicPlayerCurrent(MediaPlayer player,long generation)=>!_musicClosing&&_musicPlayer==player&&generation==_musicGeneration;
+    private void MakeMusicExclusive()
+    {
+        if(_ringingAlarm!=null)StopAlarm();
+        StopRadio();StopDivx();if(_liveStation!=null)StopLive();
+    }
+    private void ReleaseMusicPlayer()
+    {
+        ++_musicGeneration;_musicCheckpointTimer.Stop();
+        var player=_musicPlayer;var source=_musicSource;
+        _musicPlayer=null;_musicSource=null;_musicLoadedSong=null;_musicActive=false;_musicOpened=false;_musicSeekPending=false;
+        if(player!=null)
+        {
+            try{player.Pause();player.Source=null;MusicPlayerView.SetMediaPlayer(null);}catch(Exception){}
+            try{player.Dispose();}catch(Exception){}
+        }
+        if(source!=null)try{source.Dispose();}catch(Exception){}
+    }
+    private void RefreshMusicNowControls()
+    {
+        if(_musicClosing||MusicResumeButton==null||MusicQueueButton==null||MusicNowFavorite==null)return;
+        var current=_queue.Current;
+        MusicResumeButton.IsEnabled=MusicQueueButton.IsEnabled=current!=null;
+        MusicNowFavorite.IsEnabled=current!=null&&_musicCanSave&&!_musicCommitBusy;
+        bool favorite=current!=null&&_music.Favorites.Contains(current.File,StringComparer.OrdinalIgnoreCase);
+        MusicNowFavorite.Content=_resources.GetString(favorite?"MusicNowUnfavorite":"MusicNowFavoriteLabel");
+        MusicNow.Text=current?.ToString()??"";
+    }
+    private void MusicResume_Click(object sender,RoutedEventArgs e)
+    {
+        if(_queue.Current==null||_musicClosing)return;
+        try
+        {
+            if(_musicPlayer is {} player){MakeMusicExclusive();player.Play();}
+            else PrepareMusicCurrent(true,_musicResumePosition);
+        }
+        catch(Exception){MusicMessage.Text=_resources.GetString("RadioPlaybackError");}
+    }
+    private async void MusicQueue_Click(object sender,RoutedEventArgs e)
+    {
+        if(_queue.Current==null||_musicClosing||_musicQueueDialogOpen)return;
+        _musicQueueDialogOpen=true;
+        try
+        {
+            Song? chosen=null;
+            var list=new ListView{ItemsSource=_queue.Order.ToArray(),SelectionMode=ListViewSelectionMode.Single,IsItemClickEnabled=true,MaxHeight=420};
+            list.SelectedItem=_queue.Current;
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("MusicQueueTitle"),Content=list,CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close};
+            list.ItemClick+=(_,args)=>{if(args.ClickedItem is Song song){chosen=song;dialog.Hide();}};
+            await dialog.ShowAsync();
+            if(chosen!=null&&!_musicClosing&&_queue.Jump(chosen.File)){_musicResumePosition=0;PlayCurrentSong();}
+        }
+        catch(Exception){if(!_musicClosing)MusicMessage.Text=_resources.GetString("MusicStateError");}
+        finally{_musicQueueDialogOpen=false;}
+    }
+    private async void MusicNowFavorite_Click(object sender,RoutedEventArgs e)
+    {
+        if(!_musicCanSave||_musicCommitBusy||_queue.Current is not {} song)return;
+        var favorites=_music.Favorites.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        if(!favorites.Remove(song.File))favorites.Add(song.File);
+        await CommitMusicAsync(_music with{Favorites=favorites.ToList()},MusicMode.SelectedIndex);
+        RefreshMusicNowControls();
+    }
+}

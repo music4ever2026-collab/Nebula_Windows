@@ -374,4 +374,12 @@
   <data name="MusicImportTitle" xml:space="preserve"><value>وارد کردن پشتیبان فهرست NEBULA</value></data>
   <data name="MusicImportApply" xml:space="preserve"><value>وارد کردن</value></data>
   <data name="MusicImportError" xml:space="preserve"><value>وارد کردن پشتیبان ممکن نبود.</value></data>
+  <data name="MusicResume.Content" xml:space="preserve"><value>ادامه</value></data>
+  <data name="MusicQueue.Content" xml:space="preserve"><value>صف پخش</value></data>
+  <data name="MusicAppVolume.Header" xml:space="preserve"><value>صدای پخش‌کننده</value></data>
+  <data name="MusicStateError" xml:space="preserve"><value>ذخیره یا خواندن وضعیت پخش ممکن نبود.</value></data>
+  <data name="MusicRestored" xml:space="preserve"><value>صف و موقعیت پخش در حالت مکث بازیابی شدند.</value></data>
+  <data name="MusicNowUnfavorite" xml:space="preserve"><value>حذف از علاقه‌مندی‌ها</value></data>
+  <data name="MusicNowFavoriteLabel" xml:space="preserve"><value>افزودن به علاقه‌مندی‌ها</value></data>
+  <data name="MusicQueueTitle" xml:space="preserve"><value>صف پخش فعلی</value></data>
 </root>

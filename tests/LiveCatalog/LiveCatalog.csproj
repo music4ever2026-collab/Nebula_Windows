@@ -29,5 +29,6 @@
     <Compile Include="../../src/Nebula.Windows/RadioAlarmClock.cs" Link="RadioAlarmClock.cs" />
     <Compile Include="../../src/Nebula.Windows/DiscoveryCatalog.cs" Link="DiscoveryCatalog.cs" />
     <Compile Include="../../src/Nebula.Windows/MusicPlaylistImport.cs" Link="MusicPlaylistImport.cs" />
+    <Compile Include="../../src/Nebula.Windows/MusicPlaybackStore.cs" Link="MusicPlaybackStore.cs" />
   </ItemGroup>
 </Project>

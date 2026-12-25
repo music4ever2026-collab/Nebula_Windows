@@ -983,3 +983,37 @@ try
     }
 }
 finally{musicArtRoot.Delete(true);}
+
+
+var musicSessionDir=Directory.CreateTempSubdirectory("nebula-session-");
+try
+{
+    var sessionSongs=Enumerable.Range(1,3).Select(i=>new Song(Path.Combine(musicSessionDir.FullName,$"track{i}.mp3"),$"Track {i}","Artist","Album","",180)).ToList();
+    var sessionQueue=new MusicQueue();
+    sessionQueue.Start(sessionSongs,sessionSongs[1],false);
+    var sessionId=Guid.NewGuid();var sessionState=sessionQueue.Snapshot(sessionId,false)!;
+    Check(sessionState.Valid()&&sessionState.CurrentIndex==1&&sessionState.Order.SequenceEqual(new[]{0,1,2}),"music session exact original order and current index");
+    sessionQueue.Shuffle(true);var shuffledState=sessionQueue.Snapshot(Guid.NewGuid(),true)!;
+    Check(shuffledState.Valid()&&sessionQueue.Current==sessionSongs[1]&&shuffledState.Shuffle,"music shuffle preserves current track and valid permutation");
+    var checkpoint=new MusicProgress(sessionState.Id,sessionSongs[1].File,45000,1,.65,false);
+    var restoredQueue=new MusicQueue();
+    Check(restoredQueue.Restore(sessionState,checkpoint,sessionSongs,out long resume)&&restoredQueue.Current==sessionSongs[1]&&resume==45000,"music restore exact current and saved position");
+    Check(restoredQueue.Restore(shuffledState,new MusicProgress(shuffledState.Id,sessionSongs[1].File,60000,0,.4,true),sessionSongs,out long shuffledPosition)&&
+        restoredQueue.Order.Select(s=>s.File).SequenceEqual(sessionQueue.Order.Select(s=>s.File))&&shuffledPosition==60000,"music restore shuffled playback order");
+    Check(restoredQueue.Restore(sessionState,checkpoint,[sessionSongs[0],sessionSongs[2]],out long missingPosition)&&
+        restoredQueue.Current==sessionSongs[2]&&missingPosition==0,"music missing current track advances without reusing its position");
+    Check(restoredQueue.Restore(sessionState,checkpoint with{SessionId=Guid.NewGuid(),PositionMs=99000},sessionSongs,out long stalePosition)&&
+        restoredQueue.Current==sessionSongs[1]&&stalePosition==0,"music stale checkpoint not applied to another session");
+    Check(!restoredQueue.Restore(sessionState with{Order=[0,0,2]},checkpoint,sessionSongs,out _)&&restoredQueue.Current==null,"music malformed shuffle permutation refused");
+    Check(!restoredQueue.Restore(sessionState,checkpoint,[],out _)&&restoredQueue.Current==null,"music absent library tracks do not become sources");
+    Check(MusicProgress.ClampPosition(90000,45000)==44000&&MusicProgress.ClampPosition(-1000,0)==0&&MusicProgress.ClampPosition(40000,0)==40000,"music saved position bounded by actual media duration");
+    var normalized=(checkpoint with{Repeat=99,Volume=double.NaN,PositionMs=-1}).Normalize();
+    Check(normalized.Repeat==2&&normalized.Volume==1&&normalized.PositionMs==0,"music player options normalized");
+    string sessionFile=Path.Combine(musicSessionDir.FullName,"queue.json"),progressFile=Path.Combine(musicSessionDir.FullName,"progress.json");
+    MusicPlaybackStore.SaveSession(sessionFile,sessionState);MusicPlaybackStore.SaveProgress(progressFile,checkpoint);
+    var persistedSession=MusicPlaybackStore.ReadSession(sessionFile)!;
+    Check(persistedSession.Id==sessionState.Id&&persistedSession.Original.SequenceEqual(sessionState.Original)&&MusicPlaybackStore.ReadProgress(progressFile)==checkpoint,"music bounded queue and independent checkpoint persisted");
+    try{MusicPlaybackStore.SaveSession(sessionFile,sessionState with{Order=[2,2,0]});throw new Exception("Invalid queue saved");}
+    catch(InvalidDataException){Check(MusicPlaybackStore.ReadSession(sessionFile)!.Order.SequenceEqual(sessionState.Order),"music invalid session cannot overwrite previous queue");}
+}
+finally{musicSessionDir.Delete(true);}

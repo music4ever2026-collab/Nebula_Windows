@@ -119,39 +119,76 @@ internal record MusicLibrary(List<string> Roots, List<Song> Songs, List<string> 
 
 internal sealed class MusicQueue
 {
-    private List<Song> _order = [];
-    private List<Song> _original = [];
-    private int _index;
-    internal Song? Current => _order.Count == 0 ? null : _order[_index];
+    private List<Song> _order=[];
+    private List<Song> _original=[];
+    private int _index=-1;
+    internal Song? Current=>_index>=0&&_index<_order.Count?_order[_index]:null;
+    internal IReadOnlyList<Song> Order=>_order.AsReadOnly();
+    internal int Index=>_index;
 
-    internal void Start(List<Song> songs, Song first, bool shuffle)
+    internal void Start(List<Song> songs,Song first,bool shuffle)
     {
-        _original = songs;
-        _order = [.. songs];
-        _index = _order.IndexOf(first);
-        if (shuffle) Shuffle(true);
+        _original=songs.DistinctBy(s=>s.File,StringComparer.OrdinalIgnoreCase).Take(MusicLibrary.MaxTracks).ToList();
+        _order=[.._original];
+        _index=_order.FindIndex(s=>string.Equals(s.File,first.File,StringComparison.OrdinalIgnoreCase));
+        if(_index<0){_original=[];_order=[];return;}
+        if(shuffle)Shuffle(true);
     }
-
     internal void Shuffle(bool enabled)
     {
-        if (Current is not { } current) return;
-        _order = [.. _original];
-        if (enabled)
+        if(Current is not {} current)return;
+        _order=[.._original];
+        if(enabled)
         {
             _order.Remove(current);
             Random.Shared.Shuffle(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_order));
-            _order.Insert(0, current);
+            _order.Insert(0,current);
         }
-        _index = _order.IndexOf(current);
+        _index=_order.IndexOf(current);
     }
-
-    internal bool Move(int delta, int repeat, bool automatic = false)
+    internal bool Jump(string file)
     {
-        if (Current == null) return false;
-        if (automatic && repeat == 2) return true;
-        var next = _index + delta;
-        if (repeat != 1 && (next < 0 || next >= _order.Count)) return false;
-        _index = (next + _order.Count) % _order.Count;
+        int position=_order.FindIndex(s=>string.Equals(s.File,file,StringComparison.OrdinalIgnoreCase));
+        if(position<0)return false;_index=position;return true;
+    }
+    internal bool Move(int delta,int repeat,bool automatic=false)
+    {
+        if(Current==null||delta is not (-1 or 1)||repeat is <0 or >2)return false;
+        if(automatic&&repeat==2)return true;
+        int next=_index+delta;
+        if(repeat!=1&&(next<0||next>=_order.Count))return false;
+        _index=(next+_order.Count)%_order.Count;return true;
+    }
+    internal MusicSessionState? Snapshot(Guid id,bool shuffled)
+    {
+        if(Current==null)return null;
+        var index=_original.Select((s,i)=>(s.File,i)).ToDictionary(x=>x.File,x=>x.i,StringComparer.OrdinalIgnoreCase);
+        return new(id,_original.Select(s=>s.File).ToList(),_order.Select(s=>index[s.File]).ToList(),_index,shuffled);
+    }
+    internal bool Restore(MusicSessionState saved,MusicProgress progress,IReadOnlyList<Song> available,out long resume)
+    {
+        resume=0;_order=[];_original=[];_index=-1;
+        if(!saved.Valid())return false;
+        var local=available.Where(MusicLibrary.ValidTrack).DistinctBy(s=>s.File,StringComparer.OrdinalIgnoreCase).ToDictionary(s=>s.File,StringComparer.OrdinalIgnoreCase);
+        _original=saved.Original.Where(local.ContainsKey).Select(f=>local[f]).ToList();
+        _order=saved.Order.Select(i=>saved.Original[i]).Where(local.ContainsKey).Select(f=>local[f]).ToList();
+        if(_order.Count==0)return false;
+        string originalCurrent=saved.Original[saved.Order[saved.CurrentIndex]];
+        string requested=progress.SessionId==saved.Id&&progress.File!=null?progress.File:originalCurrent;
+        if(Jump(requested))
+        {
+            if(progress.SessionId==saved.Id&&string.Equals(progress.File,Current!.File,StringComparison.OrdinalIgnoreCase))
+                resume=MusicProgress.ClampPosition(progress.PositionMs,Current.Seconds*1000);
+        }
+        else
+        {
+            // Missing current file: next available track in the prior order (wrap once).
+            int oldIndex=saved.Order.FindIndex(i=>string.Equals(saved.Original[i],requested,StringComparison.OrdinalIgnoreCase));
+            if(oldIndex<0)oldIndex=saved.CurrentIndex;
+            for(int step=1;step<=saved.Order.Count;step++)
+                if(Jump(saved.Original[saved.Order[(oldIndex+step)%saved.Order.Count]]))break;
+            if(_index<0)_index=0;
+        }
         return true;
     }
 }

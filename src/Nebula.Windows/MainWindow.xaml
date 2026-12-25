@@ -149,7 +149,11 @@
       <Button Click="MusicNext_Click"><FontIcon Glyph="&#xE893;"/></Button>
       <ToggleButton x:Name="MusicShuffle" x:Uid="MusicShuffle" Click="MusicShuffle_Click"/>
       <ComboBox x:Name="MusicRepeat"/>
-      <TextBlock x:Name="MusicNow" VerticalAlignment="Center"/>
+      <Button x:Name="MusicResumeButton" x:Uid="MusicResume" Click="MusicResume_Click" IsEnabled="False"/>
+      <Button x:Name="MusicQueueButton" x:Uid="MusicQueue" Click="MusicQueue_Click" IsEnabled="False"/>
+      <Button x:Name="MusicNowFavorite" Click="MusicNowFavorite_Click" IsEnabled="False"/>
+      <Slider x:Name="MusicVolume" x:Uid="MusicAppVolume" Width="140" Minimum="0" Maximum="100" Value="100" VerticalAlignment="Center"/>
+      <TextBlock x:Name="MusicNow" VerticalAlignment="Center" MaxWidth="330" TextTrimming="CharacterEllipsis"/>
     </StackPanel>
   </ScrollViewer>
   <Grid Grid.Row="5" ColumnSpacing="10">

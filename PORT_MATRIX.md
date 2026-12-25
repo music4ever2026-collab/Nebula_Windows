@@ -6,7 +6,7 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 |---|---|---|
 | Radio | [x] Suche, eigene Sender, Favoriten, MediaPlayer, Android-Endpunkte | Gerätewiedergabe, Android-Visualizer/Skins, Widgets/Windows-Alternativen, Bedienungsabgleich |
 | Live TV / M3U / EPG | [x] Android-Quellen, Import, Playlists, Sprache/Medienfilter, Logos, TV-Zeitung und EPG-Fallback | Gerätewiedergabe/Codec/Fallback, vollständige Android-Galerie/weitere UI-Parität |
-| Musik | [x] lokale Bibliothek, Suche, Gruppen, Playlists/Favoriten, Export und Import, Transport, lokale Albumcover (Bedarf, nur aktueller Titel), begrenzter Scan | Folge-CI offen; gespeicherte Queue/Position, weitere Player-Funktionen, Equalizer, Skins/Visualisierung, Laufzeittest |
+| Musik | [x] lokale Bibliothek, Suche, Gruppen, Playlists/Favoriten, Export und Import, Transport, lokale Albumcover (Bedarf, nur aktueller Titel), begrenzter Scan | Paket 1 #68: 212 Tests und drei Builds/Artefakte grün. Paket 2 Queue/Position/Shuffle/Repeat/Lautstärke pausiert wiederherstellen, Queue-Ansicht und aktueller Favorit; Folge-CI offen. Equalizer, Boost, Skins/Visualisierung und Laufzeittest verbleiben |
 | Browser | [x] WebView2, Suche/Navigation/Favoriten, Medienübersicht, Vollbild | native Medienwiedergabe/Browser-UI-Parität, reale Tests; keine Zertifikatsprüfung eigenmächtig lockern |
 | Einschlaftimer | [x] #48 CI grün | Reale Wiedergabe-/Standby-Prüfung |
 | DivX | [x] Paket 1: lokale Dateien/Ordner, Liste, native Wiedergabe/Resume, Queue, Vollfenster, Sleep Stop | #50: 48 Regressionen, x86/x64/ARM64 und Artefakte grün; echtes Gerät offen; echte Windows-Codecs, LibVLC-Alternative, Codec-Inventar und Android-Gesten/PiP; Videothek-Regale erst Planung im Android-Handoff |

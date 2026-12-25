@@ -374,4 +374,12 @@
   <data name="MusicImportTitle" xml:space="preserve"><value>NEBULA-Playlist-Backup importieren</value></data>
   <data name="MusicImportApply" xml:space="preserve"><value>Importieren</value></data>
   <data name="MusicImportError" xml:space="preserve"><value>Playlist-Backup konnte nicht importiert werden.</value></data>
+  <data name="MusicResume.Content" xml:space="preserve"><value>Fortsetzen</value></data>
+  <data name="MusicQueue.Content" xml:space="preserve"><value>Warteschlange</value></data>
+  <data name="MusicAppVolume.Header" xml:space="preserve"><value>Player-Lautstärke</value></data>
+  <data name="MusicStateError" xml:space="preserve"><value>Wiedergabezustand konnte nicht gespeichert oder gelesen werden.</value></data>
+  <data name="MusicRestored" xml:space="preserve"><value>Wiedergabeliste und Position pausiert wiederhergestellt.</value></data>
+  <data name="MusicNowUnfavorite" xml:space="preserve"><value>Aus Favoriten</value></data>
+  <data name="MusicNowFavoriteLabel" xml:space="preserve"><value>Zu Favoriten</value></data>
+  <data name="MusicQueueTitle" xml:space="preserve"><value>Aktuelle Wiedergabeliste</value></data>
 </root>

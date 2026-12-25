@@ -11,7 +11,7 @@ namespace Nebula.Windows;
 
 public sealed partial class MainWindow
 {
-    private readonly MediaPlayer _musicPlayer = new();
+    private MediaPlayer? _musicPlayer;
     private MusicLibrary _music = new([], [], [], []);
     private readonly MusicQueue _queue = new();
     private List<Song> _tracks = [];
@@ -24,24 +24,16 @@ public sealed partial class MainWindow
 
     private void InitializeMusic()
     {
-        MusicPlayerView.SetMediaPlayer(_musicPlayer);
-        MusicPlayerView.TransportControls.IsCompact = true;
-        MusicRepeat.ItemsSource = new[] { _resources.GetString("RepeatOff"), _resources.GetString("RepeatAll"), _resources.GetString("RepeatOne") };
-        MusicRepeat.SelectedIndex = 0;
-        _musicPlayer.MediaEnded += (_, _) => DispatcherQueue.TryEnqueue(() =>
-        {
-            if (_musicActive && _queue.Move(1, MusicRepeat.SelectedIndex, true)) PlayCurrentSong();
-        });
-        _musicPlayer.MediaFailed += (_, _) => DispatcherQueue.TryEnqueue(() =>
-            MusicMessage.Text = _resources.GetString("RadioPlaybackError"));
-        Closed += (_, _) => { _musicClosing=true;_musicPage=false;_musicScan?.Cancel();ClearMusicCover();_musicPlayer.Dispose(); };
+        MusicPlayerView.TransportControls.IsCompact=true;
+        InitializeMusicSession();
+        Closed+=(_,_)=>{SaveMusicProgress(true);_musicClosing=true;_musicPage=false;_musicScan?.Cancel();ClearMusicCover();ReleaseMusicPlayer();_musicCheckpointTimer.Stop();_musicOptionTimer.Stop();};
     }
 
     private async void OpenMusicPage()
     {
         _musicPage=true;
-        if(_musicActive&&_queue.Current is {} current)RequestMusicCover(current);
-        if(_musicLoaded||_musicLoading||_musicClosing)return;
+        if(_queue.Current is {} current)RequestMusicCover(current);
+        if(_musicLoaded||_musicLoading||_musicClosing){if(_musicLoaded&&!_musicClosing&&_musicPlayer==null&&_queue.Current!=null)PrepareMusicCurrent(false,_musicResumePosition);return;}
         _musicLoading=true;MusicContent.IsHitTestVisible=false;
         try
         {
@@ -55,10 +47,12 @@ public sealed partial class MainWindow
                 _music = saved;
             }
             _musicLoaded=true;SetMusicMode(0);
+            await RestoreMusicSessionAsync();
         }
         catch (Exception)
         {
             _musicLoaded=true;_musicCanSave=false;
+            RestoreMusicPreferencesOnly();
             MusicMessage.Text = _resources.GetString("LiveLoadError");
             MusicActions.Visibility = Visibility.Collapsed;
         }
@@ -123,13 +117,13 @@ public sealed partial class MainWindow
             await using(var file=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None))
             {owned=true;await JsonSerializer.SerializeAsync(file,next);if(file.Length>MusicLibrary.MaxIndexBytes)throw new InvalidDataException("Music index limit.");await file.FlushAsync();}
             File.Move(temporary,MusicPath,true);owned=false;
-            _music=next;if(!_musicClosing)SetMusicMode(mode);return true;
+            _music=next;if(!_musicClosing){SetMusicMode(mode);RefreshMusicNowControls();}return true;
         }
         catch(Exception){if(!_musicClosing)MusicMessage.Text=_resources.GetString("LiveLoadError");return false;}
         finally
         {
             if(owned)try{File.Delete(temporary);}catch(Exception){}
-            _musicCommitBusy=false;if(!_musicClosing)MusicActions.IsHitTestVisible=true;
+            _musicCommitBusy=false;if(!_musicClosing){MusicActions.IsHitTestVisible=true;RefreshMusicNowControls();}
         }
     }
 
@@ -288,41 +282,35 @@ public sealed partial class MainWindow
     }
     private void StartMusic(Song song)
     {
-        _queue.Start(_tracks, song, MusicShuffle.IsChecked == true);
+        if(_musicClosing||!_musicLoaded)return;
+        SaveMusicProgress(true);ReleaseMusicPlayer();_musicSessionResolved=true;
+        _queue.Start(_tracks,song,MusicShuffle.IsChecked==true);
+        if(_queue.Current==null)return;
+        _musicResumePosition=0;
+        PersistMusicQueue();
         PlayCurrentSong();
     }
-    private void MusicShuffle_Click(object sender, RoutedEventArgs e) => _queue.Shuffle(MusicShuffle.IsChecked == true);
-    private void MusicPrevious_Click(object sender, RoutedEventArgs e)
+    private void MusicShuffle_Click(object sender,RoutedEventArgs e)
     {
-        if (_queue.Move(-1, MusicRepeat.SelectedIndex)) PlayCurrentSong();
+        if(_musicRestoringOptions)return;
+        SaveMusicProgress(true);_queue.Shuffle(MusicShuffle.IsChecked==true);PersistMusicQueue();RefreshMusicNowControls();
     }
-    private void MusicNext_Click(object sender, RoutedEventArgs e)
+    private void MusicPrevious_Click(object sender,RoutedEventArgs e)
     {
-        if (_queue.Move(1, MusicRepeat.SelectedIndex)) PlayCurrentSong();
+        if(_queue.Move(-1,MusicRepeat.SelectedIndex)){_musicResumePosition=0;PlayCurrentSong();}
+    }
+    private void MusicNext_Click(object sender,RoutedEventArgs e)
+    {
+        if(_queue.Move(1,MusicRepeat.SelectedIndex)){_musicResumePosition=0;PlayCurrentSong();}
     }
     private void StopMusic()
     {
-        _musicActive = false;ClearMusicCover();
-        _musicPlayer.Pause();
-        _musicPlayer.Source = null;
-        MusicNow.Text = "";
+        SaveMusicProgress(true);
+        _musicActive=false;ReleaseMusicPlayer();ClearMusicCover();RefreshMusicNowControls();
     }
     private void PlayCurrentSong()
     {
         if(_ringingAlarm!=null)StopAlarm();
-        if (_queue.Current is not { } song) return;
-        try
-        {
-            if (!File.Exists(song.File) || !Path.IsPathFullyQualified(song.File)) throw new FileNotFoundException();
-            StopRadio();
-            StopDivx();
-            if (_liveStation != null) StopLive();
-            _musicPlayer.Source = MediaSource.CreateFromUri(new Uri(song.File));
-            _musicActive = true;
-            MusicNow.Text = song.ToString();
-            if(_musicPage)RequestMusicCover(song);
-            _musicPlayer.Play();
-        }
-        catch (Exception) { MusicMessage.Text = _resources.GetString("RadioPlaybackError"); }
+        PrepareMusicCurrent(true,_musicResumePosition);
     }
 }

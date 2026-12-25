@@ -374,4 +374,12 @@
   <data name="MusicImportTitle" xml:space="preserve"><value>NEBULA çalma listesi yedeğini içe aktar</value></data>
   <data name="MusicImportApply" xml:space="preserve"><value>İçe aktar</value></data>
   <data name="MusicImportError" xml:space="preserve"><value>Çalma listesi yedeği içe aktarılamadı.</value></data>
+  <data name="MusicResume.Content" xml:space="preserve"><value>Devam et</value></data>
+  <data name="MusicQueue.Content" xml:space="preserve"><value>Sıra</value></data>
+  <data name="MusicAppVolume.Header" xml:space="preserve"><value>Oynatıcı sesi</value></data>
+  <data name="MusicStateError" xml:space="preserve"><value>Oynatma durumu kaydedilemedi veya okunamadı.</value></data>
+  <data name="MusicRestored" xml:space="preserve"><value>Sıra ve konum duraklatılmış olarak geri yüklendi.</value></data>
+  <data name="MusicNowUnfavorite" xml:space="preserve"><value>Favorilerden çıkar</value></data>
+  <data name="MusicNowFavoriteLabel" xml:space="preserve"><value>Favorilere ekle</value></data>
+  <data name="MusicQueueTitle" xml:space="preserve"><value>Geçerli oynatma sırası</value></data>
 </root>

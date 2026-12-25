@@ -374,4 +374,12 @@
   <data name="MusicImportTitle" xml:space="preserve"><value>Import NEBULA playlist backup</value></data>
   <data name="MusicImportApply" xml:space="preserve"><value>Import</value></data>
   <data name="MusicImportError" xml:space="preserve"><value>Playlist backup could not be imported.</value></data>
+  <data name="MusicResume.Content" xml:space="preserve"><value>Resume</value></data>
+  <data name="MusicQueue.Content" xml:space="preserve"><value>Queue</value></data>
+  <data name="MusicAppVolume.Header" xml:space="preserve"><value>Player volume</value></data>
+  <data name="MusicStateError" xml:space="preserve"><value>Playback state could not be saved or read.</value></data>
+  <data name="MusicRestored" xml:space="preserve"><value>Queue and position restored paused.</value></data>
+  <data name="MusicNowUnfavorite" xml:space="preserve"><value>Remove favorite</value></data>
+  <data name="MusicNowFavoriteLabel" xml:space="preserve"><value>Add favorite</value></data>
+  <data name="MusicQueueTitle" xml:space="preserve"><value>Current play queue</value></data>
 </root>
