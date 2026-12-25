@@ -183,7 +183,7 @@
       </Grid>
     </DataTemplate>
   </Grid.Resources>
-  <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <Grid ColumnSpacing="8">
     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
     <Grid x:Name="CommanderLeftHost"/>
@@ -192,11 +192,16 @@
   <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
     <StackPanel x:Name="CommanderActionBar" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
       <Button x:Name="CommanderHelpAction" x:Uid="CommanderHelpAction" Click="CommanderHelpAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F1"/></Button.KeyboardAccelerators></Button>
+      <Button x:Name="CommanderRenameAction" x:Uid="CommanderRenameAction" Click="CommanderRenameAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F2"/></Button.KeyboardAccelerators></Button>
       <Button x:Name="CommanderOpenAction" x:Uid="CommanderOpenAction" Click="CommanderOpenAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F3"/></Button.KeyboardAccelerators></Button>
+      <Button x:Name="CommanderCopyAction" x:Uid="CommanderCopyAction" Click="CommanderCopyAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F5"/></Button.KeyboardAccelerators></Button>
+      <Button x:Name="CommanderNewFolderAction" x:Uid="CommanderNewFolderAction" Click="CommanderNewFolderAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F7"/></Button.KeyboardAccelerators></Button>
       <Button x:Name="CommanderInfoAction" x:Uid="CommanderInfoAction" Click="CommanderInfoAction_Click"/>
+      <Button x:Name="CommanderCancelAction" x:Uid="CommanderCancelAction" Click="CommanderCancelAction_Click" Visibility="Collapsed"/>
       <Button x:Name="CommanderExitAction" x:Uid="CommanderExitAction" Click="CommanderExitAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F10"/></Button.KeyboardAccelerators></Button>
     </StackPanel>
   </ScrollViewer>
+  <TextBlock Grid.Row="2" x:Name="CommanderOperationStatus" TextWrapping="Wrap" Foreground="#9AA9B8"/>
 </Grid>
 <Grid Grid.Row="1" x:Name="BrowserContent" Visibility="Collapsed" RowSpacing="6">
   <Grid.RowDefinitions>

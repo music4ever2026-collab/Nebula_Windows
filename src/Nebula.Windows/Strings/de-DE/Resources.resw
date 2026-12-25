@@ -198,4 +198,22 @@
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Zurück</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander-Hilfe</value></data>
   <data name="CommanderHelpText" xml:space="preserve"><value>Zwei unabhängige Fenster. Eine Auswahl bestimmt die Quelle, das andere Fenster ist das Ziel. F3 öffnet den markierten Ordner oder die Datei. F10 kehrt zur Startseite zurück.</value></data>
+  <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Name</value></data>
+  <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Kopieren</value></data>
+  <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Neu</value></data>
+  <data name="CommanderCancelAction.Content" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="CommanderRenameTitle" xml:space="preserve"><value>Umbenennen</value></data>
+  <data name="CommanderFolderTitle" xml:space="preserve"><value>Neuer Ordner</value></data>
+  <data name="CommanderCopyTitle" xml:space="preserve"><value>Kopieren</value></data>
+  <data name="CommanderConfirm" xml:space="preserve"><value>Bestätigen</value></data>
+  <data name="CommanderInvalidName" xml:space="preserve"><value>Ungültiger Windows-Dateiname.</value></data>
+  <data name="CommanderOperationDone" xml:space="preserve"><value>Erledigt.</value></data>
+  <data name="CommanderOperationError" xml:space="preserve"><value>Vorgang fehlgeschlagen:</value></data>
+  <data name="CommanderCopyConfirm" xml:space="preserve"><value>Alle ausgewählten Dateien und Ordner ins Ziel kopieren? Bestehende Dateien werden nicht überschrieben; Originale bleiben erhalten.</value></data>
+  <data name="CommanderCopyDone" xml:space="preserve"><value>Fertige Zielkopien:</value></data>
+  <data name="CommanderWorking" xml:space="preserve"><value>Vorgang läuft …</value></data>
+  <data name="CommanderCancelled" xml:space="preserve"><value>Abgebrochen.</value></data>
+  <data name="CommanderCancelPending" xml:space="preserve"><value>Abbruch angefordert; aktuelle Datei wird beendet.</value></data>
+  <data name="CommanderSourceKept" xml:space="preserve"><value>Originale bleiben erhalten.</value></data>
+  <data name="CommanderTemporary" xml:space="preserve"><value>Verbleibender temporärer Ordner:</value></data>
 </root>

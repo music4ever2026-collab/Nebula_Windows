@@ -198,4 +198,22 @@
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 ተመለስ</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander እገዛ</value></data>
   <data name="CommanderHelpText" xml:space="preserve"><value>ሁለት ነጻ መስኮቶች። ምርጫው ምንጭ ሲሆን ሌላው መድረሻ ነው። F3 የተመረጠውን ይከፍታል። F10 ወደ መነሻ ይመልሳል።</value></data>
+  <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 ስም</value></data>
+  <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 ቅዳ</value></data>
+  <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 አዲስ</value></data>
+  <data name="CommanderCancelAction.Content" xml:space="preserve"><value>ሰርዝ</value></data>
+  <data name="CommanderRenameTitle" xml:space="preserve"><value>ስም ቀይር</value></data>
+  <data name="CommanderFolderTitle" xml:space="preserve"><value>አዲስ አቃፊ</value></data>
+  <data name="CommanderCopyTitle" xml:space="preserve"><value>ቅዳ</value></data>
+  <data name="CommanderConfirm" xml:space="preserve"><value>አረጋግጥ</value></data>
+  <data name="CommanderInvalidName" xml:space="preserve"><value>ልክ ያልሆነ የWindows ፋይል ስም።</value></data>
+  <data name="CommanderOperationDone" xml:space="preserve"><value>ተጠናቋል።</value></data>
+  <data name="CommanderOperationError" xml:space="preserve"><value>ሂደቱ አልተሳካም፦</value></data>
+  <data name="CommanderCopyConfirm" xml:space="preserve"><value>የተመረጡትን ፋይሎችና አቃፊዎች ወደ መድረሻ ይቅዱ? ያሉት ፋይሎች አይተኩም፤ ዋናዎቹ ይቀመጣሉ።</value></data>
+  <data name="CommanderCopyDone" xml:space="preserve"><value>የተጠናቀቁ ቅጂዎች፦</value></data>
+  <data name="CommanderWorking" xml:space="preserve"><value>በሂደት ላይ…</value></data>
+  <data name="CommanderCancelled" xml:space="preserve"><value>ተሰርዟል።</value></data>
+  <data name="CommanderCancelPending" xml:space="preserve"><value>መሰረዝ ተጠይቋል፤ የአሁኑ ፋይል ይጠናቀቃል።</value></data>
+  <data name="CommanderSourceKept" xml:space="preserve"><value>ዋናዎቹ ፋይሎች ተጠብቀዋል።</value></data>
+  <data name="CommanderTemporary" xml:space="preserve"><value>የቀረ ጊዜያዊ አቃፊ፦</value></data>
 </root>

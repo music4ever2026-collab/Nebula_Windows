@@ -198,4 +198,22 @@
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 بازگشت</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>راهنمای Commander</value></data>
   <data name="CommanderHelpText" xml:space="preserve"><value>دو پنجره مستقل. انتخاب مبدأ و پنجره دیگر مقصد است. F3 پوشه یا فایل انتخاب‌شده را باز می‌کند. F10 به صفحه اصلی بازمی‌گردد.</value></data>
+  <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 تغییر نام</value></data>
+  <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 کپی</value></data>
+  <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 جدید</value></data>
+  <data name="CommanderCancelAction.Content" xml:space="preserve"><value>لغو</value></data>
+  <data name="CommanderRenameTitle" xml:space="preserve"><value>تغییر نام</value></data>
+  <data name="CommanderFolderTitle" xml:space="preserve"><value>پوشه جدید</value></data>
+  <data name="CommanderCopyTitle" xml:space="preserve"><value>کپی</value></data>
+  <data name="CommanderConfirm" xml:space="preserve"><value>تأیید</value></data>
+  <data name="CommanderInvalidName" xml:space="preserve"><value>نام فایل ویندوز نامعتبر است.</value></data>
+  <data name="CommanderOperationDone" xml:space="preserve"><value>انجام شد.</value></data>
+  <data name="CommanderOperationError" xml:space="preserve"><value>عملیات ناموفق بود:</value></data>
+  <data name="CommanderCopyConfirm" xml:space="preserve"><value>فایل‌ها و پوشه‌های انتخاب‌شده به مقصد کپی شوند؟ فایل‌های موجود بازنویسی نمی‌شوند و اصل‌ها باقی می‌مانند.</value></data>
+  <data name="CommanderCopyDone" xml:space="preserve"><value>کپی‌های کامل:</value></data>
+  <data name="CommanderWorking" xml:space="preserve"><value>در حال انجام…</value></data>
+  <data name="CommanderCancelled" xml:space="preserve"><value>لغو شد.</value></data>
+  <data name="CommanderCancelPending" xml:space="preserve"><value>لغو درخواست شد؛ فایل فعلی در حال تکمیل است.</value></data>
+  <data name="CommanderSourceKept" xml:space="preserve"><value>فایل‌های اصلی حفظ شده‌اند.</value></data>
+  <data name="CommanderTemporary" xml:space="preserve"><value>پوشه موقت باقی‌مانده:</value></data>
 </root>

@@ -198,4 +198,22 @@
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Geri</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander yardımı</value></data>
   <data name="CommanderHelpText" xml:space="preserve"><value>İki bağımsız panel. Seçim kaynağı, diğer panel hedefi belirler. F3 seçili klasörü veya dosyayı açar. F10 ana sayfaya döner.</value></data>
+  <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Ad değiştir</value></data>
+  <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Kopyala</value></data>
+  <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Yeni</value></data>
+  <data name="CommanderCancelAction.Content" xml:space="preserve"><value>İptal</value></data>
+  <data name="CommanderRenameTitle" xml:space="preserve"><value>Yeniden adlandır</value></data>
+  <data name="CommanderFolderTitle" xml:space="preserve"><value>Yeni klasör</value></data>
+  <data name="CommanderCopyTitle" xml:space="preserve"><value>Kopyala</value></data>
+  <data name="CommanderConfirm" xml:space="preserve"><value>Onayla</value></data>
+  <data name="CommanderInvalidName" xml:space="preserve"><value>Geçersiz Windows dosya adı.</value></data>
+  <data name="CommanderOperationDone" xml:space="preserve"><value>Tamamlandı.</value></data>
+  <data name="CommanderOperationError" xml:space="preserve"><value>İşlem başarısız:</value></data>
+  <data name="CommanderCopyConfirm" xml:space="preserve"><value>Seçilen dosya ve klasörler hedefe kopyalansın mı? Mevcut dosyaların üzerine yazılmaz; orijinaller korunur.</value></data>
+  <data name="CommanderCopyDone" xml:space="preserve"><value>Tamamlanan kopyalar:</value></data>
+  <data name="CommanderWorking" xml:space="preserve"><value>İşlem sürüyor…</value></data>
+  <data name="CommanderCancelled" xml:space="preserve"><value>İptal edildi.</value></data>
+  <data name="CommanderCancelPending" xml:space="preserve"><value>İptal istendi; mevcut dosya tamamlanıyor.</value></data>
+  <data name="CommanderSourceKept" xml:space="preserve"><value>Orijinaller korunuyor.</value></data>
+  <data name="CommanderTemporary" xml:space="preserve"><value>Kalan geçici klasör:</value></data>
 </root>

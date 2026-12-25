@@ -198,4 +198,22 @@
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Юха</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander гӀо</value></data>
   <data name="CommanderHelpText" xml:space="preserve"><value>Ши къаьсттина кора. Хаьржинарг хьост бу, вукхарг Ӏалам бу. F3 хаьржина папка я файл йоьллу. F10 коьрта агӀоне юхавуьйлу.</value></data>
+  <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 ЦӀе</value></data>
+  <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Копи</value></data>
+  <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Керла</value></data>
+  <data name="CommanderCancelAction.Content" xml:space="preserve"><value>Юхаяккха</value></data>
+  <data name="CommanderRenameTitle" xml:space="preserve"><value>ЦӀе хийца</value></data>
+  <data name="CommanderFolderTitle" xml:space="preserve"><value>Керла папка</value></data>
+  <data name="CommanderCopyTitle" xml:space="preserve"><value>Копи йаккха</value></data>
+  <data name="CommanderConfirm" xml:space="preserve"><value>ТӀечӀагӀде</value></data>
+  <data name="CommanderInvalidName" xml:space="preserve"><value>Windows файлан цӀе нийса дац.</value></data>
+  <data name="CommanderOperationDone" xml:space="preserve"><value>Чекхдели.</value></data>
+  <data name="CommanderOperationError" xml:space="preserve"><value>ГӀалат:</value></data>
+  <data name="CommanderCopyConfirm" xml:space="preserve"><value>Хаьржина файлаш а папкаш а копи йахар? Хьалха долу файлаш хийцар дац; оригиналаш Ӏалашъелла.</value></data>
+  <data name="CommanderCopyDone" xml:space="preserve"><value>Кийча копеш:</value></data>
+  <data name="CommanderWorking" xml:space="preserve"><value>Болх беш…</value></data>
+  <data name="CommanderCancelled" xml:space="preserve"><value>Юхаозийна.</value></data>
+  <data name="CommanderCancelPending" xml:space="preserve"><value>Юхаозор дехна; файлан болх чаккхъялла.</value></data>
+  <data name="CommanderSourceKept" xml:space="preserve"><value>Оригиналаш Ӏалашъелла.</value></data>
+  <data name="CommanderTemporary" xml:space="preserve"><value>Дисина ханна папка:</value></data>
 </root>

@@ -198,4 +198,22 @@
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 رجوع</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>مساعدة Commander</value></data>
   <data name="CommanderHelpText" xml:space="preserve"><value>لوحتان مستقلتان. يحدد الاختيار المصدر واللوحة الأخرى الوجهة. يفتح F3 المجلد أو الملف المحدد. يعود F10 إلى الصفحة الرئيسية.</value></data>
+  <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 إعادة تسمية</value></data>
+  <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 نسخ</value></data>
+  <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 جديد</value></data>
+  <data name="CommanderCancelAction.Content" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="CommanderRenameTitle" xml:space="preserve"><value>إعادة تسمية</value></data>
+  <data name="CommanderFolderTitle" xml:space="preserve"><value>مجلد جديد</value></data>
+  <data name="CommanderCopyTitle" xml:space="preserve"><value>نسخ</value></data>
+  <data name="CommanderConfirm" xml:space="preserve"><value>تأكيد</value></data>
+  <data name="CommanderInvalidName" xml:space="preserve"><value>اسم ملف Windows غير صالح.</value></data>
+  <data name="CommanderOperationDone" xml:space="preserve"><value>تم.</value></data>
+  <data name="CommanderOperationError" xml:space="preserve"><value>فشلت العملية:</value></data>
+  <data name="CommanderCopyConfirm" xml:space="preserve"><value>نسخ الملفات والمجلدات المحددة إلى الوجهة؟ لن تستبدل الملفات الموجودة وستبقى الملفات الأصلية.</value></data>
+  <data name="CommanderCopyDone" xml:space="preserve"><value>النسخ المكتملة:</value></data>
+  <data name="CommanderWorking" xml:space="preserve"><value>العملية جارية…</value></data>
+  <data name="CommanderCancelled" xml:space="preserve"><value>تم الإلغاء.</value></data>
+  <data name="CommanderCancelPending" xml:space="preserve"><value>طُلب الإلغاء؛ جارٍ إنهاء الملف الحالي.</value></data>
+  <data name="CommanderSourceKept" xml:space="preserve"><value>تم الاحتفاظ بالأصول.</value></data>
+  <data name="CommanderTemporary" xml:space="preserve"><value>المجلد المؤقت المتبقي:</value></data>
 </root>

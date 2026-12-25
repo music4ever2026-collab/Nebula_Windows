@@ -198,4 +198,22 @@
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Retour</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Aide Commander</value></data>
   <data name="CommanderHelpText" xml:space="preserve"><value>Deux panneaux indépendants. La sélection définit la source, l’autre panneau est la cible. F3 ouvre le dossier ou fichier sélectionné. F10 revient à l’accueil.</value></data>
+  <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Renommer</value></data>
+  <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Copier</value></data>
+  <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Nouveau</value></data>
+  <data name="CommanderCancelAction.Content" xml:space="preserve"><value>Annuler</value></data>
+  <data name="CommanderRenameTitle" xml:space="preserve"><value>Renommer</value></data>
+  <data name="CommanderFolderTitle" xml:space="preserve"><value>Nouveau dossier</value></data>
+  <data name="CommanderCopyTitle" xml:space="preserve"><value>Copier</value></data>
+  <data name="CommanderConfirm" xml:space="preserve"><value>Confirmer</value></data>
+  <data name="CommanderInvalidName" xml:space="preserve"><value>Nom de fichier Windows non valide.</value></data>
+  <data name="CommanderOperationDone" xml:space="preserve"><value>Terminé.</value></data>
+  <data name="CommanderOperationError" xml:space="preserve"><value>Échec de l’opération :</value></data>
+  <data name="CommanderCopyConfirm" xml:space="preserve"><value>Copier les fichiers et dossiers sélectionnés vers la cible ? Les fichiers existants ne sont pas écrasés ; les originaux sont conservés.</value></data>
+  <data name="CommanderCopyDone" xml:space="preserve"><value>Copies terminées :</value></data>
+  <data name="CommanderWorking" xml:space="preserve"><value>Opération en cours…</value></data>
+  <data name="CommanderCancelled" xml:space="preserve"><value>Annulé.</value></data>
+  <data name="CommanderCancelPending" xml:space="preserve"><value>Annulation demandée ; fichier en cours traité.</value></data>
+  <data name="CommanderSourceKept" xml:space="preserve"><value>Les originaux sont conservés.</value></data>
+  <data name="CommanderTemporary" xml:space="preserve"><value>Dossier temporaire restant :</value></data>
 </root>

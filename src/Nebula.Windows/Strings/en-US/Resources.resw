@@ -198,4 +198,22 @@
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Back</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander help</value></data>
   <data name="CommanderHelpText" xml:space="preserve"><value>Two independent panes. The selection defines the source, the other pane is the target. F3 opens the selected folder or file. F10 returns home.</value></data>
+  <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Rename</value></data>
+  <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Copy</value></data>
+  <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 New</value></data>
+  <data name="CommanderCancelAction.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="CommanderRenameTitle" xml:space="preserve"><value>Rename</value></data>
+  <data name="CommanderFolderTitle" xml:space="preserve"><value>New folder</value></data>
+  <data name="CommanderCopyTitle" xml:space="preserve"><value>Copy</value></data>
+  <data name="CommanderConfirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="CommanderInvalidName" xml:space="preserve"><value>Invalid Windows file name.</value></data>
+  <data name="CommanderOperationDone" xml:space="preserve"><value>Done.</value></data>
+  <data name="CommanderOperationError" xml:space="preserve"><value>Operation failed:</value></data>
+  <data name="CommanderCopyConfirm" xml:space="preserve"><value>Copy the selected files and folders to the target? Existing files will not be overwritten; originals are kept.</value></data>
+  <data name="CommanderCopyDone" xml:space="preserve"><value>Completed copies:</value></data>
+  <data name="CommanderWorking" xml:space="preserve"><value>Working…</value></data>
+  <data name="CommanderCancelled" xml:space="preserve"><value>Cancelled.</value></data>
+  <data name="CommanderCancelPending" xml:space="preserve"><value>Cancellation requested; finishing current file.</value></data>
+  <data name="CommanderSourceKept" xml:space="preserve"><value>Originals are kept.</value></data>
+  <data name="CommanderTemporary" xml:space="preserve"><value>Remaining temporary folder:</value></data>
 </root>

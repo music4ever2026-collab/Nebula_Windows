@@ -258,3 +258,62 @@ try
     catch(System.Text.Json.JsonException){Check(File.ReadAllText(statePath)=="{broken","Commander malformed settings preserved");}
 }
 finally{commanderRoot.Delete(true);}
+
+var transferRoot=Directory.CreateTempSubdirectory("nebula-transfer-");
+try
+{
+    var sourceDir=transferRoot.CreateSubdirectory("source");
+    var targetDir=transferRoot.CreateSubdirectory("target");
+    var folder=sourceDir.CreateSubdirectory("Album");
+    var one=Path.Combine(sourceDir.FullName,"one.txt");
+    var nested=Path.Combine(folder.FullName,"nested.txt");
+    File.WriteAllText(one,"one");File.WriteAllText(nested,"nested");
+    Check(new[]{"..","../escape","a/b","a\\b","C:evil","NUL.txt","COM1","LPT².log","name.","name ","a\0b"}.All(n=>!CommanderFileOperations.ValidName(n))
+       &&CommanderFileOperations.ValidName("Grüße 2026.txt"),"Commander invalid Windows names and reserved devices");
+    var items=CommanderLibrary.List(sourceDir.FullName,default).Entries;
+    var file=items.Single(e=>!e.IsFolder);
+    var dir=items.Single(e=>e.IsFolder);
+    CommanderFileOperations.CreateFolder(targetDir.FullName,"New",default);
+    Check(Directory.Exists(Path.Combine(targetDir.FullName,"New")),"Commander new folder exclusive creation");
+    try{CommanderFileOperations.CreateFolder(targetDir.FullName,"new",default);throw new Exception("Collision accepted");}
+    catch(IOException){Check(Directory.Exists(Path.Combine(targetDir.FullName,"New")),"Commander case-insensitive new folder collision");}
+    CommanderFileOperations.Rename(sourceDir.FullName,file,"renamed.txt",default);
+    string renamed=Path.Combine(sourceDir.FullName,"renamed.txt");
+    Check(!File.Exists(one)&&File.ReadAllText(renamed)=="one","Commander rename regular file");
+    items=CommanderLibrary.List(sourceDir.FullName,default).Entries;
+    file=items.Single(e=>!e.IsFolder);dir=items.Single(e=>e.IsFolder);
+    try{CommanderFileOperations.Rename(sourceDir.FullName,file,"Album",default);throw new Exception("Rename conflict accepted");}
+    catch(IOException){Check(File.ReadAllText(renamed)=="one"&&Directory.Exists(folder.FullName),"Commander rename target collision preserves source");}
+    try{CommanderFileOperations.Prepare(sourceDir.FullName,folder.FullName,[dir],default);throw new Exception("Self copy accepted");}
+    catch(IOException){Check(File.ReadAllText(nested)=="nested","Commander reject copy into itself");}
+    try{CommanderFileOperations.Prepare(sourceDir.FullName,sourceDir.FullName,[file],default);throw new Exception("Same folder accepted");}
+    catch(IOException){Check(true,"Commander reject identical source and target");}
+    try{CommanderFileOperations.Prepare(sourceDir.FullName,targetDir.FullName,[file with{IsLink=true}],default);throw new Exception("Link accepted");}
+    catch(IOException){Check(true,"Commander reject selected links");}
+    File.WriteAllText(Path.Combine(targetDir.FullName,"RENAMED.txt"),"existing");
+    try{CommanderFileOperations.Prepare(sourceDir.FullName,targetDir.FullName,[file,dir],default);throw new Exception("Copy collision accepted");}
+    catch(IOException){Check(File.ReadAllText(Path.Combine(targetDir.FullName,"RENAMED.txt"))=="existing"&&!Directory.Exists(Path.Combine(targetDir.FullName,"Album")),"Commander preflight conflict keeps target and source");}
+    File.Delete(Path.Combine(targetDir.FullName,"RENAMED.txt"));
+    var plan=CommanderFileOperations.Prepare(sourceDir.FullName,targetDir.FullName,[file,dir],default);
+    using(var cancel=new CancellationTokenSource())
+    {
+        try{CommanderFileOperations.Copy(plan,cancel.Token,(done,total)=>cancel.Cancel());throw new Exception("Copy not cancelled");}
+        catch(CommanderCopyException ex){Check(ex.Published==0&&ex.Leftover==null&&File.Exists(renamed)&&!File.Exists(Path.Combine(targetDir.FullName,"renamed.txt"))&&
+            !Directory.EnumerateDirectories(targetDir.FullName,".nebula-copy-*").Any(),"Commander cancel cleans only staging and keeps originals");}
+    }
+    Check(CommanderFileOperations.Copy(plan,default)==2,"Commander publish verified multi-selection");
+    Check(File.ReadAllText(Path.Combine(targetDir.FullName,"renamed.txt"))=="one"&&
+          File.ReadAllText(Path.Combine(targetDir.FullName,"Album","nested.txt"))=="nested"&&File.Exists(renamed)&&File.Exists(nested),
+          "Commander copy nested data and retain originals");
+    CommanderFileOperations.VerifyPublished(plan,default);
+    File.WriteAllText(Path.Combine(targetDir.FullName,"renamed.txt"),"two");
+    try{CommanderFileOperations.VerifyPublished(plan,default);throw new Exception("Tampered copy accepted");}
+    catch(IOException){Check(File.ReadAllText(renamed)=="one","Commander verify catches changed published content");}
+    var other=transferRoot.CreateSubdirectory("other");
+    var stale=CommanderFileOperations.Prepare(sourceDir.FullName,other.FullName,[file],default);
+    File.WriteAllText(renamed,"changed length");
+    try{CommanderFileOperations.Copy(stale,default);throw new Exception("Stale source accepted");}
+    catch(IOException){Check(File.ReadAllText(renamed)=="changed length"&&!Directory.EnumerateFileSystemEntries(other.FullName).Any(),
+        "Commander source change before transfer preserves all files");}
+}
+finally{transferRoot.Delete(true);}

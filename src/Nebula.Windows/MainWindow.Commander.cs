@@ -44,10 +44,11 @@ public sealed partial class MainWindow
         foreach(var pane in _commander)BuildCommanderPane(pane);
         CommanderLeftHost.Children.Add(_commander[0].Frame);
         CommanderRightHost.Children.Add(_commander[1].Frame);
-        foreach(var b in new[]{CommanderOpenAction,CommanderHelpAction,CommanderExitAction})
+        foreach(var b in new[]{CommanderOpenAction,CommanderHelpAction,CommanderExitAction,CommanderRenameAction,CommanderCopyAction,CommanderNewFolderAction})
             foreach(var key in b.KeyboardAccelerators)key.ScopeOwner=CommanderContent;
         ActivateCommander(_commander[0]);
-        Closed+=(_,_)=>{_commanderClosing=true;_commanderPage=false;foreach(var p in _commander)p.Load?.Cancel();};
+        AppWindow.Closing+=(_,e)=>{if(_commanderOperationCancel!=null){e.Cancel=true;_commanderOperationCancel.Cancel();}};
+        Closed+=(_,_)=>{_commanderClosing=true;_commanderPage=false;_commanderOperationCancel?.Cancel();foreach(var p in _commander)p.Load?.Cancel();};
     }
     private void BuildCommanderPane(CommanderPane p)
     {
@@ -206,6 +207,7 @@ public sealed partial class MainWindow
         p.Up.IsEnabled=ready&&Path.IsPathFullyQualified(p.Path)&&CommanderLibrary.Parent(p.Path)!=null;
         p.Refresh.IsEnabled=p.Folder.IsEnabled=p.Drive.IsEnabled=ready;
         p.Files.IsEnabled=ready;
+        p.Header.IsEnabled=p.Search.IsEnabled=p.Sort.IsEnabled=p.Direction.IsEnabled=ready;
         var selection=p.Files.SelectedItems.OfType<CommanderEntry>().ToList();
         bool single=ready&&selection.Count==1;
         if(p.Index==_commanderActive)
@@ -215,6 +217,7 @@ public sealed partial class MainWindow
             CommanderHelpAction.IsEnabled=!_commanderDialog;
             CommanderExitAction.IsEnabled=!_commanderDialog;
         }
+        UpdateCommanderActions(_commander[_commanderActive],_commander[_commanderActive].Load==null&&!_commanderDialog);
         int count=p.Files.Items.Count;
         if(count>0&&p.Files.Items[0] is CommanderEntry {IsParent:true})count--;
         p.Counts.Text=$"{count} / {p.Listing?.Entries.Count??0} · {_resources.GetString("CommanderSelected")}: {selection.Count(e=>!e.IsParent)}";
@@ -293,6 +296,7 @@ public sealed partial class MainWindow
     }
     private void CommanderNavigate_Click(object sender,RoutedEventArgs e)
     {
+        if(_commanderDialog)return;
         if(sender is FrameworkElement {Tag:string page})
             foreach(var item in AppNavigation.MenuItems.OfType<NavigationViewItem>())
                 if(item.Tag as string==page){AppNavigation.SelectedItem=item;break;}

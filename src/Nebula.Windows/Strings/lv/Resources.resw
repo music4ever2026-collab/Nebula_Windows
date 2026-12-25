@@ -198,4 +198,22 @@
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Atpakaļ</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander palīdzība</value></data>
   <data name="CommanderHelpText" xml:space="preserve"><value>Divas neatkarīgas rūtis. Atlase nosaka avotu, otra rūts ir mērķis. F3 atver atlasīto mapi vai failu. F10 atgriežas sākumlapā.</value></data>
+  <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Pārdēvēt</value></data>
+  <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Kopēt</value></data>
+  <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Jauns</value></data>
+  <data name="CommanderCancelAction.Content" xml:space="preserve"><value>Atcelt</value></data>
+  <data name="CommanderRenameTitle" xml:space="preserve"><value>Pārdēvēt</value></data>
+  <data name="CommanderFolderTitle" xml:space="preserve"><value>Jauna mape</value></data>
+  <data name="CommanderCopyTitle" xml:space="preserve"><value>Kopēt</value></data>
+  <data name="CommanderConfirm" xml:space="preserve"><value>Apstiprināt</value></data>
+  <data name="CommanderInvalidName" xml:space="preserve"><value>Nederīgs Windows faila nosaukums.</value></data>
+  <data name="CommanderOperationDone" xml:space="preserve"><value>Pabeigts.</value></data>
+  <data name="CommanderOperationError" xml:space="preserve"><value>Darbība neizdevās:</value></data>
+  <data name="CommanderCopyConfirm" xml:space="preserve"><value>Kopēt atlasītos failus un mapes uz mērķi? Esošie faili netiks pārrakstīti; oriģināli paliks.</value></data>
+  <data name="CommanderCopyDone" xml:space="preserve"><value>Pabeigtās kopijas:</value></data>
+  <data name="CommanderWorking" xml:space="preserve"><value>Notiek apstrāde…</value></data>
+  <data name="CommanderCancelled" xml:space="preserve"><value>Atcelts.</value></data>
+  <data name="CommanderCancelPending" xml:space="preserve"><value>Pieprasīta atcelšana; pabeidz pašreizējo failu.</value></data>
+  <data name="CommanderSourceKept" xml:space="preserve"><value>Oriģināli saglabāti.</value></data>
+  <data name="CommanderTemporary" xml:space="preserve"><value>Atlikusī pagaidu mape:</value></data>
 </root>
