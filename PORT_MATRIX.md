@@ -44,4 +44,6 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 
 - [x] Low-End-TV-Lebenszyklus: leerer Player-Host bis zur Senderwahl, Single-Owner-Player/View/Source, Freigabe und veraltete Callback-Invalidierung, EPG-Timer nur sichtbare Ansicht. Sieben zusätzliche Lebenszyklus-Assertions; #83 295 Tests, drei Builds grün. Keine gemessenen Startzeit-/RAM-Werte vor Nutzertest.
 
-- [x] TV-Logo-Galerie: vorhandene 188 Pin-Logos, neun Kacheln je Seite, Suche, ausgewählte Zuordnung bestätigen oder automatisch zurücksetzen, kein Hintergrund-Massendownload; 8 neue Tests, 433 Schlüssel, Folge-CI offen.
+- [x] TV-Logo-Galerie: vorhandene 188 Pin-Logos, neun Kacheln je Seite, Suche, ausgewählte Zuordnung bestätigen oder automatisch zurücksetzen, kein Hintergrund-Massendownload; #84 303 Tests und drei Builds grün.
+
+- [x] Öffentliche Datensicherung Paket 1: Windows-eigenes Schema, fünf explizite öffentliche Store-Dateien, Validierung/Größenlimit, Export und vorgemerkte Wiederherstellung mit Sicherung; 19 synthetische Tests, Folge-CI offen. [ ] Paket 2 UI/Startintegration und reale Tests, Android-Schema-Kompatibilität nicht behaupten.

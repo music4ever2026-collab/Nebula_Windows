@@ -1228,6 +1228,61 @@ var restoredGallery=new TvLogoGalleryState("ZDF.PNG");
 Check(restoredGallery.Visible.Contains("zdf.png")&&restoredGallery.Selected=="zdf.png"&&TvLogos.Manual("zdf.de","ZDF",new Dictionary<string,string>{{"id:zdf-de","ZDF.PNG"}})=="zdf.png","TV gallery stored choice opened on correct page");
 Check(new TvLogoGalleryState("../other.png").Selected==null&&TvLogos.Manual("","ZDF",new Dictionary<string,string>{{"name:zdf","../other.png"}})==null,"TV gallery invalid filename never selected");
 
+var backupDir=Path.Combine(Path.GetTempPath(),"nebula-public-backup-"+Guid.NewGuid().ToString("N"));
+var backupStore=Path.Combine(backupDir,"store");
+var backupFile=Path.Combine(backupDir,"export.json");
+try
+{
+    Directory.CreateDirectory(backupStore);
+    var emptyPublic=PublicBackupStore.Capture(backupStore);
+    Check(emptyPublic.Playlists.Lists.Count==0&&emptyPublic.RadioFavorites.Count==0&&emptyPublic.BrowserFavorites.Count==0,"public backup missing stores are empty");
+    string radioFile=Path.Combine(backupStore,"radio-favorites.json");
+    File.WriteAllText(radioFile,"[{\"Name\":\"Station\",\"Url\":\"https://example.org/radio\"}]");
+    File.WriteAllText(Path.Combine(backupStore,"browser-favorites.json"),"[{\"Title\":\"Home\",\"Address\":\"https://example.org/\"}]");
+    File.WriteAllText(Path.Combine(backupStore,"guide-order.json"),"[\"zdf.de\",\"ard.de\"]");
+    File.WriteAllText(Path.Combine(backupStore,"tv-logos.json"),"{\"id:zdf-de\":\"zdf.png\"}");
+    File.WriteAllText(Path.Combine(backupStore,"private-placeholder.json"),"{\"private_marker\":1}");
+    var publicListId=Guid.NewGuid();
+    var publicPlaylist=new PlaylistLibrary([new(publicListId,"My channels",[new("Example","Group","id","","", [new("https://example.org/tv","Test")])])],publicListId);
+    File.WriteAllText(Path.Combine(backupStore,"playlists.json"),System.Text.Json.JsonSerializer.Serialize(publicPlaylist));
+    var captured=PublicBackupStore.Capture(backupStore);
+    Check(captured.Playlists.Active?.Id==publicListId&&captured.Playlists.Active.Channels.Single().Sources.Single().Url=="https://example.org/tv","public backup retains actual user playlist and active id");
+    Check(captured.RadioFavorites.Single().Name=="Station"&&captured.GuideOrder.SequenceEqual(new[]{"zdf.de","ard.de"})&&captured.TvLogos.Count==1,"public backup captures allowlisted stores");
+    PublicBackupStore.Export(backupStore,backupFile);
+    var savedBackup=PublicBackupStore.Open(backupFile);
+    Check(savedBackup.Format==PublicBackupStore.Format&&savedBackup.Version==1&&savedBackup.Data.BrowserFavorites.Single().Title=="Home","public backup export and versioned round trip");
+    Check(!File.ReadAllText(backupFile).Contains("private_marker"),"public backup never traverses arbitrary app files");
+    try{PublicBackupStore.Export(backupStore,radioFile);throw new Exception("Export inside store accepted");}
+    catch(InvalidDataException){Check(PublicBackupStore.Capture(backupStore).RadioFavorites.Single().Name=="Station","public backup refuses export over app store");}
+    var replacement=savedBackup with {Data=savedBackup.Data with {RadioFavorites=[new("New","https://example.org/new")],GuideOrder=["ard.de"],BrowserFavorites=[]}};
+    PublicBackupStore.Queue(backupStore,replacement);
+    Check(PublicBackupStore.HasPending(backupStore)&&PublicBackupStore.Capture(backupStore).RadioFavorites.Single().Name=="Station","public restore queued without editing current settings");
+    try{PublicBackupStore.Queue(backupStore,replacement);throw new Exception("Pending replacement overwritten");}
+    catch(InvalidOperationException){Check(PublicBackupStore.HasPending(backupStore),"public restore refuses to overwrite a pending operation");}
+    Check(PublicBackupStore.ApplyPending(backupStore)==PublicRestoreResult.Applied&&!PublicBackupStore.HasPending(backupStore),"public restore processes pending journal");
+    var after=PublicBackupStore.Capture(backupStore);
+    Check(after.RadioFavorites.Single().Name=="New"&&after.BrowserFavorites.Count==0&&after.GuideOrder.Single()=="ard.de"&&after.Playlists.Active?.Id==publicListId,"public restore replaces validated public sections");
+    Check(PublicBackupStore.Open(Path.Combine(backupStore,PublicBackupStore.PreviousFile)).Data.RadioFavorites.Single().Name=="Station"&&File.Exists(Path.Combine(backupStore,"private-placeholder.json")),"public restore preserves previous backup and unrelated file");
+    Check(PublicBackupStore.ApplyPending(backupStore)==PublicRestoreResult.None,"public restore no repeated application");
+    try{PublicBackupStore.Validate(replacement.Data with {RadioFavorites=[new("bad","file:///test")]});throw new Exception("Non-web address accepted");}
+    catch(InvalidDataException){Check(true,"public backup rejects non-web radio address");}
+    try{PublicBackupStore.Validate(replacement.Data with {BrowserFavorites=[new("bad","https://user:pass@example.org/")]});throw new Exception("URL userinfo accepted");}
+    catch(InvalidDataException){Check(true,"public backup forbids embedded URL credentials");}
+    try{PublicBackupStore.Validate(replacement.Data with {Playlists=new([],Guid.NewGuid())});throw new Exception("Dangling playlist id accepted");}
+    catch(InvalidDataException){Check(true,"public backup rejects dangling playlist selection");}
+    try{PublicBackupStore.Validate(replacement.Data with {TvLogos=new(){{"id:test","../wrong.png"}}});throw new Exception("Invalid logo accepted");}
+    catch(InvalidDataException){Check(true,"public backup rejects unlisted logo");}
+    try{PublicBackupStore.Queue(backupStore,replacement with {Version=2});throw new Exception("Unsupported version accepted");}
+    catch(InvalidDataException){Check(!PublicBackupStore.HasPending(backupStore),"public backup unsupported version never queued");}
+    string large=Path.Combine(backupDir,"large.json");
+    using(var oversized=File.Create(large))oversized.SetLength(PublicBackupStore.MaxBytes+1L);
+    try{PublicBackupStore.Open(large);throw new Exception("Oversized backup accepted");}
+    catch(InvalidDataException){Check(true,"public backup byte cap before reading");}
+    File.WriteAllText(Path.Combine(backupStore,PublicBackupStore.PendingFile),"{\"Version\":99}");
+    Check(PublicBackupStore.ApplyPending(backupStore)==PublicRestoreResult.PendingFailed&&PublicBackupStore.Capture(backupStore).RadioFavorites.Single().Name=="New","invalid pending journal never changes existing settings");
+}
+finally{Directory.Delete(backupDir,true);}
+
 sealed class LiveLeaseFixture:IDisposable
 {
     internal int Disposals {get;private set;}
