@@ -257,7 +257,7 @@
   <data name="EbookEmpty" xml:space="preserve"><value>Votre bibliothèque est vide. Ajoutez des PDF ou EPUB.</value></data>
   <data name="EbookCount" xml:space="preserve"><value>Livres :</value></data>
   <data name="EbookError" xml:space="preserve"><value>Échec : vérifiez le fichier, le format ou le stockage.</value></data>
-  <data name="EbookRemove" xml:space="preserve"><value>Retirer le livre</value></data>
+  <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>Retirer le livre</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>Seuls la copie NEBULA et sa couverture sont supprimées. L’original reste intact.</value></data>
   <data name="EbookEpubPending" xml:space="preserve"><value>EPUB enregistré ; le lecteur EPUB arrive dans le prochain lot.</value></data>
 </root>

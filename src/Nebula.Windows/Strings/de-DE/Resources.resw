@@ -257,7 +257,7 @@
   <data name="EbookEmpty" xml:space="preserve"><value>Dein Bücherregal ist leer. Füge PDF- oder EPUB-Dateien hinzu.</value></data>
   <data name="EbookCount" xml:space="preserve"><value>Bücher:</value></data>
   <data name="EbookError" xml:space="preserve"><value>Vorgang fehlgeschlagen: Datei, Format oder Speicher prüfen.</value></data>
-  <data name="EbookRemove" xml:space="preserve"><value>Buch entfernen</value></data>
+  <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>Buch entfernen</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>Nur die NEBULA-Kopie und ihr Cover werden entfernt. Die Originaldatei bleibt erhalten.</value></data>
   <data name="EbookEpubPending" xml:space="preserve"><value>EPUB ist im Regal gespeichert; der EPUB-Reader folgt im nächsten Paket.</value></data>
 </root>

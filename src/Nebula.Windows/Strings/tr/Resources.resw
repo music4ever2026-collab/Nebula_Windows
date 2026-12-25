@@ -257,7 +257,7 @@
   <data name="EbookEmpty" xml:space="preserve"><value>Kitaplık boş. PDF veya EPUB dosyası ekleyin.</value></data>
   <data name="EbookCount" xml:space="preserve"><value>Kitaplar:</value></data>
   <data name="EbookError" xml:space="preserve"><value>İşlem başarısız: dosya, biçim veya depolamayı kontrol edin.</value></data>
-  <data name="EbookRemove" xml:space="preserve"><value>Kitabı kaldır</value></data>
+  <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>Kitabı kaldır</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>Yalnızca NEBULA kopyası ve kapağı silinir. Orijinal dosya korunur.</value></data>
   <data name="EbookEpubPending" xml:space="preserve"><value>EPUB kitaplığa kaydedildi; EPUB okuyucu sonraki pakette gelecek.</value></data>
 </root>

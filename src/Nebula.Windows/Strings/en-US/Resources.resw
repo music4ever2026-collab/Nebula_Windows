@@ -257,7 +257,7 @@
   <data name="EbookEmpty" xml:space="preserve"><value>Your bookshelf is empty. Add PDF or EPUB files.</value></data>
   <data name="EbookCount" xml:space="preserve"><value>Books:</value></data>
   <data name="EbookError" xml:space="preserve"><value>Operation failed: check the file, format or storage.</value></data>
-  <data name="EbookRemove" xml:space="preserve"><value>Remove book</value></data>
+  <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>Remove book</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>Only the NEBULA copy and its cover are removed. Your original stays intact.</value></data>
   <data name="EbookEpubPending" xml:space="preserve"><value>EPUB is stored on the shelf; the EPUB reader follows in the next package.</value></data>
 </root>

@@ -158,8 +158,8 @@ public sealed partial class MainWindow : Window
         bool failed=false;
         try
         {
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("EbookRemove"),
-                Content=tile.Book.Title+"\n"+_resources.GetString("EbookRemoveConfirm"),PrimaryButtonText=_resources.GetString("EbookRemove"),
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("EbookRemoveDialogTitle"),
+                Content=tile.Book.Title+"\n"+_resources.GetString("EbookRemoveConfirm"),PrimaryButtonText=_resources.GetString("EbookRemoveDialogTitle"),
                 CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close};
             if(await dialog.ShowAsync()==ContentDialogResult.Primary&&_bookPage&&!_bookClosing)_books.Remove(tile.Book.Id);
         }

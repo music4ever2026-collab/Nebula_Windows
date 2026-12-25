@@ -257,7 +257,7 @@
   <data name="EbookEmpty" xml:space="preserve"><value>Plaukts ir tukšs. Pievienojiet PDF vai EPUB failus.</value></data>
   <data name="EbookCount" xml:space="preserve"><value>Grāmatas:</value></data>
   <data name="EbookError" xml:space="preserve"><value>Darbība neizdevās: pārbaudiet failu, formātu vai krātuvi.</value></data>
-  <data name="EbookRemove" xml:space="preserve"><value>Noņemt grāmatu</value></data>
+  <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>Noņemt grāmatu</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>Tiek noņemta tikai NEBULA kopija un tās vāks. Oriģināls paliek neskarts.</value></data>
   <data name="EbookEpubPending" xml:space="preserve"><value>EPUB saglabāts plauktā; EPUB lasītājs būs nākamajā pakotnē.</value></data>
 </root>

@@ -257,7 +257,7 @@
   <data name="EbookEmpty" xml:space="preserve"><value>Полка пуста. Добавьте PDF или EPUB.</value></data>
   <data name="EbookCount" xml:space="preserve"><value>Книги:</value></data>
   <data name="EbookError" xml:space="preserve"><value>Ошибка: проверьте файл, формат или хранилище.</value></data>
-  <data name="EbookRemove" xml:space="preserve"><value>Удалить книгу</value></data>
+  <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>Удалить книгу</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>Удаляются только копия NEBULA и её обложка. Исходный файл сохраняется.</value></data>
   <data name="EbookEpubPending" xml:space="preserve"><value>EPUB сохранён на полке; чтение EPUB появится в следующем пакете.</value></data>
 </root>

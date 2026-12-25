@@ -257,7 +257,7 @@
   <data name="EbookEmpty" xml:space="preserve"><value>Полка яьсса ю. PDF я EPUB файл тӀетоха.</value></data>
   <data name="EbookCount" xml:space="preserve"><value>Книжкаш:</value></data>
   <data name="EbookError" xml:space="preserve"><value>ГӀалат: файл, формат я лело моттиг таллая.</value></data>
-  <data name="EbookRemove" xml:space="preserve"><value>Книжка дӀаяккха</value></data>
+  <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>Книжка дӀаяккха</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>NEBULA-н копи а цуьнан кеп а бен дӀа йоьлу. Оригинал файл йисна ю.</value></data>
   <data name="EbookEpubPending" xml:space="preserve"><value>EPUB полки тӀехь Ӏалашйина; EPUB ешар тӀаьхьарчу пакетехь хир ду.</value></data>
 </root>

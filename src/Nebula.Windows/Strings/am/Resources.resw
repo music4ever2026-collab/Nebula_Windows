@@ -257,7 +257,7 @@
   <data name="EbookEmpty" xml:space="preserve"><value>መደርደሪያው ባዶ ነው። PDF ወይም EPUB ያክሉ።</value></data>
   <data name="EbookCount" xml:space="preserve"><value>መጻሕፍት፦</value></data>
   <data name="EbookError" xml:space="preserve"><value>ክዋኔው አልተሳካም፤ ፋይሉን፣ ቅርጸቱን ወይም ማከማቻውን ያረጋግጡ።</value></data>
-  <data name="EbookRemove" xml:space="preserve"><value>መጽሐፍ አስወግድ</value></data>
+  <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>መጽሐፍ አስወግድ</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>የ NEBULA ቅጂውና ሽፋኑ ብቻ ይወገዳሉ። ዋናው ፋይል ይቀራል።</value></data>
   <data name="EbookEpubPending" xml:space="preserve"><value>EPUB ተቀምጧል፤ አንባቢው በቀጣዩ ጥቅል ይመጣል።</value></data>
 </root>
