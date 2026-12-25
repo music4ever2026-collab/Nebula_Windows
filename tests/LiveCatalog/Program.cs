@@ -1017,3 +1017,44 @@ try
     catch(InvalidDataException){Check(MusicPlaybackStore.ReadSession(sessionFile)!.Order.SequenceEqual(sessionState.Order),"music invalid session cannot overwrite previous queue");}
 }
 finally{musicSessionDir.Delete(true);}
+
+
+// Pure PCM/DSP mathematics using synthetic samples only; no real media played.
+var eqDefaults=EqProfile.Default();
+Check(eqDefaults.Bands.Length==6&&eqDefaults.BassBands.Length==3&&eqDefaults.Bands[3].FrequencyHz==1000&&eqDefaults.BassBands[0].FrequencyHz==32,"EQ Android six bands and three Bass Lab defaults");
+var eqBypass=eqDefaults with{Enabled=false,BassEnabled=false,PreampMode="off",LimiterMode="off"};
+var eqPass=new ParametricEq(48000,2,eqBypass);
+float[] untouched=[.25f,-.5f,.05f,0f];float[] originalSamples=untouched.ToArray();eqPass.Process(untouched);
+Check(untouched.SequenceEqual(originalSamples)&&eqPass.ActiveFilters==0,"EQ true neutral bypass");
+var eqBands=eqDefaults.Bands.ToArray();eqBands[3]=new EqBand(1000,6,1);
+var eqBoost=eqDefaults with{Bands=eqBands};
+Check(Math.Abs(EqMath.CombinedMagnitude(eqBoost,48000,1000)-6)<.01&&Math.Abs(EqMath.CombinedMagnitude(eqBoost,48000,20000))<.2,"EQ peaking response matches center gain");
+var autoFilter=EqMath.Build(eqBoost,48000);
+Check(EqMath.AutoPreampDb(autoFilter,48000)<-6.9&&EqMath.AutoPreampDb([],48000)==-1,"EQ automatic combined headroom");
+var limiter=new ParametricEq(48000,2,eqBypass with{LimiterMode="on",BoostPercent=200});
+float[] stereoPeak=[.95f,.475f];limiter.Process(stereoPeak);
+Check(stereoPeak[0]<=Math.Pow(10,-.5/20)+.0001&&Math.Abs(stereoPeak[1]/stereoPeak[0]-.5)<.0001,"EQ linked limiter avoids clipping and preserves stereo balance");
+var stereoFilter=new ParametricEq(48000,2,eqBoost with{PreampMode="off",LimiterMode="off"});
+float[] stereoImpulse=[.5f,0f,0f,0f,0f,0f,0f,0f];stereoFilter.Process(stereoImpulse);
+Check(stereoImpulse.Where((_,i)=>i%2==1).All(x=>x==0)&&stereoImpulse[2]!=0,"EQ independent channel filter state");
+stereoFilter.Reset();float[] silence=new float[40];stereoFilter.Process(silence);
+Check(silence.All(v=>v==0),"EQ reset clears previous track history");
+var invalidBands=eqDefaults.Bands.ToArray();invalidBands[0]=new(double.NaN,999,double.PositiveInfinity);
+var sanitized=(eqDefaults with{Bands=invalidBands,PreampMode="bad",LimiterMode="bad",BoostPercent=999}).Normalize();
+Check(sanitized.Bands[0].FrequencyHz==25&&sanitized.Bands[0].GainDb==12&&sanitized.Bands[0].Q==1&&sanitized.BoostPercent==200&&sanitized.PreampMode=="auto"&&sanitized.LimiterMode=="auto","EQ settings validation and finite bounds");
+var bassMeter=new ParametricEq(48000,1,eqBypass);
+var lowSamples=Enumerable.Range(0,4800).Select(i=>(float)(.25*Math.Sin(2*Math.PI*80*i/48000d))).ToArray();
+bassMeter.Process(lowSamples);float lowRms=bassMeter.BassRms;
+bassMeter.Reset();var highSamples=Enumerable.Range(0,4800).Select(i=>(float)(.25*Math.Sin(2*Math.PI*6000*i/48000d))).ToArray();bassMeter.Process(highSamples);
+Check(lowRms>bassMeter.BassRms*5,"EQ Bass Lab source meter sees low frequencies");
+eqPass.Update(eqBypass with{BoostPercent=50});
+float[] scaled=[.5f,-.5f];eqPass.Process(scaled);
+Check(Math.Abs(scaled[0]-.25f)<.00001&&Math.Abs(scaled[1]+.25f)<.00001,"EQ atomic profile replacement changes PCM level");
+var eqSettingsDir=Directory.CreateTempSubdirectory("nebula-eq-");
+try
+{
+    var eqFile=Path.Combine(eqSettingsDir.FullName,"eq.json");EqProfileStore.Save(eqFile,eqBoost with{LimiterMode="on"});
+    var storedEq=EqProfileStore.Read(eqFile);
+    Check(storedEq.LimiterMode=="on"&&storedEq.Bands[3]==eqBands[3]&&storedEq.BassBands.SequenceEqual(eqDefaults.BassBands),"EQ atomic profile persistence");
+}
+finally{eqSettingsDir.Delete(true);}

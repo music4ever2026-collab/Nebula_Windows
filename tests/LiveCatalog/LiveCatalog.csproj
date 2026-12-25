@@ -30,5 +30,6 @@
     <Compile Include="../../src/Nebula.Windows/DiscoveryCatalog.cs" Link="DiscoveryCatalog.cs" />
     <Compile Include="../../src/Nebula.Windows/MusicPlaylistImport.cs" Link="MusicPlaylistImport.cs" />
     <Compile Include="../../src/Nebula.Windows/MusicPlaybackStore.cs" Link="MusicPlaybackStore.cs" />
+    <Compile Include="../../src/Nebula.Windows/ParametricEq.cs" Link="ParametricEq.cs" />
   </ItemGroup>
 </Project>
