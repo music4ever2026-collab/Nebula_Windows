@@ -510,4 +510,16 @@
   <data name="WebSourceOriginalConfirm" xml:space="preserve"><value>نشانی فعلی یک بار دیگر با درخواست GET باز می‌شود. ممکن است ورودی‌ها و وضعیت صفحه از دست بروند. فقط پاسخ HTML مربوط و دریافت‌شده نمایش داده می‌شود.</value></data>
   <data name="WebSourceOriginalTitle" xml:space="preserve"><value>HTML پاسخ HTTP صفحهٔ دوباره بازشده (متن رمزگشایی‌شده)</value></data>
   <data name="WebSourceOriginalUnavailable" xml:space="preserve"><value>HTML پاسخ اصلی در دسترس نیست یا بیش از حد بزرگ است. ساختار فعلی صفحه (DOM) همچنان در دسترس است.</value></data>
+  <data name="RenameListButton.Content" xml:space="preserve"><value>تغییر نام</value></data>
+  <data name="RenameList" xml:space="preserve"><value>تغییر نام فهرست M3U</value></data>
+  <data name="RenameListHint" xml:space="preserve"><value>نام یکتا تا ۱۰۰ نویسه انتخاب کنید.</value></data>
+  <data name="RenameListError" xml:space="preserve"><value>تغییر نام فهرست ممکن نشد.</value></data>
+  <data name="SettingsMediaGroup.Text" xml:space="preserve"><value>رسانه</value></data>
+  <data name="SettingsRadioTvGroup.Text" xml:space="preserve"><value>رادیو و تلویزیون</value></data>
+  <data name="SettingsAppGroup.Text" xml:space="preserve"><value>برنامه و سیستم</value></data>
+  <data name="SettingsBooksButton.Content" xml:space="preserve"><value>کتاب‌خوان الکترونیکی – مدیریت کتاب‌ها</value></data>
+  <data name="SettingsM3uHeading.Text" xml:space="preserve"><value>فهرست‌های M3U</value></data>
+  <data name="SettingsM3uHint.Text" xml:space="preserve"><value>افزودن، انتخاب، تغییر نام و حذف فهرست‌های ذخیره‌شده.</value></data>
+  <data name="SettingsGuideButton.Content" xml:space="preserve"><value>راهنمای تلویزیون – مدیریت کانال‌ها</value></data>
+  <data name="SettingsSleepButton.Content" xml:space="preserve"><value>تنظیم زمان‌سنج خواب رادیو</value></data>
 </root>

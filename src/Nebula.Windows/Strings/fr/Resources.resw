@@ -510,4 +510,16 @@
   <data name="WebSourceOriginalConfirm" xml:space="preserve"><value>L’adresse actuelle sera ouverte une nouvelle fois par une requête GET. Les saisies et l’état de la page peuvent être perdus. Seule la réponse HTML reçue correspondante sera affichée.</value></data>
   <data name="WebSourceOriginalTitle" xml:space="preserve"><value>HTML HTTP de la page rouverte (texte décodé)</value></data>
   <data name="WebSourceOriginalUnavailable" xml:space="preserve"><value>Le HTML original est indisponible ou trop volumineux. La structure actuelle (DOM) reste accessible.</value></data>
+  <data name="RenameListButton.Content" xml:space="preserve"><value>Renommer</value></data>
+  <data name="RenameList" xml:space="preserve"><value>Renommer la liste M3U</value></data>
+  <data name="RenameListHint" xml:space="preserve"><value>Choisissez un nom unique de 100 caractères au maximum.</value></data>
+  <data name="RenameListError" xml:space="preserve"><value>Impossible de renommer la liste.</value></data>
+  <data name="SettingsMediaGroup.Text" xml:space="preserve"><value>Médias</value></data>
+  <data name="SettingsRadioTvGroup.Text" xml:space="preserve"><value>Radio et TV</value></data>
+  <data name="SettingsAppGroup.Text" xml:space="preserve"><value>Application et système</value></data>
+  <data name="SettingsBooksButton.Content" xml:space="preserve"><value>Lecteur e-book – gérer les livres</value></data>
+  <data name="SettingsM3uHeading.Text" xml:space="preserve"><value>Listes M3U</value></data>
+  <data name="SettingsM3uHint.Text" xml:space="preserve"><value>Ajouter, sélectionner, renommer et supprimer les listes M3U enregistrées.</value></data>
+  <data name="SettingsGuideButton.Content" xml:space="preserve"><value>Guide TV – gérer les chaînes</value></data>
+  <data name="SettingsSleepButton.Content" xml:space="preserve"><value>Régler la minuterie radio</value></data>
 </root>

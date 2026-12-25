@@ -510,4 +510,16 @@
   <data name="WebSourceOriginalConfirm" xml:space="preserve"><value>Текущий адрес будет повторно открыт один раз запросом GET. Введённые данные и состояние страницы могут быть потеряны. Будет показан только соответствующий полученный HTML-ответ.</value></data>
   <data name="WebSourceOriginalTitle" xml:space="preserve"><value>HTTP HTML повторно открытой страницы (декодированный текст)</value></data>
   <data name="WebSourceOriginalUnavailable" xml:space="preserve"><value>Исходный HTML ответа недоступен или слишком велик. Текущая структура страницы (DOM) остаётся доступной.</value></data>
+  <data name="RenameListButton.Content" xml:space="preserve"><value>Переименовать</value></data>
+  <data name="RenameList" xml:space="preserve"><value>Переименовать список M3U</value></data>
+  <data name="RenameListHint" xml:space="preserve"><value>Уникальное имя до 100 символов.</value></data>
+  <data name="RenameListError" xml:space="preserve"><value>Не удалось переименовать список.</value></data>
+  <data name="SettingsMediaGroup.Text" xml:space="preserve"><value>Медиа</value></data>
+  <data name="SettingsRadioTvGroup.Text" xml:space="preserve"><value>Радио и ТВ</value></data>
+  <data name="SettingsAppGroup.Text" xml:space="preserve"><value>Приложение и система</value></data>
+  <data name="SettingsBooksButton.Content" xml:space="preserve"><value>Читалка – управление книгами</value></data>
+  <data name="SettingsM3uHeading.Text" xml:space="preserve"><value>Списки M3U</value></data>
+  <data name="SettingsM3uHint.Text" xml:space="preserve"><value>Добавление, выбор, переименование и удаление списков M3U.</value></data>
+  <data name="SettingsGuideButton.Content" xml:space="preserve"><value>Телепрограмма – управление каналами</value></data>
+  <data name="SettingsSleepButton.Content" xml:space="preserve"><value>Таймер сна радио</value></data>
 </root>

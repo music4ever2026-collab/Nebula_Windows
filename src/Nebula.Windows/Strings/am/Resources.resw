@@ -510,4 +510,16 @@
   <data name="WebSourceOriginalConfirm" xml:space="preserve"><value>የአሁኑ አድራሻ በGET ጥያቄ እንደገና አንድ ጊዜ ይከፈታል። የገባ መረጃና የገጹ ሁኔታ ሊጠፉ ይችላሉ። የተቀበለው ተዛማጅ HTML ምላሽ ብቻ ይታያል።</value></data>
   <data name="WebSourceOriginalTitle" xml:space="preserve"><value>ዳግም የተከፈተው ገጽ HTTP HTML (የተፈታ ጽሑፍ)</value></data>
   <data name="WebSourceOriginalUnavailable" xml:space="preserve"><value>ዋናው HTML ምላሽ አልተገኘም ወይም በጣም ትልቅ ነው። የአሁኑ የገጽ መዋቅር (DOM) ይገኛል።</value></data>
+  <data name="RenameListButton.Content" xml:space="preserve"><value>ስም ቀይር</value></data>
+  <data name="RenameList" xml:space="preserve"><value>የM3U ዝርዝር ስም ቀይር</value></data>
+  <data name="RenameListHint" xml:space="preserve"><value>እስከ 100 ቁምፊዎች ልዩ ስም ይምረጡ።</value></data>
+  <data name="RenameListError" xml:space="preserve"><value>የዝርዝሩ ስም መቀየር አልተቻለም።</value></data>
+  <data name="SettingsMediaGroup.Text" xml:space="preserve"><value>ሚዲያ</value></data>
+  <data name="SettingsRadioTvGroup.Text" xml:space="preserve"><value>ሬዲዮ እና ቲቪ</value></data>
+  <data name="SettingsAppGroup.Text" xml:space="preserve"><value>መተግበሪያ እና ስርዓት</value></data>
+  <data name="SettingsBooksButton.Content" xml:space="preserve"><value>የኢ-መጽሐፍ አንባቢ – መጽሐፎችን አስተዳድር</value></data>
+  <data name="SettingsM3uHeading.Text" xml:space="preserve"><value>የM3U ዝርዝሮች</value></data>
+  <data name="SettingsM3uHint.Text" xml:space="preserve"><value>የተቀመጡ M3U ዝርዝሮችን ያክሉ፣ ይምረጡ፣ ስም ይቀይሩ እና ይሰርዙ።</value></data>
+  <data name="SettingsGuideButton.Content" xml:space="preserve"><value>የቲቪ መመሪያ – ጣቢያዎችን አስተዳድር</value></data>
+  <data name="SettingsSleepButton.Content" xml:space="preserve"><value>የሬዲዮ እንቅልፍ ቆጣሪ አዘጋጅ</value></data>
 </root>

@@ -10,6 +10,8 @@ public sealed partial class MainWindow
     private string LibraryPath => Path.Combine(Path.GetDirectoryName(_liveCache)!, "playlists.json");
     private bool _changingList;
     private bool _canSaveLists = true;
+    private Task? _libraryOpenTask;
+    private Task EnsurePlaylistLibraryAsync()=>_libraryOpenTask??=OpenLibraryAsync();
 
     private async Task OpenLibraryAsync()
     {
@@ -22,6 +24,7 @@ public sealed partial class MainWindow
             LibraryError.Text = _resources.GetString("LiveLoadError");
         }
         ToolTipService.SetToolTip(PlaylistDelete, _resources.GetString("DeleteList"));
+        ToolTipService.SetToolTip(PlaylistRename, _resources.GetString("RenameList"));
         DisplayLibrary();
     }
 
@@ -30,10 +33,7 @@ public sealed partial class MainWindow
         _changingList = true;
         try
         {
-            PlaylistChoice.ItemsSource = new[] { _resources.GetString("PageLive") }
-                .Concat(_library.Lists.Select(p => $"{p.Name} ({p.Channels.Count})")).ToList();
-            PlaylistChoice.SelectedIndex = 1 + _library.Lists.FindIndex(p => p.Id == _library.ActiveId);
-            PlaylistDelete.IsEnabled = _library.Active != null;
+            RefreshPlaylistNames();
             RefreshLive.Visibility = _library.Active == null ? Visibility.Visible : Visibility.Collapsed;
             LiveQuery.Text = "";
             UpdateGroups();
@@ -43,6 +43,43 @@ public sealed partial class MainWindow
             _changingList = false;
             PlaylistControls.IsEnabled = _canSaveLists;
         }
+    }
+
+    // Rename only refreshes visible list names; playback, selected channels,
+    // favourites, group filter and LiveQuery remain untouched.
+    private void RefreshPlaylistNames()
+    {
+        PlaylistChoice.ItemsSource = new[] { _resources.GetString("PageLive") }
+            .Concat(_library.Lists.Select(p => $"{p.Name} ({p.Channels.Count})")).ToList();
+        PlaylistChoice.SelectedIndex = 1 + _library.Lists.FindIndex(p => p.Id == _library.ActiveId);
+        PlaylistDelete.IsEnabled = PlaylistRename.IsEnabled = _library.Active != null&&_canSaveLists;
+    }
+
+    private async void PlaylistRename_Click(object sender,RoutedEventArgs e)
+    {
+        if(!_canSaveLists||!PlaylistControls.IsEnabled||_library.Active is not {} current)return;
+        PlaylistControls.IsEnabled=false;
+        try
+        {
+            var name=new TextBox{Header=_resources.GetString("ListName"),Text=current.Name,MaxLength=100};
+            var panel=new StackPanel{Spacing=8};panel.Children.Add(name);panel.Children.Add(new TextBlock{Text=_resources.GetString("RenameListHint"),TextWrapping=TextWrapping.Wrap});
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,
+                Title=_resources.GetString("RenameList"),Content=panel,PrimaryButtonText=_resources.GetString("RenameList"),
+                CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close,
+                IsPrimaryButtonEnabled=_library.CanRename(current.Id,name.Text)};
+            name.TextChanged+=(_,_)=>dialog.IsPrimaryButtonEnabled=_library.CanRename(current.Id,name.Text);
+            if(await dialog.ShowAsync()!=ContentDialogResult.Primary||_liveClosing||_library.ActiveId!=current.Id)return;
+            var title=name.Text.Trim();
+            if(title==current.Name)return;
+            var next=_library.Rename(current.Id,title);
+            await next.SaveAsync(LibraryPath);
+            _library=next;
+            _changingList=true;
+            try{RefreshPlaylistNames();}finally{_changingList=false;}
+            LibraryError.Text="";
+        }
+        catch(Exception){LibraryError.Text=_resources.GetString("RenameListError");}
+        finally{PlaylistControls.IsEnabled=_canSaveLists;}
     }
 
     private List<TvEntry> _groupChannels = [];
@@ -93,7 +130,7 @@ public sealed partial class MainWindow
         }
         catch (Exception) { LibraryError.Text = _resources.GetString("LiveLoadError"); }
         DisplayLibrary();
-        if (_library.Active == null && _channels.Count == 0 && RefreshLive.IsEnabled)
+        if (_library.Active == null && _channels.Count == 0 && RefreshLive.IsEnabled && LiveContent.Visibility==Visibility.Visible)
             await LoadLiveAsync(false);
     }
 

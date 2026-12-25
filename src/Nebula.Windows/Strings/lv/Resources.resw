@@ -510,4 +510,16 @@
   <data name="WebSourceOriginalConfirm" xml:space="preserve"><value>Pašreizējā adrese tiks vēlreiz atvērta ar GET pieprasījumu. Ievadītie dati un lapas stāvoklis var tikt zaudēti. Tiks parādīta tikai atbilstošā saņemtā HTML atbilde.</value></data>
   <data name="WebSourceOriginalTitle" xml:space="preserve"><value>Atkārtoti atvērtās lapas HTTP HTML (dekodēts teksts)</value></data>
   <data name="WebSourceOriginalUnavailable" xml:space="preserve"><value>Sākotnējais HTML nav pieejams vai ir pārāk liels. Pašreizējā struktūra (DOM) joprojām ir pieejama.</value></data>
+  <data name="RenameListButton.Content" xml:space="preserve"><value>Pārdēvēt</value></data>
+  <data name="RenameList" xml:space="preserve"><value>Pārdēvēt M3U sarakstu</value></data>
+  <data name="RenameListHint" xml:space="preserve"><value>Izvēlieties unikālu nosaukumu līdz 100 rakstzīmēm.</value></data>
+  <data name="RenameListError" xml:space="preserve"><value>Sarakstu neizdevās pārdēvēt.</value></data>
+  <data name="SettingsMediaGroup.Text" xml:space="preserve"><value>Multivide</value></data>
+  <data name="SettingsRadioTvGroup.Text" xml:space="preserve"><value>Radio un TV</value></data>
+  <data name="SettingsAppGroup.Text" xml:space="preserve"><value>Lietotne un sistēma</value></data>
+  <data name="SettingsBooksButton.Content" xml:space="preserve"><value>E-grāmatu lasītājs – pārvaldīt grāmatas</value></data>
+  <data name="SettingsM3uHeading.Text" xml:space="preserve"><value>M3U saraksti</value></data>
+  <data name="SettingsM3uHint.Text" xml:space="preserve"><value>Pievienot, atlasīt, pārdēvēt un dzēst saglabātos M3U sarakstus.</value></data>
+  <data name="SettingsGuideButton.Content" xml:space="preserve"><value>TV programma – pārvaldīt kanālus</value></data>
+  <data name="SettingsSleepButton.Content" xml:space="preserve"><value>Iestatīt radio miega taimeri</value></data>
 </root>

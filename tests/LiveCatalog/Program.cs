@@ -69,7 +69,17 @@ try
     Check(restored.Active?.Channels.Single().Sources.Single().Url == "rtsp://example.org/tv", "restore source");
     try { restored.Import("Invalid", "<html>error</html>"); throw new Exception(); }
     catch (InvalidDataException) { Check(restored.Lists.Count == 2, "failed import preserves library"); }
-    var removed = restored.DeleteActive();
+    var activeBefore=restored.Active!;
+    var renamed=restored.Rename(activeBefore.Id,"  New name  ");
+    Check(renamed.ActiveId==restored.ActiveId&&renamed.Active?.Name=="New name"&&ReferenceEquals(renamed.Active.Channels,activeBefore.Channels),"M3U rename preserves active identity and exact channel objects");
+    Check(restored.Active?.Name=="Online"&&renamed.Lists[0]==restored.Lists[0],"M3U rename changes only selected list");
+    Check(!renamed.CanRename(activeBefore.Id,"Lokal")&&!renamed.CanRename(activeBefore.Id," ")&&!renamed.CanRename(Guid.NewGuid(),"Other")&&!renamed.CanRename(activeBefore.Id,new string('x',101)),"M3U rename rejects collisions invalid and missing targets");
+    try{renamed.Rename(activeBefore.Id,"Lokal");throw new Exception("duplicate rename accepted");}
+    catch(InvalidDataException){Check(renamed.Active?.Name=="New name","M3U invalid rename leaves library unchanged");}
+    await renamed.SaveAsync(location);
+    var renamedRoundtrip=await PlaylistLibrary.ReadAsync(location);
+    Check(renamedRoundtrip.ActiveId==activeBefore.Id&&renamedRoundtrip.Active?.Name=="New name"&&renamedRoundtrip.Active.Channels.Single().Sources.Single().Url=="rtsp://example.org/tv","M3U renamed list persists with same ID and source");
+    var removed = renamedRoundtrip.DeleteActive();
     Check(removed.Active?.Name == "Lokal" && removed.Active.Channels.Single().Group == "Kinder", "delete and fallback");
     await removed.DeleteActive().SaveAsync(location);
     var final = await PlaylistLibrary.ReadAsync(location);
@@ -1647,6 +1657,14 @@ foreach(var file in PublicProjectFiles("*.xaml"))
     }
 }
 Check(xamlResourcesValid&&xamlResourceCount>=165,"every XAML x:Uid has its actual property resource");
+var settingsDocument=System.Xml.Linq.XDocument.Load(Path.Combine(resourceProjectDir,"MainWindow.xaml"));
+var settingsRoot=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="SettingsContent");
+var settingsExpanders=settingsRoot.Descendants().Where(n=>n.Name.LocalName=="Expander").ToArray();
+Check(settingsExpanders.Length==5&&settingsExpanders.All(n=>(string?)n.Attribute("IsExpanded")=="False"),"settings groups are compact by default while retaining expandable content");
+Check(settingsDocument.Descendants().Count(n=>(string?)n.Attribute(xamlNamespace+"Name")=="PlaylistEditorPanel")==1&&
+    settingsDocument.Descendants().Count(n=>(string?)n.Attribute(xamlNamespace+"Name")=="PlaylistControls")==1&&
+    settingsRoot.Descendants().Count(n=>(string?)n.Attribute(xamlNamespace+"Name")=="SettingsPlaylistHost")==1,
+    "settings uses the same single playlist editor rather than duplicate state");
 var literalResourceKeys=PublicProjectFiles("*.cs").SelectMany(file=>System.Text.RegularExpressions.Regex.Matches(
     File.ReadAllText(file),"""\b(?:GetString|T|t|CockpitT)\("([A-Za-z0-9._]+)"\)""").Cast<System.Text.RegularExpressions.Match>().Select(m=>m.Groups[1].Value)).ToHashSet(StringComparer.Ordinal);
 var dynamicResourceKeys=new[]{"MusicTracks","MusicArtists","MusicAlbums","MusicFolders","MusicFavorites","WebKindStream","WebKindVideo","WebKindAudio",

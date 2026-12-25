@@ -510,4 +510,16 @@
   <data name="WebSourceOriginalConfirm" xml:space="preserve"><value>Geçerli adres bir kez daha GET isteği ile açılır. Girdiler ve sayfa durumu kaybolabilir. Yalnızca ilgili alınan HTML yanıtı gösterilir.</value></data>
   <data name="WebSourceOriginalTitle" xml:space="preserve"><value>Yeniden açılan sayfanın HTTP HTML’si (kodu çözülmüş metin)</value></data>
   <data name="WebSourceOriginalUnavailable" xml:space="preserve"><value>Özgün HTML yanıtı kullanılamıyor veya çok büyük. Güncel sayfa yapısı (DOM) kullanılabilir.</value></data>
+  <data name="RenameListButton.Content" xml:space="preserve"><value>Yeniden adlandır</value></data>
+  <data name="RenameList" xml:space="preserve"><value>M3U listesini yeniden adlandır</value></data>
+  <data name="RenameListHint" xml:space="preserve"><value>En çok 100 karakterlik benzersiz bir ad seçin.</value></data>
+  <data name="RenameListError" xml:space="preserve"><value>Liste yeniden adlandırılamadı.</value></data>
+  <data name="SettingsMediaGroup.Text" xml:space="preserve"><value>Medya</value></data>
+  <data name="SettingsRadioTvGroup.Text" xml:space="preserve"><value>Radyo ve TV</value></data>
+  <data name="SettingsAppGroup.Text" xml:space="preserve"><value>Uygulama ve sistem</value></data>
+  <data name="SettingsBooksButton.Content" xml:space="preserve"><value>E-kitap okuyucu – kitapları yönet</value></data>
+  <data name="SettingsM3uHeading.Text" xml:space="preserve"><value>M3U listeleri</value></data>
+  <data name="SettingsM3uHint.Text" xml:space="preserve"><value>Kayıtlı M3U listelerini ekleyin, seçin, yeniden adlandırın ve silin.</value></data>
+  <data name="SettingsGuideButton.Content" xml:space="preserve"><value>TV rehberi – kanalları yönet</value></data>
+  <data name="SettingsSleepButton.Content" xml:space="preserve"><value>Radyo uyku zamanlayıcısını ayarla</value></data>
 </root>

@@ -231,7 +231,7 @@ public sealed partial class MainWindow
         CloseCockpit();
         var settings=AppNavigation.MenuItems.OfType<NavigationViewItem>().FirstOrDefault(i=>i.Tag as string=="settings");
         if(settings!=null)AppNavigation.SelectedItem=settings;
-        DispatcherQueue.TryEnqueue(()=>AlarmList.StartBringIntoView());
+        DispatcherQueue.TryEnqueue(()=>{SettingsAlarmExpander.IsExpanded=true;AlarmList.StartBringIntoView();});
     }
 
     private void SetVikingControls(bool active)

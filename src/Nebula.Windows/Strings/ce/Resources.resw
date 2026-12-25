@@ -510,4 +510,16 @@
   <data name="WebSourceOriginalConfirm" xml:space="preserve"><value>ХӀинца йолу адрес GET хаттарца юха схьаеллар ю. Чуйаздина хаамаш а, агӀонан хьал а довш хила тарло. Схьаэцна HTML жоп бен ца гойтур.</value></data>
   <data name="WebSourceOriginalTitle" xml:space="preserve"><value>Юха схьаеллина агӀонан HTTP HTML (дешаран текст)</value></data>
   <data name="WebSourceOriginalUnavailable" xml:space="preserve"><value>Оригинал HTML дац йа тӀех дукха ду. ХӀинца йолу агӀонан структура (DOM) гайта йиш ю.</value></data>
+  <data name="RenameListButton.Content" xml:space="preserve"><value>ЦӀе хийца</value></data>
+  <data name="RenameList" xml:space="preserve"><value>M3U спискан цӀе хийца</value></data>
+  <data name="RenameListHint" xml:space="preserve"><value>100 символал тӀехь ца йолу къаьсттина цӀе хаьржа.</value></data>
+  <data name="RenameListError" xml:space="preserve"><value>Спискан цӀе хийца аьтто ца баьлла.</value></data>
+  <data name="SettingsMediaGroup.Text" xml:space="preserve"><value>Медиа</value></data>
+  <data name="SettingsRadioTvGroup.Text" xml:space="preserve"><value>Радио а ТВ а</value></data>
+  <data name="SettingsAppGroup.Text" xml:space="preserve"><value>Программа а система а</value></data>
+  <data name="SettingsBooksButton.Content" xml:space="preserve"><value>Электронни жайнаш – жайнаш лелор</value></data>
+  <data name="SettingsM3uHeading.Text" xml:space="preserve"><value>M3U спискш</value></data>
+  <data name="SettingsM3uHint.Text" xml:space="preserve"><value>Лардина M3U спискш тӀетоха, хаьржа, цӀераш хийца а дӀадаккха а.</value></data>
+  <data name="SettingsGuideButton.Content" xml:space="preserve"><value>ТВ программа – каналаш лелор</value></data>
+  <data name="SettingsSleepButton.Content" xml:space="preserve"><value>Радионан набаран таймер хӀоттаян</value></data>
 </root>

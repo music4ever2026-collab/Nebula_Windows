@@ -62,7 +62,7 @@ public sealed partial class MainWindow
         {
             if (initial)
             {
-                await OpenLibraryAsync();
+                await EnsurePlaylistLibraryAsync();
                 if (_library.Active != null)
                 {
                     LiveStatus.Text = "";

@@ -510,4 +510,16 @@
   <data name="WebSourceOriginalConfirm" xml:space="preserve"><value>The current address will be opened once again as a GET request. Input and page state may be lost. Only the associated delivered HTML response will be shown.</value></data>
   <data name="WebSourceOriginalTitle" xml:space="preserve"><value>HTTP HTML from the reopened page (decoded text)</value></data>
   <data name="WebSourceOriginalUnavailable" xml:space="preserve"><value>Original response HTML is unavailable or too large. The current document (DOM) remains available.</value></data>
+  <data name="RenameListButton.Content" xml:space="preserve"><value>Rename</value></data>
+  <data name="RenameList" xml:space="preserve"><value>Rename M3U list</value></data>
+  <data name="RenameListHint" xml:space="preserve"><value>Choose a unique name, up to 100 characters.</value></data>
+  <data name="RenameListError" xml:space="preserve"><value>Could not rename the list.</value></data>
+  <data name="SettingsMediaGroup.Text" xml:space="preserve"><value>Media</value></data>
+  <data name="SettingsRadioTvGroup.Text" xml:space="preserve"><value>Radio &amp; TV</value></data>
+  <data name="SettingsAppGroup.Text" xml:space="preserve"><value>App &amp; system</value></data>
+  <data name="SettingsBooksButton.Content" xml:space="preserve"><value>E-book reader – manage books</value></data>
+  <data name="SettingsM3uHeading.Text" xml:space="preserve"><value>M3U playlists</value></data>
+  <data name="SettingsM3uHint.Text" xml:space="preserve"><value>Add, select, rename and delete saved M3U playlists.</value></data>
+  <data name="SettingsGuideButton.Content" xml:space="preserve"><value>TV guide – manage channels</value></data>
+  <data name="SettingsSleepButton.Content" xml:space="preserve"><value>Set radio sleep timer</value></data>
 </root>

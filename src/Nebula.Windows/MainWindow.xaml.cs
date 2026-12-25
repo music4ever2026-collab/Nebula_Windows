@@ -82,9 +82,10 @@ public sealed partial class MainWindow : Window
         if(!isRadio)CancelRadioSearch();
         HomeContent.Visibility = isHome ? Visibility.Visible : Visibility.Collapsed;
         SettingsContent.Visibility = isSettings ? Visibility.Visible : Visibility.Collapsed;
+        MovePlaylistEditorToSettings(isSettings);
         RadioContent.Visibility = isRadio ? Visibility.Visible : Visibility.Collapsed;
         LiveContent.Visibility = page == "live" ? Visibility.Visible : Visibility.Collapsed;
-        if(page=="live"){EnsureGuidePreferences();if(!_liveStarted)_=LoadLiveAsync(true);}
+        if(page=="live"){EnsureGuidePreferences();if(!_liveStarted||(_library.Active==null&&_channels.Count==0&&RefreshLive.IsEnabled))_=LoadLiveAsync(!_liveStarted);}
         if (page != "live") GuidePanel.Visibility = Visibility.Collapsed;
         if (page != "live" && _liveStation != null) StopLive();
         MusicContent.Visibility = page == "music" ? Visibility.Visible : Visibility.Collapsed;

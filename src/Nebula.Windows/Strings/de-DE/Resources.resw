@@ -510,4 +510,16 @@
   <data name="WebSourceOriginalConfirm" xml:space="preserve"><value>Die aktuelle Adresse wird einmal neu als GET geöffnet. Eingaben und Seitenzustand können verloren gehen. Es wird nur die zugehörige gelieferte HTML-Antwort angezeigt.</value></data>
   <data name="WebSourceOriginalTitle" xml:space="preserve"><value>HTTP-HTML der erneut geladenen Seite (dekodierter Text)</value></data>
   <data name="WebSourceOriginalUnavailable" xml:space="preserve"><value>Original-HTML der Antwort ist nicht verfügbar oder zu groß. Der aktuelle Seitenaufbau (DOM) bleibt abrufbar.</value></data>
+  <data name="RenameListButton.Content" xml:space="preserve"><value>Umbenennen</value></data>
+  <data name="RenameList" xml:space="preserve"><value>M3U-Liste umbenennen</value></data>
+  <data name="RenameListHint" xml:space="preserve"><value>Eindeutiger Name, maximal 100 Zeichen.</value></data>
+  <data name="RenameListError" xml:space="preserve"><value>Die Liste konnte nicht umbenannt werden.</value></data>
+  <data name="SettingsMediaGroup.Text" xml:space="preserve"><value>Medien</value></data>
+  <data name="SettingsRadioTvGroup.Text" xml:space="preserve"><value>Radio &amp; TV</value></data>
+  <data name="SettingsAppGroup.Text" xml:space="preserve"><value>App &amp; System</value></data>
+  <data name="SettingsBooksButton.Content" xml:space="preserve"><value>E-Book-Reader – Bücher verwalten</value></data>
+  <data name="SettingsM3uHeading.Text" xml:space="preserve"><value>M3U-Playlisten</value></data>
+  <data name="SettingsM3uHint.Text" xml:space="preserve"><value>Gespeicherte M3Us hinzufügen, auswählen, umbenennen und löschen.</value></data>
+  <data name="SettingsGuideButton.Content" xml:space="preserve"><value>TV-Zeitung – Sender verwalten</value></data>
+  <data name="SettingsSleepButton.Content" xml:space="preserve"><value>Radio-Sleeptimer einstellen</value></data>
 </root>

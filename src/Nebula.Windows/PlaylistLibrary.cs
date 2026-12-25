@@ -34,6 +34,19 @@ internal record PlaylistLibrary(List<TvPlaylist> Lists, Guid? ActiveId)
         return new([..Lists,entry],entry.Id);
     }
 
+    internal bool CanRename(Guid id,string? name)
+    {
+        name=name?.Trim();
+        return name is {Length:>0 and <=100}&&!name.Any(char.IsControl)&&Lists.Any(p=>p.Id==id)&&
+            !Lists.Any(p=>p.Id!=id&&string.Equals(p.Name,name,StringComparison.OrdinalIgnoreCase));
+    }
+    internal PlaylistLibrary Rename(Guid id,string name)
+    {
+        if(!CanRename(id,name))throw new InvalidDataException("Invalid or duplicate playlist name.");
+        name=name.Trim();
+        return this with {Lists=Lists.Select(p=>p.Id==id?p with {Name=name}:p).ToList()};
+    }
+
     internal PlaylistLibrary DeleteActive()
     {
         var remaining = Lists.Where(p => p.Id != ActiveId).ToList();
