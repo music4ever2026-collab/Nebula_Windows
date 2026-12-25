@@ -522,4 +522,25 @@
   <data name="SettingsM3uHint.Text" xml:space="preserve"><value>Pievienot, atlasīt, pārdēvēt un dzēst saglabātos M3U sarakstus.</value></data>
   <data name="SettingsGuideButton.Content" xml:space="preserve"><value>TV programma – pārvaldīt kanālus</value></data>
   <data name="SettingsSleepButton.Content" xml:space="preserve"><value>Iestatīt radio miega taimeri</value></data>
+  <data name="MovieLibraryTitle" xml:space="preserve"><value>Filmu bibliotēka</value></data>
+  <data name="MovieAll" xml:space="preserve"><value>Visas filmas</value></data>
+  <data name="MovieContinue" xml:space="preserve"><value>Turpināt skatīties</value></data>
+  <data name="MovieAddFiles" xml:space="preserve"><value>Pievienot filmas</value></data>
+  <data name="MovieAddFolder" xml:space="preserve"><value>Pievienot mapi</value></data>
+  <data name="MovieEmpty" xml:space="preserve"><value>Šajā plauktā nav filmu.</value></data>
+  <data name="MovieSortTitle" xml:space="preserve"><value>Nosaukums</value></data>
+  <data name="MovieSortAdded" xml:space="preserve"><value>Pievienošanas datums</value></data>
+  <data name="MovieSortWatched" xml:space="preserve"><value>Pēdējoreiz skatīts</value></data>
+  <data name="MovieShelfNew" xml:space="preserve"><value>Jauns plaukts</value></data>
+  <data name="MovieShelfRename" xml:space="preserve"><value>Pārdēvēt plauktu</value></data>
+  <data name="MovieShelfDelete" xml:space="preserve"><value>Noņemt plauktu</value></data>
+  <data name="MovieAssign" xml:space="preserve"><value>Pievienot plauktiem</value></data>
+  <data name="MovieRelink" xml:space="preserve"><value>Atkārtoti piesaistīt failu</value></data>
+  <data name="MovieRemoveConfirm" xml:space="preserve"><value>Tiek noņemts tikai bibliotēkas ieraksts vai plaukts. Oriģinālie faili paliek.</value></data>
+  <data name="MovieRelinkConfirm" xml:space="preserve"><value>Jaunais fails aizstāj saglabāto ceļu; iepriekšējā atskaņošanas pozīcija tiks atiestatīta.</value></data>
+  <data name="MovieCover" xml:space="preserve"><value>Mainīt vāku</value></data>
+  <data name="MovieClearCover" xml:space="preserve"><value>Noņemt vāku</value></data>
+  <data name="MovieImportResult" xml:space="preserve"><value>Pievienoti: {0} · Esoši: {1} · Nav pieejami: {2}</value></data>
+  <data name="MovieLimit" xml:space="preserve"><value>Sasniegts bibliotēkas vai skenēšanas limits.</value></data>
+  <data name="MovieSearch" xml:space="preserve"><value>Meklēt filmu nosaukumus</value></data>
 </root>

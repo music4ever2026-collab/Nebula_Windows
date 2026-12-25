@@ -24,7 +24,7 @@ public sealed partial class MainWindow : Window
     private MediaPlayer? _videoPlayer;
     private MediaSource? _videoSource;
     private LocalVideo? _videoCurrent,_videoFailedFile;
-    private bool _videoExternalBusy;
+    private bool _videoExternalBusy,_moviePlayback;
     private CancellationTokenSource? _videoScan;
     private readonly DispatcherTimer _videoResumeTimer=new(){Interval=TimeSpan.FromSeconds(15)};
     private string VideoPath=>Path.Combine(Path.GetDirectoryName(_liveCache)!,"video.json");
@@ -32,7 +32,8 @@ public sealed partial class MainWindow : Window
     private void InitializeDivx()
     {
         _videoResumeTimer.Tick+=(_,_)=>SaveVideoResume();
-        Closed+=(_,_)=>{_videoClosing=true;_videoPage=false;_videoScan?.Cancel();StopDivx();};
+        Closed+=(_,_)=>{_videoClosing=true;_videoPage=false;_videoScan?.Cancel();CloseMovieShelf(false);StopDivx();};
+        MovieShelfButton.Content=MovieShelfPlayerButton.Content=_resources.GetString("MovieLibraryTitle");
         DivxMessage.Text=_resources.GetString("DivxHint");
         DivxFullScreenButton.Content=_resources.GetString("DivxFullScreen");
         ToolTipService.SetToolTip(DivxAspectButton,_resources.GetString("DivxAspectTip"));
@@ -54,7 +55,7 @@ public sealed partial class MainWindow : Window
     private void LeaveDivxPage()
     {
         if(!_videoPage)return;
-        _videoPage=false;
+        _videoPage=false;CloseMovieShelf(false);
         if(_videoScan!=null){_videoScan.Cancel();_videoLoaded=false;}
         StopDivx();
     }
@@ -154,21 +155,22 @@ public sealed partial class MainWindow : Window
         finally{_videoPickerBusy=false;}
     }
 
-    private async Task PlayDivxAsync(LocalVideo video)
+    private async Task PlayDivxAsync(LocalVideo video,bool movieSelection=false)
     {
         if(_ringingAlarm!=null)StopAlarm();
         StopDivx(false);
         var request=_videoRequest;
         try
         {
-            if(VideoLibrary.Inspect(video.File) is not {} actual)
+            if(VideoLibrary.Inspect(video.File) is not {} actual||(movieSelection&&(actual.Bytes!=video.Bytes||actual.ModifiedTicks!=video.ModifiedTicks)))
             {DivxMessage.Text=_resources.GetString("DivxMissing");return;}
             var file=await StorageFile.GetFileFromPathAsync(actual.File);
             if(request!=_videoRequest||!_videoPage||_videoClosing)return;
+            if(movieSelection&&(VideoLibrary.Inspect(actual.File) is not {} current||current.Bytes!=actual.Bytes||current.ModifiedTicks!=actual.ModifiedTicks)){DivxMessage.Text=_resources.GetString("DivxMissing");return;}
             StopRadio();StopMusic();if(_liveStation!=null)StopLive();
             if(_web!=null)CloseWeb();
             var player=new MediaPlayer{Volume=VideoTransportMath.Volume(_videoVolume),AutoPlay=false};
-            _videoPlayer=player;_videoCurrent=actual;_videoOpened=false;
+            _videoPlayer=player;_videoCurrent=actual;_videoOpened=false;_moviePlayback=movieSelection;
             // Native controls are constructed only when a local video is opened.
             // Use existing explicit desktop fullscreen controls, not UWP full-window.
             AttachNativeView(DivxMediaHost,ref _divxMediaView,player,()=>new MediaTransportControls
@@ -196,9 +198,11 @@ public sealed partial class MainWindow : Window
                 try
                 {
                     long duration=(long)player.PlaybackSession.NaturalDuration.TotalMilliseconds;
-                    long resume=_videoSettings.ResumeAt(actual,duration);
+                    long resume=movieSelection?(_movies?.ResumeAt(actual,duration)??0):_videoSettings.ResumeAt(actual,duration);
+                    if(movieSelection&&resume==0)resume=_videoSettings.ResumeAt(actual,duration);
                     if(resume>0&&player.PlaybackSession.CanSeek)
                         player.PlaybackSession.Position=TimeSpan.FromMilliseconds(resume);
+                    WatchMovie(actual,(long)player.PlaybackSession.Position.TotalMilliseconds,duration,true);
                     DivxStatus.Text=_resources.GetString("RadioPlaybackPlaying");
                     SetDivxFullScreen(true);
                     _videoResumeTimer.Start();
@@ -221,6 +225,7 @@ public sealed partial class MainWindow : Window
             player.MediaEnded+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
             {
                 if(_videoPlayer!=player||request!=_videoRequest||_videoClosing)return;
+                WatchMovie(actual,0,(long)player.PlaybackSession.NaturalDuration.TotalMilliseconds,true);
                 var next=_videoSettings.WithPosition(actual,0,0,DateTime.UtcNow.Ticks);
                 _videoSettings=next;PersistVideoSettings();
                 _videoOpened=false;
@@ -298,7 +303,7 @@ public sealed partial class MainWindow : Window
     {
         int next=VideoLibrary.MoveIndex(_videoIndex,_videoQueue.Count,delta);
         if(next<0||!_videoPage)return;
-        _videoIndex=next;await PlayDivxAsync(_videoQueue[next]);
+        _videoIndex=next;await PlayDivxAsync(_videoQueue[next],_moviePlayback);
     }
     private void UpdateDivxQueue()
     {
@@ -367,8 +372,8 @@ public sealed partial class MainWindow : Window
     {
         AppNavigation.IsPaneOpen=!focused&&_videoPaneWasOpen;
         AppNavigation.IsPaneVisible=!focused;
-        PageTitle.Visibility=FooterLabel.Visibility=DivxListPane.Visibility=
-            focused?Visibility.Collapsed:Visibility.Visible;
+        PageTitle.Visibility=FooterLabel.Visibility=focused?Visibility.Collapsed:Visibility.Visible;
+        DivxListPane.Visibility=focused||_moviePanel!=null?Visibility.Collapsed:Visibility.Visible;
         if(focused){PageLayout.Padding=new Thickness(0);PageLayout.RowSpacing=0;}
         else ApplyStandardShellSpacing();
         DivxContent.ColumnSpacing=focused?0:12;
@@ -405,9 +410,9 @@ public sealed partial class MainWindow : Window
         ++_videoRequest;
         if(!_videoClosing&&(_videoFullScreen||_windowPresentation.Compact||(_videoPlayer!=null&&NativeCompact)))try{SetDivxFullScreen(false);}catch(Exception){}
         _videoResumeTimer.Stop();
-        SaveVideoResume();
+        SaveVideoResume(true);
         var player=_videoPlayer;var source=_videoSource;
-        _videoPlayer=null;_videoSource=null;_videoCurrent=null;_videoOpened=false;_videoFailedFile=null;
+        _videoPlayer=null;_videoSource=null;_videoCurrent=null;_videoOpened=false;_moviePlayback=false;_videoFailedFile=null;
         if(player!=null)
         {
             try{_videoVolume=VideoTransportMath.Volume(player.Volume);}catch(Exception){}
@@ -427,7 +432,7 @@ public sealed partial class MainWindow : Window
             UpdateDivxQueue();
         }
     }
-    private void SaveVideoResume()
+    private void SaveVideoResume(bool forceMovie=false)
     {
         if(!_videoOpened||_videoCurrent is not {} current||_videoPlayer is not {} player)return;
         try
@@ -435,6 +440,7 @@ public sealed partial class MainWindow : Window
             long duration=(long)player.PlaybackSession.NaturalDuration.TotalMilliseconds;
             if(duration<=0)return;
             long position=(long)player.PlaybackSession.Position.TotalMilliseconds;
+            WatchMovie(current,position,duration,forceMovie);
             var desired=VideoSettings.ResumeValid(position,duration)?position:0;
             var existing=_videoSettings.ResumeAt(current,duration);
             if(Math.Abs(desired-existing)<1000)return;

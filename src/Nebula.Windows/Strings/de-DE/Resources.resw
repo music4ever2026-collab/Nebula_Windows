@@ -522,4 +522,25 @@
   <data name="SettingsM3uHint.Text" xml:space="preserve"><value>Gespeicherte M3Us hinzufügen, auswählen, umbenennen und löschen.</value></data>
   <data name="SettingsGuideButton.Content" xml:space="preserve"><value>TV-Zeitung – Sender verwalten</value></data>
   <data name="SettingsSleepButton.Content" xml:space="preserve"><value>Radio-Sleeptimer einstellen</value></data>
+  <data name="MovieLibraryTitle" xml:space="preserve"><value>Videothek</value></data>
+  <data name="MovieAll" xml:space="preserve"><value>Alle Filme</value></data>
+  <data name="MovieContinue" xml:space="preserve"><value>Weiterschauen</value></data>
+  <data name="MovieAddFiles" xml:space="preserve"><value>Filme hinzufügen</value></data>
+  <data name="MovieAddFolder" xml:space="preserve"><value>Ordner hinzufügen</value></data>
+  <data name="MovieEmpty" xml:space="preserve"><value>Keine Filme in diesem Regal.</value></data>
+  <data name="MovieSortTitle" xml:space="preserve"><value>Titel</value></data>
+  <data name="MovieSortAdded" xml:space="preserve"><value>Hinzugefügt</value></data>
+  <data name="MovieSortWatched" xml:space="preserve"><value>Zuletzt angesehen</value></data>
+  <data name="MovieShelfNew" xml:space="preserve"><value>Neues Regal</value></data>
+  <data name="MovieShelfRename" xml:space="preserve"><value>Regal umbenennen</value></data>
+  <data name="MovieShelfDelete" xml:space="preserve"><value>Regal entfernen</value></data>
+  <data name="MovieAssign" xml:space="preserve"><value>Regalen zuordnen</value></data>
+  <data name="MovieRelink" xml:space="preserve"><value>Datei neu verknüpfen</value></data>
+  <data name="MovieRemoveConfirm" xml:space="preserve"><value>Nur der Bibliothekseintrag bzw. das Regal wird entfernt. Originaldateien bleiben erhalten.</value></data>
+  <data name="MovieRelinkConfirm" xml:space="preserve"><value>Die neue Datei ersetzt den gespeicherten Pfad; die bisherige Wiedergabeposition wird zurückgesetzt.</value></data>
+  <data name="MovieCover" xml:space="preserve"><value>Cover ändern</value></data>
+  <data name="MovieClearCover" xml:space="preserve"><value>Cover entfernen</value></data>
+  <data name="MovieImportResult" xml:space="preserve"><value>Neu: {0} · Vorhanden: {1} · Nicht verfügbar: {2}</value></data>
+  <data name="MovieLimit" xml:space="preserve"><value>Bibliotheks- oder Scanlimit erreicht.</value></data>
+  <data name="MovieSearch" xml:space="preserve"><value>Filmtitel suchen</value></data>
 </root>

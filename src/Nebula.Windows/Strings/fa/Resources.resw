@@ -522,4 +522,25 @@
   <data name="SettingsM3uHint.Text" xml:space="preserve"><value>افزودن، انتخاب، تغییر نام و حذف فهرست‌های ذخیره‌شده.</value></data>
   <data name="SettingsGuideButton.Content" xml:space="preserve"><value>راهنمای تلویزیون – مدیریت کانال‌ها</value></data>
   <data name="SettingsSleepButton.Content" xml:space="preserve"><value>تنظیم زمان‌سنج خواب رادیو</value></data>
+  <data name="MovieLibraryTitle" xml:space="preserve"><value>فیلمخانه</value></data>
+  <data name="MovieAll" xml:space="preserve"><value>همه فیلم‌ها</value></data>
+  <data name="MovieContinue" xml:space="preserve"><value>ادامه تماشا</value></data>
+  <data name="MovieAddFiles" xml:space="preserve"><value>افزودن فیلم</value></data>
+  <data name="MovieAddFolder" xml:space="preserve"><value>افزودن پوشه</value></data>
+  <data name="MovieEmpty" xml:space="preserve"><value>در این قفسه فیلمی نیست.</value></data>
+  <data name="MovieSortTitle" xml:space="preserve"><value>عنوان</value></data>
+  <data name="MovieSortAdded" xml:space="preserve"><value>تاریخ افزودن</value></data>
+  <data name="MovieSortWatched" xml:space="preserve"><value>آخرین تماشا</value></data>
+  <data name="MovieShelfNew" xml:space="preserve"><value>قفسه جدید</value></data>
+  <data name="MovieShelfRename" xml:space="preserve"><value>تغییر نام قفسه</value></data>
+  <data name="MovieShelfDelete" xml:space="preserve"><value>حذف قفسه</value></data>
+  <data name="MovieAssign" xml:space="preserve"><value>اختصاص به قفسه‌ها</value></data>
+  <data name="MovieRelink" xml:space="preserve"><value>پیوند دوباره فایل</value></data>
+  <data name="MovieRemoveConfirm" xml:space="preserve"><value>فقط ورودی کتابخانه یا قفسه حذف می‌شود. فایل‌های اصلی باقی می‌مانند.</value></data>
+  <data name="MovieRelinkConfirm" xml:space="preserve"><value>فایل جدید جایگزین مسیر ذخیره‌شده می‌شود و موقعیت پخش قبلی بازنشانی خواهد شد.</value></data>
+  <data name="MovieCover" xml:space="preserve"><value>تغییر جلد</value></data>
+  <data name="MovieClearCover" xml:space="preserve"><value>حذف جلد</value></data>
+  <data name="MovieImportResult" xml:space="preserve"><value>افزوده: {0} · موجود: {1} · در دسترس نیست: {2}</value></data>
+  <data name="MovieLimit" xml:space="preserve"><value>به حد کتابخانه یا پویش رسیدید.</value></data>
+  <data name="MovieSearch" xml:space="preserve"><value>جستجوی عنوان فیلم</value></data>
 </root>

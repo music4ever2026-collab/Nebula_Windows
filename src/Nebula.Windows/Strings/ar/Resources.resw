@@ -522,4 +522,25 @@
   <data name="SettingsM3uHint.Text" xml:space="preserve"><value>إضافة قوائم M3U المحفوظة وتحديدها وإعادة تسميتها وحذفها.</value></data>
   <data name="SettingsGuideButton.Content" xml:space="preserve"><value>دليل التلفزيون – إدارة القنوات</value></data>
   <data name="SettingsSleepButton.Content" xml:space="preserve"><value>ضبط مؤقت نوم الراديو</value></data>
+  <data name="MovieLibraryTitle" xml:space="preserve"><value>مكتبة الأفلام</value></data>
+  <data name="MovieAll" xml:space="preserve"><value>كل الأفلام</value></data>
+  <data name="MovieContinue" xml:space="preserve"><value>متابعة المشاهدة</value></data>
+  <data name="MovieAddFiles" xml:space="preserve"><value>إضافة أفلام</value></data>
+  <data name="MovieAddFolder" xml:space="preserve"><value>إضافة مجلد</value></data>
+  <data name="MovieEmpty" xml:space="preserve"><value>لا توجد أفلام على هذا الرف.</value></data>
+  <data name="MovieSortTitle" xml:space="preserve"><value>العنوان</value></data>
+  <data name="MovieSortAdded" xml:space="preserve"><value>تاريخ الإضافة</value></data>
+  <data name="MovieSortWatched" xml:space="preserve"><value>آخر مشاهدة</value></data>
+  <data name="MovieShelfNew" xml:space="preserve"><value>رف جديد</value></data>
+  <data name="MovieShelfRename" xml:space="preserve"><value>إعادة تسمية الرف</value></data>
+  <data name="MovieShelfDelete" xml:space="preserve"><value>إزالة الرف</value></data>
+  <data name="MovieAssign" xml:space="preserve"><value>إضافة إلى الرفوف</value></data>
+  <data name="MovieRelink" xml:space="preserve"><value>إعادة ربط الملف</value></data>
+  <data name="MovieRemoveConfirm" xml:space="preserve"><value>تتم إزالة سجل المكتبة أو الرف فقط. تبقى الملفات الأصلية محفوظة.</value></data>
+  <data name="MovieRelinkConfirm" xml:space="preserve"><value>يحل الملف الجديد محل المسار المحفوظ، وتتم إعادة تعيين موضع التشغيل السابق.</value></data>
+  <data name="MovieCover" xml:space="preserve"><value>تغيير الغلاف</value></data>
+  <data name="MovieClearCover" xml:space="preserve"><value>إزالة الغلاف</value></data>
+  <data name="MovieImportResult" xml:space="preserve"><value>مضافة: {0} · موجودة: {1} · غير متاحة: {2}</value></data>
+  <data name="MovieLimit" xml:space="preserve"><value>تم بلوغ حد المكتبة أو الفحص.</value></data>
+  <data name="MovieSearch" xml:space="preserve"><value>البحث عن عناوين الأفلام</value></data>
 </root>

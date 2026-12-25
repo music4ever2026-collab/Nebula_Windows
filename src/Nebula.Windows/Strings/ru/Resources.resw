@@ -522,4 +522,25 @@
   <data name="SettingsM3uHint.Text" xml:space="preserve"><value>Добавление, выбор, переименование и удаление списков M3U.</value></data>
   <data name="SettingsGuideButton.Content" xml:space="preserve"><value>Телепрограмма – управление каналами</value></data>
   <data name="SettingsSleepButton.Content" xml:space="preserve"><value>Таймер сна радио</value></data>
+  <data name="MovieLibraryTitle" xml:space="preserve"><value>Видеотека</value></data>
+  <data name="MovieAll" xml:space="preserve"><value>Все фильмы</value></data>
+  <data name="MovieContinue" xml:space="preserve"><value>Продолжить просмотр</value></data>
+  <data name="MovieAddFiles" xml:space="preserve"><value>Добавить фильмы</value></data>
+  <data name="MovieAddFolder" xml:space="preserve"><value>Добавить папку</value></data>
+  <data name="MovieEmpty" xml:space="preserve"><value>На этой полке нет фильмов.</value></data>
+  <data name="MovieSortTitle" xml:space="preserve"><value>Название</value></data>
+  <data name="MovieSortAdded" xml:space="preserve"><value>Дата добавления</value></data>
+  <data name="MovieSortWatched" xml:space="preserve"><value>Последний просмотр</value></data>
+  <data name="MovieShelfNew" xml:space="preserve"><value>Новая полка</value></data>
+  <data name="MovieShelfRename" xml:space="preserve"><value>Переименовать полку</value></data>
+  <data name="MovieShelfDelete" xml:space="preserve"><value>Удалить полку</value></data>
+  <data name="MovieAssign" xml:space="preserve"><value>Назначить полки</value></data>
+  <data name="MovieRelink" xml:space="preserve"><value>Привязать файл заново</value></data>
+  <data name="MovieRemoveConfirm" xml:space="preserve"><value>Удаляется только запись или полка. Исходные файлы сохраняются.</value></data>
+  <data name="MovieRelinkConfirm" xml:space="preserve"><value>Новый файл заменит сохранённый путь; прежняя позиция воспроизведения будет сброшена.</value></data>
+  <data name="MovieCover" xml:space="preserve"><value>Изменить обложку</value></data>
+  <data name="MovieClearCover" xml:space="preserve"><value>Удалить обложку</value></data>
+  <data name="MovieImportResult" xml:space="preserve"><value>Добавлено: {0} · Уже есть: {1} · Недоступно: {2}</value></data>
+  <data name="MovieLimit" xml:space="preserve"><value>Достигнут предел библиотеки или сканирования.</value></data>
+  <data name="MovieSearch" xml:space="preserve"><value>Поиск по названию</value></data>
 </root>

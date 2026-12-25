@@ -1738,11 +1738,21 @@ Check(settingsDocument.Descendants().Count(n=>(string?)n.Attribute(xamlNamespace
     settingsDocument.Descendants().Count(n=>(string?)n.Attribute(xamlNamespace+"Name")=="PlaylistControls")==1&&
     settingsRoot.Descendants().Count(n=>(string?)n.Attribute(xamlNamespace+"Name")=="SettingsPlaylistHost")==1,
     "settings uses the same single playlist editor rather than duplicate state");
+var movieUiSource=File.ReadAllText(Path.Combine(resourceProjectDir,"MainWindow.MovieShelf.cs"));
+var movieDivxSource=File.ReadAllText(Path.Combine(resourceProjectDir,"MainWindow.Divx.cs"));
+var divxUi=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="DivxContent");
+Check(divxUi.Descendants().Count(n=>(string?)n.Attribute("Click")=="MovieShelf_Click")==2&&
+    movieUiSource.Contains("Grid.SetColumnSpan(pane,2)")&&movieUiSource.Contains("SetDivxFullScreen(true)"),"movie library opens from DivX and player using existing full-screen presentation");
+Check(movieUiSource.Contains("MoviePageSize=24")&&movieUiSource.Contains("Take(MoviePageSize)")&&
+    movieUiSource.Contains("if(!_movieRenderRunning)")&&movieUiSource.Contains("DecodePixelHeight")&&movieUiSource.Contains("_movieCovers?.Cancel()"),"movie shelf page caps cover decoding and cancels stale page");
+Check(movieUiSource.Contains("await PlayDivxAsync(movie,true)")&&movieDivxSource.Contains("WatchMovie(current,position,duration,forceMovie)")&&
+    movieDivxSource.Contains("WatchMovie(actual,0,")&&movieDivxSource.Contains("movieSelection&&(actual.Bytes!=video.Bytes"),"movie shelf reuses DivX with identity check and actual playback checkpoint");
 var literalResourceKeys=PublicProjectFiles("*.cs").SelectMany(file=>System.Text.RegularExpressions.Regex.Matches(
-    File.ReadAllText(file),"""\b(?:GetString|T|t|CockpitT)\("([A-Za-z0-9._]+)"\)""").Cast<System.Text.RegularExpressions.Match>().Select(m=>m.Groups[1].Value)).ToHashSet(StringComparer.Ordinal);
+    File.ReadAllText(file),"""\b(?:GetString|T|t|CockpitT|MT)\("([A-Za-z0-9._]+)"\)""").Cast<System.Text.RegularExpressions.Match>().Select(m=>m.Groups[1].Value)).ToHashSet(StringComparer.Ordinal);
+var movieResourceKeys=System.Text.RegularExpressions.Regex.Matches(movieUiSource,"""\b(?:Command|Item)\("([A-Za-z0-9._]+)",[^\n]*""").Cast<System.Text.RegularExpressions.Match>().Select(m=>m.Groups[1].Value);
 var dynamicResourceKeys=new[]{"MusicTracks","MusicArtists","MusicAlbums","MusicFolders","MusicFavorites","WebKindStream","WebKindVideo","WebKindAudio",
     "GroupGerman","GroupEnglish","GroupFrench","GroupSpanish","GroupItalian","GroupDutch","GroupPolish","GroupTurkish","GroupRussian","GroupPortuguese","GroupArabic","GroupOther"};
-Check(literalResourceKeys.Count>=263&&literalResourceKeys.Concat(dynamicResourceKeys).All(englishKeys.Contains),"actual literal UI and dynamic group/media resource keys resolve");
+Check(literalResourceKeys.Count>=263&&literalResourceKeys.Concat(dynamicResourceKeys).Concat(movieResourceKeys).All(englishKeys.Contains),"actual literal UI and dynamic group/media resource keys resolve");
 
 sealed class RadioFixtureNonSeekStream(byte[] data):MemoryStream(data)
 {

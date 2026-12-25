@@ -522,4 +522,25 @@
   <data name="SettingsM3uHint.Text" xml:space="preserve"><value>የተቀመጡ M3U ዝርዝሮችን ያክሉ፣ ይምረጡ፣ ስም ይቀይሩ እና ይሰርዙ።</value></data>
   <data name="SettingsGuideButton.Content" xml:space="preserve"><value>የቲቪ መመሪያ – ጣቢያዎችን አስተዳድር</value></data>
   <data name="SettingsSleepButton.Content" xml:space="preserve"><value>የሬዲዮ እንቅልፍ ቆጣሪ አዘጋጅ</value></data>
+  <data name="MovieLibraryTitle" xml:space="preserve"><value>የፊልም ቤተ-መጻሕፍት</value></data>
+  <data name="MovieAll" xml:space="preserve"><value>ሁሉም ፊልሞች</value></data>
+  <data name="MovieContinue" xml:space="preserve"><value>ማየት ይቀጥሉ</value></data>
+  <data name="MovieAddFiles" xml:space="preserve"><value>ፊልሞች ያክሉ</value></data>
+  <data name="MovieAddFolder" xml:space="preserve"><value>አቃፊ ያክሉ</value></data>
+  <data name="MovieEmpty" xml:space="preserve"><value>በዚህ መደርደሪያ ፊልም የለም።</value></data>
+  <data name="MovieSortTitle" xml:space="preserve"><value>ርዕስ</value></data>
+  <data name="MovieSortAdded" xml:space="preserve"><value>የተጨመረበት ቀን</value></data>
+  <data name="MovieSortWatched" xml:space="preserve"><value>መጨረሻ የታየ</value></data>
+  <data name="MovieShelfNew" xml:space="preserve"><value>አዲስ መደርደሪያ</value></data>
+  <data name="MovieShelfRename" xml:space="preserve"><value>መደርደሪያውን ዳግም ይሰይሙ</value></data>
+  <data name="MovieShelfDelete" xml:space="preserve"><value>መደርደሪያውን ያስወግዱ</value></data>
+  <data name="MovieAssign" xml:space="preserve"><value>ወደ መደርደሪያዎች ያክሉ</value></data>
+  <data name="MovieRelink" xml:space="preserve"><value>ፋይሉን እንደገና ያገናኙ</value></data>
+  <data name="MovieRemoveConfirm" xml:space="preserve"><value>የቤተ-መጻሕፍት መዝገቡ ወይም መደርደሪያው ብቻ ይወገዳል። ዋና ፋይሎቹ ይቀራሉ።</value></data>
+  <data name="MovieRelinkConfirm" xml:space="preserve"><value>አዲሱ ፋይል የተቀመጠውን መንገድ ይተካል፤ የቀድሞው የመልሶ ማጫወት ቦታ ይጀመራል።</value></data>
+  <data name="MovieCover" xml:space="preserve"><value>ሽፋን ይቀይሩ</value></data>
+  <data name="MovieClearCover" xml:space="preserve"><value>ሽፋን ያስወግዱ</value></data>
+  <data name="MovieImportResult" xml:space="preserve"><value>ተጨምሯል: {0} · ያሉ: {1} · የማይገኙ: {2}</value></data>
+  <data name="MovieLimit" xml:space="preserve"><value>የቤተ-መጻሕፍት ወይም የፍለጋ ገደብ ደርሷል።</value></data>
+  <data name="MovieSearch" xml:space="preserve"><value>የፊልም ርዕስ ይፈልጉ</value></data>
 </root>

@@ -522,4 +522,25 @@
   <data name="SettingsM3uHint.Text" xml:space="preserve"><value>Add, select, rename and delete saved M3U playlists.</value></data>
   <data name="SettingsGuideButton.Content" xml:space="preserve"><value>TV guide – manage channels</value></data>
   <data name="SettingsSleepButton.Content" xml:space="preserve"><value>Set radio sleep timer</value></data>
+  <data name="MovieLibraryTitle" xml:space="preserve"><value>Movie library</value></data>
+  <data name="MovieAll" xml:space="preserve"><value>All movies</value></data>
+  <data name="MovieContinue" xml:space="preserve"><value>Continue watching</value></data>
+  <data name="MovieAddFiles" xml:space="preserve"><value>Add movies</value></data>
+  <data name="MovieAddFolder" xml:space="preserve"><value>Add folder</value></data>
+  <data name="MovieEmpty" xml:space="preserve"><value>No movies on this shelf.</value></data>
+  <data name="MovieSortTitle" xml:space="preserve"><value>Title</value></data>
+  <data name="MovieSortAdded" xml:space="preserve"><value>Date added</value></data>
+  <data name="MovieSortWatched" xml:space="preserve"><value>Last watched</value></data>
+  <data name="MovieShelfNew" xml:space="preserve"><value>New shelf</value></data>
+  <data name="MovieShelfRename" xml:space="preserve"><value>Rename shelf</value></data>
+  <data name="MovieShelfDelete" xml:space="preserve"><value>Remove shelf</value></data>
+  <data name="MovieAssign" xml:space="preserve"><value>Assign to shelves</value></data>
+  <data name="MovieRelink" xml:space="preserve"><value>Relink file</value></data>
+  <data name="MovieRemoveConfirm" xml:space="preserve"><value>Only the library entry or shelf is removed. Original files remain intact.</value></data>
+  <data name="MovieRelinkConfirm" xml:space="preserve"><value>The new file replaces the saved path; the previous playback position will be reset.</value></data>
+  <data name="MovieCover" xml:space="preserve"><value>Change cover</value></data>
+  <data name="MovieClearCover" xml:space="preserve"><value>Remove cover</value></data>
+  <data name="MovieImportResult" xml:space="preserve"><value>Added: {0} · Existing: {1} · Unavailable: {2}</value></data>
+  <data name="MovieLimit" xml:space="preserve"><value>Library or scan limit reached.</value></data>
+  <data name="MovieSearch" xml:space="preserve"><value>Search movie titles</value></data>
 </root>

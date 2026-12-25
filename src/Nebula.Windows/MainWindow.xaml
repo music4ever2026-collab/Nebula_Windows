@@ -193,6 +193,7 @@
   <Grid x:Name="DivxListPane" RowSpacing="8">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <StackPanel x:Name="DivxListActions" Spacing="6">
+      <Button x:Name="MovieShelfButton" Click="MovieShelf_Click" HorizontalAlignment="Stretch" MinHeight="44"/>
       <Button x:Uid="DivxOpenFile" Click="DivxOpen_Click" HorizontalAlignment="Stretch"/>
       <Button x:Uid="MusicFolder" Click="DivxFolder_Click" HorizontalAlignment="Stretch"/>
       <Grid ColumnSpacing="6"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -223,6 +224,7 @@
       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
       <ScrollViewer HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
         <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button x:Name="MovieShelfPlayerButton" Click="MovieShelf_Click" MinHeight="40"/>
           <Button x:Name="DivxPrevious" x:Uid="DivxPrevious" Click="DivxPrevious_Click"/>
           <Button x:Name="DivxNext" x:Uid="DivxNext" Click="DivxNext_Click"/>
           <Button x:Name="DivxSeekBack" x:Uid="DivxSeekBack" Click="DivxSeekBack_Click" IsEnabled="False"/>

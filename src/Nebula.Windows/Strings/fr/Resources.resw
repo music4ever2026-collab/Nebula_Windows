@@ -522,4 +522,25 @@
   <data name="SettingsM3uHint.Text" xml:space="preserve"><value>Ajouter, sélectionner, renommer et supprimer les listes M3U enregistrées.</value></data>
   <data name="SettingsGuideButton.Content" xml:space="preserve"><value>Guide TV – gérer les chaînes</value></data>
   <data name="SettingsSleepButton.Content" xml:space="preserve"><value>Régler la minuterie radio</value></data>
+  <data name="MovieLibraryTitle" xml:space="preserve"><value>Vidéothèque</value></data>
+  <data name="MovieAll" xml:space="preserve"><value>Tous les films</value></data>
+  <data name="MovieContinue" xml:space="preserve"><value>Reprendre la lecture</value></data>
+  <data name="MovieAddFiles" xml:space="preserve"><value>Ajouter des films</value></data>
+  <data name="MovieAddFolder" xml:space="preserve"><value>Ajouter un dossier</value></data>
+  <data name="MovieEmpty" xml:space="preserve"><value>Aucun film dans cette étagère.</value></data>
+  <data name="MovieSortTitle" xml:space="preserve"><value>Titre</value></data>
+  <data name="MovieSortAdded" xml:space="preserve"><value>Date d’ajout</value></data>
+  <data name="MovieSortWatched" xml:space="preserve"><value>Dernière lecture</value></data>
+  <data name="MovieShelfNew" xml:space="preserve"><value>Nouvelle étagère</value></data>
+  <data name="MovieShelfRename" xml:space="preserve"><value>Renommer l’étagère</value></data>
+  <data name="MovieShelfDelete" xml:space="preserve"><value>Retirer l’étagère</value></data>
+  <data name="MovieAssign" xml:space="preserve"><value>Attribuer aux étagères</value></data>
+  <data name="MovieRelink" xml:space="preserve"><value>Relier le fichier</value></data>
+  <data name="MovieRemoveConfirm" xml:space="preserve"><value>Seule l’entrée ou l’étagère est retirée. Les fichiers originaux sont conservés.</value></data>
+  <data name="MovieRelinkConfirm" xml:space="preserve"><value>Le nouveau fichier remplace le chemin enregistré ; la position de lecture sera réinitialisée.</value></data>
+  <data name="MovieCover" xml:space="preserve"><value>Changer la pochette</value></data>
+  <data name="MovieClearCover" xml:space="preserve"><value>Retirer la pochette</value></data>
+  <data name="MovieImportResult" xml:space="preserve"><value>Ajoutés : {0} · Existants : {1} · Indisponibles : {2}</value></data>
+  <data name="MovieLimit" xml:space="preserve"><value>Limite de la bibliothèque ou de l’analyse atteinte.</value></data>
+  <data name="MovieSearch" xml:space="preserve"><value>Rechercher des titres</value></data>
 </root>
