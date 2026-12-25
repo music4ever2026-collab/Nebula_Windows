@@ -362,4 +362,16 @@
   <data name="DiscoveryShowSearch" xml:space="preserve"><value>Arama sonuçları</value></data>
   <data name="DiscoveryAdded" xml:space="preserve"><value>Listeye kaydedildi.</value></data>
   <data name="DiscoveryRemoved" xml:space="preserve"><value>Listeden kaldırıldı.</value></data>
+  <data name="MusicImport.Content" xml:space="preserve"><value>Çalma listesi içe aktar</value></data>
+  <data name="MusicCancel.Content" xml:space="preserve"><value>Taramayı iptal et</value></data>
+  <data name="MusicLimit" xml:space="preserve"><value>Kitaplık sınırına ulaşıldı (en fazla 20.000 parça / 64 klasör / 200 liste).</value></data>
+  <data name="MusicScanCancelled" xml:space="preserve"><value>Tarama iptal edildi; önceki kitaplık korundu.</value></data>
+  <data name="MusicImportMatched" xml:space="preserve"><value>Eşleşen parçalar:</value></data>
+  <data name="MusicImportMissing" xml:space="preserve"><value>Eksik veya belirsiz parçalar:</value></data>
+  <data name="MusicImportSkipped" xml:space="preserve"><value>Eşleşmesi olmayan listeler:</value></data>
+  <data name="MusicImportReplaced" xml:space="preserve"><value>Aynı adlı listeleri değiştir:</value></data>
+  <data name="MusicImportConfirm" xml:space="preserve"><value>Yalnız yerel ve önceden dizinlenmiş parçalar eşleştirilir. Aynı adlı listeler değiştirilir; orijinal dosyalar korunur.</value></data>
+  <data name="MusicImportTitle" xml:space="preserve"><value>NEBULA çalma listesi yedeğini içe aktar</value></data>
+  <data name="MusicImportApply" xml:space="preserve"><value>İçe aktar</value></data>
+  <data name="MusicImportError" xml:space="preserve"><value>Çalma listesi yedeği içe aktarılamadı.</value></data>
 </root>

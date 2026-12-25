@@ -362,4 +362,16 @@
   <data name="DiscoveryShowSearch" xml:space="preserve"><value>Résultats de recherche</value></data>
   <data name="DiscoveryAdded" xml:space="preserve"><value>Ajouté à la liste.</value></data>
   <data name="DiscoveryRemoved" xml:space="preserve"><value>Retiré de la liste.</value></data>
+  <data name="MusicImport.Content" xml:space="preserve"><value>Importer une liste</value></data>
+  <data name="MusicCancel.Content" xml:space="preserve"><value>Annuler l’analyse</value></data>
+  <data name="MusicLimit" xml:space="preserve"><value>Limite de bibliothèque atteinte (20 000 titres / 64 dossiers / 200 listes max.).</value></data>
+  <data name="MusicScanCancelled" xml:space="preserve"><value>Analyse annulée ; bibliothèque précédente conservée.</value></data>
+  <data name="MusicImportMatched" xml:space="preserve"><value>Titres associés :</value></data>
+  <data name="MusicImportMissing" xml:space="preserve"><value>Titres manquants ou ambigus :</value></data>
+  <data name="MusicImportSkipped" xml:space="preserve"><value>Listes sans titre correspondant :</value></data>
+  <data name="MusicImportReplaced" xml:space="preserve"><value>Remplacer les listes de même nom :</value></data>
+  <data name="MusicImportConfirm" xml:space="preserve"><value>Seuls les titres locaux déjà indexés sont associés. Les listes de même nom sont remplacées ; les fichiers originaux restent intacts.</value></data>
+  <data name="MusicImportTitle" xml:space="preserve"><value>Importer une sauvegarde de listes NEBULA</value></data>
+  <data name="MusicImportApply" xml:space="preserve"><value>Importer</value></data>
+  <data name="MusicImportError" xml:space="preserve"><value>Impossible d’importer la sauvegarde.</value></data>
 </root>

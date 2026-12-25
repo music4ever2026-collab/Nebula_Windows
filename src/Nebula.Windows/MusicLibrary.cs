@@ -16,22 +16,29 @@ internal record Song(string File, string Title, string Artist, string Album, str
 internal record MusicList(string Name, List<string> Files);
 internal record MusicLibrary(List<string> Roots, List<Song> Songs, List<string> Favorites, List<MusicList> Lists)
 {
+    internal const int MaxTracks=20000,MaxLists=200,MaxRoots=64,MaxPlaylistReferences=50000,MaxScanEntries=250000;
+    internal const int MaxIndexBytes=32*1024*1024,MaxImportBytes=8*1024*1024;
     private static readonly HashSet<string> Extensions = new(StringComparer.OrdinalIgnoreCase)
         { ".mp3", ".flac", ".m4a", ".aac", ".wma", ".wav", ".ogg", ".opus", ".alac" };
 
-    internal static IEnumerable<(string File, string Relative)> Files(IEnumerable<string> roots)
+    internal static IEnumerable<(string File, string Relative)> Files(IEnumerable<string> roots,CancellationToken cancel=default)
     {
+        int visited=0;
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var options = new EnumerationOptions
         {
-            RecurseSubdirectories = true, IgnoreInaccessible = true,
+            RecurseSubdirectories = true, IgnoreInaccessible = true, MaxRecursionDepth=32,
             AttributesToSkip = FileAttributes.ReparsePoint | FileAttributes.System | FileAttributes.Hidden
         };
-        foreach (var root in roots)
+        foreach (var root in roots.Take(MaxRoots))
         {
-            if (!Directory.Exists(root)) continue;
+            cancel.ThrowIfCancellationRequested();
+            if (!Path.IsPathFullyQualified(root)||!Directory.Exists(root)) continue;
+            if((File.GetAttributes(root)&FileAttributes.ReparsePoint)!=0)continue;
             foreach (var path in Directory.EnumerateFiles(root, "*", options))
             {
+                cancel.ThrowIfCancellationRequested();
+                if(++visited>MaxScanEntries)throw new InvalidDataException("Music scan entry limit.");
                 if (!Extensions.Contains(Path.GetExtension(path)) || !seen.Add(path)) continue;
                 var directory = Path.GetDirectoryName(path)!;
                 var relative = Path.GetRelativePath(root, directory).Replace('\\', '/');
@@ -40,6 +47,30 @@ internal record MusicLibrary(List<string> Roots, List<Song> Songs, List<string> 
         }
     }
 
+    internal static string CleanTag(string? text,int max=300)=>new string((text??"").Where(ch=>!char.IsControl(ch)).Take(max).ToArray()).Trim();
+    internal static bool ValidTrack(Song song)=>song!=null&&!string.IsNullOrWhiteSpace(song.File)&&Path.IsPathFullyQualified(song.File)&&
+        song.File.Length<=4096&&Extensions.Contains(Path.GetExtension(song.File))&&
+        !string.IsNullOrWhiteSpace(song.Title)&&song.Title.Length<=300&&song.Artist!=null&&song.Artist.Length<=300&&song.Album!=null&&song.Album.Length<=300&&
+        song.RelativePath!=null&&song.RelativePath.Length<=4096&&song.Seconds is >=0 and <=31536000;
+    internal static bool Valid(MusicLibrary library)
+    {
+        if(library.Songs==null||library.Roots==null||library.Lists==null||library.Favorites==null||
+            library.Songs.Count>MaxTracks||library.Roots.Count>MaxRoots||library.Lists.Count>MaxLists||
+            library.Favorites.Count>MaxTracks||library.Songs.Any(s=>!ValidTrack(s))||
+            library.Songs.Select(s=>s.File).Distinct(StringComparer.OrdinalIgnoreCase).Count()!=library.Songs.Count||
+            library.Roots.Any(r=>string.IsNullOrWhiteSpace(r)||r.Length>4096||!Path.IsPathFullyQualified(r))||
+            library.Favorites.Any(f=>string.IsNullOrWhiteSpace(f)||f.Length>4096||!Path.IsPathFullyQualified(f)))return false;
+        int refs=0;
+        var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach(var list in library.Lists)
+        {
+            if(list==null||string.IsNullOrWhiteSpace(list.Name)||list.Name.Length>100||!names.Add(list.Name)||list.Files==null||
+                list.Files.Count>MaxTracks||list.Files.Any(f=>string.IsNullOrWhiteSpace(f)||f.Length>4096||!Path.IsPathFullyQualified(f))||
+                list.Files.Count>MaxPlaylistReferences-refs)return false;
+            refs+=list.Files.Count;
+        }
+        return true;
+    }
     internal List<Song> Filter(string query, int mode, string? group, MusicList? playlist)
     {
         IEnumerable<Song> result = Songs;

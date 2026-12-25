@@ -130,6 +130,8 @@
       <Button x:Name="MusicRemove" x:Uid="MusicRemove" Click="MusicRemove_Click"/>
       <Button x:Name="MusicDelete" x:Uid="MusicDelete" Click="MusicDelete_Click"/>
       <Button x:Uid="MusicExport" Click="MusicExport_Click"/>
+      <Button x:Uid="MusicImport" Click="MusicImport_Click"/>
+      <Button x:Name="MusicCancelScan" x:Uid="MusicCancel" Click="MusicCancelScan_Click" IsEnabled="False"/>
     </StackPanel>
   </ScrollViewer>
   <Grid Grid.Row="1" ColumnSpacing="8">
@@ -150,7 +152,16 @@
       <TextBlock x:Name="MusicNow" VerticalAlignment="Center"/>
     </StackPanel>
   </ScrollViewer>
-  <MediaPlayerElement Grid.Row="5" x:Name="MusicPlayerView" Height="110" AreTransportControlsEnabled="True"/>
+  <Grid Grid.Row="5" ColumnSpacing="10">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Width="132" Height="132" CornerRadius="8" Background="#173247">
+      <Grid>
+        <SymbolIcon x:Name="MusicCoverFallback" Symbol="MusicInfo" Foreground="#AFC9DC" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <Image x:Name="MusicCoverImage" Stretch="UniformToFill" Visibility="Collapsed"/>
+      </Grid>
+    </Border>
+    <MediaPlayerElement Grid.Column="1" x:Name="MusicPlayerView" Height="132" AreTransportControlsEnabled="True"/>
+  </Grid>
 </Grid>
 <Grid Grid.Row="1" x:Name="DivxContent" Visibility="Collapsed" ColumnSpacing="12">
   <Grid.ColumnDefinitions><ColumnDefinition x:Name="DivxListColumn" Width="2*" MinWidth="180"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>

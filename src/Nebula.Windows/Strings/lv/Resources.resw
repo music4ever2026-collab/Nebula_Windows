@@ -362,4 +362,16 @@
   <data name="DiscoveryShowSearch" xml:space="preserve"><value>Meklēšanas rezultāti</value></data>
   <data name="DiscoveryAdded" xml:space="preserve"><value>Saglabāts sarakstā.</value></data>
   <data name="DiscoveryRemoved" xml:space="preserve"><value>Noņemts no saraksta.</value></data>
+  <data name="MusicImport.Content" xml:space="preserve"><value>Importēt atskaņošanas sarakstu</value></data>
+  <data name="MusicCancel.Content" xml:space="preserve"><value>Atcelt skenēšanu</value></data>
+  <data name="MusicLimit" xml:space="preserve"><value>Sasniegts bibliotēkas limits (20 000 ierakstu / 64 mapes / 200 sarakstu).</value></data>
+  <data name="MusicScanCancelled" xml:space="preserve"><value>Skenēšana atcelta; iepriekšējā bibliotēka saglabāta.</value></data>
+  <data name="MusicImportMatched" xml:space="preserve"><value>Atbilstošie ieraksti:</value></data>
+  <data name="MusicImportMissing" xml:space="preserve"><value>Trūkstošie vai neskaidrie ieraksti:</value></data>
+  <data name="MusicImportSkipped" xml:space="preserve"><value>Saraksti bez atbilstībām:</value></data>
+  <data name="MusicImportReplaced" xml:space="preserve"><value>Aizstāt sarakstus ar vienādu nosaukumu:</value></data>
+  <data name="MusicImportConfirm" xml:space="preserve"><value>Tiek atlasīti tikai vietējie indeksētie ieraksti. Saraksti ar vienādu nosaukumu tiek aizstāti; oriģinālie faili paliek.</value></data>
+  <data name="MusicImportTitle" xml:space="preserve"><value>Importēt NEBULA atskaņošanas sarakstu dublējumu</value></data>
+  <data name="MusicImportApply" xml:space="preserve"><value>Importēt</value></data>
+  <data name="MusicImportError" xml:space="preserve"><value>Dublējumu neizdevās importēt.</value></data>
 </root>

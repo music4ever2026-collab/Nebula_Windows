@@ -362,4 +362,16 @@
   <data name="DiscoveryShowSearch" xml:space="preserve"><value>የፍለጋ ውጤቶች</value></data>
   <data name="DiscoveryAdded" xml:space="preserve"><value>ተቀምጧል።</value></data>
   <data name="DiscoveryRemoved" xml:space="preserve"><value>ከዝርዝሩ ተወግዷል።</value></data>
+  <data name="MusicImport.Content" xml:space="preserve"><value>የማጫወቻ ዝርዝር አስገባ</value></data>
+  <data name="MusicCancel.Content" xml:space="preserve"><value>ቅኝት ሰርዝ</value></data>
+  <data name="MusicLimit" xml:space="preserve"><value>የቤተ መጻሕፍት ገደብ ደርሷል (20,000 ዘፈኖች / 64 አቃፊዎች / 200 ዝርዝሮች)።</value></data>
+  <data name="MusicScanCancelled" xml:space="preserve"><value>ቅኝቱ ተሰርዟል፤ የቀድሞው ቤተ መጻሕፍት ተጠብቋል።</value></data>
+  <data name="MusicImportMatched" xml:space="preserve"><value>የተዛመዱ ዘፈኖች፦</value></data>
+  <data name="MusicImportMissing" xml:space="preserve"><value>የጠፉ ወይም ያልተለዩ ዘፈኖች፦</value></data>
+  <data name="MusicImportSkipped" xml:space="preserve"><value>ዘፈን የሌላቸው ዝርዝሮች፦</value></data>
+  <data name="MusicImportReplaced" xml:space="preserve"><value>ተመሳሳይ ስም ያላቸውን ዝርዝሮች ቀይር፦</value></data>
+  <data name="MusicImportConfirm" xml:space="preserve"><value>አካባቢያዊ የተመዘገቡ ዘፈኖች ብቻ ይዛመዳሉ። ዝርዝሮች ይተካሉ፤ ዋና ፋይሎች ይቀራሉ።</value></data>
+  <data name="MusicImportTitle" xml:space="preserve"><value>NEBULA ዝርዝር ምትኬ አስገባ</value></data>
+  <data name="MusicImportApply" xml:space="preserve"><value>አስገባ</value></data>
+  <data name="MusicImportError" xml:space="preserve"><value>ምትኬውን ማስገባት አልተቻለም።</value></data>
 </root>

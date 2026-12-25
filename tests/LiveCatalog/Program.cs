@@ -942,3 +942,44 @@ try
     Check(!DiscoveryRateGate.CanRequest(nowDisc,nowDisc.AddMinutes(-1)),"Discovery rate gate fails closed on clock rollback");
 }
 finally{discoveryDir.Delete(true);}
+
+
+var musicArtRoot=Directory.CreateTempSubdirectory("nebula-music-art-");
+try
+{
+    var aFolder=Directory.CreateDirectory(Path.Combine(musicArtRoot.FullName,"A"));
+    var bFolder=Directory.CreateDirectory(Path.Combine(musicArtRoot.FullName,"B"));
+    var aSongFile=Path.Combine(aFolder.FullName,"shared.mp3");var bSongFile=Path.Combine(bFolder.FullName,"shared.mp3");
+    var uniqueSongFile=Path.Combine(aFolder.FullName,"unique.flac");
+    File.WriteAllText(aSongFile,"fixture A");File.WriteAllText(bSongFile,"fixture B");File.WriteAllText(uniqueSongFile,"fixture C");
+    var songA=new Song(aSongFile,"A","Artist","Album","A/",180);
+    var songB=new Song(bSongFile,"B","Artist","Album","B/",180);
+    var songC=new Song(uniqueSongFile,"C","Artist","Album","A/",180);
+    var musicFixture=new MusicLibrary([musicArtRoot.FullName],[songA,songB,songC],[],[new("Existing",[songB.File])]);
+    string Backup(string name,params (string Path,string File)[] entries)=>System.Text.Json.JsonSerializer.Serialize(new{format="nebula-playlists",version=1,
+        playlists=new[]{new{name,tracks=entries.Select(x=>new{relativePath=x.Path,fileName=x.File})}}});
+    var import=MusicPlaylistImport.Parse(Backup("New",("A/","shared.mp3"),("B/","shared.mp3"),("Android/Music/","unique.flac")),musicFixture);
+    Check(import.Matched==3&&import.Missing==0&&import.Lists.Last().Files.SequenceEqual(new[]{aSongFile,bSongFile,uniqueSongFile}),"music playlist Android relative match and unique filename fallback");
+    var ambiguous=MusicPlaylistImport.Parse(Backup("Existing",("Unknown/","shared.mp3")),musicFixture);
+    Check(ambiguous.Matched==0&&ambiguous.Missing==1&&ambiguous.Skipped==1&&ambiguous.Lists.Single().Files.SequenceEqual(new[]{bSongFile}),"music ambiguous filename cannot replace existing list with empty");
+    var malicious=MusicPlaylistImport.Parse(Backup("Other",("../","unique.flac"),("","../unique.flac"),("C:/bad","unique.flac")),musicFixture);
+    Check(malicious.Missing==3&&malicious.Skipped==1&&malicious.Lists.Count==1,"music import never resolves unsafe external paths");
+    var replacement=MusicPlaylistImport.Parse(Backup("existing",("A/","shared.mp3")),musicFixture);
+    Check(replacement.Replaced==1&&replacement.Lists.Single().Files.SequenceEqual(new[]{aSongFile})&&File.Exists(bSongFile),"music explicit replacement updates playlist metadata only");
+    var roundtrip=MusicPlaylistImport.Parse(musicFixture.Export(),musicFixture);
+    Check(roundtrip.Matched==1&&roundtrip.Lists.Single().Files.SequenceEqual(new[]{bSongFile}),"music Android-compatible playlist export/import roundtrip");
+    try{MusicPlaylistImport.Parse("{\"format\":\"wrong\",\"version\":1,\"playlists\":[]}",musicFixture);throw new Exception("Invalid backup accepted");}
+    catch(InvalidDataException){Check(true,"music invalid backup format rejected");}
+    string coverPath=Path.Combine(aFolder.FullName,"cover.jpg"),folderPath=Path.Combine(aFolder.FullName,"folder.png");
+    File.WriteAllBytes(folderPath,[1,2,3]);File.WriteAllBytes(coverPath,[4,5,6]);
+    Check(MusicArtworkPath.FolderCover(aSongFile)==coverPath,"music local artwork conventional names and priority");
+    using(var large=new FileStream(coverPath,FileMode.Create,FileAccess.Write)){large.SetLength(MusicArtworkPath.MaxCoverBytes+1L);}
+    Check(MusicArtworkPath.FolderCover(aSongFile)==folderPath,"music oversized cover skipped for local fallback");
+    Check(MusicArtworkPath.FolderCover(bSongFile)==null&&!MusicLibrary.Valid(musicFixture with{Songs=[songA,songA]}),"music no cross-folder artwork and duplicate library IDs rejected");
+    using(var cancelled=new CancellationTokenSource())
+    {
+        cancelled.Cancel();try{_ = MusicLibrary.Files([musicArtRoot.FullName],cancelled.Token).ToArray();throw new Exception("Music scan cancellation ignored");}
+        catch(OperationCanceledException){Check(true,"music scan cancellation before traversal");}
+    }
+}
+finally{musicArtRoot.Delete(true);}

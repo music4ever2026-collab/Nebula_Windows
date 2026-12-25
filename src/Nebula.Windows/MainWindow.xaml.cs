@@ -77,6 +77,7 @@ public sealed partial class MainWindow : Window
         if (page != "live") GuidePanel.Visibility = Visibility.Collapsed;
         if (page != "live" && _liveStation != null) StopLive();
         MusicContent.Visibility = page == "music" ? Visibility.Visible : Visibility.Collapsed;
+        if(page=="music")OpenMusicPage();else LeaveMusicPage();
         BrowserContent.Visibility = page == "browser" ? Visibility.Visible : Visibility.Collapsed;
         DivxContent.Visibility = page == "divx" ? Visibility.Visible : Visibility.Collapsed;
         if (page == "divx") OpenDivxPage(); else LeaveDivxPage();

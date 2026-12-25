@@ -362,4 +362,16 @@
   <data name="DiscoveryShowSearch" xml:space="preserve"><value>Лахарна карийнар</value></data>
   <data name="DiscoveryAdded" xml:space="preserve"><value>Дазаш чу Ӏалашъина.</value></data>
   <data name="DiscoveryRemoved" xml:space="preserve"><value>Дазаш чуьра дӀадаьккхина.</value></data>
+  <data name="MusicImport.Content" xml:space="preserve"><value>Плейлист импорт</value></data>
+  <data name="MusicCancel.Content" xml:space="preserve"><value>Скан юхадаккха</value></data>
+  <data name="MusicLimit" xml:space="preserve"><value>Библиотекан йист кхаьчна (20 000 трек / 64 папка / 200 плейлист).</value></data>
+  <data name="MusicScanCancelled" xml:space="preserve"><value>Скан юхадаьккхина; хьалхара библиотека Ӏалашъина.</value></data>
+  <data name="MusicImportMatched" xml:space="preserve"><value>Нийса догӀуш трекаш:</value></data>
+  <data name="MusicImportMissing" xml:space="preserve"><value>Доцуш я ца хаьржаделла трекаш:</value></data>
+  <data name="MusicImportSkipped" xml:space="preserve"><value>Трекаш доцу мугӀарш:</value></data>
+  <data name="MusicImportReplaced" xml:space="preserve"><value>Цхьана цӀера мугӀарш хийца:</value></data>
+  <data name="MusicImportConfirm" xml:space="preserve"><value>Локальни индекс йина трекаш бен ца догӀу. Цхьана цӀера мугӀарш хийцина; оригинал файлаш йисна.</value></data>
+  <data name="MusicImportTitle" xml:space="preserve"><value>NEBULA-н плейлист копи импорт</value></data>
+  <data name="MusicImportApply" xml:space="preserve"><value>Импорт</value></data>
+  <data name="MusicImportError" xml:space="preserve"><value>Плейлист копи импорт ян ца хилла.</value></data>
 </root>

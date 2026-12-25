@@ -362,4 +362,16 @@
   <data name="DiscoveryShowSearch" xml:space="preserve"><value>نتایج جستجو</value></data>
   <data name="DiscoveryAdded" xml:space="preserve"><value>در فهرست ذخیره شد.</value></data>
   <data name="DiscoveryRemoved" xml:space="preserve"><value>از فهرست حذف شد.</value></data>
+  <data name="MusicImport.Content" xml:space="preserve"><value>وارد کردن فهرست پخش</value></data>
+  <data name="MusicCancel.Content" xml:space="preserve"><value>لغو اسکن</value></data>
+  <data name="MusicLimit" xml:space="preserve"><value>سقف کتابخانه (۲۰٬۰۰۰ آهنگ / ۶۴ پوشه / ۲۰۰ فهرست).</value></data>
+  <data name="MusicScanCancelled" xml:space="preserve"><value>اسکن لغو شد؛ کتابخانه قبلی حفظ شد.</value></data>
+  <data name="MusicImportMatched" xml:space="preserve"><value>آهنگ‌های مطابق:</value></data>
+  <data name="MusicImportMissing" xml:space="preserve"><value>آهنگ‌های گمشده یا مبهم:</value></data>
+  <data name="MusicImportSkipped" xml:space="preserve"><value>فهرست‌های بدون آهنگ مطابق:</value></data>
+  <data name="MusicImportReplaced" xml:space="preserve"><value>جایگزینی فهرست‌های هم‌نام:</value></data>
+  <data name="MusicImportConfirm" xml:space="preserve"><value>فقط آهنگ‌های محلی و فهرست‌شده تطبیق داده می‌شوند. فهرست‌های هم‌نام جایگزین و فایل‌های اصلی حفظ می‌شوند.</value></data>
+  <data name="MusicImportTitle" xml:space="preserve"><value>وارد کردن پشتیبان فهرست NEBULA</value></data>
+  <data name="MusicImportApply" xml:space="preserve"><value>وارد کردن</value></data>
+  <data name="MusicImportError" xml:space="preserve"><value>وارد کردن پشتیبان ممکن نبود.</value></data>
 </root>

@@ -362,4 +362,16 @@
   <data name="DiscoveryShowSearch" xml:space="preserve"><value>نتائج البحث</value></data>
   <data name="DiscoveryAdded" xml:space="preserve"><value>حُفظ في القائمة.</value></data>
   <data name="DiscoveryRemoved" xml:space="preserve"><value>أُزيل من القائمة.</value></data>
+  <data name="MusicImport.Content" xml:space="preserve"><value>استيراد قائمة تشغيل</value></data>
+  <data name="MusicCancel.Content" xml:space="preserve"><value>إلغاء الفحص</value></data>
+  <data name="MusicLimit" xml:space="preserve"><value>تم بلوغ حد المكتبة (20,000 مقطع / 64 مجلدًا / 200 قائمة).</value></data>
+  <data name="MusicScanCancelled" xml:space="preserve"><value>أُلغي فحص الموسيقى؛ بقيت المكتبة السابقة.</value></data>
+  <data name="MusicImportMatched" xml:space="preserve"><value>المقاطع المطابقة:</value></data>
+  <data name="MusicImportMissing" xml:space="preserve"><value>المقاطع المفقودة أو الملتبسة:</value></data>
+  <data name="MusicImportSkipped" xml:space="preserve"><value>القوائم دون مقاطع مطابقة:</value></data>
+  <data name="MusicImportReplaced" xml:space="preserve"><value>استبدال القوائم بنفس الاسم:</value></data>
+  <data name="MusicImportConfirm" xml:space="preserve"><value>تتم مطابقة المقاطع المحلية المفهرسة فقط. تُستبدل القوائم بنفس الاسم وتبقى الملفات الأصلية.</value></data>
+  <data name="MusicImportTitle" xml:space="preserve"><value>استيراد نسخة قوائم NEBULA</value></data>
+  <data name="MusicImportApply" xml:space="preserve"><value>استيراد</value></data>
+  <data name="MusicImportError" xml:space="preserve"><value>تعذر استيراد النسخة الاحتياطية.</value></data>
 </root>

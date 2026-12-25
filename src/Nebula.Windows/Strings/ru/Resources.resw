@@ -362,4 +362,16 @@
   <data name="DiscoveryShowSearch" xml:space="preserve"><value>Результаты поиска</value></data>
   <data name="DiscoveryAdded" xml:space="preserve"><value>Добавлено в список просмотра.</value></data>
   <data name="DiscoveryRemoved" xml:space="preserve"><value>Удалено из списка.</value></data>
+  <data name="MusicImport.Content" xml:space="preserve"><value>Импорт плейлиста</value></data>
+  <data name="MusicCancel.Content" xml:space="preserve"><value>Отменить сканирование</value></data>
+  <data name="MusicLimit" xml:space="preserve"><value>Достигнут предел библиотеки (20 000 треков / 64 папки / 200 плейлистов).</value></data>
+  <data name="MusicScanCancelled" xml:space="preserve"><value>Сканирование отменено; прежняя библиотека сохранена.</value></data>
+  <data name="MusicImportMatched" xml:space="preserve"><value>Найденные треки:</value></data>
+  <data name="MusicImportMissing" xml:space="preserve"><value>Отсутствующие или неоднозначные треки:</value></data>
+  <data name="MusicImportSkipped" xml:space="preserve"><value>Списки без совпадений:</value></data>
+  <data name="MusicImportReplaced" xml:space="preserve"><value>Заменить одноимённые списки:</value></data>
+  <data name="MusicImportConfirm" xml:space="preserve"><value>Сопоставляются только локальные индексированные треки. Одноимённые списки заменяются; исходные файлы сохраняются.</value></data>
+  <data name="MusicImportTitle" xml:space="preserve"><value>Импорт резервной копии плейлистов NEBULA</value></data>
+  <data name="MusicImportApply" xml:space="preserve"><value>Импортировать</value></data>
+  <data name="MusicImportError" xml:space="preserve"><value>Не удалось импортировать резервную копию.</value></data>
 </root>

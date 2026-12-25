@@ -16,12 +16,13 @@ public sealed partial class MainWindow
     private readonly MusicQueue _queue = new();
     private List<Song> _tracks = [];
     private bool _changingMusic;
-    private bool _musicActive;
+    private bool _musicActive,_musicPage,_musicLoaded,_musicLoading,_musicClosing,_musicCanSave=true,_musicCommitBusy,_musicPickerBusy;
+    private CancellationTokenSource? _musicScan;
     private string MusicPath => Path.Combine(Path.GetDirectoryName(_liveCache)!, "music.json");
     private MusicList? CurrentList => MusicMode.SelectedIndex >= 5 ?
         _music.Lists.ElementAtOrDefault(MusicMode.SelectedIndex - 5) : null;
 
-    private async void InitializeMusic()
+    private void InitializeMusic()
     {
         MusicPlayerView.SetMediaPlayer(_musicPlayer);
         MusicPlayerView.TransportControls.IsCompact = true;
@@ -33,27 +34,41 @@ public sealed partial class MainWindow
         });
         _musicPlayer.MediaFailed += (_, _) => DispatcherQueue.TryEnqueue(() =>
             MusicMessage.Text = _resources.GetString("RadioPlaybackError"));
-        Closed += (_, _) => _musicPlayer.Dispose();
-        MusicContent.IsHitTestVisible = false;
+        Closed += (_, _) => { _musicClosing=true;_musicPage=false;_musicScan?.Cancel();ClearMusicCover();_musicPlayer.Dispose(); };
+    }
+
+    private async void OpenMusicPage()
+    {
+        _musicPage=true;
+        if(_musicActive&&_queue.Current is {} current)RequestMusicCover(current);
+        if(_musicLoaded||_musicLoading||_musicClosing)return;
+        _musicLoading=true;MusicContent.IsHitTestVisible=false;
         try
         {
             if (File.Exists(MusicPath))
             {
                 await using var file = File.OpenRead(MusicPath);
+                if(file.Length<=0||file.Length>MusicLibrary.MaxIndexBytes)throw new InvalidDataException();
                 var saved = await JsonSerializer.DeserializeAsync<MusicLibrary>(file);
-                if (saved?.Songs == null || saved.Lists == null || saved.Favorites == null || saved.Roots == null)
+                if(saved==null||!MusicLibrary.Valid(saved))
                     throw new InvalidDataException();
                 _music = saved;
             }
-            SetMusicMode(0);
+            _musicLoaded=true;SetMusicMode(0);
         }
         catch (Exception)
         {
+            _musicLoaded=true;_musicCanSave=false;
             MusicMessage.Text = _resources.GetString("LiveLoadError");
             MusicActions.Visibility = Visibility.Collapsed;
         }
-        finally { MusicContent.IsHitTestVisible = true; }
+        finally { _musicLoading=false;if(!_musicClosing)MusicContent.IsHitTestVisible=true; }
     }
+    private void LeaveMusicPage()
+    {
+        if(!_musicPage)return;_musicPage=false;_musicScan?.Cancel();ClearMusicCover();
+    }
+    private void MusicCancelScan_Click(object sender,RoutedEventArgs e)=>_musicScan?.Cancel();
 
     private void SetMusicMode(int mode)
     {
@@ -96,68 +111,96 @@ public sealed partial class MainWindow
     private void MusicGroup_Changed(object sender, SelectionChangedEventArgs e) => FilterSongs();
     private void MusicSearch_Changed(object sender, TextChangedEventArgs e) => FilterSongs();
 
-    private async Task CommitMusicAsync(MusicLibrary next, int mode)
+    private async Task<bool> CommitMusicAsync(MusicLibrary next,int mode)
     {
-        MusicActions.IsHitTestVisible = false;
+        if(_musicCommitBusy||!_musicCanSave||_musicClosing)return false;
+        if(!MusicLibrary.Valid(next)){MusicMessage.Text=_resources.GetString("MusicLimit");return false;}
+        _musicCommitBusy=true;MusicActions.IsHitTestVisible=false;
+        string temporary=MusicPath+"."+Guid.NewGuid().ToString("N")+".tmp";bool owned=false;
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(MusicPath)!);
-            await using (var file = File.Create(MusicPath + ".tmp"))
-                await JsonSerializer.SerializeAsync(file, next);
-            File.Move(MusicPath + ".tmp", MusicPath, true);
-            _music = next;
-            SetMusicMode(mode);
+            await using(var file=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None))
+            {owned=true;await JsonSerializer.SerializeAsync(file,next);if(file.Length>MusicLibrary.MaxIndexBytes)throw new InvalidDataException("Music index limit.");await file.FlushAsync();}
+            File.Move(temporary,MusicPath,true);owned=false;
+            _music=next;if(!_musicClosing)SetMusicMode(mode);return true;
         }
-        catch (Exception) { MusicMessage.Text = _resources.GetString("LiveLoadError"); }
-        finally { MusicActions.IsHitTestVisible = true; }
+        catch(Exception){if(!_musicClosing)MusicMessage.Text=_resources.GetString("LiveLoadError");return false;}
+        finally
+        {
+            if(owned)try{File.Delete(temporary);}catch(Exception){}
+            _musicCommitBusy=false;if(!_musicClosing)MusicActions.IsHitTestVisible=true;
+        }
     }
 
-    private async void MusicFolder_Click(object sender, RoutedEventArgs e)
+    private async void MusicFolder_Click(object sender,RoutedEventArgs e)
     {
+        if(!_musicLoaded||_musicPickerBusy||_musicScan!=null||_musicCommitBusy||!_musicCanSave)return;
+        _musicPickerBusy=true;
         try
         {
-            var picker = new FolderPicker();
-            WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(this));
+            var picker=new FolderPicker();
+            WinRT.Interop.InitializeWithWindow.Initialize(picker,WinRT.Interop.WindowNative.GetWindowHandle(this));
             picker.FileTypeFilter.Add("*");
-            if (await picker.PickSingleFolderAsync() is { } folder && folder.Path.Length > 0)
-                await ScanMusicAsync(_music.Roots.Append(folder.Path).Distinct(StringComparer.OrdinalIgnoreCase).ToList());
+            if(await picker.PickSingleFolderAsync() is {} folder&&folder.Path.Length>0&&_musicPage&&!_musicClosing)
+            {
+                var roots=_music.Roots.Append(folder.Path).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                if(roots.Count>MusicLibrary.MaxRoots)MusicMessage.Text=_resources.GetString("MusicLimit");
+                else await ScanMusicAsync(roots);
+            }
         }
-        catch (Exception) { MusicMessage.Text = _resources.GetString("LiveLoadError"); }
+        catch(Exception){if(!_musicClosing)MusicMessage.Text=_resources.GetString("LiveLoadError");}
+        finally{_musicPickerBusy=false;}
     }
-
-    private async void MusicScan_Click(object sender, RoutedEventArgs e) => await ScanMusicAsync(_music.Roots);
-
+    private async void MusicScan_Click(object sender,RoutedEventArgs e)
+    {if(!_musicPickerBusy)await ScanMusicAsync(_music.Roots);}
     private async Task ScanMusicAsync(List<string> roots)
     {
-        MusicActions.IsHitTestVisible = false;
-        var token = _liveLifetime.Token;
-        MusicMessage.Text = _resources.GetString("LiveLoading");
+        if(!_musicLoaded||_musicScan!=null||_musicCommitBusy||!_musicCanSave||_musicClosing||!_musicPage)return;
+        var job=CancellationTokenSource.CreateLinkedTokenSource(_liveLifetime.Token);_musicScan=job;
+        var token=job.Token;MusicActions.IsHitTestVisible=true;MusicCancelScan.IsEnabled=true;
+        foreach(var element in MusicActions.Children.OfType<Button>())if(element!=MusicCancelScan)element.IsEnabled=false;
+        MusicMessage.Text=_resources.GetString("LiveLoading");
         try
         {
-            var songs = await Task.Run(async () =>
+            var result=await Task.Run(async()=>
             {
-                var indexed = new List<Song>();
-                foreach (var (path, relative) in MusicLibrary.Files(roots))
+                var indexed=new List<Song>();bool limited=false;
+                foreach(var (path,relative) in MusicLibrary.Files(roots,token))
                 {
                     token.ThrowIfCancellationRequested();
-                    var fallback = Path.GetFileNameWithoutExtension(path);
+                    if(indexed.Count>=MusicLibrary.MaxTracks){limited=true;break;}
+                    if(path.Length>4096||relative.Length>4096)continue;
+                    var fallback=MusicLibrary.CleanTag(Path.GetFileNameWithoutExtension(path));
+                    if(fallback.Length==0)fallback=MusicLibrary.CleanTag(Path.GetFileName(path));
                     try
                     {
-                        var file = await StorageFile.GetFileFromPathAsync(path);
-                        var tags = await file.Properties.GetMusicPropertiesAsync();
-                        indexed.Add(new Song(path, string.IsNullOrWhiteSpace(tags.Title) ? fallback : tags.Title,
-                            tags.Artist ?? "", tags.Album ?? "", relative, (long)tags.Duration.TotalSeconds));
+                        var file=await StorageFile.GetFileFromPathAsync(path);
+                        var tags=await file.Properties.GetMusicPropertiesAsync();
+                        token.ThrowIfCancellationRequested();
+                        string title=MusicLibrary.CleanTag(tags.Title);
+                        indexed.Add(new Song(path,title.Length==0?fallback:title,MusicLibrary.CleanTag(tags.Artist),
+                            MusicLibrary.CleanTag(tags.Album),relative,Math.Clamp((long)tags.Duration.TotalSeconds,0,31536000)));
                     }
-                    catch (Exception) { indexed.Add(new Song(path, fallback, "", "", relative, 0)); }
+                    catch(OperationCanceledException){throw;}
+                    catch(Exception){indexed.Add(new Song(path,fallback,"","",relative,0));}
                 }
-                return indexed.OrderBy(t => t.Title).ToList();
-            }, token);
-            if (!token.IsCancellationRequested)
-                await CommitMusicAsync(_music with { Songs = songs, Roots = roots }, 0);
+                return (Songs:indexed.OrderBy(t=>t.Title,StringComparer.CurrentCultureIgnoreCase).ToList(),Limited:limited);
+            },token);
+            if(!token.IsCancellationRequested&&_musicPage&&!_musicClosing&&await CommitMusicAsync(_music with{Songs=result.Songs,Roots=roots},0)&&result.Limited)
+                MusicMessage.Text+=" · "+_resources.GetString("MusicLimit");
         }
-        catch (OperationCanceledException) { }
-        catch (Exception) { MusicMessage.Text = _resources.GetString("LiveLoadError"); }
-        finally { MusicActions.IsHitTestVisible = true; }
+        catch(OperationCanceledException){if(_musicPage&&!_musicClosing)MusicMessage.Text=_resources.GetString("MusicScanCancelled");}
+        catch(Exception){if(!_musicClosing)MusicMessage.Text=_resources.GetString("LiveLoadError");}
+        finally
+        {
+            _musicScan=null;job.Dispose();
+            if(!_musicClosing)
+            {
+                foreach(var button in MusicActions.Children.OfType<Button>())button.IsEnabled=true;
+                MusicCancelScan.IsEnabled=false;MusicActions.IsHitTestVisible=true;
+            }
+        }
     }
 
     private List<string> SelectedFiles() => MusicTracks.SelectedItems.OfType<Song>().Select(s => s.File).ToList();
@@ -259,7 +302,7 @@ public sealed partial class MainWindow
     }
     private void StopMusic()
     {
-        _musicActive = false;
+        _musicActive = false;ClearMusicCover();
         _musicPlayer.Pause();
         _musicPlayer.Source = null;
         MusicNow.Text = "";
@@ -277,6 +320,7 @@ public sealed partial class MainWindow
             _musicPlayer.Source = MediaSource.CreateFromUri(new Uri(song.File));
             _musicActive = true;
             MusicNow.Text = song.ToString();
+            if(_musicPage)RequestMusicCover(song);
             _musicPlayer.Play();
         }
         catch (Exception) { MusicMessage.Text = _resources.GetString("RadioPlaybackError"); }

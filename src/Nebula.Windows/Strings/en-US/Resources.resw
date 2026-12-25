@@ -362,4 +362,16 @@
   <data name="DiscoveryShowSearch" xml:space="preserve"><value>Search results</value></data>
   <data name="DiscoveryAdded" xml:space="preserve"><value>Saved to watchlist.</value></data>
   <data name="DiscoveryRemoved" xml:space="preserve"><value>Removed from watchlist.</value></data>
+  <data name="MusicImport.Content" xml:space="preserve"><value>Import playlist</value></data>
+  <data name="MusicCancel.Content" xml:space="preserve"><value>Cancel scan</value></data>
+  <data name="MusicLimit" xml:space="preserve"><value>Library limit reached (max. 20,000 tracks / 64 folders / 200 playlists).</value></data>
+  <data name="MusicScanCancelled" xml:space="preserve"><value>Music scan canceled; previous library is preserved.</value></data>
+  <data name="MusicImportMatched" xml:space="preserve"><value>Matched tracks:</value></data>
+  <data name="MusicImportMissing" xml:space="preserve"><value>Missing or ambiguous tracks:</value></data>
+  <data name="MusicImportSkipped" xml:space="preserve"><value>Lists with no matching tracks:</value></data>
+  <data name="MusicImportReplaced" xml:space="preserve"><value>Replace same-named lists:</value></data>
+  <data name="MusicImportConfirm" xml:space="preserve"><value>Only local, already indexed tracks are matched. Same-named lists are replaced; original files remain intact.</value></data>
+  <data name="MusicImportTitle" xml:space="preserve"><value>Import NEBULA playlist backup</value></data>
+  <data name="MusicImportApply" xml:space="preserve"><value>Import</value></data>
+  <data name="MusicImportError" xml:space="preserve"><value>Playlist backup could not be imported.</value></data>
 </root>
