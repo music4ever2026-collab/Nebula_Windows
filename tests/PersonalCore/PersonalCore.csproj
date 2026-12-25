@@ -23,6 +23,7 @@
     <Compile Include="../../src/Nebula.Windows/Personal/PersonalPlaylistStore.cs" Link="PersonalPlaylistStore.cs" />
     <Compile Include="../../src/Nebula.Windows/Personal/PersonalAudioGate.cs" Link="PersonalAudioGate.cs" />
     <Compile Include="../../src/Nebula.Windows/Personal/PersonalWebPolicy.cs" Link="PersonalWebPolicy.cs" />
+    <Compile Include="../../src/Nebula.Windows/Personal/PersonalCbDirectory.cs" Link="PersonalCbDirectory.cs" />
     <PackageReference Include="SharpZipLib" Version="[1.4.2]" />
   </ItemGroup>
 </Project>

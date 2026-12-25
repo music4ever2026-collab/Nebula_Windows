@@ -122,6 +122,7 @@ public sealed partial class MainWindow
     {
         ClearPersonalPreview();
         if(PersonalPlaylistMode){RefreshPersonalStreamSelection();return;}
+        if(PersonalCbMode){RefreshPersonalCbSelection();return;}
         var selection=PersonalSelection();
         if(selection.Length!=1||_personalPreviewName==null||!PersonalCurrent(_personalViewRevision)||_personalOperationBusy)return;
         var item=selection[0];var format=PersonalPreviewPolicy.Format(item.Name);
@@ -191,6 +192,7 @@ public sealed partial class MainWindow
         if(!PersonalCurrent(_personalViewRevision)||_personalOperationBusy)return;
         if(_personalPrivatePlayer!=null){try{_personalPrivatePlayer.Play();}catch(Exception){}return;}
         if(PersonalPlaylistMode){PlayPersonalStream();return;}
+        if(PersonalCbMode){await PlayPersonalCbAsync();return;}
         var items=PersonalSelection();if(items.Length!=1)return;
         var item=items[0];var format=PersonalPreviewPolicy.Format(item.Name);
         if(format.Kind is not (PersonalPreviewKind.Video or PersonalPreviewKind.Audio))return;

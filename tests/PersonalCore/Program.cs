@@ -68,6 +68,25 @@ Check(PersonalWebPolicy.Allowed(PersonalWebProvider.CB,"about:blank")&&PersonalW
 Check(!PersonalWebPolicy.Allowed(PersonalWebProvider.CB,PersonalWebPolicy.Home(PersonalWebProvider.SC))&&
       !PersonalWebPolicy.Allowed(PersonalWebProvider.CB,"https://chaturbate.com.evil.invalid/"),"Personal web rejects cross-provider and lookalike domains");
 Check(new[]{"http://chaturbate.com/","file:///C:/test","javascript:alert(1)","https://user@chaturbate.com/","https://chaturbate.com:444/"}.All(x=>!PersonalWebPolicy.Allowed(PersonalWebProvider.CB,x)),"Personal web blocks unsafe navigation schemes and credentials");
+Check(PersonalCbDirectory.GenderCodes.SequenceEqual(new[]{"","f","m","c","t"})&&!PersonalCbDirectory.ValidGender("other")&&
+    PersonalCbDirectory.ValidUser("room_123")&&!PersonalCbDirectory.ValidUser("../room")&&!PersonalCbDirectory.ValidTag("line\nbreak"),"CB public filter and identifier validation");
+var cbTags=PersonalCbDirectory.ParseTags("""{"hashtags":[{"hashtag":"#music","room_count":4},{"hashtag":"music","room_count":9},{"hashtag":"test","room_count":"bad"},{"hashtag":""}]}""");
+Check(cbTags.Count==2&&cbTags[0].Name=="music"&&cbTags[0].Count==4&&cbTags[1].Count==0,"CB public tag parser bounds and deduplicates results");
+var cbRooms=PersonalCbDirectory.ParseRooms("""{"rooms":[{"username":"fixture_1","num_users":42,"room_status":"public","subject":"<b>Example</b>"},{"username":"fixture_1","num_users":9},{"username":"fixture_2","room_status":"private","num_users":7},{"username":"../bad"},{"username":"fixture_3","num_users":"bad"}]}""");
+Check(cbRooms.Count==2&&cbRooms[0].Username=="fixture_1"&&cbRooms[0].Viewers==42&&cbRooms[0].Subject=="Example"&&cbRooms[1].Username=="fixture_3","CB directory lists public entries and sanitized text only");
+var cbMany=System.Text.Json.JsonSerializer.Serialize(new{rooms=Enumerable.Range(0,200).Select(i=>new{username="fixture_"+i,num_users=i})});
+Check(PersonalCbDirectory.ParseRooms(cbMany).Count==PersonalCbDirectory.MaxRooms,"CB directory bounds large room responses");
+var cbStream=PersonalCbDirectory.ParsePublicStream("""{"room_status":"public","url":"https://unit.invalid/stream.m3u8?sig=fixture","cmaf_edge":true}""");
+Check(cbStream.AbsoluteUri=="https://unit.invalid/stream.m3u8?sig=fixture","CB authorized public URI returned without rewriting signed parameters");
+foreach(string status in new[]{"private","hidden","away","offline",""})
+{
+    try{PersonalCbDirectory.ParsePublicStream(System.Text.Json.JsonSerializer.Serialize(new{room_status=status,url="https://unit.invalid/stream.m3u8"}));throw new Exception("nonpublic stream accepted");}
+    catch(InvalidDataException){}
+}
+Check(true,"CB private restricted or missing public status refused");
+bool cbUnsafeRejected=false;try{PersonalCbDirectory.ParsePublicStream("""{"room_status":"public","url":"file:///C:/test.mp4"}""");}
+catch(InvalidDataException){cbUnsafeRejected=true;}
+Check(cbUnsafeRejected,"CB rejects non-HTTPS resolved stream");
 var temporary=Directory.CreateTempSubdirectory("nebula-personal-fixture-");
 try
 {

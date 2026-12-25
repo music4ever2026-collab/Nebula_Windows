@@ -42,10 +42,12 @@ public sealed partial class MainWindow
     {
         if(_personalFiles==null)return;
         _personalFiles.ItemsSource=null;
-        _personalFiles.SelectionMode=PersonalPlaylistMode?ListViewSelectionMode.Single:ListViewSelectionMode.Multiple;
-        _personalFiles.IsMultiSelectCheckBoxEnabled=!PersonalPlaylistMode;
-        if(_personalFileActions!=null)_personalFileActions.Visibility=PersonalPlaylistMode||PersonalWebMode?Visibility.Collapsed:Visibility.Visible;
+        _personalFiles.SelectionMode=PersonalPlaylistMode||PersonalCbMode||PersonalWebMode?ListViewSelectionMode.Single:ListViewSelectionMode.Multiple;
+        _personalFiles.IsMultiSelectCheckBoxEnabled=!PersonalPlaylistMode&&!PersonalCbMode&&!PersonalWebMode;
+        _personalFiles.DisplayMemberPath=PersonalCbMode?"DisplayName":"Name";
+        if(_personalFileActions!=null)_personalFileActions.Visibility=PersonalPlaylistMode||PersonalWebMode||PersonalCbMode?Visibility.Collapsed:Visibility.Visible;
         if(_personalPlaylistActions!=null)_personalPlaylistActions.Visibility=PersonalPlaylistMode?Visibility.Visible:Visibility.Collapsed;
+        if(_personalCbActions!=null)_personalCbActions.Visibility=PersonalCbMode?Visibility.Visible:Visibility.Collapsed;
         if(_personalManagerActions!=null)_personalManagerActions.Visibility=PersonalWebMode?Visibility.Collapsed:Visibility.Visible;
         if(_personalPreviewLayout!=null)_personalPreviewLayout.Visibility=PersonalWebMode?Visibility.Collapsed:Visibility.Visible;
         if(_personalListStatus!=null)_personalListStatus.Visibility=PersonalWebMode?Visibility.Collapsed:Visibility.Visible;

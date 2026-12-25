@@ -49,7 +49,7 @@ public sealed partial class MainWindow
 
     private void TogglePersonalSelection()
     {
-        if(_personalFiles==null||PersonalPlaylistMode||_personalOperationBusy||_personalSession?.IsUnlocked!=true)return;
+        if(_personalFiles==null||PersonalPlaylistMode||PersonalCbMode||_personalOperationBusy||_personalSession?.IsUnlocked!=true)return;
         if(_personalFiles.SelectedItems.Count==_personalFiles.Items.Count)_personalFiles.SelectedItems.Clear();
         else _personalFiles.SelectAll();
         UpdatePersonalActions();
@@ -59,7 +59,7 @@ public sealed partial class MainWindow
     {
         if(_personalImportAction==null||_personalCategory==null||_personalFiles==null)return;
         bool ready=_personalActive&&!_personalClosing&&_personalSession?.IsUnlocked==true&&!_personalOperationBusy;
-        int selected=PersonalPlaylistMode?(_personalFiles.SelectedItem==null?0:1):_personalFiles.SelectedItems.Count;
+        int selected=PersonalPlaylistMode||PersonalCbMode||PersonalWebMode?(_personalFiles.SelectedItem==null?0:1):_personalFiles.SelectedItems.Count;
         _personalCategory.IsEnabled=ready;_personalFiles.IsEnabled=ready;
         _personalImportAction.IsEnabled=ready;
         _personalBackupAction!.IsEnabled=_personalRestoreAction!.IsEnabled=ready;
@@ -68,7 +68,7 @@ public sealed partial class MainWindow
         _personalSelectAction!.IsEnabled=ready&&_personalFiles.Items.Count>0;
         _personalSelectAction.Content=PT(selected>0&&selected==_personalFiles.Items.Count?PersonalLabel.ClearSelection:PersonalLabel.SelectAll);
         _personalCancelAction!.IsEnabled=_personalOperationBusy&&_personalOperation?.IsCancellationRequested==false;
-        UpdatePersonalPlaylistActions(ready);
+        UpdatePersonalPlaylistActions(ready);UpdatePersonalCbButtons();
     }
 
     private void CancelPersonalOperations()
