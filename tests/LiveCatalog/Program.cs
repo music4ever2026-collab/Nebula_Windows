@@ -268,6 +268,11 @@ try
     var one=Path.Combine(sourceDir.FullName,"one.txt");
     var nested=Path.Combine(folder.FullName,"nested.txt");
     File.WriteAllText(one,"one");File.WriteAllText(nested,"nested");
+    // Fix synthetic metadata after writing all files so Windows lazy timestamp updates
+    // do not make a freshly created directory appear changed during unrelated tests.
+    var fixedTime=new DateTime(2020,1,2,3,4,0,DateTimeKind.Utc);
+    File.SetLastWriteTimeUtc(one,fixedTime);File.SetLastWriteTimeUtc(nested,fixedTime);
+    Directory.SetLastWriteTimeUtc(folder.FullName,fixedTime);
     Check(new[]{"..","../escape","a/b","a\\b","C:evil","NUL.txt","COM1","LPT².log","name.","name ","a\0b"}.All(n=>!CommanderFileOperations.ValidName(n))
        &&CommanderFileOperations.ValidName("Grüße 2026.txt"),"Commander invalid Windows names and reserved devices");
     var items=CommanderLibrary.List(sourceDir.FullName,default).Entries;
@@ -294,6 +299,12 @@ try
     try{CommanderFileOperations.Prepare(sourceDir.FullName,targetDir.FullName,[file,dir],default);throw new Exception("Copy collision accepted");}
     catch(IOException){Check(File.ReadAllText(Path.Combine(targetDir.FullName,"RENAMED.txt"))=="existing"&&!Directory.Exists(Path.Combine(targetDir.FullName,"Album")),"Commander preflight conflict keeps target and source");}
     File.Delete(Path.Combine(targetDir.FullName,"RENAMED.txt"));
+    // Verify that the exact directory timestamp check is still enforced.
+    Directory.SetLastWriteTimeUtc(folder.FullName,fixedTime.AddDays(1));
+    try{CommanderFileOperations.Prepare(sourceDir.FullName,targetDir.FullName,[dir],default);throw new Exception("Stale directory accepted");}
+    catch(IOException){Check(File.ReadAllText(nested)=="nested","Commander refreshed listing still rejects changed directory metadata");}
+    items=CommanderLibrary.List(sourceDir.FullName,default).Entries;
+    file=items.Single(e=>!e.IsFolder);dir=items.Single(e=>e.IsFolder);
     var plan=CommanderFileOperations.Prepare(sourceDir.FullName,targetDir.FullName,[file,dir],default);
     using(var cancel=new CancellationTokenSource())
     {
@@ -326,6 +337,8 @@ try
     var first=Path.Combine(sourceDir.FullName,"one.txt");
     var second=sourceDir.CreateSubdirectory("Two");
     File.WriteAllText(first,"one");File.WriteAllText(Path.Combine(second.FullName,"two.txt"),"two");
+    var fixedTime=new DateTime(2020,1,2,3,4,0,DateTimeKind.Utc);
+    File.SetLastWriteTimeUtc(first,fixedTime);File.SetLastWriteTimeUtc(Path.Combine(second.FullName,"two.txt"),fixedTime);Directory.SetLastWriteTimeUtc(second.FullName,fixedTime);
     var selection=CommanderLibrary.List(sourceDir.FullName,default).Entries.ToArray();
     var removal=CommanderFileOperations.PrepareRemoval(sourceDir.FullName,selection,default);
     Check(removal.Roots.Count==2&&removal.Roots.Sum(r=>r.Nodes.Count)==3,"Commander removal snapshot of exact selected roots");
@@ -374,6 +387,9 @@ try
     folder.CreateSubdirectory("Empty");
     File.WriteAllText(Path.Combine(folder.FullName,"data.txt"),"unique zip payload 123");
     File.WriteAllBytes(Path.Combine(sourceDir.FullName,"zero.dat"),[]);
+    var fixedTime=new DateTime(2020,1,2,3,4,0,DateTimeKind.Utc);
+    File.SetLastWriteTimeUtc(Path.Combine(folder.FullName,"data.txt"),fixedTime);File.SetLastWriteTimeUtc(Path.Combine(sourceDir.FullName,"zero.dat"),fixedTime);
+    Directory.SetLastWriteTimeUtc(Path.Combine(folder.FullName,"Empty"),fixedTime);Directory.SetLastWriteTimeUtc(folder.FullName,fixedTime);
     var selected=CommanderLibrary.List(sourceDir.FullName,default).Entries;
     var plan=CommanderFileOperations.PrepareArchive(sourceDir.FullName,selected,default);
     Check(CommanderZip.Create(plan,targetDir.FullName,"sample",0,default)==4,"Commander ZIP pack regular files, empty file and directory");

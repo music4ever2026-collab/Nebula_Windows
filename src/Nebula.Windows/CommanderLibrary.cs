@@ -37,7 +37,11 @@ public static class CommanderLibrary
             if(result.Count+skipped>=limit){limited=true;break;}
             try
             {
+                // Enumeration caches attributes and timestamps. Refresh them so a
+                // selection is compared to current metadata rather than stale listing data.
+                entry.Refresh();
                 var a=entry.Attributes;
+                if(a==(FileAttributes)(-1)){skipped++;continue;}
                 bool link=(a&FileAttributes.ReparsePoint)!=0;
                 bool folder=!link&&(a&FileAttributes.Directory)!=0;
                 long bytes=!link&&!folder&&entry is FileInfo file?file.Length:0;
