@@ -278,4 +278,20 @@
   <data name="WindowFullscreenEnter" xml:space="preserve"><value>Pilnekrāns (F12)</value></data>
   <data name="WindowFullscreenExit" xml:space="preserve"><value>Logs (F12)</value></data>
   <data name="WindowFullscreenError" xml:space="preserve"><value>Loga režīmu nevarēja pilnībā mainīt.</value></data>
+  <data name="CatalogOpen.Content" xml:space="preserve"><value>Bezmaksas bibliotēka</value></data>
+  <data name="CatalogSource.Text" xml:space="preserve"><value>E-grāmatas vācu valodā · MobileRead</value></data>
+  <data name="CatalogRefresh.Content" xml:space="preserve"><value>Atsvaidzināt</value></data>
+  <data name="CatalogSearchBox.PlaceholderText" xml:space="preserve"><value>Meklēt nosaukumu vai autoru</value></data>
+  <data name="CatalogAdd.Content" xml:space="preserve"><value>Pievienot plauktam</value></data>
+  <data name="CatalogSortAuthor" xml:space="preserve"><value>Autors</value></data>
+  <data name="CatalogSortGenre" xml:space="preserve"><value>Žanrs</value></data>
+  <data name="CatalogAllGenres" xml:space="preserve"><value>Visi žanri</value></data>
+  <data name="CatalogError" xml:space="preserve"><value>Katalogs vai lejupielāde nav pieejama; pārbaudiet ierakstu, tiesības un savienojumu.</value></data>
+  <data name="CatalogChecking" xml:space="preserve"><value>Pārbauda sākotnējo ierakstu…</value></data>
+  <data name="CatalogRightsNotice" xml:space="preserve"><value>Ierakstā ir tiesību paziņojums. Tas negarantē publiskā domēna statusu jūsu valstī. Pārbaudiet sākotnējo ierakstu un vāka tiesības.</value></data>
+  <data name="CatalogOriginal" xml:space="preserve"><value>Atvērt sākotnējo ierakstu</value></data>
+  <data name="CatalogRightsConfirm" xml:space="preserve"><value>Esmu pārbaudījis, ka savā valstī drīkstu lejupielādēt grāmatu un tās vāku, ja tāds ir.</value></data>
+  <data name="CatalogDownloadLabel" xml:space="preserve"><value>Lejupielādēt EPUB</value></data>
+  <data name="CatalogDownloading" xml:space="preserve"><value>Pārbauda un lejupielādē EPUB…</value></data>
+  <data name="CatalogAdded" xml:space="preserve"><value>Grāmata pievienota plauktam.</value></data>
 </root>

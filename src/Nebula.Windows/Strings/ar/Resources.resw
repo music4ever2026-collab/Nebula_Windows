@@ -278,4 +278,20 @@
   <data name="WindowFullscreenEnter" xml:space="preserve"><value>ملء الشاشة (F12)</value></data>
   <data name="WindowFullscreenExit" xml:space="preserve"><value>نافذة (F12)</value></data>
   <data name="WindowFullscreenError" xml:space="preserve"><value>تعذر تغيير وضع النافذة بالكامل.</value></data>
+  <data name="CatalogOpen.Content" xml:space="preserve"><value>مكتبة مجانية</value></data>
+  <data name="CatalogSource.Text" xml:space="preserve"><value>كتب ألمانية · MobileRead</value></data>
+  <data name="CatalogRefresh.Content" xml:space="preserve"><value>تحديث</value></data>
+  <data name="CatalogSearchBox.PlaceholderText" xml:space="preserve"><value>البحث عن عنوان أو مؤلف</value></data>
+  <data name="CatalogAdd.Content" xml:space="preserve"><value>إضافة إلى الرف</value></data>
+  <data name="CatalogSortAuthor" xml:space="preserve"><value>المؤلف</value></data>
+  <data name="CatalogSortGenre" xml:space="preserve"><value>النوع</value></data>
+  <data name="CatalogAllGenres" xml:space="preserve"><value>كل الأنواع</value></data>
+  <data name="CatalogError" xml:space="preserve"><value>الفهرس أو التنزيل غير متاح؛ تحقق من المنشور والحقوق والاتصال.</value></data>
+  <data name="CatalogChecking" xml:space="preserve"><value>جارٍ التحقق من المنشور الأصلي…</value></data>
+  <data name="CatalogRightsNotice" xml:space="preserve"><value>يتضمن المنشور إشعارًا بالحقوق، لكنه لا يضمن الملكية العامة في بلدك. تحقق من المنشور الأصلي وحقوق الغلاف.</value></data>
+  <data name="CatalogOriginal" xml:space="preserve"><value>فتح المنشور الأصلي</value></data>
+  <data name="CatalogRightsConfirm" xml:space="preserve"><value>تحققت من جواز تنزيل الكتاب وغلافه إن وجد في بلدي.</value></data>
+  <data name="CatalogDownloadLabel" xml:space="preserve"><value>تنزيل EPUB</value></data>
+  <data name="CatalogDownloading" xml:space="preserve"><value>جارٍ التحقق من EPUB وتنزيله…</value></data>
+  <data name="CatalogAdded" xml:space="preserve"><value>أُضيف الكتاب إلى الرف.</value></data>
 </root>

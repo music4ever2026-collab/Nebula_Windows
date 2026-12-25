@@ -278,4 +278,20 @@
   <data name="WindowFullscreenEnter" xml:space="preserve"><value>Full screen (F12)</value></data>
   <data name="WindowFullscreenExit" xml:space="preserve"><value>Window (F12)</value></data>
   <data name="WindowFullscreenError" xml:space="preserve"><value>The window mode could not be changed completely.</value></data>
+  <data name="CatalogOpen.Content" xml:space="preserve"><value>Free library</value></data>
+  <data name="CatalogSource.Text" xml:space="preserve"><value>German-language eBooks · MobileRead</value></data>
+  <data name="CatalogRefresh.Content" xml:space="preserve"><value>Refresh</value></data>
+  <data name="CatalogSearchBox.PlaceholderText" xml:space="preserve"><value>Search title or author</value></data>
+  <data name="CatalogAdd.Content" xml:space="preserve"><value>Add to shelf</value></data>
+  <data name="CatalogSortAuthor" xml:space="preserve"><value>Author</value></data>
+  <data name="CatalogSortGenre" xml:space="preserve"><value>Genre</value></data>
+  <data name="CatalogAllGenres" xml:space="preserve"><value>All genres</value></data>
+  <data name="CatalogError" xml:space="preserve"><value>Catalog or download unavailable; check the post, rights notice and connection.</value></data>
+  <data name="CatalogChecking" xml:space="preserve"><value>Checking original post…</value></data>
+  <data name="CatalogRightsNotice" xml:space="preserve"><value>The post includes a rights notice. This does not guarantee public-domain status in your country. Check the original post and any cover rights.</value></data>
+  <data name="CatalogOriginal" xml:space="preserve"><value>Open original post</value></data>
+  <data name="CatalogRightsConfirm" xml:space="preserve"><value>I have checked that I may download the book and its cover, if present, in my country.</value></data>
+  <data name="CatalogDownloadLabel" xml:space="preserve"><value>Download EPUB</value></data>
+  <data name="CatalogDownloading" xml:space="preserve"><value>Checking and downloading EPUB…</value></data>
+  <data name="CatalogAdded" xml:space="preserve"><value>Book added to shelf.</value></data>
 </root>

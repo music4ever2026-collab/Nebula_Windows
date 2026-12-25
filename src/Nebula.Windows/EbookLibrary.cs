@@ -132,7 +132,7 @@ public sealed class EbookLibrary
         using var mime=mimetype.Open();byte[] value=new byte[20];mime.ReadExactly(value);
         if(!value.AsSpan().SequenceEqual("application/epub+zip"u8)||mime.ReadByte()!=-1)throw new InvalidDataException("Expected EPUB mimetype.");
     }
-    public ShelfBook Import(string source,CancellationToken cancel)
+    public ShelfBook Import(string source,CancellationToken cancel,string? catalogTitle=null)
     {
         SafeDirectoryTree(root,false);
         if(books.Count>=MaxBooks)throw new InvalidOperationException("Bookshelf limit.");
@@ -146,7 +146,9 @@ public sealed class EbookLibrary
             string sha=CopyToNew(source,tmp,MaxBookBytes,cancel);temp=true;
             VerifyBook(tmp,extension,cancel);
             if(books.FirstOrDefault(b=>string.Equals(b.Sha256,sha,StringComparison.OrdinalIgnoreCase)) is {} duplicate)return duplicate;
-            var book=new ShelfBook(id,Title(source),extension,new FileInfo(tmp).Length,sha,0);
+            string displayTitle=new string((catalogTitle??Title(source)).Where(ch=>!char.IsControl(ch)).Take(180).ToArray()).Trim();
+            if(displayTitle.Length==0)displayTitle=Title(source);
+            var book=new ShelfBook(id,displayTitle,extension,new FileInfo(tmp).Length,sha,0);
             cancel.ThrowIfCancellationRequested();
             File.Move(tmp,target,false);temp=false;published=true;
             Save([..books,book]);published=false;return book;
@@ -196,6 +198,20 @@ public sealed class EbookLibrary
     public void Remove(Guid id)
     {
         var old=Find(id);Save(books.Where(b=>b.Id!=id).ToList());DeleteOwned(BookFile(old));DeleteOwned(CoverFile(old));DeleteOwned(EmbeddedFile(old));
+    }
+    internal string CatalogDownloadPath()
+    {
+        SafeDirectoryTree(root,false);
+        return Path.Combine(root,"catalog-"+Guid.NewGuid().ToString("N")+".epub");
+    }
+    internal void DeleteCatalogDownload(string path)
+    {
+        SafeDirectoryTree(root,false);
+        if(!string.Equals(Path.GetDirectoryName(path),root,StringComparison.OrdinalIgnoreCase)||
+            !Path.GetFileName(path).StartsWith("catalog-",StringComparison.Ordinal)||
+            Path.GetExtension(path)!=".epub"||!Guid.TryParseExact(Path.GetFileNameWithoutExtension(path)["catalog-".Length..],"N",out _))
+            throw new IOException("Unexpected catalog temporary path.");
+        DeleteOwned(path);
     }
     public EpubSettings ReaderSettings()
     {

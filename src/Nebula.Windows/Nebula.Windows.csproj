@@ -18,6 +18,8 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.250907003" />
     <PackageReference Include="SharpZipLib" Version="[1.4.2]" />
     <PackageReference Include="SharpCompress" Version="[0.50.12]" />
+    <PackageReference Include="HtmlAgilityPack" Version="[1.13.2]" />
+    <Content Include="../../THIRD_PARTY_NOTICES/HtmlAgilityPack-LICENSE.txt" Link="THIRD_PARTY_NOTICES/HtmlAgilityPack-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../THIRD_PARTY_NOTICES/SharpCompress-LICENSE.txt" Link="THIRD_PARTY_NOTICES/SharpCompress-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../THIRD_PARTY_NOTICES/SharpZipLib-LICENSE.txt" Link="THIRD_PARTY_NOTICES/SharpZipLib-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

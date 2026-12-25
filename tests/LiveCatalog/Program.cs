@@ -767,3 +767,75 @@ Check(!appWindowMode.WithVideo(true).WithBrowser(true).ExitAll().FullScreen,"win
 Check(WindowPresentationState.FitsWorkArea(-1700,50,1000,700,-1920,0,0,40,1920,1040),"window restore negative secondary-monitor coordinates");
 Check(!WindowPresentationState.FitsWorkArea(-1700,50,2000,700,-1920,0,0,40,1920,1040)&&
     !WindowPresentationState.FitsWorkArea(10,10,0,500,0,0,0,0,1920,1080),"window unsafe saved bounds not restored");
+
+
+// MobileRead synthetic HTML only. No requests/downloads in tests.
+string CatalogRow(string title,string author,string genre,string link)=>$"<tr><td>{author}</td><td>Test</td><td>{title}</td><td>{genre}</td><td>Uploader</td><td>2020</td><td><a href='{link}'>ePub</a></td></tr>";
+string catalogHtml="<table class='wikitable sortable'><tr><th>Title</th></tr>"+
+    CatalogRow("Zwei &amp; Mehr","Autor B","Fiction","http://www.mobileread.com/forums/showthread.php?t=12&amp;s=abc")+
+    CatalogRow("Alpha","Autor A","Science","https://www.mobileread.com/forums/showthread.php?t=13")+
+    CatalogRow("Duplikat","Autor B","Fiction","https://mobileread.com/forums/showthread.php?t=12")+
+    CatalogRow("Fremde Seite","Autor C","Science","https://evil.example/forums/showthread.php?t=14")+"</table>";
+var mobileBooks=MobileReadCatalog.ParseCatalog(catalogHtml,default);
+Check(mobileBooks.Count==2&&mobileBooks[0].Title=="Zwei & Mehr"&&mobileBooks[0].Thread.Scheme=="https"&&mobileBooks[0].Thread.Query=="?t=12","MobileRead catalog parse, normalized HTTPS thread and dedup");
+Check(MobileReadCatalog.Filter(mobileBooks,null,null,MobileReadSort.Author)[0].Title=="Alpha"&&
+    MobileReadCatalog.Filter(mobileBooks,"Mehr","Fiction",MobileReadSort.TitleAscending).Count==1&&
+    MobileReadCatalog.Filter(mobileBooks,"Mehr","Science",MobileReadSort.TitleAscending).Count==0,"MobileRead sorting and genre/title filtering");
+var thread=mobileBooks[0].Thread;
+Check(MobileReadCatalog.ThreadUri(MobileReadCatalog.Source,"https://www.mobileread.com.evil.example/forums/showthread.php?t=12")==null&&
+    MobileReadCatalog.ThreadUri(MobileReadCatalog.Source,"https://user@www.mobileread.com/forums/showthread.php?t=12")==null&&
+    MobileReadCatalog.ThreadUri(MobileReadCatalog.Source,"https://www.mobileread.com:8080/forums/showthread.php?t=12")==null&&
+    MobileReadCatalog.ThreadUri(MobileReadCatalog.Source,"https://www.mobileread.com/forums/showthread.php?t=12&t=13")==null,"MobileRead hostile host, credentials, port and ambiguous ID refused");
+Check(MobileReadCatalog.AttachmentUri(thread,"attachment.php?attachmentid=42&amp;d=123&amp;s=ignore")?.AbsoluteUri=="https://www.mobileread.com/forums/attachment.php?attachmentid=42&d=123"&&
+    MobileReadCatalog.AttachmentUri(thread,"https://evil.example/attachment.php?attachmentid=42")==null,"MobileRead local attachment URL normalized");
+Func<Uri,Uri?> threadCanon=u=>MobileReadCatalog.ThreadUri(MobileReadCatalog.Source,u.AbsoluteUri);
+Check(MobileReadCatalog.SameTarget(new Uri("https://mobileread.com/forums/showthread.php?t=12"),thread,threadCanon)&&
+    !MobileReadCatalog.SameTarget(new Uri("https://mobileread.com/forums/showthread.php?t=13"),thread,threadCanon)&&
+    !MobileReadCatalog.SameTarget(new Uri("http://www.mobileread.com/forums/showthread.php?t=12"),thread,threadCanon),"MobileRead redirect cannot change resource ID or downgrade HTTPS");
+string validPost="<table id='post123'><tr><td id='td_post_123'><div id='post_message_123'>Fixture: public domain, check local rights.</div>"+
+    "<fieldset class='fieldset'><legend>Attached Thumbnails</legend><a href='attachment.php?attachmentid=43'><img class='thumbnail' src='x'></a></fieldset>"+
+    "<fieldset class='fieldset'><legend>Attached Files</legend><a href='https://evil.example/fake.epub'>fake.epub</a><a href='attachment.php?attachmentid=42'>Book.epub</a></fieldset></td></tr></table>";
+var attachment=MobileReadCatalog.ParseThread(thread,validPost,default);
+Check(attachment.Name=="Book.epub"&&attachment.RightsNotice&&attachment.Download.Query=="?attachmentid=42"&&attachment.Cover?.Query=="?attachmentid=43","MobileRead opening post only, EPUB and optional cover");
+try{MobileReadCatalog.ParseThread(thread,validPost.Replace("public domain","no status")+"<table id='post456'><tr><td><div id='post_message_456'>public domain</div></td></tr></table>",default);throw new Exception("Reply rights accepted");}
+catch(InvalidDataException){Check(true,"MobileRead rights notice cannot come from reply");}
+try{MobileReadCatalog.ParseThread(thread,validPost.Replace("public domain","not in the public domain"),default);throw new Exception("Negative rights notice accepted");}
+catch(InvalidDataException){Check(true,"MobileRead negative rights notice refused");}
+try{MobileReadCatalog.ParseThread(thread,validPost.Replace("Book.epub","Book.zip"),default);throw new Exception("Wrong attachment accepted");}
+catch(InvalidDataException){Check(true,"MobileRead requires an EPUB attachment in the first post");}
+using(var cancel=new CancellationTokenSource())
+{
+    cancel.Cancel();try{MobileReadCatalog.ParseCatalog(catalogHtml,cancel.Token);throw new Exception("Cancellation ignored");}
+    catch(OperationCanceledException){Check(true,"MobileRead catalog cancellation");}
+}
+using(var response=new HttpResponseMessage(System.Net.HttpStatusCode.OK))
+{
+    response.Content=new ByteArrayContent(new byte[]{1,2,3,4});
+    using var output=new MemoryStream();
+    Check(await MobileReadCatalog.CopyBoundedAsync(response,output,4,default)==4&&output.Length==4,"MobileRead bounded complete download stream");
+}
+using(var response=new HttpResponseMessage(System.Net.HttpStatusCode.OK))
+{
+    response.Content=new ByteArrayContent(new byte[]{1,2,3,4});
+    using var output=new MemoryStream();
+    try{await MobileReadCatalog.CopyBoundedAsync(response,output,3,default);throw new Exception("Oversized download accepted");}
+    catch(InvalidDataException){Check(true,"MobileRead oversized response rejected");}
+}
+using(var response=new HttpResponseMessage(System.Net.HttpStatusCode.OK))
+{
+    response.Content=new ByteArrayContent(new byte[]{1,2,3,4});response.Content.Headers.ContentLength=5;
+    using var output=new MemoryStream();
+    try{await MobileReadCatalog.CopyBoundedAsync(response,output,8,default);throw new Exception("Truncated download accepted");}
+    catch(InvalidDataException){Check(true,"MobileRead incomplete response rejected");}
+}
+var catalogRoot=Directory.CreateTempSubdirectory("nebula-catalog-");
+try
+{
+    var library=new EbookLibrary(Path.Combine(catalogRoot.FullName,"library"));
+    string temp=library.CatalogDownloadPath();File.WriteAllText(temp,"temporary");
+    string original=Path.Combine(catalogRoot.FullName,"original.epub");File.WriteAllText(original,"original");
+    library.DeleteCatalogDownload(temp);
+    try{library.DeleteCatalogDownload(original);throw new Exception("Foreign path deletion accepted");}
+    catch(IOException){Check(!File.Exists(temp)&&File.Exists(original),"MobileRead owned temporary cleanup cannot remove original");}
+}
+finally{catalogRoot.Delete(true);}

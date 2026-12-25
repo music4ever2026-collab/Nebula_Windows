@@ -278,4 +278,20 @@
   <data name="WindowFullscreenEnter" xml:space="preserve"><value>Tam ekran (F12)</value></data>
   <data name="WindowFullscreenExit" xml:space="preserve"><value>Pencere (F12)</value></data>
   <data name="WindowFullscreenError" xml:space="preserve"><value>Pencere modu tamamen değiştirilemedi.</value></data>
+  <data name="CatalogOpen.Content" xml:space="preserve"><value>Ücretsiz kitaplık</value></data>
+  <data name="CatalogSource.Text" xml:space="preserve"><value>Almanca eKitaplar · MobileRead</value></data>
+  <data name="CatalogRefresh.Content" xml:space="preserve"><value>Yenile</value></data>
+  <data name="CatalogSearchBox.PlaceholderText" xml:space="preserve"><value>Başlık veya yazar ara</value></data>
+  <data name="CatalogAdd.Content" xml:space="preserve"><value>Kitaplığa ekle</value></data>
+  <data name="CatalogSortAuthor" xml:space="preserve"><value>Yazar</value></data>
+  <data name="CatalogSortGenre" xml:space="preserve"><value>Tür</value></data>
+  <data name="CatalogAllGenres" xml:space="preserve"><value>Tüm türler</value></data>
+  <data name="CatalogError" xml:space="preserve"><value>Katalog veya indirme kullanılamıyor; gönderiyi, hak bildirimini ve bağlantıyı kontrol edin.</value></data>
+  <data name="CatalogChecking" xml:space="preserve"><value>Özgün gönderi denetleniyor…</value></data>
+  <data name="CatalogRightsNotice" xml:space="preserve"><value>Gönderide hak bildirimi var. Bu, ülkenizde kamu malı olduğunu garanti etmez. Özgün gönderiyi ve kapak haklarını kontrol edin.</value></data>
+  <data name="CatalogOriginal" xml:space="preserve"><value>Özgün gönderiyi aç</value></data>
+  <data name="CatalogRightsConfirm" xml:space="preserve"><value>Kitabı ve varsa kapağını ülkemde indirebileceğimi kontrol ettim.</value></data>
+  <data name="CatalogDownloadLabel" xml:space="preserve"><value>EPUB indir</value></data>
+  <data name="CatalogDownloading" xml:space="preserve"><value>EPUB denetleniyor ve indiriliyor…</value></data>
+  <data name="CatalogAdded" xml:space="preserve"><value>Kitap kitaplığa eklendi.</value></data>
 </root>

@@ -278,4 +278,20 @@
   <data name="WindowFullscreenEnter" xml:space="preserve"><value>Дерриг экран (F12)</value></data>
   <data name="WindowFullscreenExit" xml:space="preserve"><value>Корта (F12)</value></data>
   <data name="WindowFullscreenError" xml:space="preserve"><value>Кортан режим дерриг а хийца аьтто ца баьлла.</value></data>
+  <data name="CatalogOpen.Content" xml:space="preserve"><value>Махбоцу библиотека</value></data>
+  <data name="CatalogSource.Text" xml:space="preserve"><value>Немецийн книжкаш · MobileRead</value></data>
+  <data name="CatalogRefresh.Content" xml:space="preserve"><value>Керлаяккха</value></data>
+  <data name="CatalogSearchBox.PlaceholderText" xml:space="preserve"><value>ЦӀе я автора лаха</value></data>
+  <data name="CatalogAdd.Content" xml:space="preserve"><value>Полки тӀе тӀетоха</value></data>
+  <data name="CatalogSortAuthor" xml:space="preserve"><value>Автор</value></data>
+  <data name="CatalogSortGenre" xml:space="preserve"><value>Жанр</value></data>
+  <data name="CatalogAllGenres" xml:space="preserve"><value>Дерриг жанраш</value></data>
+  <data name="CatalogError" xml:space="preserve"><value>Каталог я юкъадаккхар ца ло; йазданар, бакъонаш а уьйр а таллая.</value></data>
+  <data name="CatalogChecking" xml:space="preserve"><value>Оригинал йазданар таллало…</value></data>
+  <data name="CatalogRightsNotice" xml:space="preserve"><value>Йазданчохь бакъонийн хаам бу. И тогу дац хьайн махка паблик домен хилар. Оригинал а кепан бакъонаш а таллая.</value></data>
+  <data name="CatalogOriginal" xml:space="preserve"><value>Оригинал йазданар ачайе</value></data>
+  <data name="CatalogRightsConfirm" xml:space="preserve"><value>Аса таллина, сайн махка книжка а цуьнан кеп а юкъаяккха бакъо йу.</value></data>
+  <data name="CatalogDownloadLabel" xml:space="preserve"><value>EPUB юкъадаккха</value></data>
+  <data name="CatalogDownloading" xml:space="preserve"><value>EPUB таллало а юкъадоьлху а…</value></data>
+  <data name="CatalogAdded" xml:space="preserve"><value>Книжка полки тӀе тӀетоьхна.</value></data>
 </root>

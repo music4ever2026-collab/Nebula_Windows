@@ -267,6 +267,7 @@
     <ScrollViewer HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled">
       <StackPanel x:Name="EbookShelfActions" Orientation="Horizontal" Spacing="8">
         <Button x:Uid="EbookImport" Click="EbookImport_Click"/>
+        <Button x:Uid="CatalogOpen" Click="CatalogOpen_Click"/>
         <Button x:Name="EbookOpenButton" x:Uid="EbookOpen" Click="EbookOpen_Click" IsEnabled="False"/>
         <Button x:Name="EbookCoverButton" x:Uid="EbookCover" Click="EbookCover_Click" IsEnabled="False"/>
         <Button x:Name="EbookClearCoverButton" x:Uid="EbookClearCover" Click="EbookClearCover_Click" IsEnabled="False"/>
@@ -293,6 +294,38 @@
       </GridView>
     </Border>
     <TextBlock Grid.Row="2" x:Name="EbookMessage" TextWrapping="Wrap" Foreground="#D8B995"/>
+  </Grid>
+  <Grid x:Name="EbookCatalogPanel" Visibility="Collapsed" RowSpacing="8">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Grid ColumnSpacing="10">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <Button x:Uid="EbookBack" Click="CatalogBack_Click"/>
+      <TextBlock Grid.Column="1" x:Uid="CatalogSource" TextWrapping="Wrap" FontSize="17" VerticalAlignment="Center"/>
+      <Button Grid.Column="2" x:Name="CatalogRefreshButton" x:Uid="CatalogRefresh" Click="CatalogRefresh_Click"/>
+    </Grid>
+    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled">
+      <StackPanel x:Name="CatalogFilters" Orientation="Horizontal" Spacing="8">
+        <TextBox x:Name="CatalogSearch" x:Uid="CatalogSearchBox" Width="220" TextChanged="CatalogSearch_Changed"/>
+        <ComboBox x:Name="CatalogGenre" MinWidth="140" SelectionChanged="CatalogFilter_Changed"/>
+        <ComboBox x:Name="CatalogOrder" MinWidth="120" SelectionChanged="CatalogFilter_Changed"/>
+        <Button x:Name="CatalogAddButton" x:Uid="CatalogAdd" Click="CatalogAdd_Click" IsEnabled="False"/>
+      </StackPanel>
+    </ScrollViewer>
+    <GridView x:Name="CatalogBooks" Grid.Row="2" SelectionMode="Single" IsItemClickEnabled="True" ItemClick="CatalogBook_Click" SelectionChanged="CatalogSelection_Changed">
+      <GridView.ItemsPanel><ItemsPanelTemplate><ItemsWrapGrid Orientation="Horizontal"/></ItemsPanelTemplate></GridView.ItemsPanel>
+      <GridView.ItemTemplate><DataTemplate>
+        <Border Width="155" Height="171" Background="#173247" CornerRadius="5" Margin="4" Padding="10">
+          <Grid RowSpacing="5">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <TextBlock Text="EPUB" Foreground="#E1C5A2" HorizontalAlignment="Center" FontWeight="SemiBold"/>
+            <TextBlock Grid.Row="1" Text="{Binding Title}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxLines="5" FontSize="14" Foreground="White"/>
+            <TextBlock Grid.Row="2" Text="{Binding Author}" TextTrimming="CharacterEllipsis" Foreground="#C5D4E1"/>
+            <TextBlock Grid.Row="3" Text="{Binding Genre}" TextTrimming="CharacterEllipsis" Foreground="#C5D4E1" FontSize="12"/>
+          </Grid>
+        </Border>
+      </DataTemplate></GridView.ItemTemplate>
+    </GridView>
+    <TextBlock Grid.Row="3" x:Name="CatalogStatus" Foreground="#D8B995" TextWrapping="Wrap"/>
   </Grid>
   <Grid x:Name="EbookReaderPanel" Visibility="Collapsed" RowSpacing="10" Background="#101722">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>

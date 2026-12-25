@@ -278,4 +278,20 @@
   <data name="WindowFullscreenEnter" xml:space="preserve"><value>Vollbild (F12)</value></data>
   <data name="WindowFullscreenExit" xml:space="preserve"><value>Fenster (F12)</value></data>
   <data name="WindowFullscreenError" xml:space="preserve"><value>Der Fenstermodus konnte nicht vollständig geändert werden.</value></data>
+  <data name="CatalogOpen.Content" xml:space="preserve"><value>Kostenlose Bibliothek</value></data>
+  <data name="CatalogSource.Text" xml:space="preserve"><value>Deutschsprachige eBooks · MobileRead</value></data>
+  <data name="CatalogRefresh.Content" xml:space="preserve"><value>Aktualisieren</value></data>
+  <data name="CatalogSearchBox.PlaceholderText" xml:space="preserve"><value>Titel oder Autor suchen</value></data>
+  <data name="CatalogAdd.Content" xml:space="preserve"><value>Ins Regal hinzufügen</value></data>
+  <data name="CatalogSortAuthor" xml:space="preserve"><value>Autor</value></data>
+  <data name="CatalogSortGenre" xml:space="preserve"><value>Genre</value></data>
+  <data name="CatalogAllGenres" xml:space="preserve"><value>Alle Genres</value></data>
+  <data name="CatalogError" xml:space="preserve"><value>Katalog oder Download nicht verfügbar; Beitrag, Rechtehinweis und Verbindung prüfen.</value></data>
+  <data name="CatalogChecking" xml:space="preserve"><value>Originalbeitrag wird geprüft …</value></data>
+  <data name="CatalogRightsNotice" xml:space="preserve"><value>Der Beitrag enthält einen Rechtehinweis. Das ist keine Garantie für Gemeinfreiheit in deinem Land. Prüfe den Originalbeitrag und etwaige Coverrechte.</value></data>
+  <data name="CatalogOriginal" xml:space="preserve"><value>Originalbeitrag öffnen</value></data>
+  <data name="CatalogRightsConfirm" xml:space="preserve"><value>Ich habe geprüft, dass ich das Buch und gegebenenfalls das Cover in meinem Land herunterladen darf.</value></data>
+  <data name="CatalogDownloadLabel" xml:space="preserve"><value>EPUB herunterladen</value></data>
+  <data name="CatalogDownloading" xml:space="preserve"><value>EPUB wird geprüft und heruntergeladen …</value></data>
+  <data name="CatalogAdded" xml:space="preserve"><value>Buch zum Regal hinzugefügt.</value></data>
 </root>

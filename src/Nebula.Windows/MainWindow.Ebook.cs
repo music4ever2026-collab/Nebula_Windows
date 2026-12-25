@@ -31,12 +31,13 @@ public sealed partial class MainWindow : Window
     private string BookRoot=>Path.Combine(Path.GetDirectoryName(_liveCache)!,"ebooks");
     private void InitializeEbook()
     {
-        Closed+=(_,_)=>{_bookClosing=true;_bookPage=false;_bookGeneration++;_bookJob?.Cancel();_bookPdf=null;_bookOpen=null;_epubPackage=null;_epubChapter=null;_epubReadyBlocks.Clear();};
+        InitializeCatalog();
+        Closed+=(_,_)=>{_bookClosing=true;_bookPage=false;_catalogOpen=false;_catalogFilterTimer.Stop();_catalogEntries=[];_bookGeneration++;_bookJob?.Cancel();_bookPdf=null;_bookOpen=null;_epubPackage=null;_epubChapter=null;_epubReadyBlocks.Clear();};
     }
     private void OpenEbookPage()
     {
         _bookPage=true;
-        if(_bookBusy)return;
+        if(_bookBusy||_catalogOpen)return;
         try{if(_books==null){_books=new EbookLibrary(BookRoot);try{_epubSettings=_books.ReaderSettings();}catch(Exception){_epubSettings=new();}}RefreshBookShelf();}
         catch(Exception){EbookMessage.Text=_resources.GetString("EbookError");}
         UpdateBookControls();
@@ -44,7 +45,7 @@ public sealed partial class MainWindow : Window
     private void LeaveEbookPage()
     {
         if(!_bookPage)return;
-        _bookPage=false;_bookJob?.Cancel();CloseBookReader();
+        _bookPage=false;_bookJob?.Cancel();CloseCatalog();CloseBookReader();
     }
     private void UpdateBookControls()
     {
