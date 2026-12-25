@@ -1197,6 +1197,28 @@ Check(largeSubtypes.Limited&&!largeSubtypes.Text.Contains("type16"),"codec inven
 var largeNames=CodecInventory.Build([(new string('a',1000),new[]{new string('b',1000)})]);
 Check(largeNames.Limited&&largeNames.Text.Length<200,"codec inventory display text bounded");
 
+var tvSlot=new LivePlaybackSlot<LiveLeaseFixture>();
+Check(tvSlot.Current==null,"TV playback slot initially empty");
+var tvFirst=new LiveLeaseFixture();
+tvFirst.OnDispose=()=>Check(!tvSlot.IsCurrent(tvFirst),"TV playback invalidates callbacks before dispose");
+tvSlot.Own(tvFirst);
+Check(tvSlot.IsCurrent(tvFirst),"TV explicit source owns single playback");
+var tvSecond=new LiveLeaseFixture();
+try{tvSlot.Own(tvSecond);throw new Exception("Second TV lease was accepted");}
+catch(InvalidOperationException){Check(tvSlot.IsCurrent(tvFirst)&&tvFirst.Disposals==0,"TV refuses a second simultaneous lease");}
+tvSlot.Clear();
+Check(tvFirst.Disposals==1&&tvSlot.Current==null,"TV release disposes exactly once");
+tvSlot.Own(tvSecond);
+Check(tvSlot.IsCurrent(tvSecond)&&!tvSlot.IsCurrent(tvFirst),"TV source switch rejects stale player");
+tvSlot.Clear();tvSlot.Clear();
+Check(tvSecond.Disposals==1&&tvSlot.Current==null,"TV repeated stop is harmless");
+
+sealed class LiveLeaseFixture:IDisposable
+{
+    internal int Disposals {get;private set;}
+    internal Action? OnDispose {get;set;}
+    public void Dispose(){Disposals++;OnDispose?.Invoke();}
+}
 sealed class EqFixtureWave : NAudio.Wave.IWaveProvider
 {
     private readonly byte[] input;

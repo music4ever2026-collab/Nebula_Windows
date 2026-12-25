@@ -87,7 +87,7 @@
       </Button>
       <TextBlock Grid.Column="1" x:Name="LiveTitle" VerticalAlignment="Center" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
     </Grid>
-    <MediaPlayerElement Grid.Row="1" x:Name="LiveVideo" AreTransportControlsEnabled="True" AutoPlay="False"/>
+    <Grid Grid.Row="1" x:Name="LiveVideoHost" Background="#000000"/>
     <Grid Grid.Row="2" ColumnSpacing="8">
       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
       <ComboBox x:Name="LiveSources" HorizontalAlignment="Stretch" SelectionChanged="LiveSources_Changed"/>

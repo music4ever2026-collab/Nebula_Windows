@@ -38,8 +38,16 @@ public sealed partial class MainWindow
             if (DateTimeOffset.UtcNow - _guideLoaded >= TimeSpan.FromHours(1)) await ReadGuideAsync(false);
             else RenderGuide();
         };
-        GuidePanel.Loaded += (_, _) => clock.Start();
-        Closed += (_, _) => clock.Stop();
+        bool guideLoaded=false,guideClosed=false;
+        void SyncGuideClock()
+        {
+            if(!guideClosed&&guideLoaded&&GuidePanel.Visibility==Visibility.Visible)clock.Start();
+            else clock.Stop();
+        }
+        GuidePanel.Loaded+=(_,_)=>{guideLoaded=true;SyncGuideClock();};
+        GuidePanel.Unloaded+=(_,_)=>{guideLoaded=false;SyncGuideClock();};
+        var visibilityToken=GuidePanel.RegisterPropertyChangedCallback(UIElement.VisibilityProperty,(_,_)=>SyncGuideClock());
+        Closed+=(_,_)=>{guideClosed=true;clock.Stop();GuidePanel.UnregisterPropertyChangedCallback(UIElement.VisibilityProperty,visibilityToken);};
         ToolTipService.SetToolTip(LogoButton, _resources.GetString("ChooseLogo"));
         ToolTipService.SetToolTip(GuideRefresh, _resources.GetString("GuideRefreshTip"));
     }

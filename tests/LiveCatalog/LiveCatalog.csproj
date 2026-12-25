@@ -7,6 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../src/Nebula.Windows/LiveCatalog.cs" Link="LiveCatalog.cs" />
+    <Compile Include="../../src/Nebula.Windows/LivePlaybackSlot.cs" Link="LivePlaybackSlot.cs" />
     <Compile Include="../../src/Nebula.Windows/PlaylistLibrary.cs" Link="PlaylistLibrary.cs" />
     <Compile Include="../../src/Nebula.Windows/TvLogos.cs" Link="TvLogos.cs" />
     <Compile Include="../../src/Nebula.Windows/MusicLibrary.cs" Link="MusicLibrary.cs" />

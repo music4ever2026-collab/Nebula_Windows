@@ -14,7 +14,8 @@ public sealed partial class MainWindow
         ConnectTimeout = TimeSpan.FromSeconds(12)
     }) { Timeout = TimeSpan.FromSeconds(45), MaxResponseContentBufferSize = 64 * 1024 * 1024 };
     private readonly CancellationTokenSource _liveLifetime = new();
-    private readonly MediaPlayer _livePlayer = new();
+    private readonly LivePlaybackSlot<LivePlaybackSession> _livePlayback = new();
+    private bool _liveClosing;
     private readonly string _liveCache = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "NEBULA", "Windows", "live-tv.json");
@@ -27,15 +28,11 @@ public sealed partial class MainWindow
     private void InitializeLive()
     {
         InitializeGuide();
-        LiveVideo.SetMediaPlayer(_livePlayer);
-        _livePlayer.MediaFailed += (_, _) => DispatcherQueue.TryEnqueue(() =>
-        {
-            if (_liveStation != null) LiveStatus.Text = _resources.GetString("RadioPlaybackError");
-        });
         Closed += (_, _) =>
         {
+            _liveClosing=true;
             _liveLifetime.Cancel();
-            _livePlayer.Dispose();
+            ReleaseLivePlayback();
         };
     }
 
@@ -146,7 +143,7 @@ public sealed partial class MainWindow
 
     private void LiveStations_Click(object sender, ItemClickEventArgs e)
     {
-        if (e.ClickedItem is not StationLabel selected) return;
+        if (_liveClosing||e.ClickedItem is not StationLabel selected) return;
         LiveSources.SelectedIndex = -1;
         _liveStation = selected.Station;
         LiveTitle.Text = _liveStation.Name;
@@ -159,7 +156,8 @@ public sealed partial class MainWindow
     private void LiveSources_Changed(object sender, SelectionChangedEventArgs e)
     {
         int index = LiveSources.SelectedIndex;
-        if (_liveStation == null || index < 0 || index >= _liveStation.Sources.Length) return;
+        if (_liveClosing||_liveStation == null || index < 0 || index >= _liveStation.Sources.Length) return;
+        ReleaseLivePlayback();
         if(_ringingAlarm!=null)StopAlarm();
         try
         {
@@ -167,10 +165,26 @@ public sealed partial class MainWindow
             StopMusic();
             StopDivx();
             LiveStatus.Text = "";
-            _livePlayer.Source = MediaSource.CreateFromUri(new Uri(_liveStation.Sources[index].Url));
-            _livePlayer.Play();
+            var session=new LivePlaybackSession(new Uri(_liveStation.Sources[index].Url));
+            _livePlayback.Own(session);
+            // Create the view and native player only for an explicitly selected source.
+            session.View=new MediaPlayerElement {AreTransportControlsEnabled=true,AutoPlay=false};
+            session.View.SetMediaPlayer(session.Player);
+            LiveVideoHost.Children.Add(session.View);
+            session.Player.MediaFailed+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
+            {
+                if(_liveClosing||!_livePlayback.IsCurrent(session))return;
+                ReleaseLivePlayback();
+                LiveStatus.Text=_resources.GetString("RadioPlaybackError");
+            });
+            session.Player.Source=session.Source;
+            session.Player.Play();
         }
-        catch (Exception) { LiveStatus.Text = _resources.GetString("RadioPlaybackError"); }
+        catch(Exception)
+        {
+            ReleaseLivePlayback();
+            if(!_liveClosing)LiveStatus.Text=_resources.GetString("RadioPlaybackError");
+        }
     }
 
     private void LiveStop_Click(object sender, RoutedEventArgs e) => StopLive();
@@ -178,12 +192,51 @@ public sealed partial class MainWindow
     private void StopLive()
     {
         _liveStation = null;
+        ReleaseLivePlayback();
+        if(_liveClosing)return;
         UpdateLiveLogo();
-        _livePlayer.Pause();
-        _livePlayer.Source = null;
         LiveSources.ItemsSource = null;
         LiveTitle.Text = "";
         LiveShows.ItemsSource = null;
+    }
+
+    private void ReleaseLivePlayback()
+    {
+        if(_livePlayback.Current==null)return;
+        // The slot invalidates pending callbacks before Pause/Dispose.
+        try{_livePlayback.Clear();}
+        finally
+        {
+            try{LiveVideoHost.Children.Clear();}catch(Exception){}
+        }
+    }
+
+    private sealed class LivePlaybackSession:IDisposable
+    {
+        internal MediaSource Source {get;}
+        internal MediaPlayer Player {get;}
+        internal MediaPlayerElement? View {get;set;}
+
+        internal LivePlaybackSession(Uri uri)
+        {
+            Source=MediaSource.CreateFromUri(uri);
+            try{Player=new MediaPlayer();}
+            catch
+            {
+                try{Source.Dispose();}catch(Exception){}
+                throw;
+            }
+        }
+        public void Dispose()
+        {
+            // Each cleanup is independent: a failing control must not retain audio or source.
+            try{Player.Pause();}catch(Exception){}
+            try{Player.Source=null;}catch(Exception){}
+            try{View?.SetMediaPlayer(null);}catch(Exception){}
+            View=null;
+            try{Player.Dispose();}catch(Exception){}
+            try{Source.Dispose();}catch(Exception){}
+        }
     }
 
     private void ShowGuide()
