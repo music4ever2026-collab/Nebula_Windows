@@ -233,7 +233,11 @@
   <data name="CommanderArchiveFolder" xml:space="preserve"><value>Nouveau dossier cible</value></data>
   <data name="CommanderArchiveName" xml:space="preserve"><value>Nom de l’archive</value></data>
   <data name="CommanderArchiveLevel" xml:space="preserve"><value>Compression 0–9</value></data>
-  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>Le ZIP non chiffré est contrôlé et extrait dans un nouveau dossier (8 Gio maximum après extraction). Aucun fichier existant n’est écrasé.</value></data>
-  <data name="CommanderPackConfirm" xml:space="preserve"><value>Créer un ZIP non chiffré à partir de la sélection ; les originaux sont conservés. Mot de passe, 7z et RAR suivront. Maximum 8 Gio.</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>Le ZIP est contrôlé et extrait dans un nouveau dossier (8 Gio maximum). Aucun fichier existant n’est écrasé.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>Créer un ZIP à partir de la sélection, avec un mot de passe AES-256 facultatif. Les originaux sont conservés. Maximum 8 Gio. 7z/RAR suivront.</value></data>
   <data name="CommanderArchiveDone" xml:space="preserve"><value>Entrées terminées :</value></data>
+  <data name="CommanderZipPassword" xml:space="preserve"><value>Mot de passe (facultatif)</value></data>
+  <data name="CommanderZipPasswordRepeat" xml:space="preserve"><value>Répéter le mot de passe</value></data>
+  <data name="CommanderZipPasswordHint" xml:space="preserve"><value>Laissez vide pour un ZIP normal. Le mot de passe chiffre le contenu avec AES-256 ; noms et dossiers restent visibles. Aucun mot de passe n’est enregistré.</value></data>
+  <data name="CommanderZipPasswordMismatch" xml:space="preserve"><value>Les mots de passe ne correspondent pas.</value></data>
 </root>

@@ -233,7 +233,11 @@
   <data name="CommanderArchiveFolder" xml:space="preserve"><value>አዲስ መድረሻ አቃፊ</value></data>
   <data name="CommanderArchiveName" xml:space="preserve"><value>የማህደር ስም</value></data>
   <data name="CommanderArchiveLevel" xml:space="preserve"><value>መጨመቅ 0–9</value></data>
-  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>ያልተመሰጠረ ZIP ይመረመርና ወደ አዲስ አቃፊ ይፈታል (እስከ 8 GiB)። ያለ ፋይል አይተካም።</value></data>
-  <data name="CommanderPackConfirm" xml:space="preserve"><value>ከተመረጠው ያልተመሰጠረ ZIP ፍጠር፤ ዋናዎቹ ይቀመጣሉ። የይለፍ ቃል፣ 7z እና RAR በኋላ ይጨመራሉ። እስከ 8 GiB።</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>ZIP ይመረመርና ወደ አዲስ አቃፊ ይፈታል (እስከ 8 GiB)። ያለ ፋይል አይተካም።</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>ከተመረጠው ZIP ፍጠር፣ በአማራጭ AES-256 የይለፍ ቃል። ዋናዎቹ ይቀመጣሉ። እስከ 8 GiB። 7z/RAR በኋላ።</value></data>
   <data name="CommanderArchiveDone" xml:space="preserve"><value>የተጠናቀቁ የማህደር ንጥሎች፦</value></data>
+  <data name="CommanderZipPassword" xml:space="preserve"><value>የይለፍ ቃል (አማራጭ)</value></data>
+  <data name="CommanderZipPasswordRepeat" xml:space="preserve"><value>የይለፍ ቃሉን ይድገሙ</value></data>
+  <data name="CommanderZipPasswordHint" xml:space="preserve"><value>ለመደበኛ ZIP ባዶ ይተዉ። የይለፍ ቃል የፋይል ይዘትን በAES-256 ያመሰጥራል፤ ስሞችና አቃፊዎች ይታያሉ። የይለፍ ቃል አይቀመጥም።</value></data>
+  <data name="CommanderZipPasswordMismatch" xml:space="preserve"><value>የይለፍ ቃሎቹ አይመሳሰሉም።</value></data>
 </root>

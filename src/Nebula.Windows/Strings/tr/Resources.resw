@@ -233,7 +233,11 @@
   <data name="CommanderArchiveFolder" xml:space="preserve"><value>Yeni hedef klasör</value></data>
   <data name="CommanderArchiveName" xml:space="preserve"><value>Arşiv adı</value></data>
   <data name="CommanderArchiveLevel" xml:space="preserve"><value>Sıkıştırma 0–9</value></data>
-  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>Şifresiz ZIP denetlenip yeni klasöre çıkarılır (en fazla 8 GiB açılmış veri). Mevcut dosyaların üzerine yazılmaz.</value></data>
-  <data name="CommanderPackConfirm" xml:space="preserve"><value>Seçimden şifresiz ZIP oluştur; orijinaller korunur. Parola, 7z ve RAR daha sonra. En fazla 8 GiB.</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>ZIP denetlenip yeni klasöre çıkarılır (en fazla 8 GiB). Mevcut dosyaların üzerine yazılmaz.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>Seçimden isteğe bağlı AES-256 parolalı ZIP oluştur. Orijinaller korunur. En fazla 8 GiB. 7z/RAR daha sonra.</value></data>
   <data name="CommanderArchiveDone" xml:space="preserve"><value>Tamamlanan arşiv öğeleri:</value></data>
+  <data name="CommanderZipPassword" xml:space="preserve"><value>Parola (isteğe bağlı)</value></data>
+  <data name="CommanderZipPasswordRepeat" xml:space="preserve"><value>Parolayı tekrarlayın</value></data>
+  <data name="CommanderZipPasswordHint" xml:space="preserve"><value>Normal ZIP için boş bırakın. Parolayla dosya içerikleri AES-256 ile şifrelenir; adlar ve klasörler görünür kalır. Parola saklanmaz.</value></data>
+  <data name="CommanderZipPasswordMismatch" xml:space="preserve"><value>Parolalar eşleşmiyor.</value></data>
 </root>

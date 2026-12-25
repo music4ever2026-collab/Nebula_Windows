@@ -16,5 +16,7 @@
     <Compile Include="../../src/Nebula.Windows/CommanderLibrary.cs" Link="CommanderLibrary.cs" />
     <Compile Include="../../src/Nebula.Windows/CommanderFileOperations.cs" Link="CommanderFileOperations.cs" />
     <Compile Include="../../src/Nebula.Windows/CommanderZip.cs" Link="CommanderZip.cs" />
+    <Compile Include="../../src/Nebula.Windows/CommanderAesZip.cs" Link="CommanderAesZip.cs" />
+    <PackageReference Include="SharpZipLib" Version="[1.4.2]" />
   </ItemGroup>
 </Project>

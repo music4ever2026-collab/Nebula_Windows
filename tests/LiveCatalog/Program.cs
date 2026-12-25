@@ -498,3 +498,60 @@ try
     catch(CommanderArchiveException ex){Check(ex.Temporary==null&&!Directory.Exists(Path.Combine(targetDir.FullName,"CancelledZip"))&&File.Exists(sample),"Commander ZIP cancellation rolls back staging");}
 }
 finally{zipRoot.Delete(true);}
+
+var aesRoot=Directory.CreateTempSubdirectory("nebula-aes-zip-");
+try
+{
+    var sourceDir=aesRoot.CreateSubdirectory("source");
+    var targetDir=aesRoot.CreateSubdirectory("target");
+    var folder=sourceDir.CreateSubdirectory("Folder");
+    folder.CreateSubdirectory("Empty");
+    File.WriteAllText(Path.Combine(folder.FullName,"data.txt"),"AES ZIP test data 0123456789");
+    File.WriteAllBytes(Path.Combine(sourceDir.FullName,"empty.dat"),[]);
+    var fixedTime=new DateTime(2020,1,2,3,4,0,DateTimeKind.Utc);
+    File.SetLastWriteTimeUtc(Path.Combine(folder.FullName,"data.txt"),fixedTime);File.SetLastWriteTimeUtc(Path.Combine(sourceDir.FullName,"empty.dat"),fixedTime);
+    Directory.SetLastWriteTimeUtc(Path.Combine(folder.FullName,"Empty"),fixedTime);Directory.SetLastWriteTimeUtc(folder.FullName,fixedTime);
+    const string password="Synthetic-Ünicode-123!";
+    var selected=CommanderLibrary.List(sourceDir.FullName,default).Entries;
+    var plan=CommanderFileOperations.PrepareArchive(sourceDir.FullName,selected,default);
+    Check(CommanderAesZip.Create(plan,targetDir.FullName,"secure",5,password,default)==4,"Commander AES-256 ZIP creates encrypted regular and empty files");
+    CommanderEntry Find(string name)=>CommanderLibrary.List(targetDir.FullName,default).Entries.Single(e=>e.Name==name);
+    string archive=Path.Combine(targetDir.FullName,"secure.zip");
+    using(var zip=new ICSharpCode.SharpZipLib.Zip.ZipFile(archive))
+    {
+        Check(zip.Cast<ICSharpCode.SharpZipLib.Zip.ZipEntry>().Where(e=>e.IsFile).All(e=>e.IsCrypted&&e.AESKeySize==256),"Commander AES ZIP no silent plain-file fallback");
+    }
+    Check(CommanderAesZip.Extract(targetDir.FullName,Find("secure.zip"),targetDir.FullName,"Extracted",password,default)==4&&
+        File.ReadAllText(Path.Combine(targetDir.FullName,"Extracted","Folder","data.txt"))=="AES ZIP test data 0123456789"&&
+        new FileInfo(Path.Combine(targetDir.FullName,"Extracted","empty.dat")).Length==0&&Directory.Exists(Path.Combine(targetDir.FullName,"Extracted","Folder","Empty")),
+        "Commander AES ZIP Unicode password roundtrip");
+    try{CommanderAesZip.Extract(targetDir.FullName,Find("secure.zip"),targetDir.FullName,"Wrong","wrong",default);throw new Exception("Wrong password accepted");}
+    catch(InvalidDataException){Check(!Directory.Exists(Path.Combine(targetDir.FullName,"Wrong"))&&!Directory.EnumerateDirectories(targetDir.FullName,".nebula-aes-unzip-*").Any(),"Commander AES wrong password rejected before output");}
+    try{CommanderZip.Extract(targetDir.FullName,Find("secure.zip"),targetDir.FullName,"NoPassword",default);throw new Exception("Encrypted ZIP accepted without password");}
+    catch(InvalidDataException){Check(!Directory.Exists(Path.Combine(targetDir.FullName,"NoPassword")),"Commander password required for AES archive");}
+    byte[] changed=File.ReadAllBytes(archive);
+    using(var zip=new ICSharpCode.SharpZipLib.Zip.ZipFile(archive))
+    {
+        var entry=zip.Cast<ICSharpCode.SharpZipLib.Zip.ZipEntry>().First(e=>e.IsFile&&e.Size>0);
+        int local=checked((int)entry.Offset);
+        int startData=local+30+System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(changed.AsSpan(local+26,2))+
+            System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(changed.AsSpan(local+28,2));
+        changed[checked(startData+(int)entry.CompressedSize-1)]^=1; // corrupt the stored 10-byte authenticator
+    }
+    File.WriteAllBytes(Path.Combine(targetDir.FullName,"tampered.zip"),changed);
+    try{CommanderAesZip.Extract(targetDir.FullName,Find("tampered.zip"),targetDir.FullName,"Tampered",password,default);throw new Exception("Invalid authenticator accepted");}
+    catch(InvalidDataException){Check(!Directory.Exists(Path.Combine(targetDir.FullName,"Tampered"))&&File.Exists(archive),"Commander AES ZIP MAC failure rejected before output");}
+    try{CommanderAesZip.Create(plan,targetDir.FullName,"SECURE.ZIP",1,password,default);throw new Exception("AES archive overwritten");}
+    catch(IOException){Check(File.Exists(archive)&&File.Exists(Path.Combine(folder.FullName,"data.txt")),"Commander AES ZIP existing destination preserved");}
+    using var cancel=new CancellationTokenSource();
+    try{CommanderAesZip.Extract(targetDir.FullName,Find("secure.zip"),targetDir.FullName,"Cancelled",password,cancel.Token,(done,total)=>cancel.Cancel());throw new Exception("AES cancellation ignored");}
+    catch(CommanderArchiveException ex){Check(ex.Temporary==null&&!Directory.Exists(Path.Combine(targetDir.FullName,"Cancelled"))&&File.Exists(archive),"Commander AES ZIP rollback on cancellation");}
+    using var packCancel=new CancellationTokenSource();
+    try{CommanderAesZip.Create(plan,targetDir.FullName,"CancelledPack",5,password,packCancel.Token,(done,total)=>packCancel.Cancel());throw new Exception("AES pack cancellation ignored");}
+    catch(CommanderArchiveException ex){Check(ex.Temporary==null&&!File.Exists(Path.Combine(targetDir.FullName,"CancelledPack.zip"))&&File.Exists(Path.Combine(folder.FullName,"data.txt")),"Commander AES ZIP cancelled packing preserves originals");}
+    // Plain archive with a provided password must not masquerade as authenticated encrypted content.
+    CommanderZip.Create(plan,targetDir.FullName,"plain",0,default);
+    try{CommanderAesZip.Extract(targetDir.FullName,Find("plain.zip"),targetDir.FullName,"PlainAsEncrypted",password,default);throw new Exception("Plain archive accepted as AES");}
+    catch(InvalidDataException){Check(!Directory.Exists(Path.Combine(targetDir.FullName,"PlainAsEncrypted")),"Commander AES mode does not silently treat plain ZIP as encrypted");}
+}
+finally{aesRoot.Delete(true);}

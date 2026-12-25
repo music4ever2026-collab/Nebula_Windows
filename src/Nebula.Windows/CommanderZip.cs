@@ -14,12 +14,14 @@ public static class CommanderZip
     private const long MaxDirectory=64L*1024*1024,Reserve=128L*1024*1024;
     private static readonly StringComparer Names=StringComparer.OrdinalIgnoreCase;
     private sealed record ArchiveItem(ZipArchiveEntry Entry,string Path,bool Folder);
-    private sealed record PathKind(string Path,bool Folder,bool Explicit);
+    internal sealed record PathKind(string Path,bool Folder,bool Explicit);
     private sealed record ArchivePlan(List<ArchiveItem> Entries,List<string> Folders,long Bytes);
-    private static ushort U16(ReadOnlySpan<byte> b,int i)=>BinaryPrimitives.ReadUInt16LittleEndian(b[i..]);
-    private static uint U32(ReadOnlySpan<byte> b,int i)=>BinaryPrimitives.ReadUInt32LittleEndian(b[i..]);
+    internal sealed record AesInfo(int Version,int Strength,int Method);
+    internal sealed record CentralInfo(long Start,List<AesInfo?> Entries);
+    internal static ushort U16(ReadOnlySpan<byte> b,int i)=>BinaryPrimitives.ReadUInt16LittleEndian(b[i..]);
+    internal static uint U32(ReadOnlySpan<byte> b,int i)=>BinaryPrimitives.ReadUInt32LittleEndian(b[i..]);
     private static ulong U64(ReadOnlySpan<byte> b,int i)=>BinaryPrimitives.ReadUInt64LittleEndian(b[i..]);
-    private static byte[] ReadAt(Stream stream,long offset,int count)
+    internal static byte[] ReadAt(Stream stream,long offset,int count)
     {
         if(offset<0||count<0||offset>stream.Length-count)throw new InvalidDataException("Invalid ZIP structure.");
         stream.Position=offset;
@@ -28,6 +30,28 @@ public static class CommanderZip
     // Read a bounded end record and walk central headers before ZipArchive
     // allocates its entry table. Reject multidisk, encryption and unsupported methods.
     internal static int CheckCentralDirectory(Stream stream,CancellationToken cancel)
+        =>ScanCentralDirectory(stream,cancel,false).Entries.Count;
+    internal static AesInfo? FindAesExtra(byte[] extra)
+    {
+        AesInfo? info=null;int pos=0;
+        while(pos<extra.Length)
+        {
+            if(pos>extra.Length-4)throw new InvalidDataException("Malformed ZIP extra field.");
+            int tag=U16(extra,pos),length=U16(extra,pos+2);pos+=4;
+            if(length>extra.Length-pos)throw new InvalidDataException("Truncated ZIP extra field.");
+            if(tag==0x9901)
+            {
+                if(info!=null||length!=7||extra[pos+2]!=(byte)'A'||extra[pos+3]!=(byte)'E')
+                    throw new InvalidDataException("Malformed AES ZIP extra field.");
+                info=new(U16(extra,pos),extra[pos+4],U16(extra,pos+5));
+                if(info.Version is not (1 or 2)||info.Strength is not (1 or 2 or 3)||info.Method is not (0 or 8))
+                    throw new InvalidDataException("Unsupported AES ZIP parameters.");
+            }
+            pos+=length;
+        }
+        return info;
+    }
+    internal static CentralInfo ScanCentralDirectory(Stream stream,CancellationToken cancel,bool allowAes)
     {
         long length=stream.Length;
         if(length<22||length>MaxArchive)throw new InvalidDataException("ZIP archive size limit.");
@@ -60,6 +84,7 @@ public static class CommanderZip
         if(zip64||count!=countDisk||count>MaxEntries||size>(ulong)MaxDirectory||offset>(ulong)end||size>(ulong)end-offset||offset+size!=(ulong)end)
             throw new InvalidDataException("Invalid or oversized ZIP directory.");
         long pos=(long)offset;
+        var entries=new List<AesInfo?>((int)count);
         for(int i=0;i<(int)count;i++)
         {
             cancel.ThrowIfCancellationRequested();
@@ -67,14 +92,23 @@ public static class CommanderZip
             var header=ReadAt(stream,pos,46);
             ushort flags=U16(header,8),method=U16(header,10),name=U16(header,28),extra=U16(header,30),comment=U16(header,32);
             if(U32(header,0)!=0x02014b50||name==0||name>4096||U16(header,34)!=0||
-                (flags&(0x0001|0x0020|0x0040|0x2000))!=0||method is not (0 or 8))
+                (flags&(0x0020|0x0040|0x2000))!=0||(!allowAes&&(flags&1)!=0)||method is not (0 or 8 or 99))
                 throw new InvalidDataException("Encrypted, unsupported or malformed ZIP entry.");
             long next=pos+46L+name+extra+comment;
             if(next>end)throw new InvalidDataException("Truncated ZIP directory.");
+            AesInfo? info=null;
+            if(method==99)
+            {
+                if(!allowAes||(flags&1)==0)throw new InvalidDataException("Password-protected ZIP requires AES mode.");
+                info=FindAesExtra(ReadAt(stream,pos+46+name,extra))??throw new InvalidDataException("Missing AES ZIP extra field.");
+                if(info.Version==2&&U32(header,16)!=0)throw new InvalidDataException("AE-2 ZIP must not store CRC.");
+            }
+            else if((flags&1)!=0)throw new InvalidDataException("Unsupported legacy ZIP encryption.");
+            entries.Add(info);
             pos=next;
         }
         if(pos!=end)throw new InvalidDataException("ZIP entry count or directory size mismatch.");
-        stream.Position=0;return (int)count;
+        stream.Position=0;return new((long)offset,entries);
     }
     public static string SafeArchivePath(string raw,bool directory)
     {
@@ -86,7 +120,7 @@ public static class CommanderZip
             throw new InvalidDataException("Unsafe ZIP path: "+raw);
         return string.Join("/",parts);
     }
-    private static void AddPath(Dictionary<string,PathKind> paths,string path,bool folder,bool explicitEntry)
+    internal static void AddPath(Dictionary<string,PathKind> paths,string path,bool folder,bool explicitEntry)
     {
         if(paths.TryGetValue(path,out var old))
         {
@@ -125,14 +159,14 @@ public static class CommanderZip
         }
         return new(entries,paths.Values.Where(v=>v.Folder).Select(v=>v.Path).OrderBy(s=>s.Count(c=>c=='/')).ThenBy(s=>s,StringComparer.Ordinal).ToList(),total);
     }
-    private static string StagePath(string stage,string normalized)
+    internal static string StagePath(string stage,string normalized)
     {
         string target=Path.GetFullPath(Path.Combine(stage,normalized.Replace('/',Path.DirectorySeparatorChar)));
         if(!target.StartsWith(stage+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("Archive path escapes output.");
         return target;
     }
-    private static void CheckSpace(string folder,long bytes)
+    internal static void CheckSpace(string folder,long bytes)
     {
         var drive=new DriveInfo(Path.GetPathRoot(folder)!);
         if(bytes<0||bytes>MaxExpanded||drive.AvailableFreeSpace<bytes+Reserve)
@@ -150,7 +184,7 @@ public static class CommanderZip
         return table;
     }
     private static readonly uint[] CrcTable=BuildCrcTable();
-    private static uint Transfer(Stream input,Stream output,long expected,CancellationToken cancel)
+    internal static uint Transfer(Stream input,Stream output,long expected,CancellationToken cancel)
     {
         long written=0;uint crc=uint.MaxValue;
         var buffer=new byte[128*1024];
@@ -172,7 +206,7 @@ public static class CommanderZip
         uint crc=Transfer(input,target,item.Entry.Length,cancel);
         if(crc!=item.Entry.Crc32)throw new InvalidDataException("ZIP CRC mismatch: "+item.Path);
     }
-    private static void Cleanup(List<(string Path,bool Folder)> owned)
+    internal static void Cleanup(List<(string Path,bool Folder)> owned)
     {
         foreach(var item in owned.AsEnumerable().Reverse())
         {
