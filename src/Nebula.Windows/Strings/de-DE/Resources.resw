@@ -228,16 +228,20 @@
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Status nicht sicher bestätigt. Quelle und Ziel prüfen.</value></data>
   <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 Packen</value></data>
   <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 Entpacken</value></data>
-  <data name="CommanderPackTitle" xml:space="preserve"><value>ZIP erstellen</value></data>
-  <data name="CommanderUnpackTitle" xml:space="preserve"><value>ZIP entpacken</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>Archiv erstellen</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>Archiv entpacken</value></data>
   <data name="CommanderArchiveFolder" xml:space="preserve"><value>Neuer Zielordner</value></data>
   <data name="CommanderArchiveName" xml:space="preserve"><value>Archivname</value></data>
   <data name="CommanderArchiveLevel" xml:space="preserve"><value>Kompression 0–9</value></data>
-  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>ZIP wird geprüft und in einen neuen Ordner entpackt (max. 8 GiB). Keine vorhandene Datei wird überschrieben.</value></data>
-  <data name="CommanderPackConfirm" xml:space="preserve"><value>Auswahl als ZIP erstellen, auf Wunsch mit AES-256-Passwort. Originale bleiben erhalten. Maximal 8 GiB. 7z/RAR folgen separat.</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>Archiv wird geprüft und in einen neuen Ordner entpackt (max. 8 GiB). Keine vorhandene Datei wird überschrieben.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>Auswahl als ZIP oder 7z erstellen. ZIP optional mit AES-256-Passwort. Originale bleiben erhalten. Maximal 8 GiB.</value></data>
   <data name="CommanderArchiveDone" xml:space="preserve"><value>Fertige Archiveinträge:</value></data>
   <data name="CommanderZipPassword" xml:space="preserve"><value>Passwort (optional)</value></data>
   <data name="CommanderZipPasswordRepeat" xml:space="preserve"><value>Passwort wiederholen</value></data>
   <data name="CommanderZipPasswordHint" xml:space="preserve"><value>Leer lassen für normales ZIP. Beim Packen mit Passwort werden Dateiinhalte mit AES-256 verschlüsselt; Namen und Ordner bleiben sichtbar. Kein Passwort wird gespeichert.</value></data>
   <data name="CommanderZipPasswordMismatch" xml:space="preserve"><value>Die Passwörter stimmen nicht überein.</value></data>
+  <data name="CommanderArchiveFormat" xml:space="preserve"><value>Format</value></data>
+  <data name="Commander7zLevel" xml:space="preserve"><value>7z LZMA2, Stufe 1–9</value></data>
+  <data name="CommanderOtherArchiveHint" xml:space="preserve"><value>7z: Packen ohne Passwort; Entpacken mit Passwort bei offenem Header. RAR: unverschlüsselt entpacken. Keine mehrteiligen Archive.</value></data>
+  <data name="CommanderArchiveEncryptionUnsupported" xml:space="preserve"><value>Passwort für dieses Format bzw. diese Aktion nicht unterstützt. Kein unverschlüsselter Ersatz.</value></data>
 </root>

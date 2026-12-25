@@ -228,16 +228,20 @@
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>وضعیت تأیید نشده است. مبدأ و مقصد را بررسی کنید.</value></data>
   <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 فشرده‌سازی</value></data>
   <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 استخراج</value></data>
-  <data name="CommanderPackTitle" xml:space="preserve"><value>ایجاد ZIP</value></data>
-  <data name="CommanderUnpackTitle" xml:space="preserve"><value>استخراج ZIP</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>ایجاد بایگانی</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>استخراج بایگانی</value></data>
   <data name="CommanderArchiveFolder" xml:space="preserve"><value>پوشه مقصد جدید</value></data>
   <data name="CommanderArchiveName" xml:space="preserve"><value>نام بایگانی</value></data>
   <data name="CommanderArchiveLevel" xml:space="preserve"><value>فشرده‌سازی ۰–۹</value></data>
-  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>ZIP بررسی و در پوشه جدید استخراج می‌شود (حداکثر ۸ GiB). فایل موجود بازنویسی نمی‌شود.</value></data>
-  <data name="CommanderPackConfirm" xml:space="preserve"><value>ZIP از انتخاب، با گذرواژه اختیاری AES-256 ایجاد می‌شود. اصل‌ها حفظ می‌شوند. حداکثر ۸ GiB. 7z/RAR بعداً.</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>بایگانی بررسی و در پوشه جدید استخراج می‌شود (حداکثر ۸ GiB). فایل موجود بازنویسی نمی‌شود.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>ZIP یا 7z از انتخاب ایجاد می‌شود. ZIP با گذرواژه اختیاری AES-256. اصل‌ها حفظ می‌شوند. حداکثر ۸ GiB.</value></data>
   <data name="CommanderArchiveDone" xml:space="preserve"><value>موارد تکمیل‌شده بایگانی:</value></data>
   <data name="CommanderZipPassword" xml:space="preserve"><value>گذرواژه (اختیاری)</value></data>
   <data name="CommanderZipPasswordRepeat" xml:space="preserve"><value>تکرار گذرواژه</value></data>
   <data name="CommanderZipPasswordHint" xml:space="preserve"><value>برای ZIP معمولی خالی بگذارید. گذرواژه محتوای فایل‌ها را با AES-256 رمزگذاری می‌کند؛ نام‌ها و پوشه‌ها قابل مشاهده‌اند. گذرواژه ذخیره نمی‌شود.</value></data>
   <data name="CommanderZipPasswordMismatch" xml:space="preserve"><value>گذرواژه‌ها یکسان نیستند.</value></data>
+  <data name="CommanderArchiveFormat" xml:space="preserve"><value>قالب</value></data>
+  <data name="Commander7zLevel" xml:space="preserve"><value>7z LZMA2، سطح ۱–۹</value></data>
+  <data name="CommanderOtherArchiveHint" xml:space="preserve"><value>7z: فشرده‌سازی بدون گذرواژه؛ استخراج داده رمزدار با سربرگ باز. RAR: استخراج بدون رمز. بایگانی چندبخشی پشتیبانی نمی‌شود.</value></data>
+  <data name="CommanderArchiveEncryptionUnsupported" xml:space="preserve"><value>گذرواژه برای این قالب یا عملکرد پشتیبانی نمی‌شود. جایگزین بدون رمز وجود ندارد.</value></data>
 </root>

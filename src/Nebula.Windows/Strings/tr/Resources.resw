@@ -228,16 +228,20 @@
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Durum doğrulanmadı. Kaynağı ve hedefi kontrol edin.</value></data>
   <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 Paketle</value></data>
   <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 Çıkart</value></data>
-  <data name="CommanderPackTitle" xml:space="preserve"><value>ZIP oluştur</value></data>
-  <data name="CommanderUnpackTitle" xml:space="preserve"><value>ZIP çıkart</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>Arşiv oluştur</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>Arşiv çıkart</value></data>
   <data name="CommanderArchiveFolder" xml:space="preserve"><value>Yeni hedef klasör</value></data>
   <data name="CommanderArchiveName" xml:space="preserve"><value>Arşiv adı</value></data>
   <data name="CommanderArchiveLevel" xml:space="preserve"><value>Sıkıştırma 0–9</value></data>
-  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>ZIP denetlenip yeni klasöre çıkarılır (en fazla 8 GiB). Mevcut dosyaların üzerine yazılmaz.</value></data>
-  <data name="CommanderPackConfirm" xml:space="preserve"><value>Seçimden isteğe bağlı AES-256 parolalı ZIP oluştur. Orijinaller korunur. En fazla 8 GiB. 7z/RAR daha sonra.</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>Arşiv denetlenip yeni klasöre çıkarılır (en fazla 8 GiB). Mevcut dosyaların üzerine yazılmaz.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>Seçimden ZIP veya 7z oluştur. ZIP için isteğe bağlı AES-256 parola. Orijinaller korunur. En fazla 8 GiB.</value></data>
   <data name="CommanderArchiveDone" xml:space="preserve"><value>Tamamlanan arşiv öğeleri:</value></data>
   <data name="CommanderZipPassword" xml:space="preserve"><value>Parola (isteğe bağlı)</value></data>
   <data name="CommanderZipPasswordRepeat" xml:space="preserve"><value>Parolayı tekrarlayın</value></data>
   <data name="CommanderZipPasswordHint" xml:space="preserve"><value>Normal ZIP için boş bırakın. Parolayla dosya içerikleri AES-256 ile şifrelenir; adlar ve klasörler görünür kalır. Parola saklanmaz.</value></data>
   <data name="CommanderZipPasswordMismatch" xml:space="preserve"><value>Parolalar eşleşmiyor.</value></data>
+  <data name="CommanderArchiveFormat" xml:space="preserve"><value>Biçim</value></data>
+  <data name="Commander7zLevel" xml:space="preserve"><value>7z LZMA2, seviye 1–9</value></data>
+  <data name="CommanderOtherArchiveHint" xml:space="preserve"><value>7z: parolasız paketle; başlık açıksa parolalı veriyi çıkar. RAR: şifresiz çıkar. Çok parçalı arşiv yok.</value></data>
+  <data name="CommanderArchiveEncryptionUnsupported" xml:space="preserve"><value>Bu biçim veya işlemde parola desteklenmez. Şifresiz yedekleme yapılmaz.</value></data>
 </root>

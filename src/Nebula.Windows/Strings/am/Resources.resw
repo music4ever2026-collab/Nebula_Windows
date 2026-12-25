@@ -228,16 +228,20 @@
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>ሁኔታው አልተረጋገጠም። ምንጭና መድረሻን ያረጋግጡ።</value></data>
   <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 ጠቅልል</value></data>
   <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 ፍታ</value></data>
-  <data name="CommanderPackTitle" xml:space="preserve"><value>ZIP ፍጠር</value></data>
-  <data name="CommanderUnpackTitle" xml:space="preserve"><value>ZIP ፍታ</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>ማህደር ፍጠር</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>ማህደር ፍታ</value></data>
   <data name="CommanderArchiveFolder" xml:space="preserve"><value>አዲስ መድረሻ አቃፊ</value></data>
   <data name="CommanderArchiveName" xml:space="preserve"><value>የማህደር ስም</value></data>
   <data name="CommanderArchiveLevel" xml:space="preserve"><value>መጨመቅ 0–9</value></data>
-  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>ZIP ይመረመርና ወደ አዲስ አቃፊ ይፈታል (እስከ 8 GiB)። ያለ ፋይል አይተካም።</value></data>
-  <data name="CommanderPackConfirm" xml:space="preserve"><value>ከተመረጠው ZIP ፍጠር፣ በአማራጭ AES-256 የይለፍ ቃል። ዋናዎቹ ይቀመጣሉ። እስከ 8 GiB። 7z/RAR በኋላ።</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>ማህደሩ ይመረመርና ወደ አዲስ አቃፊ ይፈታል (እስከ 8 GiB)። ፋይል አይተካም።</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>ከተመረጠው ZIP ወይም 7z ፍጠር። ZIP በአማራጭ AES-256 የይለፍ ቃል። ዋናዎቹ ይቀመጣሉ። እስከ 8 GiB።</value></data>
   <data name="CommanderArchiveDone" xml:space="preserve"><value>የተጠናቀቁ የማህደር ንጥሎች፦</value></data>
   <data name="CommanderZipPassword" xml:space="preserve"><value>የይለፍ ቃል (አማራጭ)</value></data>
   <data name="CommanderZipPasswordRepeat" xml:space="preserve"><value>የይለፍ ቃሉን ይድገሙ</value></data>
   <data name="CommanderZipPasswordHint" xml:space="preserve"><value>ለመደበኛ ZIP ባዶ ይተዉ። የይለፍ ቃል የፋይል ይዘትን በAES-256 ያመሰጥራል፤ ስሞችና አቃፊዎች ይታያሉ። የይለፍ ቃል አይቀመጥም።</value></data>
   <data name="CommanderZipPasswordMismatch" xml:space="preserve"><value>የይለፍ ቃሎቹ አይመሳሰሉም።</value></data>
+  <data name="CommanderArchiveFormat" xml:space="preserve"><value>ቅርጸት</value></data>
+  <data name="Commander7zLevel" xml:space="preserve"><value>7z LZMA2፣ ደረጃ 1–9</value></data>
+  <data name="CommanderOtherArchiveHint" xml:space="preserve"><value>7z፦ ያለ ይለፍ ቃል ጠቅልል፤ ርዕሱ ክፍት ከሆነ የተጠበቀውን ፍታ። RAR፦ ያልተመሰጠረውን ፍታ። ብዙ ክፍል ያለው ማህደር አይደገፍም።</value></data>
+  <data name="CommanderArchiveEncryptionUnsupported" xml:space="preserve"><value>የይለፍ ቃል ለዚህ ቅርጸት ወይም ሂደት አይደገፍም። ያልተመሰጠረ ምትክ የለም።</value></data>
 </root>

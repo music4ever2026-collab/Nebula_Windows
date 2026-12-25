@@ -20,3 +20,8 @@ Stand: 25.12.2026 | Status: **geplant, nicht implementiert**
 
 - [x] Nur Konzept dokumentiert; keine Änderungen an Quellcode, Build-Flavors/CI, Privatbereich oder Windows-Einstellungen in diesem Paket. Zuerst öffentliche Portierung abschließen, danach Personal-x64 als eigener Schritt; die gemeinsam entwickelte Videothek bleibt das Abschlusspaket für Windows und Android. Kein Main-Push ohne ausdrückliche Freigabe.
 - Grundlagen: [Windows Recent Items](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shaddtorecentdocs), [Windows Search Indexing](https://support.microsoft.com/en-us/windows/experience/performance-optimization/search-indexing-in-windows), [File Explorer Privacy](https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows).
+
+## Spätere Verbesserung der privaten Video-Dateiliste (25.12.2026, 10:04)
+
+- [ ] Erst nach der Windows-Portierung: Android-Videoverwaltung im versteckten Dateien-/Bilder-/Videos-Bereich so gestalten, dass die große Videovorschau den visuellen Schwerpunkt bildet. Markierungsfeld, gut lesbarer Dateiname und kompakte, eindeutig beschriftete bzw. zugänglich benannte Symbolaktionen (Löschen und die tatsächlich vorhandenen weiteren Aktionen nach Bestandsprüfung). Bestehende Mehrfachauswahl und Sicherheitsabfragen erhalten.
+- [ ] Gleichwertige Darstellung in der separaten Personal-x64-Version vorsehen; Vorschaubilder intern und speicherschonend, keine Weitergabe an Shell/Galerie oder externe Thumbnail-/Verlaufsablage; kein neuer persistenter Verlauf. Keine Änderung in der aktuellen öffentlichen Portierung.

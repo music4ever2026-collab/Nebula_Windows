@@ -228,16 +228,20 @@
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Статус не подтверждён. Проверьте источник и назначение.</value></data>
   <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 Упаковать</value></data>
   <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 Распаковать</value></data>
-  <data name="CommanderPackTitle" xml:space="preserve"><value>Создать ZIP</value></data>
-  <data name="CommanderUnpackTitle" xml:space="preserve"><value>Распаковать ZIP</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>Создать архив</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>Распаковать архив</value></data>
   <data name="CommanderArchiveFolder" xml:space="preserve"><value>Новая целевая папка</value></data>
   <data name="CommanderArchiveName" xml:space="preserve"><value>Имя архива</value></data>
   <data name="CommanderArchiveLevel" xml:space="preserve"><value>Сжатие 0–9</value></data>
-  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>ZIP проверяется и распаковывается в новую папку (до 8 ГиБ). Существующие файлы не перезаписываются.</value></data>
-  <data name="CommanderPackConfirm" xml:space="preserve"><value>Создать ZIP из выбранного, с необязательным паролем AES-256. Оригиналы сохраняются. До 8 ГиБ. 7z/RAR будут добавлены позже.</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>Архив проверяется и распаковывается в новую папку (до 8 ГиБ). Существующие файлы не перезаписываются.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>Создать ZIP или 7z. Для ZIP необязательный пароль AES-256. Оригиналы сохраняются. До 8 ГиБ.</value></data>
   <data name="CommanderArchiveDone" xml:space="preserve"><value>Обработано записей:</value></data>
   <data name="CommanderZipPassword" xml:space="preserve"><value>Пароль (необязательно)</value></data>
   <data name="CommanderZipPasswordRepeat" xml:space="preserve"><value>Повторите пароль</value></data>
   <data name="CommanderZipPasswordHint" xml:space="preserve"><value>Оставьте пустым для обычного ZIP. Пароль шифрует содержимое файлов AES-256; имена и папки видны. Пароль не сохраняется.</value></data>
   <data name="CommanderZipPasswordMismatch" xml:space="preserve"><value>Пароли не совпадают.</value></data>
+  <data name="CommanderArchiveFormat" xml:space="preserve"><value>Формат</value></data>
+  <data name="Commander7zLevel" xml:space="preserve"><value>7z LZMA2, уровень 1–9</value></data>
+  <data name="CommanderOtherArchiveHint" xml:space="preserve"><value>7z: упаковка без пароля; извлечение данных с паролем при открытом заголовке. RAR: без шифрования. Многотомные архивы не поддерживаются.</value></data>
+  <data name="CommanderArchiveEncryptionUnsupported" xml:space="preserve"><value>Пароль не поддерживается для этого формата или действия. Незашифрованной замены нет.</value></data>
 </root>

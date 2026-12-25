@@ -555,3 +555,85 @@ try
     catch(InvalidDataException){Check(!Directory.Exists(Path.Combine(targetDir.FullName,"PlainAsEncrypted")),"Commander AES mode does not silently treat plain ZIP as encrypted");}
 }
 finally{aesRoot.Delete(true);}
+
+var otherArchiveRoot=Directory.CreateTempSubdirectory("nebula-7z-rar-");
+try
+{
+    var sourceDir=otherArchiveRoot.CreateSubdirectory("source");
+    var targetDir=otherArchiveRoot.CreateSubdirectory("target");
+    var folder=sourceDir.CreateSubdirectory("Nested");
+    folder.CreateSubdirectory("Empty");
+    File.WriteAllText(Path.Combine(folder.FullName,"one.txt"),"Test data for seven zip.");
+    File.WriteAllBytes(Path.Combine(sourceDir.FullName,"zero.dat"),[]);
+    var fixedTime=new DateTime(2020,1,2,3,4,0,DateTimeKind.Utc);
+    File.SetLastWriteTimeUtc(Path.Combine(folder.FullName,"one.txt"),fixedTime);File.SetLastWriteTimeUtc(Path.Combine(sourceDir.FullName,"zero.dat"),fixedTime);
+    Directory.SetLastWriteTimeUtc(Path.Combine(folder.FullName,"Empty"),fixedTime);Directory.SetLastWriteTimeUtc(folder.FullName,fixedTime);
+    var selected=CommanderLibrary.List(sourceDir.FullName,default).Entries;
+    var plan=CommanderFileOperations.PrepareArchive(sourceDir.FullName,selected,default);
+    CommanderEntry Find(string name)=>CommanderLibrary.List(targetDir.FullName,default).Entries.Single(e=>e.Name==name);
+    Check(CommanderOtherArchives.CreateSevenZip(plan,targetDir.FullName,"sample",5,default)==4,"Commander 7z LZMA2 create and verify empty items");
+    Check(CommanderOtherArchives.Extract(targetDir.FullName,Find("sample.7z"),targetDir.FullName,"Extracted","",default)==4&&
+        File.ReadAllText(Path.Combine(targetDir.FullName,"Extracted","Nested","one.txt"))=="Test data for seven zip."&&
+        Directory.Exists(Path.Combine(targetDir.FullName,"Extracted","Nested","Empty"))&&
+        new FileInfo(Path.Combine(targetDir.FullName,"Extracted","zero.dat")).Length==0,"Commander 7z extract roundtrip");
+    void SevenFixture(string name,string entry,bool compressedHeader)
+    {
+        using var output=File.Create(Path.Combine(targetDir.FullName,name));
+        using var writer=new SharpCompress.Writers.SevenZip.SevenZipWriter(output,
+            new SharpCompress.Writers.SevenZip.SevenZipWriterOptions{LeaveStreamOpen=true,CompressHeader=compressedHeader});
+        using var data=new MemoryStream(System.Text.Encoding.UTF8.GetBytes("safe fixture"));
+        writer.Write(entry,data,fixedTime);
+    }
+    SevenFixture("encoded.7z","folder/data.txt",true);
+    Check(CommanderOtherArchives.Extract(targetDir.FullName,Find("encoded.7z"),targetDir.FullName,"Encoded","",default)==1&&
+        File.ReadAllText(Path.Combine(targetDir.FullName,"Encoded","folder","data.txt"))=="safe fixture","Commander 7z bounded ordinary compressed metadata");
+    SevenFixture("badpath.7z","../escape.txt",false);
+    try{CommanderOtherArchives.Extract(targetDir.FullName,Find("badpath.7z"),targetDir.FullName,"BadPath","",default);throw new Exception("7z traversal accepted");}
+    catch(InvalidDataException){Check(!Directory.Exists(Path.Combine(targetDir.FullName,"BadPath"))&&!File.Exists(Path.Combine(targetDir.FullName,"escape.txt")),"Commander 7z unsafe path rejected before output");}
+    var badHeader=File.ReadAllBytes(Path.Combine(targetDir.FullName,"sample.7z"));
+    System.Buffers.Binary.BinaryPrimitives.WriteUInt64LittleEndian(badHeader.AsSpan(20,8),long.MaxValue);
+    uint headerCrc=CommanderZip.Transfer(new MemoryStream(badHeader.AsSpan(12,20).ToArray()),Stream.Null,20,default);
+    System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(badHeader.AsSpan(8,4),headerCrc);
+    File.WriteAllBytes(Path.Combine(targetDir.FullName,"oversized.7z"),badHeader);
+    try{CommanderOtherArchives.Extract(targetDir.FullName,Find("oversized.7z"),targetDir.FullName,"Huge","",default);throw new Exception("Huge metadata accepted");}
+    catch(InvalidDataException){Check(!Directory.Exists(Path.Combine(targetDir.FullName,"Huge")),"Commander 7z oversized metadata rejected before allocation");}
+    using(var cancelled=new CancellationTokenSource())
+    {
+        try{CommanderOtherArchives.Extract(targetDir.FullName,Find("sample.7z"),targetDir.FullName,"Cancel7z","",cancelled.Token,(done,total)=>cancelled.Cancel());throw new Exception("7z cancellation ignored");}
+        catch(CommanderArchiveException ex){Check(ex.Temporary==null&&!Directory.Exists(Path.Combine(targetDir.FullName,"Cancel7z")),"Commander 7z cancellation removes staging");}
+    }
+    // Synthetic single-volume RAR4 stored entry; no copyrighted fixtures or RAR writer dependency.
+    byte[] RarFixture(string name,string message,bool corrupt)
+    {
+        using var output=new MemoryStream();
+        output.Write(new byte[]{0x52,0x61,0x72,0x21,0x1a,0x07,0});
+        void Header(byte type,ushort flags,byte[] tail)
+        {
+            using var body=new MemoryStream();
+            using(var w=new BinaryWriter(body,System.Text.Encoding.UTF8,true)){w.Write(type);w.Write(flags);w.Write((ushort)(7+tail.Length));w.Write(tail);}
+            var bytes=body.ToArray();uint crc=CommanderZip.Transfer(new MemoryStream(bytes),Stream.Null,bytes.Length,default);
+            using var header=new BinaryWriter(output,System.Text.Encoding.UTF8,true);header.Write((ushort)crc);header.Write(bytes);
+        }
+        Header(0x73,0,new byte[6]);
+        byte[] bytes=System.Text.Encoding.UTF8.GetBytes(message),nameBytes=System.Text.Encoding.ASCII.GetBytes(name);
+        uint fileCrc=CommanderZip.Transfer(new MemoryStream(bytes),Stream.Null,bytes.Length,default);
+        using var meta=new MemoryStream();
+        using(var w=new BinaryWriter(meta,System.Text.Encoding.UTF8,true))
+        {
+            w.Write((uint)bytes.Length);w.Write((uint)bytes.Length);w.Write((byte)2);w.Write(fileCrc);
+            w.Write((uint)0x50210000);w.Write((byte)20);w.Write((byte)0x30);w.Write((ushort)nameBytes.Length);w.Write((uint)0x20);w.Write(nameBytes);
+        }
+        Header(0x74,0x8000,meta.ToArray());if(corrupt)bytes[0]^=1;output.Write(bytes);
+        Header(0x7b,0,[]);return output.ToArray();
+    }
+    File.WriteAllBytes(Path.Combine(targetDir.FullName,"sample.rar"),RarFixture("note.txt","RAR stored sample",false));
+    Check(CommanderOtherArchives.Extract(targetDir.FullName,Find("sample.rar"),targetDir.FullName,"RarExtract","",default)==1&&
+        File.ReadAllText(Path.Combine(targetDir.FullName,"RarExtract","note.txt"))=="RAR stored sample","Commander RAR single-volume stored extraction");
+    File.WriteAllBytes(Path.Combine(targetDir.FullName,"bad.rar"),RarFixture("../escape.txt","RAR stored sample",false));
+    try{CommanderOtherArchives.Extract(targetDir.FullName,Find("bad.rar"),targetDir.FullName,"RarBad","",default);throw new Exception("RAR traversal accepted");}
+    catch(InvalidDataException){Check(!Directory.Exists(Path.Combine(targetDir.FullName,"RarBad"))&&!File.Exists(Path.Combine(targetDir.FullName,"escape.txt")),"Commander RAR traversal rejected");}
+    File.WriteAllBytes(Path.Combine(targetDir.FullName,"corrupt.rar"),RarFixture("note.txt","RAR stored sample",true));
+    try{CommanderOtherArchives.Extract(targetDir.FullName,Find("corrupt.rar"),targetDir.FullName,"RarCorrupt","",default);throw new Exception("RAR CRC accepted");}
+    catch(CommanderArchiveException ex){Check(ex.Temporary==null&&!Directory.Exists(Path.Combine(targetDir.FullName,"RarCorrupt")),"Commander RAR CRC failure rolls back");}
+}
+finally{otherArchiveRoot.Delete(true);}

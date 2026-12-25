@@ -228,16 +228,20 @@
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Statuss nav apstiprināts. Pārbaudiet avotu un mērķi.</value></data>
   <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 Arhivēt</value></data>
   <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 Atarhivēt</value></data>
-  <data name="CommanderPackTitle" xml:space="preserve"><value>Izveidot ZIP</value></data>
-  <data name="CommanderUnpackTitle" xml:space="preserve"><value>Atarhivēt ZIP</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>Izveidot arhīvu</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>Atarhivēt arhīvu</value></data>
   <data name="CommanderArchiveFolder" xml:space="preserve"><value>Jauna mērķa mape</value></data>
   <data name="CommanderArchiveName" xml:space="preserve"><value>Arhīva nosaukums</value></data>
   <data name="CommanderArchiveLevel" xml:space="preserve"><value>Saspiešana 0–9</value></data>
-  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>ZIP tiek pārbaudīts un atarhivēts jaunā mapē (līdz 8 GiB). Esošie faili netiek pārrakstīti.</value></data>
-  <data name="CommanderPackConfirm" xml:space="preserve"><value>Izveidot ZIP no atlases, pēc izvēles ar AES-256 paroli. Oriģināli paliek. Maksimums 8 GiB. 7z/RAR vēlāk.</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>Arhīvs tiek pārbaudīts un atarhivēts jaunā mapē (līdz 8 GiB). Esošie faili netiek pārrakstīti.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>Izveidot ZIP vai 7z no atlases. ZIP pēc izvēles ar AES-256 paroli. Oriģināli paliek. Maksimums 8 GiB.</value></data>
   <data name="CommanderArchiveDone" xml:space="preserve"><value>Pabeigtie arhīva ieraksti:</value></data>
   <data name="CommanderZipPassword" xml:space="preserve"><value>Parole (neobligāta)</value></data>
   <data name="CommanderZipPasswordRepeat" xml:space="preserve"><value>Atkārtojiet paroli</value></data>
   <data name="CommanderZipPasswordHint" xml:space="preserve"><value>Parastam ZIP atstājiet tukšu. Ar paroli failu saturs tiek šifrēts ar AES-256; nosaukumi un mapes paliek redzami. Parole netiek saglabāta.</value></data>
   <data name="CommanderZipPasswordMismatch" xml:space="preserve"><value>Paroles nesakrīt.</value></data>
+  <data name="CommanderArchiveFormat" xml:space="preserve"><value>Formāts</value></data>
+  <data name="Commander7zLevel" xml:space="preserve"><value>7z LZMA2, līmenis 1–9</value></data>
+  <data name="CommanderOtherArchiveHint" xml:space="preserve"><value>7z: arhivēt bez paroles; atarhivēt ar paroli, ja galvene nav šifrēta. RAR: nešifrēta atarhivēšana. Nav daudzsējumu arhīvu.</value></data>
+  <data name="CommanderArchiveEncryptionUnsupported" xml:space="preserve"><value>Parole šim formātam vai darbībai nav atbalstīta. Nav nešifrēta aizstājēja.</value></data>
 </root>

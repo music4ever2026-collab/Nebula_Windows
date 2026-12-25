@@ -228,16 +228,20 @@
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>الحالة غير مؤكدة. تحقق من المصدر والوجهة.</value></data>
   <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 ضغط</value></data>
   <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 استخراج</value></data>
-  <data name="CommanderPackTitle" xml:space="preserve"><value>إنشاء ZIP</value></data>
-  <data name="CommanderUnpackTitle" xml:space="preserve"><value>استخراج ZIP</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>إنشاء أرشيف</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>استخراج الأرشيف</value></data>
   <data name="CommanderArchiveFolder" xml:space="preserve"><value>مجلد وجهة جديد</value></data>
   <data name="CommanderArchiveName" xml:space="preserve"><value>اسم الأرشيف</value></data>
   <data name="CommanderArchiveLevel" xml:space="preserve"><value>الضغط 0–9</value></data>
-  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>يتم التحقق من ZIP واستخراجه إلى مجلد جديد (حتى 8 GiB). لن يُستبدل أي ملف موجود.</value></data>
-  <data name="CommanderPackConfirm" xml:space="preserve"><value>إنشاء ZIP من التحديد مع كلمة مرور AES-256 اختيارية. تبقى الملفات الأصلية. الحد 8 GiB. 7z وRAR لاحقًا.</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>يتم التحقق من الأرشيف واستخراجه إلى مجلد جديد (حتى 8 GiB). لن يُستبدل أي ملف موجود.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>إنشاء ZIP أو 7z من التحديد. ZIP مع كلمة مرور AES-256 اختيارية. تبقى الملفات الأصلية. الحد 8 GiB.</value></data>
   <data name="CommanderArchiveDone" xml:space="preserve"><value>عناصر الأرشيف المكتملة:</value></data>
   <data name="CommanderZipPassword" xml:space="preserve"><value>كلمة المرور (اختيارية)</value></data>
   <data name="CommanderZipPasswordRepeat" xml:space="preserve"><value>كرر كلمة المرور</value></data>
   <data name="CommanderZipPasswordHint" xml:space="preserve"><value>اترك الحقل فارغًا لملف ZIP عادي. تشفر كلمة المرور محتويات الملفات باستخدام AES-256؛ تبقى الأسماء والمجلدات ظاهرة. لا تُحفظ كلمة المرور.</value></data>
   <data name="CommanderZipPasswordMismatch" xml:space="preserve"><value>كلمتا المرور غير متطابقتين.</value></data>
+  <data name="CommanderArchiveFormat" xml:space="preserve"><value>التنسيق</value></data>
+  <data name="Commander7zLevel" xml:space="preserve"><value>7z LZMA2، المستوى 1–9</value></data>
+  <data name="CommanderOtherArchiveHint" xml:space="preserve"><value>7z: ضغط دون كلمة مرور؛ استخراج البيانات المشفرة إذا كان الرأس مفتوحًا. RAR: استخراج دون تشفير. لا أرشيفات متعددة الأجزاء.</value></data>
+  <data name="CommanderArchiveEncryptionUnsupported" xml:space="preserve"><value>كلمة المرور غير مدعومة لهذا التنسيق أو الإجراء. لا يوجد بديل غير مشفر.</value></data>
 </root>

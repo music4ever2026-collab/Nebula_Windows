@@ -228,16 +228,20 @@
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Хьал тӀечӀагӀделла дац. Хьост а Ӏалам а талла.</value></data>
   <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 Архив</value></data>
   <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 Йоьхку</value></data>
-  <data name="CommanderPackTitle" xml:space="preserve"><value>ZIP кхолла</value></data>
-  <data name="CommanderUnpackTitle" xml:space="preserve"><value>ZIP йоьхку</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>Архив кхолла</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>Архив йоьхку</value></data>
   <data name="CommanderArchiveFolder" xml:space="preserve"><value>Керла Ӏаламан папка</value></data>
   <data name="CommanderArchiveName" xml:space="preserve"><value>Архиван цӀе</value></data>
   <data name="CommanderArchiveLevel" xml:space="preserve"><value>Компресси 0–9</value></data>
-  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>ZIP талла а керла папкане йоьллу (8 GiB тӀекхаччалц). Хьалха долу файл хийцар дац.</value></data>
-  <data name="CommanderPackConfirm" xml:space="preserve"><value>Хаьржинарг ZIP архиве кхолла, AES-256 пароль лаамехь. Оригиналаш Ӏалашъелла. 8 GiB тӀекхаччалц. 7z/RAR тӀаьхьа.</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>Архив талла а керла папкане йоьллу (8 GiB тӀекхаччалц). Хьалха долу файл хийцар дац.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>ZIP я 7z архив кхолла. ZIP AES-256 пароль лаамехь. Оригиналаш Ӏалашъелла. 8 GiB тӀекхаччалц.</value></data>
   <data name="CommanderArchiveDone" xml:space="preserve"><value>Кийча архиван элементаш:</value></data>
   <data name="CommanderZipPassword" xml:space="preserve"><value>Пароль (хьай лаамехь)</value></data>
   <data name="CommanderZipPasswordRepeat" xml:space="preserve"><value>Пароль юха язъе</value></data>
   <data name="CommanderZipPasswordHint" xml:space="preserve"><value>ZIP цхьана лаьттина болу пароля ца оьшу. Пароль AES-256 файлан чуьраьш шифр йо; цӀераш а папкаш а гуш ю. Пароль Ӏалашъян йац.</value></data>
   <data name="CommanderZipPasswordMismatch" xml:space="preserve"><value>Паролаш цхьаьтта ца догӀу.</value></data>
+  <data name="CommanderArchiveFormat" xml:space="preserve"><value>Формат</value></data>
+  <data name="Commander7zLevel" xml:space="preserve"><value>7z LZMA2, барам 1–9</value></data>
+  <data name="CommanderOtherArchiveHint" xml:space="preserve"><value>7z: пароль доцуш архив кхолла; хьалха дакъа дӀа ца къевлина делахь, парольца дӀаелла. RAR: шифр доцуш дӀаелла. Дукха дакъанаш долу архив ца оьцу.</value></data>
+  <data name="CommanderArchiveEncryptionUnsupported" xml:space="preserve"><value>ХӀокху форматехь я хьоле пароль ца оьцу. Шифр доцуш хийцами бац.</value></data>
 </root>
