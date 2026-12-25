@@ -63,6 +63,11 @@ Check(audioGate.Volume(-5)==0&&audioGate.Volume(5)==1&&audioGate.Volume(double.N
 audioGate.Mute();Check(!audioGate.Allowed&&audioGate.Volume(1)==0&&!audioGate.Confirm(true),"Personal mute resets authorization");
 audioGate.Begin();audioGate.Confirm(true);audioGate.Confirm(false);
 Check(audioGate.Step==0&&!audioGate.Allowed&&audioGate.Volume(1)==0,"Personal canceled audio confirmation remains silent");
+Check(Enum.GetValues<PersonalWebProvider>().All(p=>PersonalWebPolicy.Allowed(p,PersonalWebPolicy.Home(p))),"Personal website shortcuts use original HTTPS provider hosts");
+Check(PersonalWebPolicy.Allowed(PersonalWebProvider.CB,"about:blank")&&PersonalWebPolicy.Allowed(PersonalWebProvider.CB,"https://www.chaturbate.com/"),"Personal web allows blank and selected provider host");
+Check(!PersonalWebPolicy.Allowed(PersonalWebProvider.CB,PersonalWebPolicy.Home(PersonalWebProvider.SC))&&
+      !PersonalWebPolicy.Allowed(PersonalWebProvider.CB,"https://chaturbate.com.evil.invalid/"),"Personal web rejects cross-provider and lookalike domains");
+Check(new[]{"http://chaturbate.com/","file:///C:/test","javascript:alert(1)","https://user@chaturbate.com/","https://chaturbate.com:444/"}.All(x=>!PersonalWebPolicy.Allowed(PersonalWebProvider.CB,x)),"Personal web blocks unsafe navigation schemes and credentials");
 var temporary=Directory.CreateTempSubdirectory("nebula-personal-fixture-");
 try
 {
@@ -192,6 +197,13 @@ try
         session.Lock();
         Check(plan.Restore(default).Canceled&&session.SetupOrUnlock("123456"),"NFC restore lease invalidated by lock");
     }
+    string webSession=PersonalWebWorkspace.Create(root),otherWebSession=PersonalWebWorkspace.Create(root);
+    Check(webSession!=otherWebSession&&PersonalWebWorkspace.IsOwned(root,webSession)&&Directory.Exists(webSession),"Personal web creates distinct app-owned session directories");
+    File.WriteAllText(Path.Combine(webSession,"fixture.txt"),"synthetic");
+    File.WriteAllText(Path.Combine(otherWebSession,"fixture.txt"),"keep");
+    Check(!PersonalWebWorkspace.Cleanup(root,temporary.FullName)&&Directory.Exists(temporary.FullName),"Personal web cleanup refuses unrelated directories");
+    Check(PersonalWebWorkspace.Cleanup(root,webSession)&&!Directory.Exists(webSession)&&File.Exists(Path.Combine(otherWebSession,"fixture.txt")),"Personal web cleanup removes only its disposable profile");
+    PersonalWebWorkspace.Cleanup(root,otherWebSession);
     var playlists=new PersonalPlaylistStore(root,session);
     string fixturePlaylist=Path.Combine(temporary.FullName,"fixture.m3u");
     File.WriteAllText(fixturePlaylist,playlistText);

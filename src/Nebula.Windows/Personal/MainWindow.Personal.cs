@@ -130,8 +130,8 @@ public sealed partial class MainWindow
         _personalManager.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1,GridUnitType.Star)});
         _personalManager.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         _personalCategory=new ComboBox{HorizontalAlignment=HorizontalAlignment.Stretch,
-            ItemsSource=new[]{PT(PersonalLabel.Images),PT(PersonalLabel.Videos),PT(PersonalLabel.Files),PT(PersonalLabel.Playlists)},SelectedIndex=0,MinHeight=44};
-        _personalCategory.SelectionChanged+=async(_,_)=>{SetPersonalExpanded(false);ClearPersonalPlaylistNavigation();ConfigurePersonalPlaylistMode();await RefreshPersonalListAsync();};
+            ItemsSource=new[]{PT(PersonalLabel.Images),PT(PersonalLabel.Videos),PT(PersonalLabel.Files),PT(PersonalLabel.Playlists),PT(PersonalLabel.WebArea)},SelectedIndex=0,MinHeight=44};
+        _personalCategory.SelectionChanged+=async(_,_)=>{SetPersonalExpanded(false);ClosePersonalWeb();ClearPersonalPlaylistNavigation();ConfigurePersonalPlaylistMode();await RefreshPersonalListAsync();};
         _personalManager.Children.Add(_personalCategory);
         var actions=new Grid();_personalManagerActions=actions;_personalFileActions=BuildPersonalActions();actions.Children.Add(_personalFileActions);
         _personalPlaylistActions=BuildPersonalPlaylistActions();actions.Children.Add(_personalPlaylistActions);
@@ -141,6 +141,7 @@ public sealed partial class MainWindow
         var previewLayout=BuildPersonalPreviewLayout(_personalFiles);
         Grid.SetRow(previewLayout,2);_personalManager.Children.Add(previewLayout);
         _personalListStatus=new TextBlock{TextWrapping=TextWrapping.Wrap};Grid.SetRow(_personalListStatus,3);_personalManager.Children.Add(_personalListStatus);
+        var privateWeb=BuildPersonalWebPane();Grid.SetRow(privateWeb,1);Grid.SetRowSpan(privateWeb,3);_personalManager.Children.Add(privateWeb);
         UpdatePersonalActions();
         Grid.SetRow(_personalManager,1);_personalHost.Children.Add(_personalManager);
         Grid.SetRow(_personalHost,1);PageLayout.Children.Add(_personalHost);
@@ -164,7 +165,7 @@ public sealed partial class MainWindow
     private void LockPersonalView()
     {
         ++_personalViewRevision;++_personalListRevision;
-        _personalSession?.Lock();CancelPersonalOperations();SetPersonalExpanded(false);ClearPersonalPreview();ClearPersonalPlaylistNavigation();
+        _personalSession?.Lock();CancelPersonalOperations();ClosePersonalWeb();SetPersonalExpanded(false);ClearPersonalPreview();ClearPersonalPlaylistNavigation();
         if(_personalPassword!=null)_personalPassword.Password="";
         if(_personalConfirm!=null)_personalConfirm.Password="";
         if(_personalFiles!=null){_personalFiles.SelectedItem=null;if(_personalFiles.SelectionMode==ListViewSelectionMode.Multiple)_personalFiles.SelectedItems.Clear();_personalFiles.ItemsSource=null;}
@@ -212,6 +213,7 @@ public sealed partial class MainWindow
 
     private async Task RefreshPersonalListAsync()
     {
+        if(PersonalWebMode){UpdatePersonalWebButtons();return;}
         if(PersonalPlaylistMode){await RefreshPersonalPlaylistListAsync();return;}
         if(!_personalActive||_personalClosing||_personalSession?.IsUnlocked!=true||_personalStore==null||_personalCategory?.SelectedIndex is not (>=0 and <=2))return;
         var category=(PersonalCategory)_personalCategory.SelectedIndex;

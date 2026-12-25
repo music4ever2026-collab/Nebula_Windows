@@ -44,8 +44,12 @@ public sealed partial class MainWindow
         _personalFiles.ItemsSource=null;
         _personalFiles.SelectionMode=PersonalPlaylistMode?ListViewSelectionMode.Single:ListViewSelectionMode.Multiple;
         _personalFiles.IsMultiSelectCheckBoxEnabled=!PersonalPlaylistMode;
-        if(_personalFileActions!=null)_personalFileActions.Visibility=PersonalPlaylistMode?Visibility.Collapsed:Visibility.Visible;
+        if(_personalFileActions!=null)_personalFileActions.Visibility=PersonalPlaylistMode||PersonalWebMode?Visibility.Collapsed:Visibility.Visible;
         if(_personalPlaylistActions!=null)_personalPlaylistActions.Visibility=PersonalPlaylistMode?Visibility.Visible:Visibility.Collapsed;
+        if(_personalManagerActions!=null)_personalManagerActions.Visibility=PersonalWebMode?Visibility.Collapsed:Visibility.Visible;
+        if(_personalPreviewLayout!=null)_personalPreviewLayout.Visibility=PersonalWebMode?Visibility.Collapsed:Visibility.Visible;
+        if(_personalListStatus!=null)_personalListStatus.Visibility=PersonalWebMode?Visibility.Collapsed:Visibility.Visible;
+        if(_personalWebPane!=null)_personalWebPane.Visibility=PersonalWebMode?Visibility.Visible:Visibility.Collapsed;
         UpdatePersonalActions();
     }
 
