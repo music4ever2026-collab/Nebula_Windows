@@ -95,7 +95,7 @@ public sealed partial class MainWindow
 
     private async void CockpitSelectionChanged(object sender,SelectionChangedEventArgs e)
     {
-        if(_cockpitInit||_cockpitMode==null||sender!=_cockpitSelect||_cockpitSelect?.SelectedItem is not string choice)return;
+        if(_cockpitInit||_cockpitMode==null||!ReferenceEquals(sender,_cockpitSelect)||_cockpitSelect?.SelectedItem is not string choice)return;
         try{RadioSkinCatalog.Save(CockpitPath(_cockpitMode),choice);}
         catch(Exception){}
         await ChangeCockpitSkinAsync(choice);

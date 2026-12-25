@@ -1132,6 +1132,18 @@ try
 }
 finally{skDir.Delete(true);}
 
+
+Check(RadioPcmAnalysis.IsValidFrame(3840,4096,2,48000)&&RadioPcmAnalysis.IsValidFrame(0,0,2,48000),"radio graph only actual aligned frame length");
+Check(!RadioPcmAnalysis.IsValidFrame(4096,3840,2,48000)&&!RadioPcmAnalysis.IsValidFrame(7,4096,2,48000)&&!RadioPcmAnalysis.IsValidFrame(384008,400000,2,48000),"radio graph rejects over-capacity partial and oversized frames");
+Check(!RadioPcmAnalysis.IsValidFrame(8,8,0,48000)&&!RadioPcmAnalysis.IsValidFrame(8,8,2,4000),"radio graph validates stream format");
+var radioPcmFixture=new RadioPcmAnalysis(48000,1);
+var radioLevels=new float[24];
+Check(!radioPcmFixture.TryCopy(radioLevels,out var noRadioBass)&&noRadioBass==0,"radio analysis has no fabricated data before a frame");
+radioPcmFixture.Feed(spectrumBass);
+Check(radioPcmFixture.TryCopy(radioLevels,out var measuredRadioBass)&&measuredRadioBass>.15&&radioLevels.Take(8).Max()>.5,"radio own-stream PCM bass and spectrum");
+radioPcmFixture.Invalidate();
+Check(!radioPcmFixture.TryCopy(radioLevels,out noRadioBass)&&noRadioBass==0&&radioLevels.All(x=>x==0),"radio pause or stop invalidates old analysis");
+
 sealed class EqFixtureWave : NAudio.Wave.IWaveProvider
 {
     private readonly byte[] input;

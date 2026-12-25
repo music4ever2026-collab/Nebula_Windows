@@ -31,6 +31,7 @@
     <Compile Include="../../src/Nebula.Windows/MusicPlaylistImport.cs" Link="MusicPlaylistImport.cs" />
     <Compile Include="../../src/Nebula.Windows/MusicPlaybackStore.cs" Link="MusicPlaybackStore.cs" />
     <PackageReference Include="NAudio.Core" Version="[3.4.0]" />
+    <Compile Include="../../src/Nebula.Windows/RadioPcmAnalysis.cs" Link="RadioPcmAnalysis.cs" />
     <Compile Include="../../src/Nebula.Windows/Spectrum24.cs" Link="Spectrum24.cs" />
     <Compile Include="../../src/Nebula.Windows/RadioSkinCatalog.cs" Link="RadioSkinCatalog.cs" />
     <Compile Include="../../src/Nebula.Windows/EqWaveProvider.cs" Link="EqWaveProvider.cs" />
