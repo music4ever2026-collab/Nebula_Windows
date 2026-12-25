@@ -849,7 +849,7 @@ var oneTime=RadioAlarmClock.Arm(alarmConfig,alarmNow,utcZone,true);
 Check(oneTime.Enabled&&oneTime.NextUtc==new DateTimeOffset(2026,12,25,7,0,0,TimeSpan.Zero),"alarm one-time today");
 Check(RadioAlarmClock.Next(alarmNow,utcZone,6,15,0)==new DateTimeOffset(2026,12,26,6,15,0,TimeSpan.Zero),"alarm passed time scheduled tomorrow");
 int mondayMask=1<<(int)DayOfWeek.Monday;
-var weekday=RadioAlarmClock.Arm(alarmConfig with{DaysMask=mondayMask},alarmNow,utcZone,true);
+var weekday=RadioAlarmClock.Arm(alarmConfig with{Id=Guid.NewGuid(),DaysMask=mondayMask},alarmNow,utcZone,true);
 Check(weekday.NextUtc==new DateTimeOffset(2026,12,28,7,0,0,TimeSpan.Zero),"alarm weekdays skip unselected dates");
 Check(!RadioAlarmClock.Evaluate(oneTime,alarmNow,utcZone).Ring,"alarm no early trigger");
 var fired=RadioAlarmClock.Evaluate(oneTime,oneTime.NextUtc!.Value.AddSeconds(5),utcZone);
