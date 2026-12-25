@@ -47,7 +47,18 @@ jobs:
           )
           foreach ($asset in $assets) {
             $file = Join-Path $target $asset.Name
-            Invoke-WebRequest -Uri "$base/$($asset.Name)" -OutFile $file
+            # Transient CDN errors must not drop an architecture or relax validation.
+            for ($attempt = 1; $attempt -le 4; $attempt++) {
+              try {
+                Invoke-WebRequest -Uri "$base/$($asset.Name)" -OutFile $file -TimeoutSec 60 -ErrorAction Stop
+                break
+              } catch {
+                if (Test-Path $file) { Remove-Item -LiteralPath $file -Force }
+                if ($attempt -eq 4) { throw }
+                Write-Warning "Artwork download attempt $attempt failed for $($asset.Name); retrying."
+                Start-Sleep -Seconds (5 * $attempt + (Get-Random -Minimum 1 -Maximum 5))
+              }
+            }
             $actual = (& git hash-object -- $file).Trim()
             if ($LASTEXITCODE -ne 0 -or $actual -ne $asset.Sha -or (Get-Item $file).Length -ne $asset.Bytes) {
               throw "Public radio artwork validation failed: $($asset.Name)"
