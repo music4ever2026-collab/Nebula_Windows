@@ -6,7 +6,7 @@ $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath $Directory).Path
 $publicDll = Join-Path $root 'Nebula.Windows.dll'
 $personalDll = Join-Path $root 'Nebula.Windows.Personal.dll'
-$markers = @('PersonalEditionMarker','PersonalAccessStore','PersonalFileStore','PersonalSession','PersonalEntryGesture','PersonalText','InitializePersonalEdition')
+$markers = @('PersonalEditionMarker','PersonalAccessStore','PersonalFileStore','PersonalSession','PersonalEntryGesture','PersonalText','InitializePersonalEdition','BuildPersonalActions')
 if($Edition -eq 'Public') {
     if(!(Test-Path -LiteralPath $publicDll -PathType Leaf)) { throw 'Missing public assembly' }
     if(Test-Path -LiteralPath $personalDll) { throw 'Personal assembly in public output' }

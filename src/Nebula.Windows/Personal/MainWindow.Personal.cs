@@ -41,7 +41,8 @@ public sealed partial class MainWindow
         };
         Activated+=(_,args)=>
         {
-            if(args.WindowActivationState==WindowActivationState.Deactivated&&_personalActive&&!_personalClosing)
+            _personalWindowActive=args.WindowActivationState!=WindowActivationState.Deactivated;
+            if(!_personalWindowActive&&_personalActive&&!_personalClosing&&!_personalOwnedPicker)
                 LockPersonalView();
         };
         Closed+=(_,_)=>{_personalClosing=true;LockPersonalView();};
@@ -125,15 +126,19 @@ public sealed partial class MainWindow
 
         _personalManager=new Grid{RowSpacing=8,Visibility=Visibility.Collapsed};
         _personalManager.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
+        _personalManager.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         _personalManager.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1,GridUnitType.Star)});
         _personalManager.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         _personalCategory=new ComboBox{HorizontalAlignment=HorizontalAlignment.Stretch,
             ItemsSource=new[]{PT(PersonalLabel.Images),PT(PersonalLabel.Videos),PT(PersonalLabel.Files)},SelectedIndex=0,MinHeight=44};
         _personalCategory.SelectionChanged+=async(_,_)=>await RefreshPersonalListAsync();
         _personalManager.Children.Add(_personalCategory);
-        _personalFiles=new ListView{SelectionMode=ListViewSelectionMode.Single,DisplayMemberPath="Name"};
-        Grid.SetRow(_personalFiles,1);_personalManager.Children.Add(_personalFiles);
-        _personalListStatus=new TextBlock{TextWrapping=TextWrapping.Wrap};Grid.SetRow(_personalListStatus,2);_personalManager.Children.Add(_personalListStatus);
+        var actions=BuildPersonalActions();Grid.SetRow(actions,1);_personalManager.Children.Add(actions);
+        _personalFiles=new ListView{SelectionMode=ListViewSelectionMode.Multiple,IsMultiSelectCheckBoxEnabled=true,DisplayMemberPath="Name"};
+        _personalFiles.SelectionChanged+=(_,_)=>UpdatePersonalActions();
+        Grid.SetRow(_personalFiles,2);_personalManager.Children.Add(_personalFiles);
+        _personalListStatus=new TextBlock{TextWrapping=TextWrapping.Wrap};Grid.SetRow(_personalListStatus,3);_personalManager.Children.Add(_personalListStatus);
+        UpdatePersonalActions();
         Grid.SetRow(_personalManager,1);_personalHost.Children.Add(_personalManager);
         Grid.SetRow(_personalHost,1);PageLayout.Children.Add(_personalHost);
     }
@@ -156,11 +161,12 @@ public sealed partial class MainWindow
     private void LockPersonalView()
     {
         ++_personalViewRevision;++_personalListRevision;
-        _personalSession?.Lock();
+        _personalSession?.Lock();CancelPersonalOperations();
         if(_personalPassword!=null)_personalPassword.Password="";
         if(_personalConfirm!=null)_personalConfirm.Password="";
-        if(_personalFiles!=null){_personalFiles.SelectedItem=null;_personalFiles.ItemsSource=null;}
+        if(_personalFiles!=null){_personalFiles.SelectedItems.Clear();_personalFiles.ItemsSource=null;}
         if(_personalListStatus!=null)_personalListStatus.Text="";
+        UpdatePersonalActions();
         if(!_personalClosing&&_personalActive)ShowPersonalGate();
     }
 
@@ -206,7 +212,7 @@ public sealed partial class MainWindow
         if(!_personalActive||_personalClosing||_personalSession?.IsUnlocked!=true||_personalStore==null||_personalCategory?.SelectedIndex is not (>=0 and <=2))return;
         var category=(PersonalCategory)_personalCategory.SelectedIndex;
         long revision=++_personalListRevision;
-        _personalFiles!.ItemsSource=null;_personalListStatus!.Text=PT(PersonalLabel.Working);
+        _personalFiles!.ItemsSource=null;_personalListStatus!.Text=PT(PersonalLabel.Working);UpdatePersonalActions();
         try
         {
             var entries=await Task.Run(()=>_personalStore.List(category));
@@ -215,5 +221,6 @@ public sealed partial class MainWindow
             _personalListStatus.Text=entries.Count==0?PT(PersonalLabel.Empty):entries.Count.ToString(System.Globalization.CultureInfo.CurrentCulture);
         }
         catch(Exception){if(!_personalClosing&&_personalActive&&revision==_personalListRevision&&_personalSession?.IsUnlocked==true)_personalListStatus.Text=PT(PersonalLabel.ListError);}
+        finally{UpdatePersonalActions();}
     }
 }

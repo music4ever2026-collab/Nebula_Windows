@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+
 namespace Nebula.Windows.Personal;
 
 internal enum PersonalCategory { Images,Videos,Files }
@@ -94,13 +96,39 @@ internal sealed class PersonalFileStore
         return path;
     }
 
-    internal async Task<PersonalItem> ImportAsync(PersonalCategory category,string source,CancellationToken cancel)
+    internal Task<PersonalItem> ImportAsync(PersonalCategory category,string source,CancellationToken cancel)=>
+        ImportCoreAsync(category,source,unique:false,cancel);
+    internal Task<PersonalItem> ImportCopyAsync(PersonalCategory category,string source,CancellationToken cancel)=>
+        ImportCoreAsync(category,source,unique:true,cancel);
+
+    internal static string NextCopyName(string name,Func<string,bool> exists)
+    {
+        if(!SafeName(name)||name.EndsWith(".personal-part",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Invalid filename.");
+        if(!exists(name))return name;
+        string stem=Path.GetFileNameWithoutExtension(name),extension=Path.GetExtension(name);
+        for(int i=1;i<=MaxVisibleItems;i++)
+        {
+            string suffix=$" ({i})";
+            int budget=200-extension.Length-suffix.Length;
+            if(budget<=0)throw new IOException("Filename is too long for a copy suffix.");
+            int end=Math.Min(stem.Length,budget);
+            if(end>0&&end<stem.Length&&char.IsHighSurrogate(stem[end-1])&&char.IsLowSurrogate(stem[end]))end--;
+            string candidate=stem[..end].TrimEnd(' ','.')+suffix+extension;
+            if(SafeName(candidate)&&!exists(candidate))return candidate;
+        }
+        throw new IOException("No unused Personal filename.");
+    }
+
+    private async Task<PersonalItem> ImportCoreAsync(PersonalCategory category,string source,bool unique,CancellationToken cancel)
     {
         long lease=_session.Lease();
         string full=Path.GetFullPath(source);
         if(InsideRoot(full))throw new InvalidDataException("Cannot import from Personal storage.");
         string name=Path.GetFileName(full);
         if(!SafeName(name)||name.EndsWith(".personal-part",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Invalid filename.");
+        string folder=Folder(category);
+        if(Directory.EnumerateFiles(folder).Take(MaxVisibleItems).Count()>=MaxVisibleItems)throw new InvalidDataException("Personal list limit.");
+        if(unique)name=NextCopyName(name,n=>File.Exists(Path.Combine(folder,n))||Directory.Exists(Path.Combine(folder,n)));
         string target=ItemPath(category,name);
         await TransferAsync(full,target,lease,cancel).ConfigureAwait(false);
         var info=InspectFile(target);
@@ -112,7 +140,7 @@ internal sealed class PersonalFileStore
         long lease=_session.Lease();string source=OpenInternal(item),target=Path.GetFullPath(destination);
         if(InsideRoot(target)||!SafeName(Path.GetFileName(target)))throw new InvalidDataException("Invalid export location.");
         CheckDirectory(Path.GetDirectoryName(target)!);
-        await TransferAsync(source,target,lease,cancel).ConfigureAwait(false);
+        await TransferAsync(source,target,lease,cancel,verifyHash:true).ConfigureAwait(false);
     }
 
     internal PersonalItem Rename(PersonalItem item,string newName)
@@ -137,11 +165,12 @@ internal sealed class PersonalFileStore
         return relative=="."||!Path.IsPathRooted(relative)&&relative!=".."&&!relative.StartsWith(".."+Path.DirectorySeparatorChar,StringComparison.Ordinal);
     }
 
-    private async Task TransferAsync(string source,string target,long lease,CancellationToken cancel)
+    private async Task TransferAsync(string source,string target,long lease,CancellationToken cancel,bool verifyHash=false)
     {
         var before=InspectFile(source);long length=before.Length;var modified=before.LastWriteTimeUtc;
         if(File.Exists(target)||Directory.Exists(target))throw new IOException("Personal filename already exists.");
         var temp=Path.Combine(Path.GetDirectoryName(target)!,"."+Guid.NewGuid().ToString("N")+".personal-part");
+        using var digest=verifyHash?IncrementalHash.CreateHash(HashAlgorithmName.SHA256):null;
         try
         {
             await using(var input=new FileStream(source,FileMode.Open,FileAccess.Read,FileShare.Read,128*1024,FileOptions.Asynchronous|FileOptions.SequentialScan))
@@ -156,11 +185,20 @@ internal sealed class PersonalFileStore
                     if(n==0)break;
                     if(copied+n>length)throw new IOException("Source changed during copy.");
                     await output.WriteAsync(buffer.AsMemory(0,n),cancel).ConfigureAwait(false);
+                    digest?.AppendData(buffer,0,n);
                     copied+=n;
                 }
                 if(copied!=length||InspectFile(source).LastWriteTimeUtc!=modified)throw new IOException("Source changed during copy.");
                 await output.FlushAsync(cancel).ConfigureAwait(false);
                 output.Flush(true);
+            }
+            if(digest!=null)
+            {
+                if(!_session.Current(lease))throw new OperationCanceledException("Personal area locked.");
+                await using var verify=new FileStream(temp,FileMode.Open,FileAccess.Read,FileShare.Read,128*1024,FileOptions.Asynchronous|FileOptions.SequentialScan);
+                var actual=await SHA256.HashDataAsync(verify,cancel).ConfigureAwait(false);
+                if(!CryptographicOperations.FixedTimeEquals(digest.GetHashAndReset(),actual))
+                    throw new IOException("Personal export verification failed.");
             }
             cancel.ThrowIfCancellationRequested();
             _session.Commit(lease,()=>{cancel.ThrowIfCancellationRequested();File.Move(temp,target,false);});

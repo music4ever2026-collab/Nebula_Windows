@@ -100,3 +100,6 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 
 - [x] #105 separate Personal-x64-Kompilierung: 439 öffentliche und 23 Personal-Tests, alle vier Builds grün, drei Normal-DLLs ohne Personal-Kern.
 - [x] Personal-Paket 2: eigener öffentlicher Personal-x64-Artefaktpfad nach Nutzerauswahl, diskreter sechs-Tap Commander-Einstieg nur in Personal, PIN-/Passwortgate, Sperrung/Abbruch-Generation und interne Kategorienliste, 19 Personal-Texte je 10 Sprachen. 5 neue Personal-Tests; Folge-CI/echte UI-Prüfung offen. Dateiaktionen/Viewer folgen.
+
+- [x] #106 Personal-Gate/Commander-Einstieg 439 öffentliche + 28 Personal-Funktionstests, vier Builds und fünf Artefakte grün.
+- [x] Personal Paket 3: interne Multi-Auswahl, Copy-Import mit Kopiesuffix, expliziter SHA256-geprüfter Export ohne Überschreiben, Rename, bestätigte permanente Löschung, Abbruch/Sperrlease. 33 Personal-only Texte je Sprache und 5 weitere synthetische Tests; Folge-CI/echte UI- und Dateitest offen. Größere Vorschau/Viewer folgen.

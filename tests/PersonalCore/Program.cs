@@ -54,6 +54,13 @@ try
     else Check(true,"Windows hidden attribute check not applicable on other OS");
     try{await store.ImportAsync(PersonalCategory.Videos,original,default);throw new Exception("duplicate import accepted");}
     catch(IOException){Check(File.ReadAllBytes(store.OpenInternal(item)).SequenceEqual(data),"duplicate import preserves existing and source");}
+    var copy=await store.ImportCopyAsync(PersonalCategory.Videos,original,default);
+    Check(copy.Name=="clip (1).mp4"&&store.List(PersonalCategory.Videos).Count==2&&File.ReadAllBytes(store.OpenInternal(copy)).SequenceEqual(data)&&File.Exists(original),"Personal copy import gives duplicate a unique name");
+    store.DeleteConfirmed(copy);
+    Check(PersonalFileStore.NextCopyName("example.txt",n=>n=="example.txt"||n=="example (1).txt")=="example (2).txt","Personal copy suffix never overwrites existing copies");
+    string longName=new string('x',196)+".mp4";
+    string longCopy=PersonalFileStore.NextCopyName(longName,n=>n==longName);
+    Check(longCopy.Length<=200&&longCopy.EndsWith(" (1).mp4")&&PersonalFileStore.SafeName(longCopy),"Personal copy suffix respects filename limit");
     var cancelInput=Path.Combine(temporary.FullName,"cancel.mp4");File.WriteAllBytes(cancelInput,data);
     try{await store.ImportAsync(PersonalCategory.Videos,cancelInput,new CancellationToken(true));throw new Exception("canceled import accepted");}
     catch(OperationCanceledException){Check(File.Exists(cancelInput)&&store.List(PersonalCategory.Videos).Count==1&&
@@ -66,6 +73,15 @@ try
     Check(File.ReadAllBytes(exportPath).SequenceEqual(data)&&store.List(PersonalCategory.Videos).Count==1,"explicit export copies without moving private file");
     try{await store.ExportAsync(renamed,exportPath,default);throw new Exception("duplicate export accepted");}
     catch(IOException){Check(File.ReadAllBytes(exportPath).SequenceEqual(data),"export never overwrites existing file");}
+    var emptySource=Path.Combine(temporary.FullName,"empty.txt");File.WriteAllBytes(emptySource,[]);
+    var emptyItem=await store.ImportAsync(PersonalCategory.Files,emptySource,default);
+    var emptyExport=Path.Combine(temporary.FullName,"empty-export.txt");
+    await store.ExportAsync(emptyItem,emptyExport,default);
+    Check(File.Exists(emptyExport)&&new FileInfo(emptyExport).Length==0&&File.Exists(emptySource),"verified Personal export also works for empty file");
+    store.DeleteConfirmed(emptyItem);
+    var canceledExport=Path.Combine(temporary.FullName,"cancel-export.mp4");
+    try{await store.ExportAsync(renamed,canceledExport,new CancellationToken(true));throw new Exception("canceled export accepted");}
+    catch(OperationCanceledException){Check(!File.Exists(canceledExport)&&File.Exists(store.OpenInternal(renamed))&&!Directory.EnumerateFiles(temporary.FullName,"*.personal-part",SearchOption.AllDirectories).Any(),"canceled verified export preserves source and removes partial file");}
     long lease=session.Lease();
     session.Lock();
     Check(!session.Current(lease),"lock invalidates prior operation lease");
