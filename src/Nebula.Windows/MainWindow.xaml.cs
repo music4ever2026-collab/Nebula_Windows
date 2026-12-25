@@ -1,9 +1,5 @@
 using System.Collections.ObjectModel;
-using System.Net;
-using System.Net.Http;
-using System.Net.Sockets;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.ApplicationModel.Resources;
@@ -14,8 +10,9 @@ namespace Nebula.Windows;
 
 public sealed partial class MainWindow : Window
 {
-    private static readonly HttpClient RadioHttp = new(new SocketsHttpHandler { ConnectTimeout = TimeSpan.FromSeconds(10) }) { Timeout = TimeSpan.FromSeconds(15) };
-    private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
+    private readonly SemaphoreSlim _radioSearchLease=new(1,1);
+    private CancellationTokenSource? _radioSearchCancel;
+    private bool _radioFavoritesCanSave=true;
     private readonly ResourceLoader _resources = new();
     private readonly ObservableCollection<RadioStation> _radioResults = new();
     private readonly ObservableCollection<RadioStation> _radioFavorites = new();
@@ -36,6 +33,7 @@ public sealed partial class MainWindow : Window
         RadioResultsList.ItemsSource = _radioResults;
         RadioFavoritesList.ItemsSource = _radioFavorites;
         InitializeRadioRoute();
+        Closed+=(_,_)=>CancelRadioSearch();
         InitializeLive();
         InitializeMusic();
         InitializeBrowser();
@@ -72,6 +70,7 @@ public sealed partial class MainWindow : Window
         var isHome = page == "home";
         var isSettings = page == "settings";
         var isRadio = page == "radio";
+        if(!isRadio)CancelRadioSearch();
         HomeContent.Visibility = isHome ? Visibility.Visible : Visibility.Collapsed;
         SettingsContent.Visibility = isSettings ? Visibility.Visible : Visibility.Collapsed;
         RadioContent.Visibility = isRadio ? Visibility.Visible : Visibility.Collapsed;
@@ -108,75 +107,52 @@ public sealed partial class MainWindow : Window
         if (e.Key == global::Windows.System.VirtualKey.Enter) { e.Handled = true; await SearchRadioStations(); }
     }
 
-    private async Task SearchRadioStations()
+    private void CancelRadioSearch()
     {
-        var term = RadioSearchBox.Text?.Trim();
-        if (string.IsNullOrWhiteSpace(term)) { RadioErrorText.Text = _resources.GetString("RadioSearchEmpty"); return; }
-        LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Search);
-        RadioErrorText.Text = string.Empty;
-        _radioResults.Clear();
-        var encoded = Uri.EscapeDataString(term);
-        var path = "/json/stations/search?name=" + encoded + "&limit=60&hidebroken=true&order=clickcount&reverse=true";
-        var endpoints = await DiscoverRadioBrowserEndpoints();
-        foreach (var endpoint in endpoints)
-        {
-            try
-            {
-                using var request = new HttpRequestMessage(HttpMethod.Get, endpoint + path);
-                request.Headers.UserAgent.ParseAdd("NEBULA-Stream/1.0 (Windows)");
-                request.Headers.Accept.ParseAdd("application/json");
-                using var response = await RadioHttp.SendAsync(request);
-                if (!response.IsSuccessStatusCode) continue;
-                await using var stream = await response.Content.ReadAsStreamAsync();
-                var stations = await JsonSerializer.DeserializeAsync<List<RadioBrowserStation>>(stream, JsonOptions);
-                foreach (var station in stations ?? [])
-                {
-                    var address = string.IsNullOrWhiteSpace(station.UrlResolved) ? station.Url : station.UrlResolved;
-                    if (!Uri.TryCreate(address, UriKind.Absolute, out var streamUri) || streamUri.Scheme is not ("http" or "https")) continue;
-                    _radioResults.Add(new RadioStation
-                    {
-                        Name = string.IsNullOrWhiteSpace(station.Name) ? streamUri.Host : station.Name.Trim(),
-                        Url = streamUri.ToString(), Country = station.Country ?? string.Empty,
-                        Bitrate = station.Bitrate > 0 ? $"{station.Bitrate} kbps" : string.Empty,
-                        StationUuid = station.StationUuid ?? string.Empty, Language = station.Language ?? string.Empty,
-                        Tags = station.Tags ?? string.Empty, Favicon = station.Favicon ?? string.Empty
-                    });
-                }
-                if (_radioResults.Count == 0) RadioErrorText.Text = _resources.GetString("RadioNoResults");
-                return;
-            }
-            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException or InvalidOperationException or SocketException)
-            {
-                // Try the next discovered mirror or stable fallback.
-            }
-        }
-        LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Failed);
-        RadioErrorText.Text = _resources.GetString("RadioSearchError");
+        var old=_radioSearchCancel;_radioSearchCancel=null;
+        if(old!=null)try{old.Cancel();}catch(ObjectDisposedException){}
     }
 
-    private static async Task<IReadOnlyList<string>> DiscoverRadioBrowserEndpoints()
+    private async Task SearchRadioStations()
     {
-        var discovered = new List<string>();
+        CancelRadioSearch();
+        if(_radioClosing)return;
+        var term=RadioSearchBox.Text?.Trim();
+        if(string.IsNullOrWhiteSpace(term)){RadioErrorText.Text=_resources.GetString("RadioSearchEmpty");return;}
+        if(term.Length>RadioBrowserClient.MaxTerm){RadioErrorText.Text=_resources.GetString("RadioSearchError");return;}
+        LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Search);
+        RadioErrorText.Text=string.Empty;
+        _radioResults.Clear();
+        var request=new CancellationTokenSource();_radioSearchCancel=request;
+        bool entered=false;
+        bool Current()=>!_radioClosing&&ReferenceEquals(_radioSearchCancel,request)&&!request.IsCancellationRequested;
         try
         {
-            var addresses = await Dns.GetHostAddressesAsync("all.api.radio-browser.info");
-            foreach (var address in addresses)
+            // New search cancels the last one. Only the newest request may
+            // acquire the worker or publish a complete list to the UI.
+            await _radioSearchLease.WaitAsync(request.Token);entered=true;
+            if(!Current())return;
+            var stations=await RadioBrowserClient.SearchAsync(term,request.Token);
+            if(!Current())return;
+            if(stations==null)
             {
-                try
-                {
-                    var host = await Dns.GetHostEntryAsync(address);
-                    var canonicalName = host.HostName.Trim().TrimEnd('.').ToLowerInvariant();
-                    if (canonicalName.EndsWith(".api.radio-browser.info", StringComparison.Ordinal))
-                        discovered.Add("https://" + canonicalName);
-                }
-                catch (SocketException) { }
+                LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Failed);
+                RadioErrorText.Text=_resources.GetString("RadioSearchError");return;
             }
+            foreach(var station in stations)_radioResults.Add(station);
+            if(stations.Count==0)RadioErrorText.Text=_resources.GetString("RadioNoResults");
         }
-        catch (SocketException) { }
-        return discovered.Append("https://de1.api.radio-browser.info")
-            .Append("https://all.api.radio-browser.info")
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .OrderBy(_ => Guid.NewGuid()).ToArray();
+        catch(OperationCanceledException) when(!Current()){}
+        catch(Exception)
+        {
+            if(Current()){LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Failed);RadioErrorText.Text=_resources.GetString("RadioSearchError");}
+        }
+        finally
+        {
+            if(entered)_radioSearchLease.Release();
+            if(ReferenceEquals(_radioSearchCancel,request))_radioSearchCancel=null;
+            request.Dispose();
+        }
     }
 
     private async void RadioAddCustomButton_Click(object sender, RoutedEventArgs e)
@@ -189,8 +165,8 @@ public sealed partial class MainWindow : Window
         if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
         if (!Uri.TryCreate(urlBox.Text?.Trim(), UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https"))
         { RadioErrorText.Text = _resources.GetString("RadioCustomInvalid"); return; }
-        AddFavorite(new RadioStation { Name = string.IsNullOrWhiteSpace(nameBox.Text) ? uri.Host : nameBox.Text.Trim(), Url = uri.ToString() });
-        RadioErrorText.Text = _resources.GetString("RadioCustomAdded");
+        if(AddFavorite(new RadioStation { Name = string.IsNullOrWhiteSpace(nameBox.Text) ? uri.Host : nameBox.Text.Trim(), Url = uri.ToString() }))
+            RadioErrorText.Text = _resources.GetString("RadioCustomAdded");
     }
 
     private void RadioPlayButton_Click(object sender, RoutedEventArgs e)
@@ -229,7 +205,7 @@ public sealed partial class MainWindow : Window
 
     private void RadioAddFavoriteButton_Click(object sender, RoutedEventArgs e)
     {
-        if ((sender as FrameworkElement)?.Tag is RadioStation station) { AddFavorite(station); RadioErrorText.Text = _resources.GetString("RadioFavoriteAdded"); }
+        if ((sender as FrameworkElement)?.Tag is RadioStation station&&AddFavorite(station)) RadioErrorText.Text = _resources.GetString("RadioFavoriteAdded");
     }
 
     private void RadioRemoveFavoriteButton_Click(object sender, RoutedEventArgs e)
@@ -237,63 +213,45 @@ public sealed partial class MainWindow : Window
         if ((sender as FrameworkElement)?.Tag is RadioStation station)
         {
             var existing = _radioFavorites.FirstOrDefault(item => string.Equals(item.Url, station.Url, StringComparison.OrdinalIgnoreCase));
-            if (existing is not null) { _radioFavorites.Remove(existing); SaveRadioFavorites(); RadioErrorText.Text = _resources.GetString("RadioFavoriteRemoved"); }
+            if(existing!=null&&SaveRadioFavorites(_radioFavorites.Where(s=>!ReferenceEquals(s,existing)).ToList()))
+            { _radioFavorites.Remove(existing);RadioErrorText.Text=_resources.GetString("RadioFavoriteRemoved"); }
         }
     }
 
-    private void AddFavorite(RadioStation station)
+    private bool AddFavorite(RadioStation station)
     {
-        if (_radioFavorites.Any(item => string.Equals(item.Url, station.Url, StringComparison.OrdinalIgnoreCase))) return;
-        _radioFavorites.Add(station); SaveRadioFavorites();
+        if(_radioFavorites.Any(item=>string.Equals(item.Url,station.Url,StringComparison.OrdinalIgnoreCase)))return true;
+        if(!SaveRadioFavorites(_radioFavorites.Append(station).ToList()))return false;
+        _radioFavorites.Add(station);return true;
     }
 
     private void LoadRadioFavorites()
     {
         try
         {
-            if (!File.Exists(_favoritesPath)) return;
-            var favorites = JsonSerializer.Deserialize<List<RadioStation>>(File.ReadAllText(_favoritesPath), JsonOptions);
-            foreach (var station in favorites ?? [])
-                if (Uri.TryCreate(station.Url, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https") _radioFavorites.Add(station);
+            foreach(var station in RadioFavoriteStore.Read(_favoritesPath))_radioFavorites.Add(station);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException) { }
+        catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
+        {
+            // Preserve an unreadable or oversized original; a later Add/Remove
+            // must not silently overwrite it with an empty list.
+            _radioFavoritesCanSave=false;
+            RadioErrorText.Text=_resources.GetString("LiveLoadError");
+        }
     }
 
-    private void SaveRadioFavorites()
+    private bool SaveRadioFavorites(IReadOnlyList<RadioStation> next)
     {
         try
         {
-            var directory = Path.GetDirectoryName(_favoritesPath)!;
-            Directory.CreateDirectory(directory);
-            var temporaryPath = _favoritesPath + ".tmp";
-            File.WriteAllText(temporaryPath, JsonSerializer.Serialize(_radioFavorites.ToList()));
-            File.Move(temporaryPath, _favoritesPath, true);
+            if(!_radioFavoritesCanSave)throw new InvalidDataException("Radio favorites were not loaded.");
+            RadioFavoriteStore.Save(_favoritesPath,next);return true;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
-    }
-
-    private sealed class RadioBrowserStation
-    {
-        [JsonPropertyName("name")] public string? Name { get; set; }
-        [JsonPropertyName("url")] public string? Url { get; set; }
-        [JsonPropertyName("url_resolved")] public string? UrlResolved { get; set; }
-        [JsonPropertyName("country")] public string? Country { get; set; }
-        [JsonPropertyName("bitrate")] public int Bitrate { get; set; }
-        [JsonPropertyName("stationuuid")] public string? StationUuid { get; set; }
-        [JsonPropertyName("language")] public string? Language { get; set; }
-        [JsonPropertyName("tags")] public string? Tags { get; set; }
-        [JsonPropertyName("favicon")] public string? Favicon { get; set; }
-    }
-
-    private sealed class RadioStation
-    {
-        public string Name { get; set; } = string.Empty;
-        public string Url { get; set; } = string.Empty;
-        public string Country { get; set; } = string.Empty;
-        public string Bitrate { get; set; } = string.Empty;
-        public string StationUuid { get; set; } = string.Empty;
-        public string Language { get; set; } = string.Empty;
-        public string Tags { get; set; } = string.Empty;
-        public string Favicon { get; set; } = string.Empty;
+        catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
+        {
+            RadioErrorText.Text=_resources.GetString("LiveLoadError");
+            LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Failed);
+            return false;
+        }
     }
 }

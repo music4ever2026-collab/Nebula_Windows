@@ -1412,6 +1412,67 @@ try
 }
 finally{preferenceDir.Delete(true);}
 
+var radioEndpoints=RadioBrowserClient.Endpoints(new[]{"DE2.API.RADIO-BROWSER.INFO.","de2.api.radio-browser.info","fake.api.radio-browser.info.evil.test","https://bad.api.radio-browser.info","de3.api.radio-browser.info"});
+Check(radioEndpoints.Length<=4&&radioEndpoints.Contains("https://de1.api.radio-browser.info")&&radioEndpoints.Contains("https://all.api.radio-browser.info")&&radioEndpoints.All(x=>x.EndsWith(".api.radio-browser.info")),"radio endpoints bounded and fallback retained");
+Check(RadioBrowserClient.SearchPath("A&B").Contains("name=A%26B&limit=60"),"radio search query properly encoded");
+try{RadioBrowserClient.SearchPath(new string('x',513));throw new Exception("long search accepted");}
+catch(ArgumentException){Check(true,"radio term bound");}
+using(var content=new System.Net.Http.StringContent("""[{"name":"Sample","url":"https://example.org/raw","url_resolved":"https://example.org/resolved","bitrate":128,"stationuuid":"station-a","favicon":"https://example.org/icon.png"},{"name":"skip","url":"file:///invalid"},{"url":"https://example.org/other"}]"""))
+{
+    var list=await RadioBrowserClient.ReadPageAsync(content,CancellationToken.None);
+    Check(list.Count==2&&list[0].Url=="https://example.org/resolved"&&list[0].Bitrate=="128 kbps"&&list[0].StationUuid=="station-a"&&list[1].Name=="example.org","radio page uses resolved URL and original metadata");
+}
+using(var many=new System.Net.Http.StringContent("["+string.Join(",",Enumerable.Repeat("{\"url\":\"https://example.org/r\"}",65))+"]"))
+    Check((await RadioBrowserClient.ReadPageAsync(many,CancellationToken.None)).Count==60,"radio result limit even if remote exceeds requested page");
+using(var huge=new System.Net.Http.ByteArrayContent(new byte[RadioBrowserClient.MaxResponseBytes+1]))
+{
+    try{await RadioBrowserClient.ReadPageAsync(huge,CancellationToken.None);throw new Exception("oversized radio response accepted");}
+    catch(InvalidDataException){Check(true,"radio response byte limit");}
+}
+using(var chunked=new System.Net.Http.StreamContent(new RadioFixtureNonSeekStream(new byte[RadioBrowserClient.MaxResponseBytes+1])))
+{
+    try{await RadioBrowserClient.ReadPageAsync(chunked,CancellationToken.None);throw new Exception("chunked oversized radio response accepted");}
+    catch(InvalidDataException){Check(chunked.Headers.ContentLength==null,"radio body limit for unknown content length");}
+}
+using(var canceled=new System.Net.Http.StringContent("[]"))
+{
+    try{await RadioBrowserClient.ReadPageAsync(canceled,new CancellationToken(true));throw new Exception("canceled radio response accepted");}
+    catch(OperationCanceledException){Check(true,"radio response respects cancellation");}
+}
+using(var malformed=new System.Net.Http.StringContent("{}"))
+{
+    try{await RadioBrowserClient.ReadPageAsync(malformed,CancellationToken.None);throw new Exception("non-array radio response accepted");}
+    catch(System.Text.Json.JsonException){Check(true,"radio response schema validation");}
+}
+var radioDir=Directory.CreateTempSubdirectory("nebula-radio-favorites-");
+try
+{
+    var path=Path.Combine(radioDir.FullName,"radio-favorites.json");
+    Check(RadioFavoriteStore.Read(path).Count==0,"missing favorites starts empty");
+    RadioFavoriteStore.Save(path,new[]{new RadioStation{Name="My local station",Url="http://127.0.0.1:8000/r",StationUuid="local",Favicon="https://example.org/f.png"}});
+    var list=RadioFavoriteStore.Read(path);
+    Check(list.Count==1&&list[0].StationUuid=="local"&&list[0].Url=="http://127.0.0.1:8000/r","radio favorites round trip retains custom local URL");
+    var original=File.ReadAllText(path);
+    try{RadioFavoriteStore.Save(path,new[]{new RadioStation{Name="invalid",Url="file:///not-an-audio-stream"}});throw new Exception("invalid favorite accepted");}
+    catch(InvalidDataException){Check(File.ReadAllText(path)==original,"invalid favorite cannot replace original");}
+    File.WriteAllText(path,"[{\"Name\":\"valid\",\"Url\":\"https://example.org/ok\"},null]");
+    var bad=File.ReadAllText(path);
+    try{RadioFavoriteStore.Read(path);throw new Exception("partial favorite list accepted");}
+    catch(InvalidDataException){Check(File.ReadAllText(path)==bad,"partially invalid list rejected without dropping original entries");}
+    using(var oversized=File.Create(path))oversized.SetLength(RadioFavoriteStore.MaxBytes+1L);
+    try{RadioFavoriteStore.Read(path);throw new Exception("oversized radio favorites accepted");}
+    catch(InvalidDataException){Check(new FileInfo(path).Length==RadioFavoriteStore.MaxBytes+1L,"oversized favorites preserve original");}
+    var row="{\"Url\":\"https://example.org/r\"}";
+    var excess=System.Text.Encoding.UTF8.GetBytes("["+string.Join(",",Enumerable.Repeat(row,RadioFavoriteStore.MaxCount+1))+"]");
+    try{RadioFavoriteStore.Decode(excess);throw new Exception("too many favorites accepted");}
+    catch(InvalidDataException){Check(true,"favorites count bound before loading excess items");}
+}
+finally{radioDir.Delete(true);}
+
+sealed class RadioFixtureNonSeekStream(byte[] data):MemoryStream(data)
+{
+    public override bool CanSeek=>false;
+}
 sealed class LiveLeaseFixture:IDisposable
 {
     internal int Disposals {get;private set;}

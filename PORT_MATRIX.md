@@ -72,3 +72,6 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 - [ ] Gemeinsame Umbenennung zu **Rocky Media Center** (Android und Windows) am Entwicklungsende. README-Hinweise dokumentiert; bestehende App-Identitäten, Signaturen und Datenpfade beibehalten, echtes Update prüfen.
 
 - [x] Low-End-Paket 2: native Radio-, Musik- und DivX-Ansichten erst bei tatsächlichem Bedarf; View-Freigabe bei Stop/Fehler/Routenwechsel, Musik-Trackwechsel wiederverwendet bestehende View. Native Player- und Generation-Logik erhalten; Folge-CI und reale Windows-Ressourcen-/Player-Tests offen.
+
+- [x] #97 native Player-Ansichten bei Bedarf; 371 Tests und drei Builds grün.
+- [x] Low-End-Paket 3: Radio-Suche seriell/abbrechbar, begrenzte Mirrors, HTTP-Body und 60 Treffer, nur aktuellste Ergebnisse; Favoriten-Dateigrenze, vollständige Validierung und atomare Speicherung vor UI-Änderung. 15 synthetische Tests, Folge-CI offen. Echte Netz-/PC-Prüfung ausstehend.
