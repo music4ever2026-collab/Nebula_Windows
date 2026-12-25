@@ -54,6 +54,15 @@ try{PersonalPlaylistStore.Parse("#EXTM3U\n"+new string('x',PersonalPlaylistStore
 catch(InvalidDataException){Check(true,"Personal playlist line limit");}
 try{PersonalPlaylistStore.Parse(playlistText,null,"Test",new CancellationToken(true));throw new Exception("canceled parser accepted");}
 catch(OperationCanceledException){Check(true,"Personal playlist parsing cancels");}
+var audioGate=new PersonalAudioGate();
+Check(!audioGate.Allowed&&audioGate.Volume(1)==0,"Personal playback starts muted");
+audioGate.Begin();
+Check(audioGate.Step==1&&!audioGate.Confirm(true)&&audioGate.Step==2&&audioGate.Volume(1)==0&&!audioGate.Confirm(true)&&audioGate.Step==3&&audioGate.Volume(1)==0,"Personal sound stays muted until three confirmations");
+Check(audioGate.Confirm(true)&&audioGate.Allowed&&audioGate.Volume(.35)==.35f,"Personal third confirmation allows only selected player volume");
+Check(audioGate.Volume(-5)==0&&audioGate.Volume(5)==1&&audioGate.Volume(double.NaN)==0,"Personal sound level bounded");
+audioGate.Mute();Check(!audioGate.Allowed&&audioGate.Volume(1)==0&&!audioGate.Confirm(true),"Personal mute resets authorization");
+audioGate.Begin();audioGate.Confirm(true);audioGate.Confirm(false);
+Check(audioGate.Step==0&&!audioGate.Allowed&&audioGate.Volume(1)==0,"Personal canceled audio confirmation remains silent");
 var temporary=Directory.CreateTempSubdirectory("nebula-personal-fixture-");
 try
 {

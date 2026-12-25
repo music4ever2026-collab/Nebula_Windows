@@ -131,9 +131,9 @@ public sealed partial class MainWindow
         _personalManager.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         _personalCategory=new ComboBox{HorizontalAlignment=HorizontalAlignment.Stretch,
             ItemsSource=new[]{PT(PersonalLabel.Images),PT(PersonalLabel.Videos),PT(PersonalLabel.Files),PT(PersonalLabel.Playlists)},SelectedIndex=0,MinHeight=44};
-        _personalCategory.SelectionChanged+=async(_,_)=>{ClearPersonalPlaylistNavigation();ConfigurePersonalPlaylistMode();await RefreshPersonalListAsync();};
+        _personalCategory.SelectionChanged+=async(_,_)=>{SetPersonalExpanded(false);ClearPersonalPlaylistNavigation();ConfigurePersonalPlaylistMode();await RefreshPersonalListAsync();};
         _personalManager.Children.Add(_personalCategory);
-        var actions=new Grid();_personalFileActions=BuildPersonalActions();actions.Children.Add(_personalFileActions);
+        var actions=new Grid();_personalManagerActions=actions;_personalFileActions=BuildPersonalActions();actions.Children.Add(_personalFileActions);
         _personalPlaylistActions=BuildPersonalPlaylistActions();actions.Children.Add(_personalPlaylistActions);
         Grid.SetRow(actions,1);_personalManager.Children.Add(actions);
         _personalFiles=new ListView{SelectionMode=ListViewSelectionMode.Multiple,IsMultiSelectCheckBoxEnabled=true,DisplayMemberPath="Name"};
@@ -164,7 +164,7 @@ public sealed partial class MainWindow
     private void LockPersonalView()
     {
         ++_personalViewRevision;++_personalListRevision;
-        _personalSession?.Lock();CancelPersonalOperations();ClearPersonalPreview();ClearPersonalPlaylistNavigation();
+        _personalSession?.Lock();CancelPersonalOperations();SetPersonalExpanded(false);ClearPersonalPreview();ClearPersonalPlaylistNavigation();
         if(_personalPassword!=null)_personalPassword.Password="";
         if(_personalConfirm!=null)_personalConfirm.Password="";
         if(_personalFiles!=null){_personalFiles.SelectedItem=null;if(_personalFiles.SelectionMode==ListViewSelectionMode.Multiple)_personalFiles.SelectedItems.Clear();_personalFiles.ItemsSource=null;}

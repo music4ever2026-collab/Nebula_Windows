@@ -14,7 +14,17 @@ namespace Nebula.Windows;
 
 public sealed partial class MainWindow
 {
-    private Grid? _personalPreviewPane;
+    private Grid? _personalPreviewPane,_personalPreviewLayout;
+    private ListView? _personalPreviewList;
+    private FrameworkElement? _personalManagerActions;
+    private ScrollViewer? _personalImageZoom;
+    private Grid? _personalZoomSurface;
+    private Button? _personalExpand,_personalPreviousImage,_personalNextImage,_personalFit,_personalAudio,_personalZoomIn,_personalZoomOut;
+    private Slider? _personalVolume;
+    private readonly PersonalAudioGate _personalAudioGate=new();
+    private bool _personalExpanded,_personalOwnFullscreen,_personalAudioBusy,_personalVolumeUpdating;
+    private bool _personalWideLayout=true;
+    private int _personalStretchMode;
     private Image? _personalPreviewImage;
     private TextBlock? _personalPreviewName,_personalPreviewStatus;
     private Button? _personalPreviewPlay,_personalPreviewPause,_personalPreviewStop,_personalPreviewBack,_personalPreviewForward;
@@ -28,7 +38,7 @@ public sealed partial class MainWindow
 
     private FrameworkElement BuildPersonalPreviewLayout(ListView files)
     {
-        var layout=new Grid{ColumnSpacing=12,RowSpacing=8};
+        var layout=new Grid{ColumnSpacing=12,RowSpacing=8};_personalPreviewLayout=layout;_personalPreviewList=files;
         _personalPreviewPane=new Grid{RowSpacing=6};
         _personalPreviewPane.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         _personalPreviewPane.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1,GridUnitType.Star)});
@@ -38,7 +48,12 @@ public sealed partial class MainWindow
         _personalPreviewPane.Children.Add(_personalPreviewName);
         var surface=new Grid();
         _personalPreviewImage=new Image{Stretch=Stretch.Uniform};
-        surface.Children.Add(_personalPreviewImage);
+        _personalZoomSurface=new Grid();_personalZoomSurface.Children.Add(_personalPreviewImage);
+        _personalImageZoom=new ScrollViewer{Content=_personalZoomSurface,ZoomMode=ZoomMode.Enabled,MinZoomFactor=1,MaxZoomFactor=5,
+            HorizontalScrollMode=ScrollMode.Enabled,VerticalScrollMode=ScrollMode.Enabled,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,
+            VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
+        _personalImageZoom.SizeChanged+=(_,args)=>{if(args.NewSize.Width>0&&args.NewSize.Height>0){_personalZoomSurface.Width=args.NewSize.Width;_personalZoomSurface.Height=args.NewSize.Height;}};
+        surface.Children.Add(_personalImageZoom);
         _personalPreviewMedia=new MediaPlayerElement{AutoPlay=false,AreTransportControlsEnabled=false,Stretch=Stretch.Uniform,Visibility=Visibility.Collapsed};
         surface.Children.Add(_personalPreviewMedia);
         Grid.SetRow(surface,1);_personalPreviewPane.Children.Add(surface);
@@ -52,23 +67,14 @@ public sealed partial class MainWindow
         _personalPreviewForward=PersonalButton(PersonalLabel.PreviewForward);_personalPreviewForward.Click+=(_,_)=>SeekPersonalPreview(10);
         foreach(var button in new[]{_personalPreviewBack,_personalPreviewPlay,_personalPreviewPause,_personalPreviewStop,_personalPreviewForward})
         {button.IsEnabled=false;controls.Children.Add(button);}
+        AddPersonalViewerControls(controls);
         var bar=new ScrollViewer{HorizontalScrollMode=ScrollMode.Enabled,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,
             VerticalScrollMode=ScrollMode.Disabled,VerticalScrollBarVisibility=ScrollBarVisibility.Disabled,Content=controls};
         Grid.SetRow(bar,3);_personalPreviewPane.Children.Add(bar);
         layout.Children.Add(files);layout.Children.Add(_personalPreviewPane);
 
-        void Arrange(bool wide)
-        {
-            layout.ColumnDefinitions.Clear();layout.RowDefinitions.Clear();
-            layout.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star)});
-            layout.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1,GridUnitType.Star)});
-            if(wide)layout.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(2,GridUnitType.Star)});
-            else layout.RowDefinitions.Add(new RowDefinition{Height=new GridLength(2,GridUnitType.Star)});
-            Grid.SetRow(_personalPreviewPane,wide?0:1);Grid.SetColumn(_personalPreviewPane,wide?1:0);
-        }
-        Arrange(true);
-        bool wideLayout=true;
-        layout.SizeChanged+=(_,args)=>{bool wide=args.NewSize.Width>=650;if(wide!=wideLayout){wideLayout=wide;Arrange(wide);}};
+        ArrangePersonalViewer();
+        layout.SizeChanged+=(_,args)=>{bool wide=args.NewSize.Width>=650;if(wide!=_personalWideLayout){_personalWideLayout=wide;ArrangePersonalViewer();}};
         return layout;
     }
 
@@ -78,9 +84,10 @@ public sealed partial class MainWindow
     private void ReleasePersonalPlayer()
     {
         var player=_personalPrivatePlayer;_personalPrivatePlayer=null;
+        ResetPersonalAudio();
         var source=_personalPrivateSource;_personalPrivateSource=null;
         var stream=_personalPrivateStream;_personalPrivateStream=null;
-        try{player?.Pause();}catch(Exception){}
+        try{if(player!=null){player.IsMuted=true;player.Volume=0;player.Pause();}}catch(Exception){}
         try{if(player!=null)player.Source=null;}catch(Exception){}
         try{_personalPreviewMedia?.SetMediaPlayer(null);}catch(Exception){}
         try{player?.Dispose();}catch(Exception){}
@@ -96,6 +103,7 @@ public sealed partial class MainWindow
         _personalPreviewCancel=null;
         ReleasePersonalPlayer();
         if(_personalPreviewImage!=null){_personalPreviewImage.Source=null;_personalPreviewImage.Visibility=Visibility.Visible;}
+        if(_personalImageZoom!=null){_personalImageZoom.Visibility=Visibility.Visible;try{_personalImageZoom.ChangeView(0,0,1f,true);}catch(Exception){}}
         if(_personalPreviewName!=null)_personalPreviewName.Text="";
         if(_personalPreviewStatus!=null)_personalPreviewStatus.Text=PT(PersonalLabel.PreviewSelect);
         UpdatePersonalPreviewControls(false,false);
@@ -107,6 +115,7 @@ public sealed partial class MainWindow
         _personalPreviewPlay.IsEnabled=playable;
         _personalPreviewPause!.IsEnabled=_personalPreviewStop!.IsEnabled=playing;
         _personalPreviewBack!.IsEnabled=_personalPreviewForward!.IsEnabled=playing;
+        UpdatePersonalViewerControls();
     }
 
     private async Task RefreshPersonalPreviewAsync()
@@ -163,7 +172,7 @@ public sealed partial class MainWindow
             if(!PreviewCurrent(revision,view,cancel))return;
             _personalStore.OpenInternal(item);
             _personalPreviewImage!.Source=image;
-            _personalPreviewStatus.Text=PT(PersonalLabel.PreviewReady);
+            _personalPreviewStatus.Text=PT(PersonalLabel.PreviewReady);UpdatePersonalViewerControls();
         }
         catch(Exception)
         {
@@ -225,7 +234,8 @@ public sealed partial class MainWindow
     {
         _personalPrivateSource=source;_personalPrivateStream=stream;
         StopRadio();StopMusic();StopDivx();if(_liveStation!=null)StopLive();
-        var player=new MediaPlayer{AutoPlay=false};_personalPrivatePlayer=player;
+        ResetPersonalAudio();_personalStretchMode=0;
+        var player=new MediaPlayer{AutoPlay=false,IsMuted=true,Volume=0};_personalPrivatePlayer=player;
         player.CommandManager.IsEnabled=false;
         player.SystemMediaTransportControls.IsEnabled=false;
         player.MediaFailed+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
@@ -239,10 +249,11 @@ public sealed partial class MainWindow
             if(ReferenceEquals(_personalPrivatePlayer,player)&&revision==_personalPreviewRevision)_=RefreshPersonalPreviewAsync();
         });
         _personalPreviewMedia!.SetMediaPlayer(player);
-        _personalPreviewMedia.Visibility=Visibility.Visible;
+        _personalPreviewMedia.Stretch=Stretch.Uniform;_personalPreviewMedia.Visibility=Visibility.Visible;
         _personalPreviewImage!.Visibility=Visibility.Collapsed;
+        if(_personalImageZoom!=null)_personalImageZoom.Visibility=Visibility.Collapsed;
         player.Source=source;player.Play();
-        _personalPreviewStatus!.Text=PT(PersonalLabel.PreviewReady);UpdatePersonalPreviewControls(true,true);
+        _personalPreviewStatus!.Text=PT(PersonalLabel.AudioMutedHint);UpdatePersonalPreviewControls(true,true);
     }
 
     private void SeekPersonalPreview(int delta)

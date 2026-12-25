@@ -82,7 +82,7 @@ public sealed partial class MainWindow
         if(_personalOperationBusy||!PersonalCurrent(_personalViewRevision))return;
         long revision=_personalViewRevision;
         using var cancel=CancellationTokenSource.CreateLinkedTokenSource(_liveLifetime.Token);
-        _personalOperation=cancel;_personalOperationBusy=true;ClearPersonalPreview();UpdatePersonalActions();
+        _personalOperation=cancel;_personalOperationBusy=true;SetPersonalExpanded(false);ClearPersonalPreview();UpdatePersonalActions();
         _personalListStatus!.Text=PT(PersonalLabel.Working);
         try
         {

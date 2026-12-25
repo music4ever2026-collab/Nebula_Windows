@@ -118,6 +118,9 @@ public sealed partial class MainWindow : Window
     private void ToggleWindowFullscreen()
     {
         if(_windowPresentationClosing||_changingPresentation)return;
+#if NEBULA_PERSONAL
+        if(_personalExpanded){SetPersonalExpanded(false);if(!NativeFullscreen&&!_windowPresentation.FullScreen)return;}
+#endif
         if(_windowPresentation.Compact||NativeCompact){SetDivxCompact(false);return;}
         if(_windowPresentation.FullScreen||NativeFullscreen)
         {
@@ -153,6 +156,9 @@ public sealed partial class MainWindow : Window
         // Never steal Escape from a dialog, or the browser's/video's own
         // focused-media mode. F12 and the visible button always provide exit.
         if(args.Handled||_windowPresentationClosing||WindowPopupOpen())return;
+#if NEBULA_PERSONAL
+        if(_personalExpanded){args.Handled=true;SetPersonalExpanded(false);return;}
+#endif
         if(_windowPresentation.Compact||NativeCompact){args.Handled=true;SetDivxCompact(false);return;}
         if(!_windowPresentation.App||_windowPresentation.Video||_windowPresentation.Browser)return;
         args.Handled=true;ToggleWindowFullscreen();
