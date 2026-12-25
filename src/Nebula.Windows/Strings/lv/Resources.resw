@@ -399,4 +399,13 @@
   <data name="MusicEqReady" xml:space="preserve"><value>EQ gatavs</value></data>
   <data name="MusicEqNative" xml:space="preserve"><value>Standarta atskaņotājs</value></data>
   <data name="MusicEqPlay" xml:space="preserve"><value>Atskaņot</value></data>
+  <data name="CockpitOpen.Content" xml:space="preserve"><value>Kabīne / apvalki</value></data>
+  <data name="CockpitBack" xml:space="preserve"><value>Atpakaļ</value></data>
+  <data name="CockpitSkins" xml:space="preserve"><value>Apvalki</value></data>
+  <data name="CockpitStop" xml:space="preserve"><value>Apturēt</value></data>
+  <data name="CockpitAlarm" xml:space="preserve"><value>Modinātājs</value></data>
+  <data name="CockpitSelectStation" xml:space="preserve"><value>Izvēlieties staciju</value></data>
+  <data name="CockpitSelectTrack" xml:space="preserve"><value>Izvēlieties dziesmu</value></data>
+  <data name="CockpitNoPcm" xml:space="preserve"><value>Tiešais spektrs nav pieejams</value></data>
+  <data name="CockpitLivePcm" xml:space="preserve"><value>Tiešais spektrs</value></data>
 </root>

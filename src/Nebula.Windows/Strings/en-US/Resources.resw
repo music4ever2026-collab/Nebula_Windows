@@ -399,4 +399,13 @@
   <data name="MusicEqReady" xml:space="preserve"><value>EQ ready</value></data>
   <data name="MusicEqNative" xml:space="preserve"><value>Standard player</value></data>
   <data name="MusicEqPlay" xml:space="preserve"><value>Play</value></data>
+  <data name="CockpitOpen.Content" xml:space="preserve"><value>Cockpit / skins</value></data>
+  <data name="CockpitBack" xml:space="preserve"><value>Back</value></data>
+  <data name="CockpitSkins" xml:space="preserve"><value>Skins</value></data>
+  <data name="CockpitStop" xml:space="preserve"><value>Stop</value></data>
+  <data name="CockpitAlarm" xml:space="preserve"><value>Alarm</value></data>
+  <data name="CockpitSelectStation" xml:space="preserve"><value>Choose station</value></data>
+  <data name="CockpitSelectTrack" xml:space="preserve"><value>Choose track</value></data>
+  <data name="CockpitNoPcm" xml:space="preserve"><value>Live spectrum unavailable</value></data>
+  <data name="CockpitLivePcm" xml:space="preserve"><value>Live spectrum</value></data>
 </root>

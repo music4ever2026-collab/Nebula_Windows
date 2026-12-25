@@ -28,6 +28,7 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
         InitializeWindowPresentation();
+        InitializeCockpit();
         var language = LanguagePreferenceStore.Load() ?? LanguagePreferenceStore.GetSystemLanguage();
         LanguageSelector.SelectedValue = language;
         _isInitializingLanguageSelector = false;
@@ -63,6 +64,7 @@ public sealed partial class MainWindow : Window
 
     private void ShowPage(string page)
     {
+        if((page!="radio"&&_cockpitMode=="radio")||(page!="music"&&_cockpitMode=="music"))CloseCockpit();
         if (page != "commander") LeaveCommanderPage();
         if (page != "ebook") LeaveEbookPage();
         if (page != "discovery") LeaveDiscoveryPage();

@@ -399,4 +399,13 @@
   <data name="MusicEqReady" xml:space="preserve"><value>EQ آماده</value></data>
   <data name="MusicEqNative" xml:space="preserve"><value>پخش‌کننده استاندارد</value></data>
   <data name="MusicEqPlay" xml:space="preserve"><value>پخش</value></data>
+  <data name="CockpitOpen.Content" xml:space="preserve"><value>کابین / پوسته‌ها</value></data>
+  <data name="CockpitBack" xml:space="preserve"><value>بازگشت</value></data>
+  <data name="CockpitSkins" xml:space="preserve"><value>پوسته‌ها</value></data>
+  <data name="CockpitStop" xml:space="preserve"><value>توقف</value></data>
+  <data name="CockpitAlarm" xml:space="preserve"><value>زنگ هشدار</value></data>
+  <data name="CockpitSelectStation" xml:space="preserve"><value>ایستگاه را انتخاب کنید</value></data>
+  <data name="CockpitSelectTrack" xml:space="preserve"><value>آهنگ را انتخاب کنید</value></data>
+  <data name="CockpitNoPcm" xml:space="preserve"><value>طیف زنده در دسترس نیست</value></data>
+  <data name="CockpitLivePcm" xml:space="preserve"><value>طیف زنده</value></data>
 </root>
