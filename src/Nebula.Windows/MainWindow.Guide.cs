@@ -17,20 +17,27 @@ public sealed partial class MainWindow
     private string LogoPath => Path.Combine(Path.GetDirectoryName(_liveCache)!, "tv-logos.json");
     private string GuidePath => Path.Combine(Path.GetDirectoryName(_liveCache)!, "freeepg-de.xml.gz");
 
+    private readonly DeferredSetup _guidePreferences=new();
+    private bool _logoSettingsCanSave=true,_guideOrderCanSave=true;
+    private void EnsureGuidePreferences()
+    {
+        _guidePreferences.Ensure(()=>
+        {
+            try
+            {
+                if(File.Exists(LogoPath))_logoChoices=BoundedPreferences.Read<Dictionary<string,string>>(LogoPath,4*1024*1024);
+            }
+            catch(Exception){_logoChoices=new();_logoSettingsCanSave=false;}
+            try
+            {
+                if(File.Exists(OrderPath))_guideOrder=BoundedPreferences.Read<List<string>>(OrderPath,4*1024*1024);
+            }
+            catch(Exception){_guideOrder=[];_guideOrderCanSave=false;}
+        });
+    }
+
     private void InitializeGuide()
     {
-        try
-        {
-            if (File.Exists(LogoPath))
-                _logoChoices = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(LogoPath)) ?? new();
-        }
-        catch (Exception) { _logoChoices = new(); }
-        try
-        {
-            if (File.Exists(OrderPath))
-                _guideOrder = JsonSerializer.Deserialize<List<string>>(File.ReadAllText(OrderPath)) ?? [];
-        }
-        catch (Exception) { _guideOrder = []; }
         var clock = new DispatcherTimer { Interval = TimeSpan.FromMinutes(1) };
         clock.Tick += async (_, _) =>
         {
@@ -75,6 +82,8 @@ public sealed partial class MainWindow
     private async Task ChooseLogoAsync(string id,string name)
     {
         if(_logoDialogOpen||_liveClosing)return;
+        EnsureGuidePreferences();
+        if(!_logoSettingsCanSave){GuideStatus.Text=LiveStatus.Text=_resources.GetString("LiveLoadError");return;}
         _logoDialogOpen=true;
         try
         {
@@ -101,6 +110,7 @@ public sealed partial class MainWindow
 
     private async void LiveGuide_Click(object sender, RoutedEventArgs e)
     {
+        EnsureGuidePreferences();
         GuidePanel.Visibility = Visibility.Visible;
         _guideOffset = 0;
         GuideSearch.Text = "";

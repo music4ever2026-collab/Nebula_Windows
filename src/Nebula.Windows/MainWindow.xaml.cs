@@ -76,12 +76,13 @@ public sealed partial class MainWindow : Window
         SettingsContent.Visibility = isSettings ? Visibility.Visible : Visibility.Collapsed;
         RadioContent.Visibility = isRadio ? Visibility.Visible : Visibility.Collapsed;
         LiveContent.Visibility = page == "live" ? Visibility.Visible : Visibility.Collapsed;
-        if (page == "live" && !_liveStarted) _ = LoadLiveAsync(true);
+        if(page=="live"){EnsureGuidePreferences();if(!_liveStarted)_=LoadLiveAsync(true);}
         if (page != "live") GuidePanel.Visibility = Visibility.Collapsed;
         if (page != "live" && _liveStation != null) StopLive();
         MusicContent.Visibility = page == "music" ? Visibility.Visible : Visibility.Collapsed;
         if(page=="music")OpenMusicPage();else LeaveMusicPage();
         BrowserContent.Visibility = page == "browser" ? Visibility.Visible : Visibility.Collapsed;
+        if(page=="browser")OpenBrowserPage();
         DivxContent.Visibility = page == "divx" ? Visibility.Visible : Visibility.Collapsed;
         if (page == "divx") OpenDivxPage(); else LeaveDivxPage();
         if (page != "browser" && _web != null) CloseWeb();

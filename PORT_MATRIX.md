@@ -64,3 +64,6 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 - #93: 362 Funktionstests grün, PRI-Doppeleintrag des ICO; expliziten ICO-Content-Eintrag entfernt, EXE-Icon und nachgelagerte Kopie/Hashprüfung erhalten. Folge-CI offen.
 
 - #94: 362 Tests grün, PRI-Duplikat verschoben auf PNG. Beide Brand-Assets nur noch nach Build kopieren; EXE-Icon und exakte Hashprüfung bleiben. Folge-CI offen.
+
+- [x] #95 Originalsymbol + Über 362 Tests und drei Builds grün.
+- [x] Low-End-Paket 1: Commander-Panes, Discovery-Merkliste, Browserfavoriten und TV-Guide-Vorgaben erst bei Nutzung; begrenzte Konfigurationsdateien, ungültige Vorgaben nicht überschreiben. Neun Tests, Folge-CI offen. Echte Messungen auf Lenovo noch ausstehend.

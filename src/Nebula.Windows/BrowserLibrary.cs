@@ -28,7 +28,7 @@ internal static class BrowserLibrary
     internal static List<Bookmark> Read(string path)
     {
         if (!File.Exists(path)) return [];
-        var saved = JsonSerializer.Deserialize<List<Bookmark>>(File.ReadAllText(path)) ?? [];
+        var saved = BoundedPreferences.Read<List<Bookmark>>(path,256*1024);
         return saved.Where(b => b != null && WebUrl(b.Address)).DistinctBy(b => b.Address).Take(Limit).ToList();
     }
 

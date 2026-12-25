@@ -27,13 +27,23 @@ public sealed partial class MainWindow
         public readonly Border Frame=new(){BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(8),Padding=new Thickness(8)};
     }
     private CommanderPane[] _commander=[];
+    private readonly DeferredSetup _commanderSetup=new();
     private int _commanderActive;
     private long _commanderSession;
     private bool _commanderPage,_commanderClosing,_commanderSelectionChanging,_commanderDialog,_commanderCanSave=true,_commanderPaneWasOpen;
     private string CommanderPath=>Path.Combine(Path.GetDirectoryName(_liveCache)!,"commander.json");
     private void InitializeCommander()
     {
-        _commander=[new(0),new(1)];
+        // Scope accelerators and close handling even when the panes have not been built.
+        foreach(var b in new[]{CommanderOpenAction,CommanderInfoAction,CommanderHelpAction,CommanderExitAction,CommanderRenameAction,CommanderCopyAction,CommanderMoveAction,CommanderNewFolderAction,CommanderRecycleAction,CommanderPackAction,CommanderUnpackAction})
+            foreach(var key in b.KeyboardAccelerators)key.ScopeOwner=CommanderContent;
+        AppWindow.Closing+=(_,e)=>{if(_commanderOperationCancel!=null){e.Cancel=true;_commanderOperationCancel.Cancel();}};
+        Closed+=(_,_)=>{_commanderClosing=true;_commanderPage=false;_commanderOperationCancel?.Cancel();foreach(var p in _commander)p.Load?.Cancel();};
+    }
+    private void BuildCommanderOnDemand()
+    {
+        CommanderLeftHost.Children.Clear();CommanderRightHost.Children.Clear();
+        _commander=[new(0),new(1)];_commanderActive=0;
         string fallback=Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         if(!Path.IsPathFullyQualified(fallback))fallback=Path.GetPathRoot(AppContext.BaseDirectory)!;
         CommanderLocations locations;
@@ -44,11 +54,7 @@ public sealed partial class MainWindow
         foreach(var pane in _commander)BuildCommanderPane(pane);
         CommanderLeftHost.Children.Add(_commander[0].Frame);
         CommanderRightHost.Children.Add(_commander[1].Frame);
-        foreach(var b in new[]{CommanderOpenAction,CommanderHelpAction,CommanderExitAction,CommanderRenameAction,CommanderCopyAction,CommanderMoveAction,CommanderNewFolderAction,CommanderRecycleAction,CommanderPackAction,CommanderUnpackAction})
-            foreach(var key in b.KeyboardAccelerators)key.ScopeOwner=CommanderContent;
         ActivateCommander(_commander[0]);
-        AppWindow.Closing+=(_,e)=>{if(_commanderOperationCancel!=null){e.Cancel=true;_commanderOperationCancel.Cancel();}};
-        Closed+=(_,_)=>{_commanderClosing=true;_commanderPage=false;_commanderOperationCancel?.Cancel();foreach(var p in _commander)p.Load?.Cancel();};
     }
     private void BuildCommanderPane(CommanderPane p)
     {
@@ -133,6 +139,9 @@ public sealed partial class MainWindow
     }
     private void OpenCommanderPage()
     {
+        if(_commanderClosing)return;
+        try{if(!_commanderSetup.Ensure(BuildCommanderOnDemand))return;}
+        catch(Exception){_commander=[];CommanderLeftHost.Children.Clear();CommanderRightHost.Children.Clear();CommanderOperationStatus.Text=_resources.GetString("CommanderReadError");return;}
         if(!_commanderPage)
         {
             ++_commanderSession;
@@ -273,9 +282,9 @@ public sealed partial class MainWindow
         finally{_commanderDialog=false;if(!_commanderClosing)UpdateAllCommanderButtons();}
     }
     private async void CommanderOpenAction_Click(object sender,RoutedEventArgs e)
-        =>await OpenCommanderEntry(_commander[_commanderActive]);
+    {if(_commanderPage&&_commanderSetup.IsReady&&_commander.Length==2)await OpenCommanderEntry(_commander[_commanderActive]);}
     private async void CommanderInfoAction_Click(object sender,RoutedEventArgs e)
-        =>await ShowCommanderInfo(_commander[_commanderActive]);
+    {if(_commanderPage&&_commanderSetup.IsReady&&_commander.Length==2)await ShowCommanderInfo(_commander[_commanderActive]);}
     private async void CommanderHelpAction_Click(object sender,RoutedEventArgs e)
     {
         if(!_commanderPage||_commanderDialog)return;

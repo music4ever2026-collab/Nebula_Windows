@@ -12,6 +12,8 @@ public sealed partial class MainWindow
     private async void GuideChoose_Click(object sender, RoutedEventArgs e)
     {
         if (_guide == null) return;
+        EnsureGuidePreferences();
+        if(!_guideOrderCanSave){GuideStatus.Text=_resources.GetString("LiveLoadError");return;}
         var names = _guide.Names;
         var catalogue = names.Keys.OrderBy(id => names[id]).ToList();
         var chosen = GuideOrder.Restore(_guideOrder, catalogue);

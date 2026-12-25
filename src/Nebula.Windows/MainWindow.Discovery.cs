@@ -20,7 +20,12 @@ public sealed partial class MainWindow : Window
     private CancellationTokenSource? _discoveryJob;
     private long _discoveryGeneration;
     private string DiscoverySavePath=>Path.Combine(Path.GetDirectoryName(_liveCache)!,"discovery-saved.json");
+    private readonly DeferredSetup _discoverySetup=new();
     private void InitializeDiscovery()
+    {
+        Closed+=(_,_)=>{_discoveryClosing=true;_discoveryPage=false;_discoveryJob?.Cancel();};
+    }
+    private void LoadDiscoveryOnDemand()
     {
         _discoveryRepository=new DiscoveryRepository(Path.Combine(Path.GetDirectoryName(_liveCache)!,"discovery-doksite.stamp"));
         try{_discoverySaved=DiscoveryCatalog.ReadSaved(DiscoverySavePath);}
@@ -41,11 +46,13 @@ public sealed partial class MainWindow : Window
         };
         DiscoveryCategory.SelectedIndex=0;_discoveryChangingCategory=false;
         DiscoveryStatus.Text=_resources.GetString("DiscoveryStartHint");
-        Closed+=(_,_)=>{_discoveryClosing=true;_discoveryPage=false;_discoveryJob?.Cancel();};
         RefreshDiscoveryControls();
     }
     private void OpenDiscoveryPage()
     {
+        if(_discoveryClosing)return;
+        try{if(!_discoverySetup.Ensure(LoadDiscoveryOnDemand))return;}
+        catch(Exception){_discoveryRepository=null;_discoveryChangingCategory=false;DiscoveryStatus.Text=_resources.GetString("DiscoveryError");return;}
         _discoveryPage=true;RenderDiscoveryCards();RefreshDiscoveryControls();
         if(!_discoverySaveAllowed)DiscoveryStatus.Text=_resources.GetString("DiscoverySaveError");
     }

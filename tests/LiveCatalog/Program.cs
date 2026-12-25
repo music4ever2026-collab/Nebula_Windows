@@ -1383,6 +1383,35 @@ Check(compactFocused.WithCompact(true).WithCompact(false).Video,"repeated compac
 Check(compactApp.WithVideo(false).Mode==WindowMode.FullScreen&&!compactApp.WithVideo(false).Compact,"stop compact video preserves independent app fullscreen");
 Check(compactNormal.WithVideo(false).Mode==WindowMode.Normal&&compactFocused.ExitAll().Mode==WindowMode.Normal,"stop or global reset cannot leave stale compact state");
 
+var deferred=new DeferredSetup();
+int setupCount=0;
+Check(!deferred.IsReady&&setupCount==0,"deferred module no initialization at construction");
+bool reentered=true;
+Check(deferred.Ensure(()=>{setupCount++;reentered=deferred.Ensure(()=>setupCount++);})&&!reentered&&deferred.IsReady&&setupCount==1,"deferred module allows one first-use setup and rejects reentrancy");
+Check(deferred.Ensure(()=>setupCount++)&&setupCount==1,"deferred module cannot be set up twice");
+var retrySetup=new DeferredSetup();
+try{retrySetup.Ensure(()=>throw new IOException());throw new Exception("Setup failure swallowed");}
+catch(IOException){Check(!retrySetup.IsReady&&retrySetup.Ensure(()=>setupCount++)&&setupCount==2,"failed lazy initialization can be retried");}
+var preferenceDir=Directory.CreateTempSubdirectory("nebula-preferences-");
+try
+{
+    var small=Path.Combine(preferenceDir.FullName,"prefs.json");
+    File.WriteAllText(small,"[\"a\",\"b\"]");
+    Check(BoundedPreferences.Read<List<string>>(small,64).SequenceEqual(new[]{"a","b"}),"small preference json round trip");
+    using(var oversized=File.Create(small))oversized.SetLength(65);
+    try{BoundedPreferences.Read<List<string>>(small,64);throw new Exception("oversized preference accepted");}
+    catch(InvalidDataException){Check(new FileInfo(small).Length==65,"preference byte guard preserves oversized file");}
+    File.WriteAllText(small,"null");
+    try{BoundedPreferences.Read<List<string>>(small,64);throw new Exception("null preference accepted");}
+    catch(InvalidDataException){Check(File.ReadAllText(small)=="null","preference invalid object is not rewritten");}
+    using(var oversized=File.Create(small))oversized.SetLength(256*1024+1L);
+    try{BrowserLibrary.Read(small);throw new Exception("oversized bookmarks accepted");}
+    catch(InvalidDataException){Check(new FileInfo(small).Length==256*1024+1L,"browser favorites bounded without truncation");}
+    try{CommanderLibrary.Read(small,preferenceDir.FullName);throw new Exception("oversized commander settings accepted");}
+    catch(InvalidDataException){Check(new FileInfo(small).Length==256*1024+1L,"commander preferences bounded without truncation");}
+}
+finally{preferenceDir.Delete(true);}
+
 sealed class LiveLeaseFixture:IDisposable
 {
     internal int Disposals {get;private set;}

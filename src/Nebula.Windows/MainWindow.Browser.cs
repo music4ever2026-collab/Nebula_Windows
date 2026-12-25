@@ -9,18 +9,26 @@ public sealed partial class MainWindow
 {
     private WebView2? _web;
     private List<Bookmark> _bookmarks = [];
-    private bool _browserBusy;
+    private bool _browserBusy,_bookmarksCanSave=true;
+    private readonly DeferredSetup _browserSetup=new();
     private string BookmarkPath => Path.Combine(Path.GetDirectoryName(_liveCache)!, "browser-favorites.json");
 
     private void InitializeBrowser()
     {
-        try
+        Closed+=(_,_)=>{if(_web!=null)CloseWeb();};
+    }
+    private void OpenBrowserPage()
+    {
+        if(_liveClosing)return;
+        _browserSetup.Ensure(()=>
         {
-            _bookmarks = BrowserLibrary.Read(BookmarkPath);
-            WebFavorites.ItemsSource = _bookmarks;
-        }
-        catch (Exception) { WebStatus.Text = _resources.GetString("LiveLoadError"); }
-        Closed += (_, _) => CloseWeb();
+            try
+            {
+                _bookmarks=BrowserLibrary.Read(BookmarkPath);
+                WebFavorites.ItemsSource=_bookmarks;
+            }
+            catch(Exception){_bookmarksCanSave=false;WebStatus.Text=_resources.GetString("LiveLoadError");}
+        });
     }
 
     private void CloseWeb()
@@ -86,7 +94,8 @@ public sealed partial class MainWindow
 
     private async Task NavigateWebAsync(string input)
     {
-        if (_browserBusy) return;
+        if (_browserBusy||_liveClosing) return;
+        OpenBrowserPage();
         var uri = BrowserLibrary.Address(input);
         if (uri == null)
         {
@@ -145,6 +154,7 @@ public sealed partial class MainWindow
 
     private void StoreBookmarks(List<Bookmark> items, string key)
     {
+        if(!_browserSetup.IsReady||!_bookmarksCanSave){WebStatus.Text=_resources.GetString("LiveLoadError");return;}
         try
         {
             BrowserLibrary.Save(BookmarkPath, items);

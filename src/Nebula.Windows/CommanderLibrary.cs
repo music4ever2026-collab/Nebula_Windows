@@ -80,7 +80,7 @@ public static class CommanderLibrary
     public static CommanderLocations Read(string path,string fallback)
     {
         if(!File.Exists(path))return new(Absolute(fallback),Absolute(fallback));
-        var state=JsonSerializer.Deserialize<CommanderLocations>(File.ReadAllText(path))??throw new InvalidDataException("Invalid Commander settings.");
+        var state=BoundedPreferences.Read<CommanderLocations>(path,256*1024);
         return new(Absolute(state.Left),Absolute(state.Right));
     }
     public static void Save(string path,CommanderLocations state)
