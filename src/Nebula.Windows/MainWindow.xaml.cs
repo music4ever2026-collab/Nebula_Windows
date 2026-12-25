@@ -41,6 +41,7 @@ public sealed partial class MainWindow : Window
         InitializeDivx();
         InitializeCommander();
         InitializeEbook();
+        InitializeDiscovery();
         InitializeSleep();
         LoadRadioFavorites();
         InitializeAlarm();
@@ -64,6 +65,7 @@ public sealed partial class MainWindow : Window
     {
         if (page != "commander") LeaveCommanderPage();
         if (page != "ebook") LeaveEbookPage();
+        if (page != "discovery") LeaveDiscoveryPage();
         var isHome = page == "home";
         var isSettings = page == "settings";
         var isRadio = page == "radio";
@@ -83,10 +85,12 @@ public sealed partial class MainWindow : Window
         if (page == "commander") OpenCommanderPage();
         EbookContent.Visibility = page == "ebook" ? Visibility.Visible : Visibility.Collapsed;
         if (page == "ebook") OpenEbookPage();
+        DiscoveryContent.Visibility = page == "discovery" ? Visibility.Visible : Visibility.Collapsed;
+        if (page == "discovery") OpenDiscoveryPage();
         var resourceKey = page switch
         {
             "home" => "PageHome", "live" => "PageLive", "radio" => "PageRadio",
-            "music" => "PageMusic", "divx" => "PageDivx", "commander" => "PageCommander", "ebook" => "PageEbook", "browser" => "PageBrowser", "settings" => "PageSettings",
+            "music" => "PageMusic", "divx" => "PageDivx", "commander" => "PageCommander", "ebook" => "PageEbook", "discovery" => "PageDiscovery", "browser" => "PageBrowser", "settings" => "PageSettings",
             _ => "PageDefault"
         };
         PageTitle.Text = _resources.GetString(resourceKey);

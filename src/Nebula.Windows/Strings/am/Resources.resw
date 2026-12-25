@@ -324,4 +324,42 @@
   <data name="AlarmMissed" xml:space="preserve"><value>ማንቂያ አልፏል (ከሁለት ደቂቃ በላይ)።</value></data>
   <data name="AlarmRadioMode" xml:space="preserve"><value>የሬዲዮ ማንቂያ</value></data>
   <data name="AlarmFallbackMode" xml:space="preserve"><value>ተለዋጭ ድምፅ</value></data>
+  <data name="NavDiscovery.Content" xml:space="preserve"><value>Discovery</value></data>
+  <data name="PageDiscovery" xml:space="preserve"><value>Discovery · ዶክመንተሪ</value></data>
+  <data name="DiscoveryHome.Content" xml:space="preserve"><value>ዶክመንተሪዎችን አግኝ</value></data>
+  <data name="DiscoveryQuery.PlaceholderText" xml:space="preserve"><value>ርዕስ፣ ርዕሰ ጉዳይ ወይም ጣቢያ ፈልግ</value></data>
+  <data name="DiscoverySearch.Content" xml:space="preserve"><value>ፈልግ</value></data>
+  <data name="DiscoveryReset.Content" xml:space="preserve"><value>ዳግም አስጀምር</value></data>
+  <data name="DiscoveryCancel.Content" xml:space="preserve"><value>ሰርዝ</value></data>
+  <data name="DiscoveryHint.Text" xml:space="preserve"><value>ከ20 ደቂቃ በላይ ዶክመንተሪዎች፤ ያልታወቀ ርዝመት ይገለጻል። ማጫወት በዋናው ገጽ፣ አቅራቢና ክልል ይወሰናል።</value></data>
+  <data name="DiscoveryOpenPage.Content" xml:space="preserve"><value>ዋናውን ገጽ ክፈት</value></data>
+  <data name="DiscoveryDokDetails.Content" xml:space="preserve"><value>DOKsite መዝገብ</value></data>
+  <data name="DiscoveryAll" xml:space="preserve"><value>ሁሉም ጉዳዮች</value></data>
+  <data name="DiscoveryScience" xml:space="preserve"><value>ሳይንስ</value></data>
+  <data name="DiscoverySpace" xml:space="preserve"><value>ህዋ</value></data>
+  <data name="DiscoveryUfo" xml:space="preserve"><value>UFO እና ከምድር ውጭ</value></data>
+  <data name="DiscoveryMystery" xml:space="preserve"><value>ምስጢር</value></data>
+  <data name="DiscoverySecret" xml:space="preserve"><value>ምስጢራዊ ቦታዎች</value></data>
+  <data name="DiscoveryHistory" xml:space="preserve"><value>ታሪክ</value></data>
+  <data name="DiscoveryNature" xml:space="preserve"><value>ተፈጥሮና ውቅያኖሶች</value></data>
+  <data name="DiscoveryTechnology" xml:space="preserve"><value>ቴክኖሎጂ</value></data>
+  <data name="DiscoveryReports" xml:space="preserve"><value>ሪፖርቶች</value></data>
+  <data name="DiscoveryCrime" xml:space="preserve"><value>እውነተኛ ወንጀል</value></data>
+  <data name="DiscoveryStartHint" xml:space="preserve"><value>ቃል ያስገቡ ወይም ርዕሰ ጉዳይ ይምረጡ።</value></data>
+  <data name="DiscoverySaveError" xml:space="preserve"><value>ዝርዝሩን ማንበብ ወይም ማስቀመጥ አልተቻለም።</value></data>
+  <data name="DiscoveryCancelled" xml:space="preserve"><value>ፍለጋው ተሰርዟል።</value></data>
+  <data name="DiscoveryUnknownDuration" xml:space="preserve"><value>ርዝመቱ አይታወቅም</value></data>
+  <data name="DiscoveryShowSaved" xml:space="preserve"><value>የመመልከቻ ዝርዝር</value></data>
+  <data name="DiscoveryResultCount" xml:space="preserve"><value>ውጤቶች፦</value></data>
+  <data name="DiscoveryNoResults" xml:space="preserve"><value>ውጤት የለም።</value></data>
+  <data name="DiscoveryMediathekError" xml:space="preserve"><value>MediathekViewWeb አይገኝም።</value></data>
+  <data name="DiscoveryDokWait" xml:space="preserve"><value>DOKsite፦ በጥያቄዎች መካከል ቢያንስ አንድ ደቂቃ ይጠብቁ።</value></data>
+  <data name="DiscoveryDokError" xml:space="preserve"><value>DOKsite አይገኝም።</value></data>
+  <data name="DiscoveryDokCached" xml:space="preserve"><value>DOKsite ከጊዜያዊ ማከማቻ።</value></data>
+  <data name="DiscoveryError" xml:space="preserve"><value>ፍለጋው አልተሳካም።</value></data>
+  <data name="DiscoveryRemember" xml:space="preserve"><value>አስቀምጥ</value></data>
+  <data name="DiscoveryRemove" xml:space="preserve"><value>አስወግድ</value></data>
+  <data name="DiscoveryShowSearch" xml:space="preserve"><value>የፍለጋ ውጤቶች</value></data>
+  <data name="DiscoveryAdded" xml:space="preserve"><value>ተቀምጧል።</value></data>
+  <data name="DiscoveryRemoved" xml:space="preserve"><value>ከዝርዝሩ ተወግዷል።</value></data>
 </root>

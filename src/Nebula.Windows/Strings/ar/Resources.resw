@@ -324,4 +324,42 @@
   <data name="AlarmMissed" xml:space="preserve"><value>تم تفويت منبه (أكثر من دقيقتين).</value></data>
   <data name="AlarmRadioMode" xml:space="preserve"><value>منبه الراديو</value></data>
   <data name="AlarmFallbackMode" xml:space="preserve"><value>نغمة بديلة</value></data>
+  <data name="NavDiscovery.Content" xml:space="preserve"><value>Discovery</value></data>
+  <data name="PageDiscovery" xml:space="preserve"><value>Discovery · وثائقيات</value></data>
+  <data name="DiscoveryHome.Content" xml:space="preserve"><value>استكشف الوثائقيات</value></data>
+  <data name="DiscoveryQuery.PlaceholderText" xml:space="preserve"><value>ابحث عن عنوان أو موضوع أو قناة</value></data>
+  <data name="DiscoverySearch.Content" xml:space="preserve"><value>بحث</value></data>
+  <data name="DiscoveryReset.Content" xml:space="preserve"><value>إعادة ضبط</value></data>
+  <data name="DiscoveryCancel.Content" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="DiscoveryHint.Text" xml:space="preserve"><value>وثائقيات من 20 دقيقة؛ تُذكر المدة المجهولة. يعتمد التشغيل في الصفحة الأصلية على المزود والمنطقة.</value></data>
+  <data name="DiscoveryOpenPage.Content" xml:space="preserve"><value>فتح الصفحة الأصلية</value></data>
+  <data name="DiscoveryDokDetails.Content" xml:space="preserve"><value>سجل DOKsite</value></data>
+  <data name="DiscoveryAll" xml:space="preserve"><value>كل المواضيع</value></data>
+  <data name="DiscoveryScience" xml:space="preserve"><value>العلوم</value></data>
+  <data name="DiscoverySpace" xml:space="preserve"><value>الفضاء</value></data>
+  <data name="DiscoveryUfo" xml:space="preserve"><value>الأجسام الطائرة والكائنات الفضائية</value></data>
+  <data name="DiscoveryMystery" xml:space="preserve"><value>الغموض</value></data>
+  <data name="DiscoverySecret" xml:space="preserve"><value>أماكن سرية</value></data>
+  <data name="DiscoveryHistory" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="DiscoveryNature" xml:space="preserve"><value>الطبيعة والمحيطات</value></data>
+  <data name="DiscoveryTechnology" xml:space="preserve"><value>التقنية</value></data>
+  <data name="DiscoveryReports" xml:space="preserve"><value>التقارير</value></data>
+  <data name="DiscoveryCrime" xml:space="preserve"><value>جرائم حقيقية</value></data>
+  <data name="DiscoveryStartHint" xml:space="preserve"><value>أدخل عبارة بحث أو اختر موضوعًا.</value></data>
+  <data name="DiscoverySaveError" xml:space="preserve"><value>تعذر حفظ قائمة المشاهدة أو قراءتها.</value></data>
+  <data name="DiscoveryCancelled" xml:space="preserve"><value>أُلغي البحث.</value></data>
+  <data name="DiscoveryUnknownDuration" xml:space="preserve"><value>المدة غير معروفة</value></data>
+  <data name="DiscoveryShowSaved" xml:space="preserve"><value>قائمة المشاهدة</value></data>
+  <data name="DiscoveryResultCount" xml:space="preserve"><value>النتائج:</value></data>
+  <data name="DiscoveryNoResults" xml:space="preserve"><value>لا نتائج.</value></data>
+  <data name="DiscoveryMediathekError" xml:space="preserve"><value>MediathekViewWeb غير متاح.</value></data>
+  <data name="DiscoveryDokWait" xml:space="preserve"><value>DOKsite: انتظر دقيقة على الأقل بين الطلبات.</value></data>
+  <data name="DiscoveryDokError" xml:space="preserve"><value>DOKsite غير متاح.</value></data>
+  <data name="DiscoveryDokCached" xml:space="preserve"><value>DOKsite من الذاكرة المؤقتة.</value></data>
+  <data name="DiscoveryError" xml:space="preserve"><value>فشل البحث.</value></data>
+  <data name="DiscoveryRemember" xml:space="preserve"><value>حفظ</value></data>
+  <data name="DiscoveryRemove" xml:space="preserve"><value>إزالة</value></data>
+  <data name="DiscoveryShowSearch" xml:space="preserve"><value>نتائج البحث</value></data>
+  <data name="DiscoveryAdded" xml:space="preserve"><value>حُفظ في القائمة.</value></data>
+  <data name="DiscoveryRemoved" xml:space="preserve"><value>أُزيل من القائمة.</value></data>
 </root>

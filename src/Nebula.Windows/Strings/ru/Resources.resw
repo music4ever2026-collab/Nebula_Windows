@@ -324,4 +324,42 @@
   <data name="AlarmMissed" xml:space="preserve"><value>Будильник пропущен (более двух минут).</value></data>
   <data name="AlarmRadioMode" xml:space="preserve"><value>Радиобудильник</value></data>
   <data name="AlarmFallbackMode" xml:space="preserve"><value>Резервный сигнал</value></data>
+  <data name="NavDiscovery.Content" xml:space="preserve"><value>Discovery</value></data>
+  <data name="PageDiscovery" xml:space="preserve"><value>Discovery · документальные фильмы</value></data>
+  <data name="DiscoveryHome.Content" xml:space="preserve"><value>Найти документальные фильмы</value></data>
+  <data name="DiscoveryQuery.PlaceholderText" xml:space="preserve"><value>Поиск по названию, теме или каналу</value></data>
+  <data name="DiscoverySearch.Content" xml:space="preserve"><value>Поиск</value></data>
+  <data name="DiscoveryReset.Content" xml:space="preserve"><value>Сброс</value></data>
+  <data name="DiscoveryCancel.Content" xml:space="preserve"><value>Отмена</value></data>
+  <data name="DiscoveryHint.Text" xml:space="preserve"><value>Документальные фильмы от 20 минут; неизвестная длительность отмечена. Воспроизведение на исходной странице зависит от поставщика и региона.</value></data>
+  <data name="DiscoveryOpenPage.Content" xml:space="preserve"><value>Открыть исходную страницу</value></data>
+  <data name="DiscoveryDokDetails.Content" xml:space="preserve"><value>Запись DOKsite</value></data>
+  <data name="DiscoveryAll" xml:space="preserve"><value>Все темы</value></data>
+  <data name="DiscoveryScience" xml:space="preserve"><value>Наука</value></data>
+  <data name="DiscoverySpace" xml:space="preserve"><value>Космос</value></data>
+  <data name="DiscoveryUfo" xml:space="preserve"><value>НЛО и пришельцы</value></data>
+  <data name="DiscoveryMystery" xml:space="preserve"><value>Тайны</value></data>
+  <data name="DiscoverySecret" xml:space="preserve"><value>Секретные места</value></data>
+  <data name="DiscoveryHistory" xml:space="preserve"><value>История</value></data>
+  <data name="DiscoveryNature" xml:space="preserve"><value>Природа и океаны</value></data>
+  <data name="DiscoveryTechnology" xml:space="preserve"><value>Техника</value></data>
+  <data name="DiscoveryReports" xml:space="preserve"><value>Репортажи</value></data>
+  <data name="DiscoveryCrime" xml:space="preserve"><value>Реальные преступления</value></data>
+  <data name="DiscoveryStartHint" xml:space="preserve"><value>Введите запрос или выберите тему.</value></data>
+  <data name="DiscoverySaveError" xml:space="preserve"><value>Не удалось прочитать или сохранить список.</value></data>
+  <data name="DiscoveryCancelled" xml:space="preserve"><value>Поиск отменён.</value></data>
+  <data name="DiscoveryUnknownDuration" xml:space="preserve"><value>Длительность неизвестна</value></data>
+  <data name="DiscoveryShowSaved" xml:space="preserve"><value>Список просмотра</value></data>
+  <data name="DiscoveryResultCount" xml:space="preserve"><value>Результаты:</value></data>
+  <data name="DiscoveryNoResults" xml:space="preserve"><value>Нет результатов.</value></data>
+  <data name="DiscoveryMediathekError" xml:space="preserve"><value>MediathekViewWeb недоступен.</value></data>
+  <data name="DiscoveryDokWait" xml:space="preserve"><value>DOKsite: подождите минимум минуту между запросами.</value></data>
+  <data name="DiscoveryDokError" xml:space="preserve"><value>DOKsite недоступен.</value></data>
+  <data name="DiscoveryDokCached" xml:space="preserve"><value>DOKsite из кэша.</value></data>
+  <data name="DiscoveryError" xml:space="preserve"><value>Ошибка поиска.</value></data>
+  <data name="DiscoveryRemember" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="DiscoveryRemove" xml:space="preserve"><value>Удалить</value></data>
+  <data name="DiscoveryShowSearch" xml:space="preserve"><value>Результаты поиска</value></data>
+  <data name="DiscoveryAdded" xml:space="preserve"><value>Добавлено в список просмотра.</value></data>
+  <data name="DiscoveryRemoved" xml:space="preserve"><value>Удалено из списка.</value></data>
 </root>

@@ -324,4 +324,42 @@
   <data name="AlarmMissed" xml:space="preserve"><value>An alarm was missed (more than two minutes).</value></data>
   <data name="AlarmRadioMode" xml:space="preserve"><value>Radio alarm</value></data>
   <data name="AlarmFallbackMode" xml:space="preserve"><value>Fallback tone</value></data>
+  <data name="NavDiscovery.Content" xml:space="preserve"><value>Discovery</value></data>
+  <data name="PageDiscovery" xml:space="preserve"><value>Discovery · documentaries</value></data>
+  <data name="DiscoveryHome.Content" xml:space="preserve"><value>Discover documentaries</value></data>
+  <data name="DiscoveryQuery.PlaceholderText" xml:space="preserve"><value>Search title, topic or channel</value></data>
+  <data name="DiscoverySearch.Content" xml:space="preserve"><value>Search</value></data>
+  <data name="DiscoveryReset.Content" xml:space="preserve"><value>Reset</value></data>
+  <data name="DiscoveryCancel.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="DiscoveryHint.Text" xml:space="preserve"><value>Documentaries from 20 minutes; unknown duration marked. Playback on the original page depends on provider and region.</value></data>
+  <data name="DiscoveryOpenPage.Content" xml:space="preserve"><value>Open original page</value></data>
+  <data name="DiscoveryDokDetails.Content" xml:space="preserve"><value>DOKsite record</value></data>
+  <data name="DiscoveryAll" xml:space="preserve"><value>All topics</value></data>
+  <data name="DiscoveryScience" xml:space="preserve"><value>Science</value></data>
+  <data name="DiscoverySpace" xml:space="preserve"><value>Space</value></data>
+  <data name="DiscoveryUfo" xml:space="preserve"><value>UFO &amp; aliens</value></data>
+  <data name="DiscoveryMystery" xml:space="preserve"><value>Mystery</value></data>
+  <data name="DiscoverySecret" xml:space="preserve"><value>Secret places</value></data>
+  <data name="DiscoveryHistory" xml:space="preserve"><value>History</value></data>
+  <data name="DiscoveryNature" xml:space="preserve"><value>Nature &amp; oceans</value></data>
+  <data name="DiscoveryTechnology" xml:space="preserve"><value>Technology</value></data>
+  <data name="DiscoveryReports" xml:space="preserve"><value>Reports</value></data>
+  <data name="DiscoveryCrime" xml:space="preserve"><value>True crime</value></data>
+  <data name="DiscoveryStartHint" xml:space="preserve"><value>Enter a search term or choose a topic.</value></data>
+  <data name="DiscoverySaveError" xml:space="preserve"><value>Could not save or read bookmarks.</value></data>
+  <data name="DiscoveryCancelled" xml:space="preserve"><value>Search canceled.</value></data>
+  <data name="DiscoveryUnknownDuration" xml:space="preserve"><value>Duration unknown</value></data>
+  <data name="DiscoveryShowSaved" xml:space="preserve"><value>Watchlist</value></data>
+  <data name="DiscoveryResultCount" xml:space="preserve"><value>Results:</value></data>
+  <data name="DiscoveryNoResults" xml:space="preserve"><value>No results.</value></data>
+  <data name="DiscoveryMediathekError" xml:space="preserve"><value>MediathekViewWeb unavailable.</value></data>
+  <data name="DiscoveryDokWait" xml:space="preserve"><value>DOKsite: wait at least one minute between requests.</value></data>
+  <data name="DiscoveryDokError" xml:space="preserve"><value>DOKsite unavailable.</value></data>
+  <data name="DiscoveryDokCached" xml:space="preserve"><value>DOKsite from cache.</value></data>
+  <data name="DiscoveryError" xml:space="preserve"><value>Search failed.</value></data>
+  <data name="DiscoveryRemember" xml:space="preserve"><value>Save</value></data>
+  <data name="DiscoveryRemove" xml:space="preserve"><value>Remove</value></data>
+  <data name="DiscoveryShowSearch" xml:space="preserve"><value>Search results</value></data>
+  <data name="DiscoveryAdded" xml:space="preserve"><value>Saved to watchlist.</value></data>
+  <data name="DiscoveryRemoved" xml:space="preserve"><value>Removed from watchlist.</value></data>
 </root>

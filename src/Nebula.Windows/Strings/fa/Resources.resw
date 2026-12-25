@@ -324,4 +324,42 @@
   <data name="AlarmMissed" xml:space="preserve"><value>زنگی از دست رفت (بیش از دو دقیقه).</value></data>
   <data name="AlarmRadioMode" xml:space="preserve"><value>زنگ رادیویی</value></data>
   <data name="AlarmFallbackMode" xml:space="preserve"><value>صدای جایگزین</value></data>
+  <data name="NavDiscovery.Content" xml:space="preserve"><value>Discovery</value></data>
+  <data name="PageDiscovery" xml:space="preserve"><value>Discovery · مستندها</value></data>
+  <data name="DiscoveryHome.Content" xml:space="preserve"><value>کشف مستندها</value></data>
+  <data name="DiscoveryQuery.PlaceholderText" xml:space="preserve"><value>جستجوی عنوان، موضوع یا شبکه</value></data>
+  <data name="DiscoverySearch.Content" xml:space="preserve"><value>جستجو</value></data>
+  <data name="DiscoveryReset.Content" xml:space="preserve"><value>بازنشانی</value></data>
+  <data name="DiscoveryCancel.Content" xml:space="preserve"><value>لغو</value></data>
+  <data name="DiscoveryHint.Text" xml:space="preserve"><value>مستندهای ۲۰ دقیقه به بالا؛ مدت نامعلوم مشخص می‌شود. پخش در صفحهٔ اصلی به ارائه‌دهنده و منطقه بستگی دارد.</value></data>
+  <data name="DiscoveryOpenPage.Content" xml:space="preserve"><value>باز کردن صفحهٔ اصلی</value></data>
+  <data name="DiscoveryDokDetails.Content" xml:space="preserve"><value>رکورد DOKsite</value></data>
+  <data name="DiscoveryAll" xml:space="preserve"><value>همهٔ موضوعات</value></data>
+  <data name="DiscoveryScience" xml:space="preserve"><value>علم</value></data>
+  <data name="DiscoverySpace" xml:space="preserve"><value>فضا</value></data>
+  <data name="DiscoveryUfo" xml:space="preserve"><value>یوفو و فرازمینی‌ها</value></data>
+  <data name="DiscoveryMystery" xml:space="preserve"><value>رازآلود</value></data>
+  <data name="DiscoverySecret" xml:space="preserve"><value>مکان‌های مخفی</value></data>
+  <data name="DiscoveryHistory" xml:space="preserve"><value>تاریخ</value></data>
+  <data name="DiscoveryNature" xml:space="preserve"><value>طبیعت و اقیانوس‌ها</value></data>
+  <data name="DiscoveryTechnology" xml:space="preserve"><value>فناوری</value></data>
+  <data name="DiscoveryReports" xml:space="preserve"><value>گزارش‌ها</value></data>
+  <data name="DiscoveryCrime" xml:space="preserve"><value>جرم واقعی</value></data>
+  <data name="DiscoveryStartHint" xml:space="preserve"><value>عبارت جستجو وارد کنید یا موضوعی انتخاب کنید.</value></data>
+  <data name="DiscoverySaveError" xml:space="preserve"><value>خواندن یا ذخیره فهرست ممکن نبود.</value></data>
+  <data name="DiscoveryCancelled" xml:space="preserve"><value>جستجو لغو شد.</value></data>
+  <data name="DiscoveryUnknownDuration" xml:space="preserve"><value>مدت نامعلوم</value></data>
+  <data name="DiscoveryShowSaved" xml:space="preserve"><value>فهرست تماشا</value></data>
+  <data name="DiscoveryResultCount" xml:space="preserve"><value>نتایج:</value></data>
+  <data name="DiscoveryNoResults" xml:space="preserve"><value>بدون نتیجه.</value></data>
+  <data name="DiscoveryMediathekError" xml:space="preserve"><value>MediathekViewWeb در دسترس نیست.</value></data>
+  <data name="DiscoveryDokWait" xml:space="preserve"><value>DOKsite: میان درخواست‌ها دست‌کم یک دقیقه صبر کنید.</value></data>
+  <data name="DiscoveryDokError" xml:space="preserve"><value>DOKsite در دسترس نیست.</value></data>
+  <data name="DiscoveryDokCached" xml:space="preserve"><value>DOKsite از حافظهٔ موقت.</value></data>
+  <data name="DiscoveryError" xml:space="preserve"><value>جستجو ناموفق بود.</value></data>
+  <data name="DiscoveryRemember" xml:space="preserve"><value>ذخیره</value></data>
+  <data name="DiscoveryRemove" xml:space="preserve"><value>حذف</value></data>
+  <data name="DiscoveryShowSearch" xml:space="preserve"><value>نتایج جستجو</value></data>
+  <data name="DiscoveryAdded" xml:space="preserve"><value>در فهرست ذخیره شد.</value></data>
+  <data name="DiscoveryRemoved" xml:space="preserve"><value>از فهرست حذف شد.</value></data>
 </root>

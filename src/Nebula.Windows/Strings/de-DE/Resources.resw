@@ -324,4 +324,42 @@
   <data name="AlarmMissed" xml:space="preserve"><value>Ein Weckzeitpunkt wurde verpasst (mehr als zwei Minuten).</value></data>
   <data name="AlarmRadioMode" xml:space="preserve"><value>Radio-Wecker</value></data>
   <data name="AlarmFallbackMode" xml:space="preserve"><value>Ersatzton</value></data>
+  <data name="NavDiscovery.Content" xml:space="preserve"><value>Discovery</value></data>
+  <data name="PageDiscovery" xml:space="preserve"><value>Discovery · Dokus</value></data>
+  <data name="DiscoveryHome.Content" xml:space="preserve"><value>Dokumentationen entdecken</value></data>
+  <data name="DiscoveryQuery.PlaceholderText" xml:space="preserve"><value>Titel, Thema oder Sender suchen</value></data>
+  <data name="DiscoverySearch.Content" xml:space="preserve"><value>Suchen</value></data>
+  <data name="DiscoveryReset.Content" xml:space="preserve"><value>Zurücksetzen</value></data>
+  <data name="DiscoveryCancel.Content" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="DiscoveryHint.Text" xml:space="preserve"><value>Dokumentationen ab 20 Minuten; unbekannte Dauer markiert. Wiedergabe auf der Originalseite, abhängig von Anbieter und Region.</value></data>
+  <data name="DiscoveryOpenPage.Content" xml:space="preserve"><value>Originalseite öffnen</value></data>
+  <data name="DiscoveryDokDetails.Content" xml:space="preserve"><value>DOKsite-Datensatz</value></data>
+  <data name="DiscoveryAll" xml:space="preserve"><value>Alle Themen</value></data>
+  <data name="DiscoveryScience" xml:space="preserve"><value>Wissenschaft</value></data>
+  <data name="DiscoverySpace" xml:space="preserve"><value>Weltraum</value></data>
+  <data name="DiscoveryUfo" xml:space="preserve"><value>UFO &amp; Aliens</value></data>
+  <data name="DiscoveryMystery" xml:space="preserve"><value>Mystery</value></data>
+  <data name="DiscoverySecret" xml:space="preserve"><value>Geheime Orte</value></data>
+  <data name="DiscoveryHistory" xml:space="preserve"><value>Geschichte</value></data>
+  <data name="DiscoveryNature" xml:space="preserve"><value>Natur &amp; Ozeane</value></data>
+  <data name="DiscoveryTechnology" xml:space="preserve"><value>Technik</value></data>
+  <data name="DiscoveryReports" xml:space="preserve"><value>Reportagen</value></data>
+  <data name="DiscoveryCrime" xml:space="preserve"><value>True Crime</value></data>
+  <data name="DiscoveryStartHint" xml:space="preserve"><value>Suchbegriff eingeben oder Thema auswählen.</value></data>
+  <data name="DiscoverySaveError" xml:space="preserve"><value>Merkliste konnte nicht gespeichert oder gelesen werden.</value></data>
+  <data name="DiscoveryCancelled" xml:space="preserve"><value>Suche abgebrochen.</value></data>
+  <data name="DiscoveryUnknownDuration" xml:space="preserve"><value>Dauer unbekannt</value></data>
+  <data name="DiscoveryShowSaved" xml:space="preserve"><value>Merkliste</value></data>
+  <data name="DiscoveryResultCount" xml:space="preserve"><value>Treffer:</value></data>
+  <data name="DiscoveryNoResults" xml:space="preserve"><value>Keine Treffer.</value></data>
+  <data name="DiscoveryMediathekError" xml:space="preserve"><value>MediathekViewWeb nicht erreichbar.</value></data>
+  <data name="DiscoveryDokWait" xml:space="preserve"><value>DOKsite: bitte mindestens eine Minute zwischen Abfragen warten.</value></data>
+  <data name="DiscoveryDokError" xml:space="preserve"><value>DOKsite nicht erreichbar.</value></data>
+  <data name="DiscoveryDokCached" xml:space="preserve"><value>DOKsite aus Zwischenspeicher.</value></data>
+  <data name="DiscoveryError" xml:space="preserve"><value>Suche fehlgeschlagen.</value></data>
+  <data name="DiscoveryRemember" xml:space="preserve"><value>Merken</value></data>
+  <data name="DiscoveryRemove" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="DiscoveryShowSearch" xml:space="preserve"><value>Suchergebnisse</value></data>
+  <data name="DiscoveryAdded" xml:space="preserve"><value>In Merkliste gespeichert.</value></data>
+  <data name="DiscoveryRemoved" xml:space="preserve"><value>Aus Merkliste entfernt.</value></data>
 </root>

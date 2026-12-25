@@ -324,4 +324,42 @@
   <data name="AlarmMissed" xml:space="preserve"><value>Сахьт дӀадели (ши минот сов).</value></data>
   <data name="AlarmRadioMode" xml:space="preserve"><value>Радио-сахьт</value></data>
   <data name="AlarmFallbackMode" xml:space="preserve"><value>Резерв аз</value></data>
+  <data name="NavDiscovery.Content" xml:space="preserve"><value>Discovery</value></data>
+  <data name="PageDiscovery" xml:space="preserve"><value>Discovery · документальни</value></data>
+  <data name="DiscoveryHome.Content" xml:space="preserve"><value>Документальни фильмаш лаха</value></data>
+  <data name="DiscoveryQuery.PlaceholderText" xml:space="preserve"><value>ЦӀе, тема я канал лаха</value></data>
+  <data name="DiscoverySearch.Content" xml:space="preserve"><value>Лаха</value></data>
+  <data name="DiscoveryReset.Content" xml:space="preserve"><value>Йуха йолаяккха</value></data>
+  <data name="DiscoveryCancel.Content" xml:space="preserve"><value>Юхаяккха</value></data>
+  <data name="DiscoveryHint.Text" xml:space="preserve"><value>20 минотт дуьйна документальни фильмаш; йовзаш йоцу хан билгалъяьккхина. Оригинал агӀонехь лелор провайдерна а регионна а тӀехь ду.</value></data>
+  <data name="DiscoveryOpenPage.Content" xml:space="preserve"><value>Оригинал агӀо ачайе</value></data>
+  <data name="DiscoveryDokDetails.Content" xml:space="preserve"><value>DOKsite запись</value></data>
+  <data name="DiscoveryAll" xml:space="preserve"><value>Дерриг теманаш</value></data>
+  <data name="DiscoveryScience" xml:space="preserve"><value>Ӏилман</value></data>
+  <data name="DiscoverySpace" xml:space="preserve"><value>Хьалха хӀава</value></data>
+  <data name="DiscoveryUfo" xml:space="preserve"><value>UFO а aliens а</value></data>
+  <data name="DiscoveryMystery" xml:space="preserve"><value>Къайленаш</value></data>
+  <data name="DiscoverySecret" xml:space="preserve"><value>Къайле меттигаш</value></data>
+  <data name="DiscoveryHistory" xml:space="preserve"><value>Истори</value></data>
+  <data name="DiscoveryNature" xml:space="preserve"><value>ТабигӀат а океанаш а</value></data>
+  <data name="DiscoveryTechnology" xml:space="preserve"><value>Техника</value></data>
+  <data name="DiscoveryReports" xml:space="preserve"><value>Репортажаш</value></data>
+  <data name="DiscoveryCrime" xml:space="preserve"><value>Бакъ зуламаш</value></data>
+  <data name="DiscoveryStartHint" xml:space="preserve"><value>Лаха дош язде я тема харжа.</value></data>
+  <data name="DiscoverySaveError" xml:space="preserve"><value>Дазаш Ӏалашъян я деша аьтто ца баьлла.</value></data>
+  <data name="DiscoveryCancelled" xml:space="preserve"><value>Лахар юхадаьккхина.</value></data>
+  <data name="DiscoveryUnknownDuration" xml:space="preserve"><value>Хан йовзаш яц</value></data>
+  <data name="DiscoveryShowSaved" xml:space="preserve"><value>Дазаш</value></data>
+  <data name="DiscoveryResultCount" xml:space="preserve"><value>Карийнар:</value></data>
+  <data name="DiscoveryNoResults" xml:space="preserve"><value>Карийнар дац.</value></data>
+  <data name="DiscoveryMediathekError" xml:space="preserve"><value>MediathekViewWeb ца ло.</value></data>
+  <data name="DiscoveryDokWait" xml:space="preserve"><value>DOKsite: хьожа цхьа минот сов.</value></data>
+  <data name="DiscoveryDokError" xml:space="preserve"><value>DOKsite ца ло.</value></data>
+  <data name="DiscoveryDokCached" xml:space="preserve"><value>DOKsite кэша чура.</value></data>
+  <data name="DiscoveryError" xml:space="preserve"><value>Лахар ца кхочушделира.</value></data>
+  <data name="DiscoveryRemember" xml:space="preserve"><value>Ӏалашде</value></data>
+  <data name="DiscoveryRemove" xml:space="preserve"><value>ДӀадаккха</value></data>
+  <data name="DiscoveryShowSearch" xml:space="preserve"><value>Лахарна карийнар</value></data>
+  <data name="DiscoveryAdded" xml:space="preserve"><value>Дазаш чу Ӏалашъина.</value></data>
+  <data name="DiscoveryRemoved" xml:space="preserve"><value>Дазаш чуьра дӀадаьккхина.</value></data>
 </root>

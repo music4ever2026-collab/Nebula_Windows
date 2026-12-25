@@ -324,4 +324,42 @@
   <data name="AlarmMissed" xml:space="preserve"><value>Un réveil a été manqué (plus de deux minutes).</value></data>
   <data name="AlarmRadioMode" xml:space="preserve"><value>Réveil radio</value></data>
   <data name="AlarmFallbackMode" xml:space="preserve"><value>Son de secours</value></data>
+  <data name="NavDiscovery.Content" xml:space="preserve"><value>Discovery</value></data>
+  <data name="PageDiscovery" xml:space="preserve"><value>Discovery · documentaires</value></data>
+  <data name="DiscoveryHome.Content" xml:space="preserve"><value>Découvrir les documentaires</value></data>
+  <data name="DiscoveryQuery.PlaceholderText" xml:space="preserve"><value>Chercher titre, sujet ou chaîne</value></data>
+  <data name="DiscoverySearch.Content" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="DiscoveryReset.Content" xml:space="preserve"><value>Réinitialiser</value></data>
+  <data name="DiscoveryCancel.Content" xml:space="preserve"><value>Annuler</value></data>
+  <data name="DiscoveryHint.Text" xml:space="preserve"><value>Documentaires dès 20 minutes ; durée inconnue signalée. Lecture sur la page originale selon le fournisseur et la région.</value></data>
+  <data name="DiscoveryOpenPage.Content" xml:space="preserve"><value>Ouvrir la page originale</value></data>
+  <data name="DiscoveryDokDetails.Content" xml:space="preserve"><value>Fiche DOKsite</value></data>
+  <data name="DiscoveryAll" xml:space="preserve"><value>Tous les sujets</value></data>
+  <data name="DiscoveryScience" xml:space="preserve"><value>Science</value></data>
+  <data name="DiscoverySpace" xml:space="preserve"><value>Espace</value></data>
+  <data name="DiscoveryUfo" xml:space="preserve"><value>OVNI et extraterrestres</value></data>
+  <data name="DiscoveryMystery" xml:space="preserve"><value>Mystère</value></data>
+  <data name="DiscoverySecret" xml:space="preserve"><value>Lieux secrets</value></data>
+  <data name="DiscoveryHistory" xml:space="preserve"><value>Histoire</value></data>
+  <data name="DiscoveryNature" xml:space="preserve"><value>Nature et océans</value></data>
+  <data name="DiscoveryTechnology" xml:space="preserve"><value>Technologie</value></data>
+  <data name="DiscoveryReports" xml:space="preserve"><value>Reportages</value></data>
+  <data name="DiscoveryCrime" xml:space="preserve"><value>Faits divers</value></data>
+  <data name="DiscoveryStartHint" xml:space="preserve"><value>Saisissez un terme ou choisissez un sujet.</value></data>
+  <data name="DiscoverySaveError" xml:space="preserve"><value>Impossible de lire ou d’enregistrer la liste.</value></data>
+  <data name="DiscoveryCancelled" xml:space="preserve"><value>Recherche annulée.</value></data>
+  <data name="DiscoveryUnknownDuration" xml:space="preserve"><value>Durée inconnue</value></data>
+  <data name="DiscoveryShowSaved" xml:space="preserve"><value>À regarder</value></data>
+  <data name="DiscoveryResultCount" xml:space="preserve"><value>Résultats :</value></data>
+  <data name="DiscoveryNoResults" xml:space="preserve"><value>Aucun résultat.</value></data>
+  <data name="DiscoveryMediathekError" xml:space="preserve"><value>MediathekViewWeb indisponible.</value></data>
+  <data name="DiscoveryDokWait" xml:space="preserve"><value>DOKsite : attendez au moins une minute entre les requêtes.</value></data>
+  <data name="DiscoveryDokError" xml:space="preserve"><value>DOKsite indisponible.</value></data>
+  <data name="DiscoveryDokCached" xml:space="preserve"><value>DOKsite depuis le cache.</value></data>
+  <data name="DiscoveryError" xml:space="preserve"><value>Échec de la recherche.</value></data>
+  <data name="DiscoveryRemember" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="DiscoveryRemove" xml:space="preserve"><value>Retirer</value></data>
+  <data name="DiscoveryShowSearch" xml:space="preserve"><value>Résultats de recherche</value></data>
+  <data name="DiscoveryAdded" xml:space="preserve"><value>Ajouté à la liste.</value></data>
+  <data name="DiscoveryRemoved" xml:space="preserve"><value>Retiré de la liste.</value></data>
 </root>

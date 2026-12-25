@@ -887,3 +887,58 @@ finally{alarmTestDir.Delete(true);}
 byte[] alarmWave=RadioAlarmClock.StandardTone();
 Check(alarmWave.Length==64044&&alarmWave.AsSpan(0,4).SequenceEqual("RIFF"u8)&&alarmWave.AsSpan(8,4).SequenceEqual("WAVE"u8)&&
     alarmWave.Skip(44).Any(b=>b!=0),"alarm functional PCM signal format");
+
+
+// Discovery metadata fixtures are original synthetic examples; no streams fetched.
+using(var queryDoc=System.Text.Json.JsonDocument.Parse(DiscoveryCatalog.QueryBody("Wissenschaft")))
+{
+    var q=queryDoc.RootElement;
+    Check(q.GetProperty("duration_min").GetInt32()==1200&&q.GetProperty("size").GetInt32()==40&&
+        q.GetProperty("queries")[0].GetProperty("fields").GetArrayLength()==4&&!q.GetProperty("future").GetBoolean(),"Discovery source query retains minimum twenty minutes");
+}
+var mvFixture="""
+{"result":{"results":[
+  {"title":"Long documentary","topic":"Science","description":"Example","channel":"ARTE.DE","duration":1800,"timestamp":123,"url_website":"https://www.arte.tv/de/videos/example/","url_video":"https://example.test/stream.mp4"},
+  {"title":"Short clip","channel":"ZDF","duration":1199,"url_website":"https://www.zdf.de/short"},
+  {"title":"Foreign","channel":"ARTE.FR","duration":1900,"url_website":"https://www.arte.tv/fr/videos/test"},
+  {"title":"Unverified duration","channel":"ARD","duration":0,"url_website":"https://www.ardmediathek.de/video/example"},
+  {"title":"Hostile","channel":"Test","duration":1900,"url_website":"https://zdf.de.evil.test/page"}
+]}}
+""";
+var mvRows=DiscoveryCatalog.ParseMediathek(mvFixture);
+Check(mvRows.Count==2&&mvRows[0].DurationSeconds==1800&&mvRows[0].Page=="https://www.arte.tv/de/videos/example/"&&mvRows[0].Source==DiscoveryCatalog.MediathekName,"Discovery Mediathek metadata only, duration and German filtering");
+Check(mvRows[1].DurationSeconds==0,"Discovery missing duration explicitly unknown");
+var dokFixture="""
+{"error":{"id":0,"message":""},"result":[
+  {"guid":"42","title":"Long documentary","description":"Example","href":{"url":"https://www.arte.tv/de/videos/example/"},"duration":{"sec":"1800"},"sender":{"name":"ARTE"},"mediathek":{"name":"ARTE"}},
+  {"guid":"43","title":"Short","href":{"url":"https://www.zdf.de/short"},"duration":{"sec":"180"}},
+  {"guid":"../../oops","title":"Unsafe","href":{"url":"https://www.zdf.de/test"},"duration":{"sec":"1500"}}
+]}
+""";
+var dokRows=DiscoveryCatalog.ParseDok(dokFixture);
+Check(dokRows.Count==1&&dokRows[0].DurationSeconds==1800&&dokRows[0].Channel=="ARTE"&&
+    dokRows[0].SourcePage=="https://doksite.de/api/appmediathekenumschau/mediainfo.json?id=42","Discovery actual nested DOKsite schema and record attribution");
+Check(DiscoveryCatalog.Merge(mvRows,dokRows).Count==2&&DiscoveryCatalog.Merge(mvRows,dokRows)[0].Source==DiscoveryCatalog.DokName,"Discovery dedup retains DOKsite attribution");
+Check(!DiscoveryCatalog.SafeOriginalPage("http://www.ardmediathek.de/test")&&!DiscoveryCatalog.SafeOriginalPage("https://www.zdf.de.evil.test/")&&
+    !DiscoveryCatalog.SafeOriginalPage("https://user@www.zdf.de/test")&&!DiscoveryCatalog.SafeOriginalPage("https://www.zdf.de:8443/test")&&
+    !DiscoveryCatalog.SafeOriginalPage("https://www.zdf.de/file.m3u8")&&!DiscoveryCatalog.SafeOriginalPage("file:///private")&&
+    DiscoveryCatalog.SafeOriginalPage("https://www.ardmediathek.de/video/example"),"Discovery rejects insecure, hostile and direct media URLs");
+try{DiscoveryCatalog.ParseDok("{\"error\":{\"id\":4},\"result\":[]}");throw new Exception("DOKsite error ignored");}
+catch(InvalidDataException){Check(true,"Discovery source error not represented as a successful search");}
+var discoveryDir=Directory.CreateTempSubdirectory("nebula-discovery-");
+try
+{
+    var listFile=Path.Combine(discoveryDir.FullName,"items.json");
+    var remembered=DiscoveryCatalog.Remember(dokRows[0]);
+    DiscoveryCatalog.Save(listFile,[remembered]);
+    Check(DiscoveryCatalog.ReadSaved(listFile).Single()==remembered&&remembered.Description=="","Discovery saves original-page link and attribution only");
+    try{DiscoveryCatalog.Save(listFile,[remembered with{SourcePage="https://evil.test"}]);throw new Exception("Unsafe source accepted");}
+    catch(InvalidDataException){Check(DiscoveryCatalog.ReadSaved(listFile).Single()==remembered,"Discovery invalid bookmark cannot overwrite valid list");}
+    var stamp=Path.Combine(discoveryDir.FullName,"stamp");
+    var gate=new DiscoveryRateGate(stamp);var nowDisc=new DateTimeOffset(2026,12,25,10,0,0,TimeSpan.Zero);
+    Check(gate.TryReserve(nowDisc)&&!gate.TryReserve(nowDisc.AddSeconds(59))&&new DiscoveryRateGate(stamp).TryReserve(nowDisc.AddMinutes(1)),"Discovery DOKsite minute gate persists across instances");
+    gate.Store("Science",nowDisc,dokRows);
+    Check(gate.Cached("science",nowDisc.AddMinutes(1))?.Count==1&&gate.Cached("Science",nowDisc.AddMinutes(15))==null,"Discovery bounded DOKsite cache and expiry");
+    Check(!DiscoveryRateGate.CanRequest(nowDisc,nowDisc.AddMinutes(-1)),"Discovery rate gate fails closed on clock rollback");
+}
+finally{discoveryDir.Delete(true);}

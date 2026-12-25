@@ -24,6 +24,7 @@
 <NavigationViewItem x:Uid="NavMusic" Tag="music"><NavigationViewItem.Icon><SymbolIcon Symbol="MusicInfo"/></NavigationViewItem.Icon></NavigationViewItem>
 <NavigationViewItem x:Uid="NavDivx" Tag="divx"><NavigationViewItem.Icon><SymbolIcon Symbol="Video"/></NavigationViewItem.Icon></NavigationViewItem>
 <NavigationViewItem x:Uid="NavCommander" Tag="commander"><NavigationViewItem.Icon><SymbolIcon Symbol="Folder"/></NavigationViewItem.Icon></NavigationViewItem>
+<NavigationViewItem x:Uid="NavDiscovery" Tag="discovery"><NavigationViewItem.Icon><SymbolIcon Symbol="Find"/></NavigationViewItem.Icon></NavigationViewItem>
 <NavigationViewItem x:Uid="NavEbook" Tag="ebook"><NavigationViewItem.Icon><SymbolIcon Symbol="Library"/></NavigationViewItem.Icon></NavigationViewItem>
 <NavigationViewItem x:Uid="NavBrowser" Tag="browser"><NavigationViewItem.Icon><SymbolIcon Symbol="Globe"/></NavigationViewItem.Icon></NavigationViewItem>
 <NavigationViewItem x:Uid="NavSettings" Tag="settings"><NavigationViewItem.Icon><SymbolIcon Symbol="Setting"/></NavigationViewItem.Icon></NavigationViewItem>
@@ -33,7 +34,7 @@
 <TextBlock x:Name="PageTitle" FontSize="13" FontWeight="SemiBold" Opacity="0.65"/>
 <Grid x:Name="HomeContent" Grid.Row="1" RowSpacing="20">
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-<StackPanel Spacing="6"><TextBlock x:Uid="WelcomeTitle" FontSize="30" FontWeight="SemiBold"/><TextBlock x:Uid="WelcomeSubtitle" FontSize="15" Opacity="0.72"/></StackPanel>
+<StackPanel Spacing="6"><TextBlock x:Uid="WelcomeTitle" FontSize="30" FontWeight="SemiBold"/><TextBlock x:Uid="WelcomeSubtitle" FontSize="15" Opacity="0.72"/><Button x:Uid="DiscoveryHome" Click="DiscoveryHome_Click"/></StackPanel>
 <Grid Grid.Row="1" ColumnSpacing="14"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
 <Border Grid.Column="0" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="8"><SymbolIcon Symbol="Play"/><TextBlock x:Uid="CardLiveTitle" FontSize="18" FontWeight="SemiBold"/><TextBlock x:Uid="CardLiveBody" Opacity="0.7" TextWrapping="Wrap"/></StackPanel></Border>
 <Border Grid.Column="1" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="8"><SymbolIcon Symbol="Audio"/><TextBlock x:Uid="CardRadioTitle" FontSize="18" FontWeight="SemiBold"/><TextBlock x:Uid="CardRadioBody" Opacity="0.7" TextWrapping="Wrap"/></StackPanel></Border>
@@ -267,6 +268,43 @@
     </ListView>
   </Grid>
 </Grid>
+<Grid x:Name="DiscoveryContent" Grid.Row="1" Visibility="Collapsed" RowSpacing="8" RequestedTheme="Dark">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <Grid ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <TextBox x:Name="DiscoverySearchBox" x:Uid="DiscoveryQuery" MaxLength="160" KeyDown="DiscoveryQuery_KeyDown"/>
+    <Button Grid.Column="1" x:Name="DiscoverySearchButton" x:Uid="DiscoverySearch" Click="DiscoverySearch_Click"/>
+    <Button Grid.Column="2" x:Name="DiscoveryResetButton" x:Uid="DiscoveryReset" Click="DiscoveryReset_Click"/>
+  </Grid>
+  <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled">
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <ComboBox x:Name="DiscoveryCategory" MinWidth="190" SelectionChanged="DiscoveryCategory_Changed" DisplayMemberPath="Label"/>
+      <Button x:Name="DiscoverySavedButton" Click="DiscoverySaved_Click"/>
+      <Button x:Name="DiscoveryCancelButton" x:Uid="DiscoveryCancel" Click="DiscoveryCancel_Click" IsEnabled="False"/>
+      <HyperlinkButton Content="DOKsite / Haus des Dokumentarfilms" NavigateUri="https://doksite.de/de/doku/mediathekenumschau"/>
+    </StackPanel>
+  </ScrollViewer>
+  <StackPanel Grid.Row="2" Spacing="4">
+    <TextBlock x:Uid="DiscoveryHint" TextWrapping="Wrap" Opacity="0.8"/>
+    <TextBlock x:Name="DiscoveryStatus" Foreground="#69C9FF" TextWrapping="Wrap"/>
+  </StackPanel>
+  <ListView Grid.Row="3" x:Name="DiscoveryResults" SelectionMode="None">
+    <ListView.ItemTemplate><DataTemplate>
+      <Border CornerRadius="8" Background="#101722" Padding="12" Margin="0,3">
+        <StackPanel Spacing="6">
+          <TextBlock Text="{Binding Title}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding Details}" Foreground="#69C9FF" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding Description}" TextWrapping="Wrap" MaxLines="4" TextTrimming="CharacterEllipsis" Opacity="0.85"/>
+          <TextBlock Text="{Binding Source}" FontSize="12" Foreground="#B4C7D6"/>
+          <ScrollViewer HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled"><StackPanel Orientation="Horizontal" Spacing="6">
+            <Button x:Uid="DiscoveryOpenPage" Tag="{Binding Entry}" Click="DiscoveryOpenPage_Click"/>
+            <Button Content="{Binding SaveLabel}" Tag="{Binding Entry}" Click="DiscoveryToggleSaved_Click"/>
+            <Button x:Uid="DiscoveryDokDetails" Visibility="{Binding DokVisibility}" Tag="{Binding Entry}" Click="DiscoveryDokDetails_Click"/>
+          </StackPanel></ScrollViewer>
+        </StackPanel>
+      </Border>
+    </DataTemplate></ListView.ItemTemplate>
+  </ListView>
+</Grid>
 <Grid x:Name="EbookContent" Grid.Row="1" Visibility="Collapsed" RequestedTheme="Dark">
   <Grid x:Name="EbookShelfPanel" RowSpacing="10">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
@@ -416,6 +454,7 @@
     <Button x:Uid="NavMusic" Tag="music" Click="CommanderNavigate_Click"/>
     <Button x:Uid="NavDivx" Tag="divx" Click="CommanderNavigate_Click"/>
     <Button x:Uid="NavCommander" IsEnabled="False"/>
+    <Button x:Uid="NavDiscovery" Tag="discovery" Click="CommanderNavigate_Click"/>
     <Button x:Uid="NavEbook" Tag="ebook" Click="CommanderNavigate_Click"/>
     <Button x:Uid="NavBrowser" Tag="browser" Click="CommanderNavigate_Click"/>
     <Button x:Uid="NavSettings" Tag="settings" Click="CommanderNavigate_Click"/>

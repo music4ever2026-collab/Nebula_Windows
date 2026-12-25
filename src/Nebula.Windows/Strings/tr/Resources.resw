@@ -324,4 +324,42 @@
   <data name="AlarmMissed" xml:space="preserve"><value>Bir alarm kaçırıldı (iki dakikadan fazla).</value></data>
   <data name="AlarmRadioMode" xml:space="preserve"><value>Radyo alarmı</value></data>
   <data name="AlarmFallbackMode" xml:space="preserve"><value>Yedek ses</value></data>
+  <data name="NavDiscovery.Content" xml:space="preserve"><value>Discovery</value></data>
+  <data name="PageDiscovery" xml:space="preserve"><value>Discovery · belgeseller</value></data>
+  <data name="DiscoveryHome.Content" xml:space="preserve"><value>Belgeselleri keşfet</value></data>
+  <data name="DiscoveryQuery.PlaceholderText" xml:space="preserve"><value>Başlık, konu veya kanal ara</value></data>
+  <data name="DiscoverySearch.Content" xml:space="preserve"><value>Ara</value></data>
+  <data name="DiscoveryReset.Content" xml:space="preserve"><value>Sıfırla</value></data>
+  <data name="DiscoveryCancel.Content" xml:space="preserve"><value>İptal</value></data>
+  <data name="DiscoveryHint.Text" xml:space="preserve"><value>20 dakikadan uzun belgeseller; bilinmeyen süre belirtilir. Özgün sayfada oynatma sağlayıcıya ve bölgeye bağlıdır.</value></data>
+  <data name="DiscoveryOpenPage.Content" xml:space="preserve"><value>Özgün sayfayı aç</value></data>
+  <data name="DiscoveryDokDetails.Content" xml:space="preserve"><value>DOKsite kaydı</value></data>
+  <data name="DiscoveryAll" xml:space="preserve"><value>Tüm konular</value></data>
+  <data name="DiscoveryScience" xml:space="preserve"><value>Bilim</value></data>
+  <data name="DiscoverySpace" xml:space="preserve"><value>Uzay</value></data>
+  <data name="DiscoveryUfo" xml:space="preserve"><value>UFO ve uzaylılar</value></data>
+  <data name="DiscoveryMystery" xml:space="preserve"><value>Gizem</value></data>
+  <data name="DiscoverySecret" xml:space="preserve"><value>Gizli yerler</value></data>
+  <data name="DiscoveryHistory" xml:space="preserve"><value>Tarih</value></data>
+  <data name="DiscoveryNature" xml:space="preserve"><value>Doğa ve okyanuslar</value></data>
+  <data name="DiscoveryTechnology" xml:space="preserve"><value>Teknoloji</value></data>
+  <data name="DiscoveryReports" xml:space="preserve"><value>Röportajlar</value></data>
+  <data name="DiscoveryCrime" xml:space="preserve"><value>Gerçek suç</value></data>
+  <data name="DiscoveryStartHint" xml:space="preserve"><value>Arama terimi girin veya konu seçin.</value></data>
+  <data name="DiscoverySaveError" xml:space="preserve"><value>İzleme listesi kaydedilemedi veya okunamadı.</value></data>
+  <data name="DiscoveryCancelled" xml:space="preserve"><value>Arama iptal edildi.</value></data>
+  <data name="DiscoveryUnknownDuration" xml:space="preserve"><value>Süre bilinmiyor</value></data>
+  <data name="DiscoveryShowSaved" xml:space="preserve"><value>İzleme listesi</value></data>
+  <data name="DiscoveryResultCount" xml:space="preserve"><value>Sonuçlar:</value></data>
+  <data name="DiscoveryNoResults" xml:space="preserve"><value>Sonuç yok.</value></data>
+  <data name="DiscoveryMediathekError" xml:space="preserve"><value>MediathekViewWeb kullanılamıyor.</value></data>
+  <data name="DiscoveryDokWait" xml:space="preserve"><value>DOKsite: istekler arasında en az bir dakika bekleyin.</value></data>
+  <data name="DiscoveryDokError" xml:space="preserve"><value>DOKsite kullanılamıyor.</value></data>
+  <data name="DiscoveryDokCached" xml:space="preserve"><value>DOKsite önbellekten.</value></data>
+  <data name="DiscoveryError" xml:space="preserve"><value>Arama başarısız.</value></data>
+  <data name="DiscoveryRemember" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="DiscoveryRemove" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="DiscoveryShowSearch" xml:space="preserve"><value>Arama sonuçları</value></data>
+  <data name="DiscoveryAdded" xml:space="preserve"><value>Listeye kaydedildi.</value></data>
+  <data name="DiscoveryRemoved" xml:space="preserve"><value>Listeden kaldırıldı.</value></data>
 </root>
