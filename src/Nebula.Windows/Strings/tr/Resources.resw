@@ -259,5 +259,20 @@
   <data name="EbookError" xml:space="preserve"><value>İşlem başarısız: dosya, biçim veya depolamayı kontrol edin.</value></data>
   <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>Kitabı kaldır</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>Yalnızca NEBULA kopyası ve kapağı silinir. Orijinal dosya korunur.</value></data>
-  <data name="EbookEpubPending" xml:space="preserve"><value>EPUB kitaplığa kaydedildi; EPUB okuyucu sonraki pakette gelecek.</value></data>
+  <data name="EpubAa.Content" xml:space="preserve"><value>Aa</value></data>
+  <data name="EpubSettingsTitle" xml:space="preserve"><value>Okuma ayarları</value></data>
+  <data name="EpubSize" xml:space="preserve"><value>Yazı boyutu</value></data>
+  <data name="EpubFamily" xml:space="preserve"><value>Yazı tipi</value></data>
+  <data name="EpubSpacing" xml:space="preserve"><value>Satır aralığı</value></data>
+  <data name="EpubMargin" xml:space="preserve"><value>Kenar boşlukları (%)</value></data>
+  <data name="EpubTheme" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="EpubLight" xml:space="preserve"><value>Açık</value></data>
+  <data name="EpubDark" xml:space="preserve"><value>Koyu</value></data>
+  <data name="EpubSepia" xml:space="preserve"><value>Sepya</value></data>
+  <data name="EpubApply" xml:space="preserve"><value>Uygula</value></data>
+  <data name="EpubReadError" xml:space="preserve"><value>EPUB okunamadı. Korumalı veya desteklenmeyen biçimler açılamaz.</value></data>
+  <data name="EpubPreviousLabel" xml:space="preserve"><value>Önceki bölüm</value></data>
+  <data name="EpubNextLabel" xml:space="preserve"><value>Sonraki bölüm</value></data>
+  <data name="EbookPdfPreviousLabel" xml:space="preserve"><value>Önceki sayfa</value></data>
+  <data name="EbookPdfNextLabel" xml:space="preserve"><value>Sonraki sayfa</value></data>
 </root>

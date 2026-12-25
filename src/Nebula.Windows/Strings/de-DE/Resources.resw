@@ -259,5 +259,20 @@
   <data name="EbookError" xml:space="preserve"><value>Vorgang fehlgeschlagen: Datei, Format oder Speicher prüfen.</value></data>
   <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>Buch entfernen</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>Nur die NEBULA-Kopie und ihr Cover werden entfernt. Die Originaldatei bleibt erhalten.</value></data>
-  <data name="EbookEpubPending" xml:space="preserve"><value>EPUB ist im Regal gespeichert; der EPUB-Reader folgt im nächsten Paket.</value></data>
+  <data name="EpubAa.Content" xml:space="preserve"><value>Aa</value></data>
+  <data name="EpubSettingsTitle" xml:space="preserve"><value>Leseeinstellungen</value></data>
+  <data name="EpubSize" xml:space="preserve"><value>Schriftgröße</value></data>
+  <data name="EpubFamily" xml:space="preserve"><value>Schriftart</value></data>
+  <data name="EpubSpacing" xml:space="preserve"><value>Zeilenabstand</value></data>
+  <data name="EpubMargin" xml:space="preserve"><value>Seitenränder (%)</value></data>
+  <data name="EpubTheme" xml:space="preserve"><value>Darstellung</value></data>
+  <data name="EpubLight" xml:space="preserve"><value>Hell</value></data>
+  <data name="EpubDark" xml:space="preserve"><value>Dunkel</value></data>
+  <data name="EpubSepia" xml:space="preserve"><value>Sepia</value></data>
+  <data name="EpubApply" xml:space="preserve"><value>Übernehmen</value></data>
+  <data name="EpubReadError" xml:space="preserve"><value>Dieses EPUB konnte nicht gelesen werden. Geschützte oder nicht unterstützte Formate werden nicht geöffnet.</value></data>
+  <data name="EpubPreviousLabel" xml:space="preserve"><value>Vorheriges Kapitel</value></data>
+  <data name="EpubNextLabel" xml:space="preserve"><value>Nächstes Kapitel</value></data>
+  <data name="EbookPdfPreviousLabel" xml:space="preserve"><value>Vorherige Seite</value></data>
+  <data name="EbookPdfNextLabel" xml:space="preserve"><value>Nächste Seite</value></data>
 </root>

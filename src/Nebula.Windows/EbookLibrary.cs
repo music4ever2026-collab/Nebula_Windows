@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace Nebula.Windows;
 
-public sealed record ShelfBook(Guid Id,string Title,string Extension,long Bytes,string Sha256,int Position,Guid? CoverId=null,string? CoverExtension=null)
+public sealed record ShelfBook(Guid Id,string Title,string Extension,long Bytes,string Sha256,int Position,Guid? CoverId=null,string? CoverExtension=null,Guid? EmbeddedCoverId=null,string? EmbeddedCoverExtension=null)
 {
     public string Format=>Extension.TrimStart('.').ToUpperInvariant();
 }
@@ -30,13 +30,14 @@ public sealed class EbookLibrary
         if(books.Count>MaxBooks||books.Any(b=>b==null||!Valid(b))||
            books.Select(b=>b.Id).Distinct().Count()!=books.Count||
            books.Select(b=>b.Sha256).Distinct(StringComparer.OrdinalIgnoreCase).Count()!=books.Count||
-           books.Where(b=>b.CoverId.HasValue).Select(b=>b.CoverId).Distinct().Count()!=books.Count(b=>b.CoverId.HasValue))
+           books.SelectMany(b=>new[]{b.CoverId,b.EmbeddedCoverId}).OfType<Guid>().Distinct().Count()!=books.Sum(b=>(b.CoverId.HasValue?1:0)+(b.EmbeddedCoverId.HasValue?1:0)))
             throw new InvalidDataException("Invalid bookshelf index.");
     }
     private static bool Valid(ShelfBook b)=>b.Id!=Guid.Empty&&!string.IsNullOrWhiteSpace(b.Title)&&b.Title.Length<=180&&
         b.Extension is (".pdf" or ".epub")&&b.Bytes>0&&b.Bytes<=MaxBookBytes&&b.Position>=0&&
         b.Sha256!=null&&b.Sha256.Length==64&&b.Sha256.All(Uri.IsHexDigit)&&
-        (b.CoverId is null&&b.CoverExtension is null||b.CoverId.HasValue&&b.CoverId!=Guid.Empty&&b.CoverExtension is (".jpg" or ".png"));
+        ValidCover(b.CoverId,b.CoverExtension)&&ValidCover(b.EmbeddedCoverId,b.EmbeddedCoverExtension);
+    private static bool ValidCover(Guid? id,string? ext)=>id==null&&ext==null||id.HasValue&&id!=Guid.Empty&&ext is (".jpg" or ".png");
     private static void SafeDirectoryTree(string path,bool create)
     {
         var parent=Path.GetDirectoryName(path);
@@ -55,6 +56,7 @@ public sealed class EbookLibrary
     private ShelfBook Find(Guid id)=>books.Single(b=>b.Id==id);
     private string BookFile(ShelfBook b)=>Path.Combine(root,b.Id.ToString("N")+b.Extension);
     private string? CoverFile(ShelfBook b)=>b.CoverId is Guid id?Path.Combine(root,"cover-"+id.ToString("N")+b.CoverExtension):null;
+    private string? EmbeddedFile(ShelfBook b)=>b.EmbeddedCoverId is Guid id?Path.Combine(root,"embedded-"+id.ToString("N")+b.EmbeddedCoverExtension):null;
     public string PathFor(Guid id)
     {
         var b=Find(id);SafeDirectoryTree(root,false);
@@ -64,7 +66,8 @@ public sealed class EbookLibrary
     }
     public string? CoverFor(Guid id)
     {
-        SafeDirectoryTree(root,false);var path=CoverFile(Find(id));
+        SafeDirectoryTree(root,false);var book=Find(id);var path=CoverFile(book);
+        if(path==null||!File.Exists(path))path=EmbeddedFile(book);
         if(path==null||!File.Exists(path))return null;
         using var input=OpenRegular(path,MaxCoverBytes);return path;
     }
@@ -74,17 +77,18 @@ public sealed class EbookLibrary
         var s=new string(Path.GetFileNameWithoutExtension(path).Where(ch=>!char.IsControl(ch)).Take(180).ToArray()).Trim();
         return s.Length==0?"—":s;
     }
-    private void Save(List<ShelfBook> proposed)
+    private void Save(List<ShelfBook> proposed){WriteJson(index,proposed);books=proposed;}
+    private void WriteJson<T>(string destination,T proposed)
     {
         SafeDirectoryTree(root,false);
-        if(File.Exists(index))using(OpenRegular(index,MaxIndexBytes)){}
+        if(File.Exists(destination))using(OpenRegular(destination,MaxIndexBytes)){}
         string temporary=Path.Combine(root,"index-"+Guid.NewGuid().ToString("N")+".tmp");
         bool owned=false;
         try
         {
             using(var output=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None))
             {owned=true;JsonSerializer.Serialize(output,proposed);output.Flush(true);}
-            File.Move(temporary,index,true);owned=false;books=proposed;
+            File.Move(temporary,destination,true);owned=false;
         }
         finally{if(owned)File.Delete(temporary);}
     }
@@ -191,6 +195,36 @@ public sealed class EbookLibrary
     }
     public void Remove(Guid id)
     {
-        var old=Find(id);Save(books.Where(b=>b.Id!=id).ToList());DeleteOwned(BookFile(old));DeleteOwned(CoverFile(old));
+        var old=Find(id);Save(books.Where(b=>b.Id!=id).ToList());DeleteOwned(BookFile(old));DeleteOwned(CoverFile(old));DeleteOwned(EmbeddedFile(old));
+    }
+    public EpubSettings ReaderSettings()
+    {
+        SafeDirectoryTree(root,false);
+        string file=Path.Combine(root,"reader-settings.json");
+        if(!File.Exists(file))return new();
+        using var input=OpenRegular(file,MaxIndexBytes);
+        return (JsonSerializer.Deserialize<EpubSettings>(input)??new()).Normalize();
+    }
+    public void SaveReaderSettings(EpubSettings settings)=>WriteJson(Path.Combine(root,"reader-settings.json"),settings.Normalize());
+    public ShelfBook ApplyEpubMetadata(Guid id,string title,EpubImage? cover,CancellationToken cancel)
+    {
+        var old=Find(id);if(old.Extension!=".epub")return old;
+        title=new string(title.Where(ch=>!char.IsControl(ch)).Take(180).ToArray()).Trim();
+        var updated=string.IsNullOrWhiteSpace(title)?old:old with{Title=title};
+        bool owned=false;string? newFile=null;
+        try
+        {
+            if(cover!=null&&old.EmbeddedCoverId==null)
+            {
+                if(cover.Bytes.Length>MaxCoverBytes||!EpubReader.ValidImage(cover.Bytes,cover.Extension))throw new InvalidDataException("Invalid EPUB cover.");
+                updated=updated with{EmbeddedCoverId=Guid.NewGuid(),EmbeddedCoverExtension=cover.Extension};
+                SafeDirectoryTree(root,false);newFile=EmbeddedFile(updated)!;
+                using(var output=new FileStream(newFile,FileMode.CreateNew,FileAccess.Write,FileShare.None))
+                {owned=true;output.Write(cover.Bytes);output.Flush(true);}
+            }
+            cancel.ThrowIfCancellationRequested();
+            if(updated!=old)Save(books.Select(b=>b.Id==id?updated:b).ToList());owned=false;return updated;
+        }
+        finally{if(owned&&newFile!=null)File.Delete(newFile);}
     }
 }

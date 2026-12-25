@@ -259,5 +259,20 @@
   <data name="EbookError" xml:space="preserve"><value>عملیات ناموفق بود؛ فایل، قالب یا فضای ذخیره را بررسی کنید.</value></data>
   <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>حذف کتاب</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>فقط نسخهٔ NEBULA و جلد آن حذف می‌شود. فایل اصلی باقی می‌ماند.</value></data>
-  <data name="EbookEpubPending" xml:space="preserve"><value>EPUB در قفسه ذخیره شد؛ خواننده EPUB در بسته بعدی می‌آید.</value></data>
+  <data name="EpubAa.Content" xml:space="preserve"><value>Aa</value></data>
+  <data name="EpubSettingsTitle" xml:space="preserve"><value>تنظیمات مطالعه</value></data>
+  <data name="EpubSize" xml:space="preserve"><value>اندازه قلم</value></data>
+  <data name="EpubFamily" xml:space="preserve"><value>نوع قلم</value></data>
+  <data name="EpubSpacing" xml:space="preserve"><value>فاصله خطوط</value></data>
+  <data name="EpubMargin" xml:space="preserve"><value>حاشیه‌ها (%)</value></data>
+  <data name="EpubTheme" xml:space="preserve"><value>ظاهر</value></data>
+  <data name="EpubLight" xml:space="preserve"><value>روشن</value></data>
+  <data name="EpubDark" xml:space="preserve"><value>تیره</value></data>
+  <data name="EpubSepia" xml:space="preserve"><value>سپیا</value></data>
+  <data name="EpubApply" xml:space="preserve"><value>اعمال</value></data>
+  <data name="EpubReadError" xml:space="preserve"><value>خواندن EPUB ممکن نبود. قالب‌های محافظت‌شده یا پشتیبانی‌نشده باز نمی‌شوند.</value></data>
+  <data name="EpubPreviousLabel" xml:space="preserve"><value>فصل قبل</value></data>
+  <data name="EpubNextLabel" xml:space="preserve"><value>فصل بعد</value></data>
+  <data name="EbookPdfPreviousLabel" xml:space="preserve"><value>صفحهٔ قبل</value></data>
+  <data name="EbookPdfNextLabel" xml:space="preserve"><value>صفحهٔ بعد</value></data>
 </root>

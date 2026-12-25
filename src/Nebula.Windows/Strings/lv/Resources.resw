@@ -259,5 +259,20 @@
   <data name="EbookError" xml:space="preserve"><value>Darbība neizdevās: pārbaudiet failu, formātu vai krātuvi.</value></data>
   <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>Noņemt grāmatu</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>Tiek noņemta tikai NEBULA kopija un tās vāks. Oriģināls paliek neskarts.</value></data>
-  <data name="EbookEpubPending" xml:space="preserve"><value>EPUB saglabāts plauktā; EPUB lasītājs būs nākamajā pakotnē.</value></data>
+  <data name="EpubAa.Content" xml:space="preserve"><value>Aa</value></data>
+  <data name="EpubSettingsTitle" xml:space="preserve"><value>Lasīšanas iestatījumi</value></data>
+  <data name="EpubSize" xml:space="preserve"><value>Fonta lielums</value></data>
+  <data name="EpubFamily" xml:space="preserve"><value>Fonta veids</value></data>
+  <data name="EpubSpacing" xml:space="preserve"><value>Rindstarpa</value></data>
+  <data name="EpubMargin" xml:space="preserve"><value>Lappuses malas (%)</value></data>
+  <data name="EpubTheme" xml:space="preserve"><value>Izskats</value></data>
+  <data name="EpubLight" xml:space="preserve"><value>Gaišs</value></data>
+  <data name="EpubDark" xml:space="preserve"><value>Tumšs</value></data>
+  <data name="EpubSepia" xml:space="preserve"><value>Sēpija</value></data>
+  <data name="EpubApply" xml:space="preserve"><value>Lietot</value></data>
+  <data name="EpubReadError" xml:space="preserve"><value>EPUB neizdevās nolasīt. Aizsargātus vai neatbalstītus formātus nevar atvērt.</value></data>
+  <data name="EpubPreviousLabel" xml:space="preserve"><value>Iepriekšējā nodaļa</value></data>
+  <data name="EpubNextLabel" xml:space="preserve"><value>Nākamā nodaļa</value></data>
+  <data name="EbookPdfPreviousLabel" xml:space="preserve"><value>Iepriekšējā lapa</value></data>
+  <data name="EbookPdfNextLabel" xml:space="preserve"><value>Nākamā lapa</value></data>
 </root>

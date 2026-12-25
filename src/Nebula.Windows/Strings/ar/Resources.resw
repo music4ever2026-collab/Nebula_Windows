@@ -259,5 +259,20 @@
   <data name="EbookError" xml:space="preserve"><value>تعذرت العملية: تحقق من الملف أو التنسيق أو مساحة التخزين.</value></data>
   <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>إزالة الكتاب</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>تُزال نسخة NEBULA وغلافها فقط. يبقى الملف الأصلي.</value></data>
-  <data name="EbookEpubPending" xml:space="preserve"><value>تم حفظ EPUB على الرف؛ سيأتي قارئ EPUB في الحزمة التالية.</value></data>
+  <data name="EpubAa.Content" xml:space="preserve"><value>Aa</value></data>
+  <data name="EpubSettingsTitle" xml:space="preserve"><value>إعدادات القراءة</value></data>
+  <data name="EpubSize" xml:space="preserve"><value>حجم الخط</value></data>
+  <data name="EpubFamily" xml:space="preserve"><value>نوع الخط</value></data>
+  <data name="EpubSpacing" xml:space="preserve"><value>تباعد الأسطر</value></data>
+  <data name="EpubMargin" xml:space="preserve"><value>الهوامش (%)</value></data>
+  <data name="EpubTheme" xml:space="preserve"><value>المظهر</value></data>
+  <data name="EpubLight" xml:space="preserve"><value>فاتح</value></data>
+  <data name="EpubDark" xml:space="preserve"><value>داكن</value></data>
+  <data name="EpubSepia" xml:space="preserve"><value>سيبيا</value></data>
+  <data name="EpubApply" xml:space="preserve"><value>تطبيق</value></data>
+  <data name="EpubReadError" xml:space="preserve"><value>تعذرت قراءة EPUB. لا يمكن فتح التنسيقات المحمية أو غير المدعومة.</value></data>
+  <data name="EpubPreviousLabel" xml:space="preserve"><value>الفصل السابق</value></data>
+  <data name="EpubNextLabel" xml:space="preserve"><value>الفصل التالي</value></data>
+  <data name="EbookPdfPreviousLabel" xml:space="preserve"><value>الصفحة السابقة</value></data>
+  <data name="EbookPdfNextLabel" xml:space="preserve"><value>الصفحة التالية</value></data>
 </root>

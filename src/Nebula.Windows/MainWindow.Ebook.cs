@@ -19,6 +19,10 @@ public sealed partial class MainWindow : Window
     }
     private EbookLibrary? _books;
     private PdfDocument? _bookPdf;
+    private EpubPackage? _epubPackage;
+    private EpubChapter? _epubChapter;
+    private List<(EpubBlock Block,BitmapImage? Image)> _epubReadyBlocks=[];
+    private EpubSettings _epubSettings=new();
     private Guid? _bookOpen;
     private int _bookPosition;
     private bool _bookPage,_bookClosing,_bookBusy;
@@ -27,13 +31,13 @@ public sealed partial class MainWindow : Window
     private string BookRoot=>Path.Combine(Path.GetDirectoryName(_liveCache)!,"ebooks");
     private void InitializeEbook()
     {
-        Closed+=(_,_)=>{_bookClosing=true;_bookPage=false;_bookGeneration++;_bookJob?.Cancel();_bookPdf=null;_bookOpen=null;};
+        Closed+=(_,_)=>{_bookClosing=true;_bookPage=false;_bookGeneration++;_bookJob?.Cancel();_bookPdf=null;_bookOpen=null;_epubPackage=null;_epubChapter=null;_epubReadyBlocks.Clear();};
     }
     private void OpenEbookPage()
     {
         _bookPage=true;
         if(_bookBusy)return;
-        try{_books??=new EbookLibrary(BookRoot);RefreshBookShelf();}
+        try{if(_books==null){_books=new EbookLibrary(BookRoot);try{_epubSettings=_books.ReaderSettings();}catch(Exception){_epubSettings=new();}}RefreshBookShelf();}
         catch(Exception){EbookMessage.Text=_resources.GetString("EbookError");}
         UpdateBookControls();
     }
@@ -52,8 +56,10 @@ public sealed partial class MainWindow : Window
         EbookCoverButton.IsEnabled=!_bookBusy&&selected!=null;
         EbookClearCoverButton.IsEnabled=!_bookBusy&&selected?.Book.CoverId!=null;
         EbookRemoveButton.IsEnabled=!_bookBusy&&selected!=null;
-        EbookPrevButton.IsEnabled=!_bookBusy&&_bookPdf!=null&&_bookPosition>0;
-        EbookNextButton.IsEnabled=!_bookBusy&&_bookPdf!=null&&(uint)(_bookPosition+1)<_bookPdf.PageCount;
+        int count=_epubPackage?.Chapters.Length??(int)(_bookPdf?.PageCount??0);
+        EbookPrevButton.IsEnabled=!_bookBusy&&count>0&&_bookPosition>0;
+        EbookNextButton.IsEnabled=!_bookBusy&&count>0&&_bookPosition+1<count;
+        EpubAaButton.IsEnabled=!_bookBusy&&_epubChapter!=null;
     }
     private void RefreshBookShelf(Guid? select=null)
     {
@@ -100,7 +106,7 @@ public sealed partial class MainWindow : Window
             foreach(var file in files.Take(EbookLibrary.MaxBooks))
             {
                 job.Token.ThrowIfCancellationRequested();
-                try{var book=await Task.Run(()=>_books.Import(file.Path,job.Token),job.Token);selected=book.Id;}
+                try{var book=await Task.Run(()=>_books.Import(file.Path,job.Token),job.Token);selected=book.Id;if(book.Extension==".epub")await TryEpubMetadataAsync(book,job.Token);}
                 catch(OperationCanceledException){throw;}
                 catch(Exception){failed=true;}
             }
@@ -169,9 +175,11 @@ public sealed partial class MainWindow : Window
     private async void EbookOpen_Click(object sender,RoutedEventArgs e)
     {
         if(_bookBusy||_books==null||EbookShelf.SelectedItem is not EbookTile tile)return;
-        if(tile.Book.Extension==".epub"){EbookMessage.Text=_resources.GetString("EbookEpubPending");return;}
+        if(tile.Book.Extension==".epub"){await OpenEpubAsync(tile.Book);return;}
         long generation=++_bookGeneration;
-        _bookOpen=tile.Book.Id;_bookPdf=null;_bookBusy=true;
+        _bookOpen=tile.Book.Id;_bookPdf=null;_epubPackage=null;_epubChapter=null;_bookBusy=true;
+        EpubScroll.Visibility=Visibility.Collapsed;EpubAaButton.Visibility=Visibility.Collapsed;EbookPdfScroll.Visibility=Visibility.Visible;
+        EbookPrevButton.Content=_resources.GetString("EbookPdfPreviousLabel");EbookNextButton.Content=_resources.GetString("EbookPdfNextLabel");
         EbookShelfPanel.Visibility=Visibility.Collapsed;EbookReaderPanel.Visibility=Visibility.Visible;
         EbookTitle.Text=tile.Book.Title;EbookPageNumber.Text="";EbookPdfImage.Source=null;
         EbookReaderMessage.Text=_resources.GetString("LiveLoading");UpdateBookControls();
@@ -211,7 +219,9 @@ public sealed partial class MainWindow : Window
     }
     private async Task ChangeBookPage(int delta)
     {
-        if(_bookBusy||_bookPdf==null||!_bookOpen.HasValue)return;
+        if(_bookBusy||!_bookOpen.HasValue)return;
+        if(_epubPackage!=null){await ChangeEpubPageAsync(delta);return;}
+        if(_bookPdf==null)return;
         long generation=_bookGeneration;
         int target=EbookLibrary.ClampPosition(_bookPosition+delta,(int)_bookPdf.PageCount);
         if(target==_bookPosition)return;
@@ -225,7 +235,8 @@ public sealed partial class MainWindow : Window
     private void EbookBack_Click(object sender,RoutedEventArgs e)=>CloseBookReader();
     private void CloseBookReader()
     {
-        _bookGeneration++;_bookOpen=null;_bookPdf=null;EbookPdfImage.Source=null;EbookPageNumber.Text="";
+        _bookGeneration++;_bookJob?.Cancel();_bookOpen=null;_bookPdf=null;_epubPackage=null;_epubChapter=null;_epubReadyBlocks.Clear();EpubBody.Children.Clear();EbookPdfImage.Source=null;EbookPageNumber.Text="";
+        EpubScroll.Visibility=Visibility.Collapsed;EpubAaButton.Visibility=Visibility.Collapsed;EbookPdfScroll.Visibility=Visibility.Visible;
         EbookReaderPanel.Visibility=Visibility.Collapsed;EbookShelfPanel.Visibility=Visibility.Visible;
         if(_bookPage&&!_bookClosing){RefreshBookShelf();UpdateBookControls();}
     }

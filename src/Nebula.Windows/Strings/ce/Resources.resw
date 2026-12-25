@@ -259,5 +259,20 @@
   <data name="EbookError" xml:space="preserve"><value>ГӀалат: файл, формат я лело моттиг таллая.</value></data>
   <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>Книжка дӀаяккха</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>NEBULA-н копи а цуьнан кеп а бен дӀа йоьлу. Оригинал файл йисна ю.</value></data>
-  <data name="EbookEpubPending" xml:space="preserve"><value>EPUB полки тӀехь Ӏалашйина; EPUB ешар тӀаьхьарчу пакетехь хир ду.</value></data>
+  <data name="EpubAa.Content" xml:space="preserve"><value>Aa</value></data>
+  <data name="EpubSettingsTitle" xml:space="preserve"><value>Йеша йозанаш</value></data>
+  <data name="EpubSize" xml:space="preserve"><value>Жима хьажор</value></data>
+  <data name="EpubFamily" xml:space="preserve"><value>Жима тайпа</value></data>
+  <data name="EpubSpacing" xml:space="preserve"><value>Терахьанан йоза</value></data>
+  <data name="EpubMargin" xml:space="preserve"><value>АгӀонан йист (%)</value></data>
+  <data name="EpubTheme" xml:space="preserve"><value>Кеп</value></data>
+  <data name="EpubLight" xml:space="preserve"><value>Седа</value></data>
+  <data name="EpubDark" xml:space="preserve"><value>Босса</value></data>
+  <data name="EpubSepia" xml:space="preserve"><value>Sepia</value></data>
+  <data name="EpubApply" xml:space="preserve"><value>ДӀаязде</value></data>
+  <data name="EpubReadError" xml:space="preserve"><value>EPUB йеша аьтто ца баьлла. Лардина я нийса йоцу форматаш ачаьлла ца йоьлу.</value></data>
+  <data name="EpubPreviousLabel" xml:space="preserve"><value>Хьалха дакъа</value></data>
+  <data name="EpubNextLabel" xml:space="preserve"><value>ТӀаьхьа дакъа</value></data>
+  <data name="EbookPdfPreviousLabel" xml:space="preserve"><value>Хьалха агӀо</value></data>
+  <data name="EbookPdfNextLabel" xml:space="preserve"><value>ТӀаьхьа агӀо</value></data>
 </root>

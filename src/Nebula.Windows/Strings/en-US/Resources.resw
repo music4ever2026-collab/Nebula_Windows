@@ -259,5 +259,20 @@
   <data name="EbookError" xml:space="preserve"><value>Operation failed: check the file, format or storage.</value></data>
   <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>Remove book</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>Only the NEBULA copy and its cover are removed. Your original stays intact.</value></data>
-  <data name="EbookEpubPending" xml:space="preserve"><value>EPUB is stored on the shelf; the EPUB reader follows in the next package.</value></data>
+  <data name="EpubAa.Content" xml:space="preserve"><value>Aa</value></data>
+  <data name="EpubSettingsTitle" xml:space="preserve"><value>Reading settings</value></data>
+  <data name="EpubSize" xml:space="preserve"><value>Font size</value></data>
+  <data name="EpubFamily" xml:space="preserve"><value>Font family</value></data>
+  <data name="EpubSpacing" xml:space="preserve"><value>Line spacing</value></data>
+  <data name="EpubMargin" xml:space="preserve"><value>Page margins (%)</value></data>
+  <data name="EpubTheme" xml:space="preserve"><value>Appearance</value></data>
+  <data name="EpubLight" xml:space="preserve"><value>Light</value></data>
+  <data name="EpubDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="EpubSepia" xml:space="preserve"><value>Sepia</value></data>
+  <data name="EpubApply" xml:space="preserve"><value>Apply</value></data>
+  <data name="EpubReadError" xml:space="preserve"><value>This EPUB could not be read. Protected or unsupported formats cannot be opened.</value></data>
+  <data name="EpubPreviousLabel" xml:space="preserve"><value>Previous chapter</value></data>
+  <data name="EpubNextLabel" xml:space="preserve"><value>Next chapter</value></data>
+  <data name="EbookPdfPreviousLabel" xml:space="preserve"><value>Previous page</value></data>
+  <data name="EbookPdfNextLabel" xml:space="preserve"><value>Next page</value></data>
 </root>

@@ -687,3 +687,72 @@ try
     catch(InvalidDataException){Check(File.Exists(source)&&File.Exists(epub),"eBook malformed index rejected without touching original files");}
 }
 finally{ebookTestRoot.Delete(true);}
+
+
+var epubTestRoot=Directory.CreateTempSubdirectory("nebula-epub-");
+try
+{
+    var html="<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Chapter One</title></head><body><h1>Heading</h1><p>Hello <strong>bold</strong> <em>italics</em>.</p><script>doNotRender()</script><img src='../Images/cover.png' alt='Cover'/><img src='https://invalid.example/image.png' alt='External image'/></body></html>";
+    string MakeEpub(string name,string chapter,string? extraPath=null,bool encrypted=false,bool packageDtd=false)
+    {
+        string file=Path.Combine(epubTestRoot.FullName,name);
+        using var zip=ZipFile.Open(file,ZipArchiveMode.Create);
+        void Put(string p,string data,CompressionLevel level=CompressionLevel.Optimal)
+        {
+            using var writer=new StreamWriter(zip.CreateEntry(p,level).Open(),new System.Text.UTF8Encoding(false));writer.Write(data);
+        }
+        Put("mimetype","application/epub+zip",CompressionLevel.NoCompression);
+        Put("META-INF/container.xml","<container xmlns='urn:oasis:names:tc:opendocument:xmlns:container'><rootfiles><rootfile full-path='OPS/package.opf'/></rootfiles></container>");
+        Put("OPS/package.opf",(packageDtd?"<!DOCTYPE package [<!ENTITY x SYSTEM 'file:///hidden'>]>":"")+
+            "<package xmlns='http://www.idpf.org/2007/opf'><metadata xmlns:dc='http://purl.org/dc/elements/1.1/'><dc:title>Fixture title</dc:title></metadata><manifest><item id='one' href='Text/ch%201.xhtml' media-type='application/xhtml+xml'/><item id='two' href='Text/ch2.xhtml' media-type='application/xhtml+xml'/><item id='cover' href='Images/cover.png' media-type='image/png' properties='cover-image'/></manifest><spine><itemref idref='one'/><itemref idref='two'/></spine></package>");
+        Put("OPS/Text/ch 1.xhtml",chapter);Put("OPS/Text/ch2.xhtml","<html><body><p>Second chapter</p></body></html>");
+        using(var cover=zip.CreateEntry("OPS/Images/cover.png").Open())cover.Write(new byte[]{137,80,78,71,13,10,26,10,1});
+        if(extraPath!=null)Put(extraPath,"duplicate or unsafe");
+        if(encrypted)Put("META-INF/encryption.xml","<encryption/>");
+        return file;
+    }
+    string valid=MakeEpub("valid.epub",html);
+    var package=EpubReader.Inspect(valid,default);
+    Check(package.Title=="Fixture title"&&package.Chapters.SequenceEqual(new[]{"OPS/Text/ch 1.xhtml","OPS/Text/ch2.xhtml"})&&package.Cover=="OPS/Images/cover.png","EPUB package metadata and spine order");
+    var chapter=EpubReader.Chapter(valid,package,0,default);
+    var textBlocks=chapter.Blocks.SelectMany(b=>b.Text).ToArray();
+    Check(chapter.Title=="Chapter One"&&chapter.Blocks[0].Heading==1&&textBlocks.Any(s=>s.Bold&&s.Text.Contains("bold"))&&textBlocks.Any(s=>s.Italic&&s.Text.Contains("italics")),"EPUB native paragraphs, heading and inline styles");
+    Check(chapter.Blocks.Count(b=>b.Image!=null)==1&&textBlocks.Any(s=>s.Text.Contains("External image"))&&!textBlocks.Any(s=>s.Text.Contains("doNotRender")),"EPUB local image only, scripts ignored");
+    Check(EpubReader.Chapter(valid,package,1,default).Blocks.SelectMany(b=>b.Text).Any(s=>s.Text=="Second chapter"),"EPUB chapter navigation on demand");
+    var coverImage=EpubReader.Cover(valid,package,default);
+    Check(coverImage?.Extension==".png"&&coverImage.Bytes.Length==9,"EPUB embedded cover bounded resource");
+    var shelf=new EbookLibrary(Path.Combine(epubTestRoot.FullName,"reader"));
+    var book=shelf.Import(valid,default);book=shelf.ApplyEpubMetadata(book.Id,package.Title,coverImage,default);
+    string embedded=shelf.CoverFor(book.Id)!;
+    var custom=Path.Combine(epubTestRoot.FullName,"custom.png");File.WriteAllBytes(custom,new byte[]{137,80,78,71,13,10,26,10,2});
+    shelf.SetCover(book.Id,custom,default);var manual=shelf.CoverFor(book.Id);shelf.ClearCover(book.Id);
+    Check(book.Title=="Fixture title"&&manual!=embedded&&shelf.CoverFor(book.Id)==embedded&&File.Exists(embedded),"EPUB custom cover fallback to embedded cover");
+    shelf.SaveReaderSettings(new EpubSettings(500,"unknown",.4,90,"unknown"));
+    shelf=new EbookLibrary(Path.Combine(epubTestRoot.FullName,"reader"));
+    Check(shelf.ReaderSettings()==new EpubSettings(30,"Serif",1.2,14,"Sepia"),"EPUB reader settings preserved and clamped");
+    try{EpubReader.Resolve("OPS/package.opf","../../outside");throw new Exception("Path escaped root");}
+    catch(InvalidDataException){Check(EpubReader.Resolve("OPS/Text/ch.xhtml","../Images/cover.png")=="OPS/Images/cover.png","EPUB relative path containment");}
+    try{EpubReader.Resolve("OPS/package.opf","%2fetc");throw new Exception("Encoded separator accepted");}
+    catch(InvalidDataException){Check(true,"EPUB encoded separator rejected");}
+    try{EpubReader.Inspect(MakeEpub("traversal.epub",html,"../outside"),default);throw new Exception("Traversal accepted");}
+    catch(InvalidDataException){Check(true,"EPUB ZIP traversal rejected");}
+    try{EpubReader.Inspect(MakeEpub("duplicate.epub",html,"OPS/TEXT/CH 1.XHTML"),default);throw new Exception("Duplicate accepted");}
+    catch(InvalidDataException){Check(true,"EPUB case conflicting archive entry rejected");}
+    try{EpubReader.Inspect(MakeEpub("encrypted.epub",html,encrypted:true),default);throw new Exception("Encryption accepted");}
+    catch(InvalidDataException){Check(true,"EPUB DRM or obfuscation rejected");}
+    try{EpubReader.Inspect(MakeEpub("doctype.epub",html,packageDtd:true),default);throw new Exception("OPF DTD allowed");}
+    catch(System.Xml.XmlException){Check(true,"EPUB package DTD rejected");}
+    string external=MakeEpub("external.epub","<!DOCTYPE html [<!ENTITY secret SYSTEM 'file:///not-allowed'>]><html><body><p>&secret;</p></body></html>");
+    try{EpubReader.Chapter(external,EpubReader.Inspect(external,default),0,default);throw new Exception("Entity allowed");}
+    catch(System.Xml.XmlException){Check(true,"EPUB XHTML external entity not expanded");}
+    string oversized=MakeEpub("oversized.epub","<html><body><p>"+new string('x',2*1024*1024)+"</p></body></html>");
+    try{EpubReader.Chapter(oversized,EpubReader.Inspect(oversized,default),0,default);throw new Exception("Oversized chapter accepted");}
+    catch(InvalidDataException){Check(true,"EPUB chapter byte limit");}
+    using(var cancelled=new CancellationTokenSource())
+    {
+        cancelled.Cancel();try{EpubReader.Chapter(valid,package,0,cancelled.Token);throw new Exception("EPUB cancellation ignored");}
+        catch(OperationCanceledException){Check(true,"EPUB chapter cancellation");}
+    }
+    shelf.Remove(book.Id);Check(!File.Exists(embedded)&&File.Exists(valid)&&File.Exists(custom),"EPUB removal cleans embedded copy, original intact");
+}
+finally{epubTestRoot.Delete(true);}

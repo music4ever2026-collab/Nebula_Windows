@@ -259,5 +259,20 @@
   <data name="EbookError" xml:space="preserve"><value>ክዋኔው አልተሳካም፤ ፋይሉን፣ ቅርጸቱን ወይም ማከማቻውን ያረጋግጡ።</value></data>
   <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>መጽሐፍ አስወግድ</value></data>
   <data name="EbookRemoveConfirm" xml:space="preserve"><value>የ NEBULA ቅጂውና ሽፋኑ ብቻ ይወገዳሉ። ዋናው ፋይል ይቀራል።</value></data>
-  <data name="EbookEpubPending" xml:space="preserve"><value>EPUB ተቀምጧል፤ አንባቢው በቀጣዩ ጥቅል ይመጣል።</value></data>
+  <data name="EpubAa.Content" xml:space="preserve"><value>Aa</value></data>
+  <data name="EpubSettingsTitle" xml:space="preserve"><value>የንባብ ቅንብሮች</value></data>
+  <data name="EpubSize" xml:space="preserve"><value>የፊደል መጠን</value></data>
+  <data name="EpubFamily" xml:space="preserve"><value>የፊደል አይነት</value></data>
+  <data name="EpubSpacing" xml:space="preserve"><value>የመስመር ክፍተት</value></data>
+  <data name="EpubMargin" xml:space="preserve"><value>የገጽ ዳርቻ (%)</value></data>
+  <data name="EpubTheme" xml:space="preserve"><value>መልክ</value></data>
+  <data name="EpubLight" xml:space="preserve"><value>ብርሃን</value></data>
+  <data name="EpubDark" xml:space="preserve"><value>ጨለማ</value></data>
+  <data name="EpubSepia" xml:space="preserve"><value>ሴፒያ</value></data>
+  <data name="EpubApply" xml:space="preserve"><value>ተግብር</value></data>
+  <data name="EpubReadError" xml:space="preserve"><value>EPUB ማንበብ አልተቻለም። የተጠበቁ ወይም የማይደገፉ ቅርጸቶች አይከፈቱም።</value></data>
+  <data name="EpubPreviousLabel" xml:space="preserve"><value>ቀዳሚ ምዕራፍ</value></data>
+  <data name="EpubNextLabel" xml:space="preserve"><value>ቀጣይ ምዕራፍ</value></data>
+  <data name="EbookPdfPreviousLabel" xml:space="preserve"><value>ቀዳሚ ገጽ</value></data>
+  <data name="EbookPdfNextLabel" xml:space="preserve"><value>ቀጣይ ገጽ</value></data>
 </root>

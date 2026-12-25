@@ -22,5 +22,6 @@
     <Compile Include="../../src/Nebula.Windows/CommanderSevenZipGuard.cs" Link="CommanderSevenZipGuard.cs" />
     <Compile Include="../../src/Nebula.Windows/CommanderOtherArchives.cs" Link="CommanderOtherArchives.cs" />
     <Compile Include="../../src/Nebula.Windows/EbookLibrary.cs" Link="EbookLibrary.cs" />
+    <Compile Include="../../src/Nebula.Windows/EpubReader.cs" Link="EpubReader.cs" />
   </ItemGroup>
 </Project>
