@@ -24,6 +24,12 @@ internal sealed class CockpitSkinView : IDisposable
     private readonly Line[] _segments=new Line[14];
     private readonly Ellipse[] _rings=new Ellipse[3];
     private readonly Polyline[] _pulses=new Polyline[4];
+    private readonly Line[] _needles=new Line[2];
+    private readonly TextBlock[] _meterLabels=new TextBlock[2];
+    private readonly float[] _wave=new float[Spectrum24.WaveCount];
+    private float _firstRms,_secondRms;
+    private int _pcmChannels;
+    private bool _retroValid;
     private TextBlock? _station,_details;
     private VikingLoopView? _viking;
     private readonly string _videoLoading,_videoUnavailable;
@@ -62,7 +68,7 @@ internal sealed class CockpitSkinView : IDisposable
         _skin=RadioSkinCatalog.Normalize(requested);
         _viking?.Dispose();_viking=null;
         _art.Children.Clear();_art.ColumnDefinitions.Clear();_canvas.Children.Clear();_station=null;_details=null;
-        _skull=null;_dabLogo=null;_dabFallback=null;_dabCover=null;_skullTransform=null;_frame.Clear();_bass=0;_signalActive=false;
+        _skull=null;_dabLogo=null;_dabFallback=null;_dabCover=null;_skullTransform=null;_frame.Clear();_bass=0;_signalActive=false;ClearRetro();
         Root.Background=_dark;
         switch(_skin)
         {
@@ -114,6 +120,44 @@ internal sealed class CockpitSkinView : IDisposable
                     _canvas.Children.Add(_pulses[i]);
                 }
                 break;
+            case "RETRO LCD":
+                Root.Background=Brush(0x161D09);
+                for(int i=0;i<24;i++)
+                {
+                    _bars[i]=new Rectangle{Fill=Brush(0xA8CE36)};
+                    _peaks[i]=new Rectangle{Fill=Brush(0xE2F59A),Height=3};
+                    _canvas.Children.Add(_bars[i]);_canvas.Children.Add(_peaks[i]);
+                }
+                for(int i=0;i<_segments.Length;i++)
+                {
+                    _segments[i]=new Line{Stroke=Brush(0x161D09),StrokeThickness=2};
+                    _canvas.Children.Add(_segments[i]);
+                }
+                break;
+            case "ANALOG RMS":
+                Root.Background=Brush(0x251A10);
+                for(int i=0;i<_segments.Length;i++)
+                {
+                    _segments[i]=new Line{Stroke=Brush(i%7>=5?0xFA7050u:0xE3C38Fu),StrokeThickness=2};
+                    _canvas.Children.Add(_segments[i]);
+                }
+                for(int i=0;i<2;i++)
+                {
+                    _needles[i]=new Line{Stroke=Brush(0xF5AE42),StrokeThickness=3};
+                    _meterLabels[i]=Label("",20);_meterLabels[i].Foreground=Brush(0xFFF0D0);
+                    _canvas.Children.Add(_needles[i]);_canvas.Children.Add(_meterLabels[i]);
+                }
+                break;
+            case "CRT SCOPE":
+                Root.Background=Brush(0x03150E);
+                for(int i=0;i<_segments.Length;i++)
+                {
+                    _segments[i]=new Line{Stroke=Brush(0x17402B),StrokeThickness=1};
+                    _canvas.Children.Add(_segments[i]);
+                }
+                _pulses[0]=new Polyline{Stroke=Brush(0x80F3A1),StrokeThickness=2,Points=new PointCollection()};
+                _canvas.Children.Add(_pulses[0]);
+                break;
             case "NEBULA VIKING":
                 Root.Background=Brush(0x000000);_viking=new VikingLoopView(_videoLoading,_videoUnavailable);
                 _art.Children.Add(_viking.Root);
@@ -159,13 +203,25 @@ internal sealed class CockpitSkinView : IDisposable
         catch(Exception){/* local development builds can lack CI artwork */}
     }
 
+    private void ClearRetro()
+    {Array.Clear(_wave);_firstRms=_secondRms=0;_pcmChannels=0;_retroValid=false;}
+
+    public void SetRetroFrame(ReadOnlySpan<float> wave,bool valid,float first,float second,int channels)
+    {
+        if(!valid||channels<1||wave.Length<Spectrum24.WaveCount){ClearRetro();return;}
+        wave[..Spectrum24.WaveCount].CopyTo(_wave);
+        _firstRms=float.IsFinite(first)?Math.Clamp(first,0,1):0;
+        _secondRms=float.IsFinite(second)?Math.Clamp(second,0,1):0;
+        _pcmChannels=channels;_retroValid=true;
+    }
+
     public void Signal(ReadOnlySpan<float> levels,bool actual,float bass)
     {
         if(_disposed)return;
         if(!actual&&!_signalActive)return;
         _signalActive=actual;
         if(actual){_frame.Update(levels);_bass=float.IsFinite(bass)?Math.Clamp(bass,0,1):0;}
-        else{_frame.Clear();_bass=0;}
+        else{_frame.Clear();_bass=0;ClearRetro();}
         Draw();
     }
 
@@ -194,6 +250,54 @@ internal sealed class CockpitSkinView : IDisposable
             {
                 var line=_segments[i];line.X1=side;line.X2=w-side;line.Y1=line.Y2=baseline-(i+1)*max/(_segments.Length+1);
             }
+        }
+        else if(_skin=="RETRO LCD"&&_bars[0]!=null)
+        {
+            double side=w*.045,gap=Math.Clamp(w/150,1,7),bw=Math.Max(0,(w-side*2-gap*23)/24),baseline=h*.88,max=h*.76;
+            for(int i=0;i<24;i++)
+            {
+                double left=side+i*(bw+gap),level=max*_frame.Levels[i],peak=max*_frame.Peaks[i];
+                var bar=_bars[i];bar.Width=bw;bar.Height=level;Canvas.SetLeft(bar,left);Canvas.SetTop(bar,baseline-level);
+                var mark=_peaks[i];mark.Width=bw;mark.Visibility=peak>1.5?Visibility.Visible:Visibility.Collapsed;
+                Canvas.SetLeft(mark,left);Canvas.SetTop(mark,baseline-peak);
+            }
+            for(int i=0;i<_segments.Length;i++)
+            {var line=_segments[i];line.X1=side;line.X2=w-side;line.Y1=line.Y2=baseline-(i+1)*max/15;}
+        }
+        else if(_skin=="ANALOG RMS"&&_needles[0]!=null)
+        {
+            int panels=_retroValid&&_pcmChannels==1?1:2;
+            for(int i=0;i<2;i++)
+            {
+                var visible=i<panels?Visibility.Visible:Visibility.Collapsed;
+                double center=panels==1?w*.5:w*(.25+i*.5),cy=h*.78,r=Math.Min(w/(panels*2.35),h*.67);
+                for(int t=0;t<7;t++)
+                {
+                    double a=(-150+t*20)*Math.PI/180;
+                    var line=_segments[i*7+t];line.Visibility=visible;
+                    line.X1=center+Math.Cos(a)*r*.85;line.Y1=cy+Math.Sin(a)*r*.85;
+                    line.X2=center+Math.Cos(a)*r;line.Y2=cy+Math.Sin(a)*r;
+                }
+                float rms=i==0?_firstRms:_secondRms;
+                // -48..0 dBFS RMS, not calibrated analog VU; no fabricated channels.
+                double fraction=rms>0?Math.Clamp((20*Math.Log10(rms)+48)/48,0,1):0;
+                double angle=(-150+fraction*120)*Math.PI/180;
+                var needle=_needles[i];needle.Visibility=visible;
+                needle.X1=center;needle.Y1=cy;needle.X2=center+Math.Cos(angle)*r*.80;needle.Y2=cy+Math.Sin(angle)*r*.80;
+                var label=_meterLabels[i];label.Visibility=visible;label.FontSize=Math.Clamp(r*.15,11,26);
+                label.Text=(_pcmChannels==1?"MONO":i==0?"CH 1":"CH 2")+"  RMS";
+                Canvas.SetLeft(label,Math.Max(0,center-r*.45));Canvas.SetTop(label,h*.83);
+            }
+        }
+        else if(_skin=="CRT SCOPE"&&_pulses[0]!=null)
+        {
+            double x0=w*.05,x1=w*.95,y0=h*.10,y1=h*.90,mid=(y0+y1)/2;
+            for(int i=0;i<8;i++){var line=_segments[i];line.X1=line.X2=x0+(x1-x0)*i/7;line.Y1=y0;line.Y2=y1;}
+            for(int i=0;i<6;i++){var line=_segments[i+8];line.X1=x0;line.X2=x1;line.Y1=line.Y2=y0+(y1-y0)*i/5;}
+            var points=_pulses[0].Points;points.Clear();
+            if(!_retroValid){points.Add(new Point(x0,mid));points.Add(new Point(x1,mid));}
+            else for(int i=0;i<_wave.Length;i++)
+            {float v=float.IsFinite(_wave[i])?Math.Clamp(_wave[i],-1,1):0;points.Add(new Point(x0+(x1-x0)*i/(_wave.Length-1),mid-v*(y1-y0)*.46));}
         }
         else if(_skin=="NEBULA MUSIC"&&_rings[0]!=null)
         {
@@ -231,6 +335,6 @@ internal sealed class CockpitSkinView : IDisposable
     public void Dispose()
     {
         _disposed=true;++_revision;_viking?.Dispose();_viking=null;
-        _art.Children.Clear();_canvas.Children.Clear();_frame.Clear();
+        _art.Children.Clear();_canvas.Children.Clear();_frame.Clear();ClearRetro();
     }
 }

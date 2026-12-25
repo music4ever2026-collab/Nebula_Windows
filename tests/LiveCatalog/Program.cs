@@ -1127,6 +1127,21 @@ Check(dominant is >=12 and <=15&&spectrumLevels[dominant]>.5&&spectrumLevels[0]<
 var spectrumBass=Enumerable.Range(0,4096).Select(i=>(float)(.65*Math.Sin(2*Math.PI*80*i/48000d))).ToArray();
 spectrumFixture.Feed(spectrumBass);spectrumFixture.TryCopy(spectrumLevels);
 Check(Array.IndexOf(spectrumLevels,spectrumLevels.Max())<8&&spectrumLevels[^1]<.02,"spectrum measured bass distinct from highs");
+var retroFixture=new Spectrum24(48000,2);
+var retroWave=new float[Spectrum24.WaveCount];
+retroWave.AsSpan().Fill(1);
+Check(!retroFixture.TryCopyRetro(retroWave,out var retroFirst,out var retroSecond,out var retroChannels)&&retroWave.All(x=>x==0)&&retroChannels==0,"retro snapshot absent before complete PCM block");
+float[] stereoFixture=new float[4096*2];
+for(int i=0;i<4096;i++){stereoFixture[i*2]=.50f;stereoFixture[i*2+1]=-.25f;}
+retroFixture.Feed(stereoFixture);
+Check(retroFixture.TryCopyRetro(retroWave,out retroFirst,out retroSecond,out retroChannels)&&retroChannels==2&&Math.Abs(retroFirst-.50f)<1e-5&&Math.Abs(retroSecond-.25f)<1e-5,"analog RMS independently measures PCM channels");
+Check(retroWave.All(x=>Math.Abs(x-.125f)<1e-5),"scope is actual folded PCM rather than a synthesized wave");
+retroFixture.Feed(new float[4096*2]);
+Check(retroFixture.TryCopyRetro(retroWave,out retroFirst,out retroSecond,out retroChannels)&&retroWave.All(x=>x==0)&&retroFirst==0&&retroSecond==0,"retro snapshot clears to measured silence");
+var retroMono=new Spectrum24(48000,1);
+retroMono.Feed(spectrumTone);
+Check(retroMono.TryCopyRetro(retroWave,out retroFirst,out retroSecond,out retroChannels)&&retroChannels==1&&retroSecond==0&&retroFirst>.4&&retroWave.Where((v,i)=>Math.Abs(v-spectrumTone[i*3])>1e-6).Count()==0,"mono scope copies actual decimated samples without a fake second channel");
+Check(new[]{"RETRO LCD","ANALOG RMS","CRT SCOPE"}.All(x=>RadioSkinCatalog.Normalize(x)==x&&RadioSkinCatalog.UsesRetro(x)&&RadioSkinCatalog.UsesSpectrum(x))&&!RadioSkinCatalog.UsesRetro("NEBULA VIKING"),"three new visual-only shared skins use existing PCM route");
 var spectrumEnvelope=new SkinSpectrumFrame();spectrumEnvelope.Update(spectrumLevels);
 Check(spectrumEnvelope.Levels.Take(8).Max()>0&&spectrumEnvelope.Peaks.Take(8).Max()>0,"skin envelope responds to measured levels");
 double firstPulse=Enumerable.Range(0,101).Max(i=>spectrumEnvelope.PulseAmplitude(i/100d));
@@ -1139,7 +1154,7 @@ var skDir=Directory.CreateTempSubdirectory("nebula-skin-");
 try
 {
     var file=Path.Combine(skDir.FullName,"skin.txt");
-    Check(RadioSkinCatalog.Read(file)=="DAB SPACE"&&RadioSkinCatalog.Names.Count==6,"public skin selection defaults DAB Space");
+    Check(RadioSkinCatalog.Read(file)=="DAB SPACE"&&RadioSkinCatalog.Names.Count==9,"public skin selection defaults DAB Space");
     RadioSkinCatalog.Save(file,"NEBULA SKULL BASS");
     Check(RadioSkinCatalog.Read(file)=="NEBULA SKULL BASS","public skin selection persisted");
     File.WriteAllText(file,"NEBULA_VIKING");
@@ -1158,7 +1173,9 @@ var radioLevels=new float[24];
 Check(!radioPcmFixture.TryCopy(radioLevels,out var noRadioBass)&&noRadioBass==0,"radio analysis has no fabricated data before a frame");
 radioPcmFixture.Feed(spectrumBass);
 Check(radioPcmFixture.TryCopy(radioLevels,out var measuredRadioBass)&&measuredRadioBass>.15&&radioLevels.Take(8).Max()>.5,"radio own-stream PCM bass and spectrum");
+Check(radioPcmFixture.TryCopyRetro(retroWave,out retroFirst,out retroSecond,out retroChannels)&&retroChannels==1&&retroFirst>.4,"radio PCM exposes same measured retro snapshot");
 radioPcmFixture.Invalidate();
+Check(!radioPcmFixture.TryCopyRetro(retroWave,out retroFirst,out retroSecond,out retroChannels)&&retroWave.All(x=>x==0)&&retroChannels==0,"radio retro snapshot invalidates on stop");
 Check(!radioPcmFixture.TryCopy(radioLevels,out noRadioBass)&&noRadioBass==0&&radioLevels.All(x=>x==0),"radio pause or stop invalidates old analysis");
 
 

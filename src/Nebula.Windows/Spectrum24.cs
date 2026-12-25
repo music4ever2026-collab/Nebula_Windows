@@ -5,7 +5,11 @@ namespace Nebula.Windows;
 // receives a bounded snapshot of 24 levels (0..1) via a versioned copy.
 public sealed class Spectrum24
 {
-    public const int BandCount=24;
+    public const int BandCount=24, WaveCount=128;
+    private readonly float[] waveWork=new float[WaveCount],wavePublished=new float[WaveCount];
+    private readonly int waveStride;
+    private double sumFirst,sumSecond;
+    private float rmsFirst,rmsSecond;
     private readonly int rate,channels,size;
     private readonly double[] real,imag,window;
     private readonly int[] reversal,lowBin,highBin;
@@ -17,7 +21,7 @@ public sealed class Spectrum24
     public Spectrum24(int sampleRate,int channelCount)
     {
         if(sampleRate<8000||sampleRate>192000||channelCount<1||channelCount>8)throw new ArgumentOutOfRangeException();
-        rate=sampleRate;channels=channelCount;
+        rate=sampleRate;channels=channelCount;waveStride=Math.Max(1,rate/16000);
         size=rate>96000?8192:4096;
         real=new double[size];imag=new double[size];window=new double[size];
         int bits=(int)Math.Log2(size);reversal=new int[size];
@@ -43,7 +47,15 @@ public sealed class Spectrum24
         for(int frame=0;frame<pcm.Length;frame+=channels)
         {
             double sample=0;
-            for(int ch=0;ch<channels;ch++)sample+=float.IsFinite(pcm[frame+ch])?Math.Clamp(pcm[frame+ch],-1f,1f):0f;
+            for(int ch=0;ch<channels;ch++)
+            {
+                float v=float.IsFinite(pcm[frame+ch])?Math.Clamp(pcm[frame+ch],-1f,1f):0f;
+                sample+=v;
+                if(ch==0)sumFirst+=(double)v*v;
+                if(ch==1)sumSecond+=(double)v*v;
+            }
+            // Actual decimated samples from the same PCM block, not a synthesized waveform.
+            if(used%waveStride==0&&used/waveStride<WaveCount)waveWork[used/waveStride]=(float)(sample/channels);
             // Directly fill bit-reversed FFT input; no extra per-block copies.
             int index=reversal[used];real[index]=sample/channels*window[used];imag[index]=0;
             if(++used==size){used=0;Analyze();}
@@ -74,8 +86,28 @@ public sealed class Spectrum24
         }
         Interlocked.Increment(ref version);
         work.CopyTo(published,0);
+        waveWork.CopyTo(wavePublished,0);
+        rmsFirst=(float)Math.Sqrt(sumFirst/size);rmsSecond=(float)Math.Sqrt(sumSecond/size);
+        sumFirst=sumSecond=0;
         Volatile.Write(ref hasFrame,1);
         Interlocked.Increment(ref version);
+    }
+
+    // Same versioned publication as the FFT. Channel count describes PCM input,
+    // not the remote source encoding; folded waveform uses all available channels.
+    public bool TryCopyRetro(Span<float> waveform,out float first,out float second,out int channelCount)
+    {
+        if(waveform.Length<WaveCount)throw new ArgumentException("128 target samples required.");
+        if(Volatile.Read(ref hasFrame)!=0)
+            for(int attempt=0;attempt<3;attempt++)
+            {
+                int before=Volatile.Read(ref version);if((before&1)!=0)continue;
+                wavePublished.AsSpan().CopyTo(waveform);
+                float left=rmsFirst,right=rmsSecond;
+                if(before==Volatile.Read(ref version))
+                {first=left;second=right;channelCount=channels;return true;}
+            }
+        waveform[..WaveCount].Clear();first=second=0;channelCount=0;return false;
     }
 
     public bool TryCopy(Span<float> target)

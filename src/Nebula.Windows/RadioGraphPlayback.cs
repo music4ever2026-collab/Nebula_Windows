@@ -110,6 +110,13 @@ internal sealed class RadioGraphPlayback : IDisposable
         levels.Clear();bass=0;return false;
     }
 
+    public bool TryCopyRetro(Span<float> waveform,out float first,out float second,out int channelCount)
+    {
+        if(IsPlaying&&Volatile.Read(ref analysisEnabled)!=0)
+            return Volatile.Read(ref analysis).TryCopyRetro(waveform,out first,out second,out channelCount);
+        waveform.Clear();first=second=0;channelCount=0;return false;
+    }
+
     private unsafe void OnQuantumStarted(AudioGraph sender,object args)
     {
         if(Volatile.Read(ref disposed)!=0)return;

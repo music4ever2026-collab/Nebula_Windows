@@ -93,6 +93,8 @@ public sealed class EqLocalPlayback : IDisposable, IAsyncDisposable
     public void Update(EqProfile profile)=>provider.Update(profile);
     public void EnableSpectrum(bool enabled)=>provider.EnableSpectrum(enabled);
     public bool TryCopySpectrum(Span<float> levels)=>provider.TryCopySpectrum(levels);
+    public bool TryCopyRetro(Span<float> waveform,out float first,out float second,out int channelCount)
+        =>provider.TryCopyRetro(waveform,out first,out second,out channelCount);
     public void SetVolume(double volume)=>provider.Volume=(float)volume;
 
     private void OnStopped(object? sender,StoppedEventArgs e)

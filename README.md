@@ -45,3 +45,5 @@ Die Anwendung verwendet WinUI 3 und das Windows App SDK. Die konkrete Mindestver
 > Geplante Abschlussarbeiten (25.12.2026): Einstellungen für Android und Windows in kompakte Rubriken gliedern, gespeicherte M3U-Listen umbenennbar machen, separate Personal-M3U-Verwaltung mit internem Videoplayer in beiden Systemen. Entwicklung ausschließlich auf dem vereinbarten Entwicklungsbranch.
 
 > Aktualisierung 25.12.2026: DJane bleibt Android-exklusiv; kein DJane-Code oder Bild in Windows, auch nicht Personal. Viking bleibt in allen Windows-Editionen (Full HD, 30 fps). Weitere eigene Retro-Visualizer für Musik und Internetradio auf beiden Plattformen geplant.
+
+> Neue Windows-Retro-Visualisierungen: **RETRO LCD**, **ANALOG RMS**, **CRT SCOPE** für Musik und Internetradio im Cockpit. Ausschließlich aus tatsächlich verfügbaren internen PCM-Daten; bei fehlendem PCM keine erfundene Bewegung. Android-Pendants folgen. Geräteabnahme noch offen.

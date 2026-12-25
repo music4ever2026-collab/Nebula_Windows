@@ -51,6 +51,13 @@ public sealed class EqWaveProvider : IWaveProvider
         levels.Clear();return false;
     }
 
+    public bool TryCopyRetro(Span<float> waveform,out float first,out float second,out int channelCount)
+    {
+        var analyzer=Volatile.Read(ref spectrum);
+        if(analyzer!=null)return analyzer.TryCopyRetro(waveform,out first,out second,out channelCount);
+        waveform.Clear();first=second=0;channelCount=0;return false;
+    }
+
     public int Read(Span<byte> buffer)
     {
         if(!FormatMatches())throw new NotSupportedException("Decoded PCM format changed.");

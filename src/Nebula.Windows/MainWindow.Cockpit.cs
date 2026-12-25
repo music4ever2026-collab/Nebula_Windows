@@ -10,6 +10,7 @@ public sealed partial class MainWindow
     private readonly DispatcherTimer _cockpitClock=new(){Interval=TimeSpan.FromSeconds(1)};
     private readonly DispatcherTimer _cockpitSpectrumTimer=new(){Interval=TimeSpan.FromMilliseconds(80)};
     private readonly float[] _cockpitBands=new float[Spectrum24.BandCount];
+    private readonly float[] _cockpitWave=new float[Spectrum24.WaveCount];
     private CockpitSkinView? _cockpitSkin;
     private EqLocalPlayback? _cockpitAnalyzedPlayer;
     private RadioGraphPlayback? _cockpitAnalyzedRadio;
@@ -182,12 +183,20 @@ public sealed partial class MainWindow
     private void ReadCockpitSpectrum()
     {
         if(_cockpitSkin==null){DisableCockpitAnalyzer();return;}
-        bool actual;float bass;
+        bool actual,retro=false;float bass,first=0,second=0;int channels=0;
+        bool wantsRetro=RadioSkinCatalog.UsesRetro(_cockpitSkin.Skin);
         if(_cockpitMode=="radio"&&_cockpitAnalyzedRadio is {} radio&&ReferenceEquals(radio,_radioGraph)&&radio.IsPlaying)
+        {
             actual=radio.TryCopySpectrum(_cockpitBands,out bass);
+            if(actual&&wantsRetro)retro=radio.TryCopyRetro(_cockpitWave,out first,out second,out channels);
+        }
         else if(_cockpitMode=="music"&&_cockpitAnalyzedPlayer is {} eq&&ReferenceEquals(eq,_musicEqPlayer)&&_musicEqUserPlaying)
-        {actual=eq.TryCopySpectrum(_cockpitBands);bass=eq.BassRms;}
+        {
+            actual=eq.TryCopySpectrum(_cockpitBands);bass=eq.BassRms;
+            if(actual&&wantsRetro)retro=eq.TryCopyRetro(_cockpitWave,out first,out second,out channels);
+        }
         else{DisableCockpitAnalyzer();RefreshCockpit();return;}
+        _cockpitSkin.SetRetroFrame(_cockpitWave,retro,first,second,channels);
         _cockpitSkin.Signal(_cockpitBands,actual,bass);
         if(_cockpitSignal!=null)_cockpitSignal.Text=actual?CockpitT("CockpitLivePcm"):CockpitT("CockpitNoPcm");
     }
@@ -199,7 +208,7 @@ public sealed partial class MainWindow
         if(eq!=null)try{eq.EnableSpectrum(false);}catch(Exception){}
         var radio=_cockpitAnalyzedRadio;_cockpitAnalyzedRadio=null;
         if(radio!=null)try{radio.EnableAnalysis(false);}catch(Exception){}
-        Array.Clear(_cockpitBands);_cockpitSkin?.Signal(ReadOnlySpan<float>.Empty,false,0);
+        Array.Clear(_cockpitBands);Array.Clear(_cockpitWave);_cockpitSkin?.Signal(ReadOnlySpan<float>.Empty,false,0);
     }
 
     private void CockpitTogglePlayback(RoutedEventArgs args)

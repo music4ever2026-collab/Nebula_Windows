@@ -39,6 +39,13 @@ public sealed class RadioPcmAnalysis
         Volatile.Write(ref bass,(float)Math.Sqrt(squares/pcm.Length));
         Interlocked.Exchange(ref latest,System.Diagnostics.Stopwatch.GetTimestamp());
     }
+    public bool TryCopyRetro(Span<float> waveform,out float first,out float second,out int channelCount)
+    {
+        long stamp=Interlocked.Read(ref latest);
+        if(stamp!=0&&System.Diagnostics.Stopwatch.GetElapsedTime(stamp)<=TimeSpan.FromSeconds(1))
+            return spectrum.TryCopyRetro(waveform,out first,out second,out channelCount);
+        waveform.Clear();first=second=0;channelCount=0;return false;
+    }
     public void Invalidate()=>Interlocked.Exchange(ref latest,0);
     public bool TryCopy(Span<float> target,out float bassRms)
     {
