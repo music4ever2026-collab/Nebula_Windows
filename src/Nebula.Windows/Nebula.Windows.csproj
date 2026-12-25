@@ -17,7 +17,6 @@
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <Content Include="Assets/Brand/NEBULA.ico" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets/Brand/NEBULA.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets/RadioSkins/*.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets/RadioSkins/*.mp4" CopyToOutputDirectory="PreserveNewest" />
@@ -32,4 +31,10 @@
     <Content Include="../../THIRD_PARTY_NOTICES/SharpCompress-LICENSE.txt" Link="THIRD_PARTY_NOTICES/SharpCompress-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../THIRD_PARTY_NOTICES/SharpZipLib-LICENSE.txt" Link="THIRD_PARTY_NOTICES/SharpZipLib-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <!-- ApplicationIcon already contributes the ICO to WinUI resources. Copy the
+       identical standalone file after Build without inserting it a second time in PRI. -->
+  <Target Name="CopyNebulaBrandIcon" AfterTargets="Build">
+    <MakeDir Directories="$(TargetDir)Assets/Brand" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)/Assets/Brand/NEBULA.ico" DestinationFolder="$(TargetDir)Assets/Brand" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

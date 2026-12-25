@@ -60,3 +60,5 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 - [x] Codec-Abgleich: Windows-native Standardroute beibehalten, offizielles LibVLC-WinUI/Architekturpaket recherchiert; umfangreiche zusätzliche Engine erst nach konkreten Gerätetests oder Nutzerwunsch. Optionaler expliziter Windows-App-Auswahldialog für fehlgeschlagene öffentliche lokale Videodatei und technische Fehlerkategorie implementiert. Drei neue Identitätstests, 483 Schlüssel, #92 362 Tests, drei Builds grün.
 
 - [x] Originales Android-App-Symbol (als Windows ICO/PNG, genaue Herkunft und Hashes), native Fenster-/EXE-Kennung und Über-Dialog mit tatsächlicher Windows-Version, Architektur und öffentlichen Credits. 493 Schlüssel, Folge-CI offen; echte Darstellung und About-Test am PC ausstehend.
+
+- #93: 362 Funktionstests grün, PRI-Doppeleintrag des ICO; expliziten ICO-Content-Eintrag entfernt, EXE-Icon und nachgelagerte Kopie/Hashprüfung erhalten. Folge-CI offen.
