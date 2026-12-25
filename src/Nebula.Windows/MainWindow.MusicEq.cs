@@ -75,7 +75,7 @@ public sealed partial class MainWindow
             _musicEqPlayer!=null?"MusicEqActive":_musicEqSettings.Active?"MusicEqReady":"MusicEqNative");
         bool active=_musicEqPlayer!=null;
         MusicEqTransport.Visibility=active?Visibility.Visible:Visibility.Collapsed;
-        MusicPlayerView.Visibility=active?Visibility.Collapsed:Visibility.Visible;
+        MusicMediaHost.Visibility=active?Visibility.Collapsed:Visibility.Visible;
         if(active&&_musicPage){if(!_musicEqUiTimer.IsEnabled)_musicEqUiTimer.Start();RefreshMusicEqTransport();}
         else _musicEqUiTimer.Stop();
     }

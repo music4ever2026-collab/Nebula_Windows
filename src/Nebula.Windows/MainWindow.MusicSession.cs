@@ -131,7 +131,7 @@ public sealed partial class MainWindow : Window
     {
         if(_musicClosing||_queue.Current is not {} song)return;
         if(play)LogDiagnostic(DiagnosticModule.Music,DiagnosticCode.Started);
-        ReleaseMusicPlayer();
+        ReleaseMusicPlayer(keepNativeView:true);
         _musicEqFallback=bypassEq&&_musicEqSettings.Active;
         _musicResumePosition=MusicProgress.ClampPosition(resume,song.Seconds*1000);
         _musicLoadedSong=song;_musicActive=true;_musicOpened=false;
@@ -143,13 +143,13 @@ public sealed partial class MainWindow : Window
             if(_musicEqSettings.Active&&!bypassEq)
             {
                 // Restore the queue and offset without opening an audio endpoint.
-                if(!play&&!prepareEqPaused){_musicActive=false;_musicLoadedSong=null;RefreshMusicNowControls();return;}
-                if(TryPrepareEq(song,generation,play)){if(ShowMusicArtwork)RequestMusicCover(song);RefreshMusicNowControls();SaveMusicProgress(true);return;}
+                if(!play&&!prepareEqPaused){DetachNativeView(MusicMediaHost,ref _musicMediaView);_musicActive=false;_musicLoadedSong=null;RefreshMusicNowControls();return;}
+                if(TryPrepareEq(song,generation,play)){DetachNativeView(MusicMediaHost,ref _musicMediaView);if(ShowMusicArtwork)RequestMusicCover(song);RefreshMusicNowControls();SaveMusicProgress(true);return;}
                 _musicEqFallback=true;LogDiagnostic(DiagnosticModule.Music,DiagnosticCode.Fallback);
             }
             var player=new MediaPlayer{AutoPlay=false,Volume=Math.Clamp(MusicVolume.Value/100,0,1)};
             _musicPlayer=player;var source=MediaSource.CreateFromUri(new Uri(song.File));_musicSource=source;
-            MusicPlayerView.SetMediaPlayer(player);
+            AttachNativeView(MusicMediaHost,ref _musicMediaView,player,()=>new MediaTransportControls{IsCompact=true});
             player.MediaOpened+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
             {
                 if(!MusicPlayerCurrent(player,generation))return;
@@ -222,7 +222,7 @@ public sealed partial class MainWindow : Window
         if(_ringingAlarm!=null)StopAlarm();
         StopRadio();StopDivx();if(_liveStation!=null)StopLive();
     }
-    private void ReleaseMusicPlayer()
+    private void ReleaseMusicPlayer(bool keepNativeView=false)
     {
         ++_musicGeneration;_musicCheckpointTimer.Stop();
         ReleaseMusicEq();
@@ -230,9 +230,11 @@ public sealed partial class MainWindow : Window
         _musicPlayer=null;_musicSource=null;_musicLoadedSong=null;_musicActive=false;_musicOpened=false;_musicSeekPending=false;
         if(player!=null)
         {
-            try{player.Pause();player.Source=null;MusicPlayerView.SetMediaPlayer(null);}catch(Exception){}
-            try{player.Dispose();}catch(Exception){}
+            try{player.Pause();}catch(Exception){}
+            try{player.Source=null;}catch(Exception){}
         }
+        DetachNativeView(MusicMediaHost,ref _musicMediaView,keepNativeView);
+        if(player!=null)try{player.Dispose();}catch(Exception){}
         if(source!=null)try{source.Dispose();}catch(Exception){}
     }
     private void RefreshMusicNowControls()

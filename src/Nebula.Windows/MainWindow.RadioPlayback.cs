@@ -47,9 +47,9 @@ public sealed partial class MainWindow
         if(player!=null)
         {
             try{player.Pause();player.Source=null;}catch(Exception){}
-            try{RadioMediaElement.SetMediaPlayer(null);}catch(Exception){}
-            try{player.Dispose();}catch(Exception){}
         }
+        DetachNativeView(RadioMediaHost,ref _radioMediaView);
+        if(player!=null)try{player.Dispose();}catch(Exception){}
         if(source!=null)try{source.Dispose();}catch(Exception){}
     }
 
@@ -138,7 +138,7 @@ public sealed partial class MainWindow
         ReleaseNativeRadio();
         var player=new MediaPlayer{AutoPlay=false};_radioPlayer=player;_nativeRadioOpening=true;
         var source=MediaSource.CreateFromUri(uri);_radioNativeSource=source;
-        RadioMediaElement.SetMediaPlayer(player);
+        AttachNativeView(RadioMediaHost,ref _radioMediaView,player);
         player.MediaOpened+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
         {
             if(_radioClosing||!ReferenceEquals(player,_radioPlayer))return;

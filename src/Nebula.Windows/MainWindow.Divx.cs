@@ -167,18 +167,17 @@ public sealed partial class MainWindow : Window
             if(request!=_videoRequest||!_videoPage||_videoClosing)return;
             StopRadio();StopMusic();if(_liveStation!=null)StopLive();
             if(_web!=null)CloseWeb();
-            var player=new MediaPlayer{Volume=VideoTransportMath.Volume(_videoVolume)};
-            ApplyDivxAspect(VideoAspectMode.Fit);
+            var player=new MediaPlayer{Volume=VideoTransportMath.Volume(_videoVolume),AutoPlay=false};
             _videoPlayer=player;_videoCurrent=actual;_videoOpened=false;
-            DivxPlayer.SetMediaPlayer(player);
-            DivxPlayer.TransportControls.IsPlaybackRateButtonVisible=true;
-            DivxPlayer.TransportControls.IsPlaybackRateEnabled=true;
-            DivxPlayer.TransportControls.IsVolumeButtonVisible=true;
-            DivxPlayer.TransportControls.IsVolumeEnabled=true;
-            // The desktop WinUI transport has aspect controls but not the old
-            // UWP IsFullWindow* properties. Use the existing explicit desktop exit.
-            DivxPlayer.TransportControls.IsZoomButtonVisible=false;
-            DivxPlayer.TransportControls.IsZoomEnabled=false;
+            // Native controls are constructed only when a local video is opened.
+            // Use existing explicit desktop fullscreen controls, not UWP full-window.
+            AttachNativeView(DivxMediaHost,ref _divxMediaView,player,()=>new MediaTransportControls
+            {
+                IsPlaybackRateButtonVisible=true,IsPlaybackRateEnabled=true,
+                IsVolumeButtonVisible=true,IsVolumeEnabled=true,
+                IsZoomButtonVisible=false,IsZoomEnabled=false
+            });
+            ApplyDivxAspect(VideoAspectMode.Fit);
             player.PlaybackSession.NaturalDurationChanged+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
             {
                 if(_videoPlayer==player&&request==_videoRequest&&!_videoClosing)UpdateDivxQueue();
@@ -319,7 +318,7 @@ public sealed partial class MainWindow : Window
     private void ApplyDivxAspect(VideoAspectMode mode)
     {
         _videoAspect=mode;
-        DivxPlayer.Stretch=mode switch
+        if(_divxMediaView is {} view)view.Stretch=mode switch
         {
             VideoAspectMode.Fill=>Stretch.Fill,
             VideoAspectMode.Zoom=>Stretch.UniformToFill,
@@ -414,9 +413,9 @@ public sealed partial class MainWindow : Window
             try{_videoVolume=VideoTransportMath.Volume(player.Volume);}catch(Exception){}
             try{player.Pause();}catch(Exception){}
             try{player.Source=null;}catch(Exception){}
-            try{DivxPlayer.SetMediaPlayer(null);}catch(Exception){}
-            try{player.Dispose();}catch(Exception){}
         }
+        DetachNativeView(DivxMediaHost,ref _divxMediaView);
+        if(player!=null)try{player.Dispose();}catch(Exception){}
         if(source!=null)try{source.Dispose();}catch(Exception){}
         if(resetQueue){_videoQueue=[];_videoIndex=-1;}
         if(!_videoClosing)

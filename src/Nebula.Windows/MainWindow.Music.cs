@@ -24,7 +24,6 @@ public sealed partial class MainWindow
 
     private void InitializeMusic()
     {
-        MusicPlayerView.TransportControls.IsCompact=true;
         InitializeMusicSession();
         Closed+=(_,_)=>{SaveMusicProgress(true);_musicClosing=true;_musicPage=false;_musicEqUiTimer.Stop();_musicScan?.Cancel();ClearMusicCover();ReleaseMusicPlayer();_musicCheckpointTimer.Stop();_musicOptionTimer.Stop();};
     }
