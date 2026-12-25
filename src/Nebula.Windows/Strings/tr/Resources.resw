@@ -24,8 +24,8 @@
   <data name="PageBrowser" xml:space="preserve"><value>Tarayıcı</value></data>
   <data name="PageSettings" xml:space="preserve"><value>Ayarlar</value></data>
   <data name="PageDefault" xml:space="preserve"><value>NEBULA</value></data>
-  <data name="SettingsLanguage" xml:space="preserve"><value>Uygulama dili</value></data>
-  <data name="SettingsLanguageHint" xml:space="preserve"><value>Seçtiğiniz dil kaydedilir ve NEBULA Windows bir sonraki açılışında kullanılır.</value></data>
+  <data name="SettingsLanguage.Text" xml:space="preserve"><value>Uygulama dili</value></data>
+  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>Seçtiğiniz dil kaydedilir ve NEBULA Windows bir sonraki açılışında kullanılır.</value></data>
   <data name="LanguageGerman.Content" xml:space="preserve"><value>Almanca</value></data>
   <data name="LanguageEnglish.Content" xml:space="preserve"><value>İngilizce</value></data>
   <data name="LanguageArabic.Content" xml:space="preserve"><value>Arapça</value></data>

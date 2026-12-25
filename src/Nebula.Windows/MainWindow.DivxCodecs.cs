@@ -48,7 +48,7 @@ public sealed partial class MainWindow
             body.Children.Add(new ScrollViewer{MaxHeight=320,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=entries});
             var dialog=new ContentDialog
             {
-                XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("DeviceCodecTitle"),
+                XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("DeviceCodecTitle"),
                 CloseButtonText=_resources.GetString("GuideClose"),Content=body
             };
             await dialog.ShowAsync();

@@ -255,7 +255,7 @@ public sealed partial class MainWindow
             var drives=await Task.Run(()=>DriveInfo.GetDrives().Select(d=>d.Name).ToList());
             if(!_commanderPage||_commanderClosing||session!=_commanderSession)return;
             var choices=new ComboBox{ItemsSource=drives,SelectedIndex=drives.Count>0?0:-1,HorizontalAlignment=HorizontalAlignment.Stretch};
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("CommanderDrive"),Content=choices,
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("CommanderDrive"),Content=choices,
                 PrimaryButtonText=_resources.GetString("CommanderOpen"),CloseButtonText=_resources.GetString("GuideClose"),IsPrimaryButtonEnabled=drives.Count>0};
             if(await dialog.ShowAsync()==ContentDialogResult.Primary&&choices.SelectedItem is string root&&_commanderPage&&!_commanderClosing&&session==_commanderSession)
                 await LoadCommanderAsync(p,root);
@@ -291,7 +291,7 @@ public sealed partial class MainWindow
         _commanderDialog=true;UpdateAllCommanderButtons();
         try
         {
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("CommanderHelp"),
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("CommanderHelp"),
                 Content=new TextBlock{Text=_resources.GetString("CommanderHelpText"),TextWrapping=TextWrapping.Wrap},
                 CloseButtonText=_resources.GetString("GuideClose")};
             await dialog.ShowAsync();
@@ -316,8 +316,11 @@ public sealed partial class MainWindow
         ActivateCommander(p);_commanderDialog=true;UpdateAllCommanderButtons();
         try
         {
-            var text=new TextBlock{Text=entry.FullPath+"\n"+entry.Details+(entry.IsLink?"\n"+_resources.GetString("CommanderLink"):""),TextWrapping=TextWrapping.Wrap,IsTextSelectionEnabled=true};
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("CommanderInfo"),Content=text,CloseButtonText=_resources.GetString("GuideClose")};
+            var content=new StackPanel{Spacing=6};
+            content.Children.Add(new TextBlock{Text=entry.FullPath,TextWrapping=TextWrapping.Wrap,IsTextSelectionEnabled=true,FlowDirection=FlowDirection.LeftToRight});
+            content.Children.Add(new TextBlock{Text=entry.Details,TextWrapping=TextWrapping.Wrap,IsTextSelectionEnabled=true});
+            if(entry.IsLink)content.Children.Add(new TextBlock{Text=_resources.GetString("CommanderLink"),TextWrapping=TextWrapping.Wrap});
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("CommanderInfo"),Content=content,CloseButtonText=_resources.GetString("GuideClose")};
             await dialog.ShowAsync();
         }
         catch(Exception){if(_commanderPage&&!_commanderClosing)p.Status.Text=_resources.GetString("CommanderReadError");}

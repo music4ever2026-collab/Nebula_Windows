@@ -272,7 +272,7 @@ public sealed partial class MainWindow : Window
             Song? chosen=null;
             var list=new ListView{ItemsSource=_queue.Order.ToArray(),SelectionMode=ListViewSelectionMode.Single,IsItemClickEnabled=true,MaxHeight=420};
             list.SelectedItem=_queue.Current;
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("MusicQueueTitle"),Content=list,CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close};
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("MusicQueueTitle"),Content=list,CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close};
             list.ItemClick+=(_,args)=>{if(args.ClickedItem is Song song){chosen=song;dialog.Hide();}};
             await dialog.ShowAsync();
             if(chosen!=null&&!_musicClosing&&_queue.Jump(chosen.File)){_musicResumePosition=0;PlayCurrentSong();}

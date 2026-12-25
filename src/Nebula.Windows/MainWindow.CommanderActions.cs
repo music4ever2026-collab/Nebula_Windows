@@ -45,7 +45,7 @@ public sealed partial class MainWindow
             var panel=new StackPanel{Spacing=8};
             panel.Children.Add(new TextBlock{Text=folder,TextWrapping=TextWrapping.Wrap,FlowDirection=FlowDirection.LeftToRight});
             panel.Children.Add(input);
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString(rename?"CommanderRenameTitle":"CommanderFolderTitle"),
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString(rename?"CommanderRenameTitle":"CommanderFolderTitle"),
                 Content=panel,PrimaryButtonText=_resources.GetString("CommanderConfirm"),CloseButtonText=_resources.GetString("GuideClose"),DefaultButton=ContentDialogButton.Close};
             if(await dialog.ShowAsync()!=ContentDialogResult.Primary||!SameCommanderSession(session))return;
             string name=input.Text;
@@ -79,7 +79,7 @@ public sealed partial class MainWindow
             var summary=_resources.GetString("CommanderSource")+": "+from+"\n"+_resources.GetString("CommanderTarget")+": "+to+
                 "\n"+_resources.GetString("CommanderSelected")+": "+selected.Length+"\n"+string.Join("\n",selected.Take(12).Select(x=>x.Name))+
                 (selected.Length>12?"\n…":"")+"\n\n"+_resources.GetString(move?"CommanderMoveConfirm":"CommanderCopyConfirm");
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString(move?"CommanderMoveTitle":"CommanderCopyTitle"),
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString(move?"CommanderMoveTitle":"CommanderCopyTitle"),
                 Content=new ScrollViewer{MaxHeight=380,Content=new TextBlock{Text=summary,TextWrapping=TextWrapping.Wrap}},
                 PrimaryButtonText=_resources.GetString("CommanderConfirm"),CloseButtonText=_resources.GetString("GuideClose"),DefaultButton=ContentDialogButton.Close};
             if(await dialog.ShowAsync()!=ContentDialogResult.Primary||!SameCommanderSession(session))return;
@@ -137,7 +137,7 @@ public sealed partial class MainWindow
             var summary=_resources.GetString("CommanderSource")+": "+folder+"\n"+_resources.GetString("CommanderSelected")+": "+selected.Length+
                 "\n"+string.Join("\n",selected.Take(12).Select(x=>x.Name))+(selected.Length>12?"\n…":"")+
                 "\n\n"+_resources.GetString("CommanderRecycleConfirm");
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("CommanderRecycleTitle"),
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("CommanderRecycleTitle"),
                 Content=new ScrollViewer{MaxHeight=380,Content=new TextBlock{Text=summary,TextWrapping=TextWrapping.Wrap}},
                 PrimaryButtonText=_resources.GetString("CommanderConfirm"),CloseButtonText=_resources.GetString("GuideClose"),DefaultButton=ContentDialogButton.Close};
             if(await dialog.ShowAsync()!=ContentDialogResult.Primary||!SameCommanderSession(session))return;

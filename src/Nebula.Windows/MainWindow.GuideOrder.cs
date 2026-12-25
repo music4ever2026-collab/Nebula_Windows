@@ -28,7 +28,7 @@ public sealed partial class MainWindow
             panel.Children.Add(control);
         var dialog = new ContentDialog
         {
-            XamlRoot = RootLayout.XamlRoot, Title = _resources.GetString("GuideOrderTitle"),
+            XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Title = _resources.GetString("GuideOrderTitle"),
             Content = new ScrollViewer { Content = panel, MaxHeight = 475 },
             PrimaryButtonText = _resources.GetString("GuideSave"),
             CloseButtonText = _resources.GetString("RadioDialogCancel")

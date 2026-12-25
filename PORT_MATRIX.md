@@ -91,3 +91,6 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 
 - [x] #102 DOM-Quellcode-Viewer mit TXT/Kopie: 416 Tests und drei Builds grün.
 - [x] Windows Original-HTML als dekodierter HTTP-Text der ausdrücklich erneut per GET geöffneten Seite. Temporärer WebView2-Antworthandler nur aktuelle Hauptdokument-Navigation, Original/DOM klar getrennt, Körper-/Zeichengrenze, keine Zugriffsschutz-Umgehung/POST-Replay/automatische Erfassung. 12 neue Tests; Folge-CI und echte Geräteprüfung offen. Android-Viewer folgt separat.
+
+- [x] #103 Windows Original-HTML/DOM und TXT: 428 Tests und drei Builds grün.
+- [x] Öffentlicher Sprach-/RTL-Abgleich: alle zehn 510-Schlüssel-Kataloge, 165 x:Uid (2 fehlende .Text-Bindungen verbessert), 263+ literale UI-Aufrufe und ausgewählte dynamische Schlüssel; kanonische gespeicherte Sprache, RTL-Dialoge und technische Felder LTR. 11 zusätzliche Tests und [Abnahmeliste](WINDOWS_ABNAHME.md); Folge-CI und reale Gerätetests offen.

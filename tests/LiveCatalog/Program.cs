@@ -1586,6 +1586,73 @@ Check(truncOriginalFixture.Original&&truncOriginalFixture.Truncated&&truncOrigin
 try{BrowserOriginalSource.Decode(new byte[BrowserOriginalSource.MaxBytes+1],"text/html",null);throw new Exception("oversized original HTML accepted");}
 catch(InvalidDataException){Check(true,"original response byte bound");}
 
+Check(LanguagePreferenceStore.SupportedLanguages.Length==10&&LanguagePreferenceStore.Normalize(" DE-de ")=="de-DE"&&LanguagePreferenceStore.Normalize("AR")=="ar"&&LanguagePreferenceStore.Normalize("not-a-language")==null,"language preference canonicalizes supported codes");
+Check(LanguagePreferenceStore.IsRtl("AR")&&LanguagePreferenceStore.IsRtl("fa")&&!LanguagePreferenceStore.IsRtl("ce")&&!LanguagePreferenceStore.IsRtl("de-DE"),"Arabic and Persian use RTL even with case variation");
+Check(LanguagePreferenceStore.SystemLanguage("en")=="en-US"&&LanguagePreferenceStore.SystemLanguage("FR")=="fr"&&LanguagePreferenceStore.SystemLanguage("ja")=="de-DE","supported system language and German fallback");
+var languageFixtureDirectory=Directory.CreateTempSubdirectory("nebula-language-");
+try
+{
+    var languageFile=Path.Combine(languageFixtureDirectory.FullName,"language.txt");
+    Check(LanguagePreferenceStore.Read(languageFile)==null,"missing language preference uses system default");
+    Check(LanguagePreferenceStore.Write(languageFile,"FA")&&LanguagePreferenceStore.Read(languageFile)=="fa"&&File.ReadAllText(languageFile)=="fa","language preference atomic canonical round trip");
+    Check(!LanguagePreferenceStore.Write(languageFile,"ja")&&File.ReadAllText(languageFile)=="fa","invalid language cannot overwrite existing setting");
+    using(var oversizedLanguage=File.Create(languageFile))oversizedLanguage.SetLength(65);
+    Check(LanguagePreferenceStore.Read(languageFile)==null&&new FileInfo(languageFile).Length==65,"oversized language preference is not rewritten");
+}
+finally{languageFixtureDirectory.Delete(true);}
+
+// Check the actual committed catalogs and XAML, not a copied fixture, in
+// the existing automated x64 regression job. No Windows UI is started here.
+var resourceProjectRoot=new DirectoryInfo(Directory.GetCurrentDirectory());
+while(resourceProjectRoot!=null&&!Directory.Exists(Path.Combine(resourceProjectRoot.FullName,"src","Nebula.Windows","Strings")))
+    resourceProjectRoot=resourceProjectRoot.Parent;
+if(resourceProjectRoot==null)throw new InvalidOperationException("Localization project not found.");
+var resourceProjectDir=Path.Combine(resourceProjectRoot.FullName,"src","Nebula.Windows");
+var resourceCatalogueDir=Path.Combine(resourceProjectDir,"Strings");
+var catalogueFolders=Directory.GetDirectories(resourceCatalogueDir).Select(Path.GetFileName).ToHashSet(StringComparer.Ordinal);
+Check(catalogueFolders.SetEquals(LanguagePreferenceStore.SupportedLanguages),"all ten supported Windows language folders exist");
+var keySets=new Dictionary<string,HashSet<string>>(StringComparer.Ordinal);
+bool catalogueValid=true;
+foreach(var lang in LanguagePreferenceStore.SupportedLanguages)
+{
+    var doc=System.Xml.Linq.XDocument.Load(Path.Combine(resourceCatalogueDir,lang,"Resources.resw"));
+    var rows=doc.Root!.Elements("data").Select(node=>(Key:(string?)node.Attribute("name"),Value:(string?)node.Element("value"))).ToArray();
+    var names=rows.Select(r=>r.Key??"").ToArray();
+    if(rows.Any(r=>string.IsNullOrWhiteSpace(r.Key)||string.IsNullOrWhiteSpace(r.Value))||
+        names.Distinct(StringComparer.OrdinalIgnoreCase).Count()!=names.Length||
+        names.Any(key=>names.Any(other=>other.StartsWith(key+".",StringComparison.OrdinalIgnoreCase))))catalogueValid=false;
+    keySets[lang]=names.ToHashSet(StringComparer.Ordinal);
+}
+var englishKeys=keySets["en-US"];
+Check(catalogueValid&&englishKeys.Count>=510&&keySets.Values.All(set=>set.SetEquals(englishKeys)),"localization catalogs match exactly and contain no empty or conflicting PRI keys");
+IEnumerable<string> PublicProjectFiles(string pattern)=>Directory.EnumerateFiles(resourceProjectDir,pattern,SearchOption.AllDirectories)
+    .Where(file=>!Path.GetRelativePath(resourceProjectDir,file).Split(Path.DirectorySeparatorChar).Any(seg=>seg is "bin" or "obj"));
+var xamlNamespace=System.Xml.Linq.XNamespace.Get("http://schemas.microsoft.com/winfx/2006/xaml");
+int xamlResourceCount=0;bool xamlResourcesValid=true;
+foreach(var file in PublicProjectFiles("*.xaml"))
+{
+    var doc=System.Xml.Linq.XDocument.Load(file);
+    foreach(var node in doc.Descendants().Where(n=>n.Attribute(xamlNamespace+"Uid")!=null))
+    {
+        xamlResourceCount++;
+        string uid=(string)node.Attribute(xamlNamespace+"Uid")!;
+        string? property=node.Name.LocalName switch
+        {
+            "TextBlock"=>"Text","TextBox"=>"PlaceholderText","Slider"=>"Header",
+            "Button" or "ToggleButton" or "CheckBox" or "NavigationViewItem" or "ComboBoxItem"=>"Content",
+            _=>null
+        };
+        if(property!=null?!englishKeys.Contains(uid+"."+property):!englishKeys.Any(key=>key.StartsWith(uid+".",StringComparison.Ordinal)))
+        {xamlResourcesValid=false;Console.WriteLine("Missing XAML resource: "+uid);}
+    }
+}
+Check(xamlResourcesValid&&xamlResourceCount>=165,"every XAML x:Uid has its actual property resource");
+var literalResourceKeys=PublicProjectFiles("*.cs").SelectMany(file=>System.Text.RegularExpressions.Regex.Matches(
+    File.ReadAllText(file),"""\b(?:GetString|T|t|CockpitT)\("([A-Za-z0-9._]+)"\)""").Cast<System.Text.RegularExpressions.Match>().Select(m=>m.Groups[1].Value)).ToHashSet(StringComparer.Ordinal);
+var dynamicResourceKeys=new[]{"MusicTracks","MusicArtists","MusicAlbums","MusicFolders","MusicFavorites","WebKindStream","WebKindVideo","WebKindAudio",
+    "GroupGerman","GroupEnglish","GroupFrench","GroupSpanish","GroupItalian","GroupDutch","GroupPolish","GroupTurkish","GroupRussian","GroupPortuguese","GroupArabic","GroupOther"};
+Check(literalResourceKeys.Count>=263&&literalResourceKeys.Concat(dynamicResourceKeys).All(englishKeys.Contains),"actual literal UI and dynamic group/media resource keys resolve");
+
 sealed class RadioFixtureNonSeekStream(byte[] data):MemoryStream(data)
 {
     public override bool CanSeek=>false;

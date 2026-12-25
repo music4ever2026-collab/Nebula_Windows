@@ -43,7 +43,7 @@ public sealed partial class MainWindow
     private async Task<bool> ConfirmOriginalSourceAsync(CoreWebView2 core,long revision,string address,CancellationToken cancel)
     {
         if(cancel.IsCancellationRequested||!SourceCurrent(core,revision,address))return false;
-        var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("WebSourceOriginalLoad"),
+        var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("WebSourceOriginalLoad"),
             Content=new TextBlock{Text=_resources.GetString("WebSourceOriginalConfirm"),TextWrapping=TextWrapping.Wrap},
             PrimaryButtonText=_resources.GetString("WebSourceOriginalLoad"),
             CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close};

@@ -41,7 +41,7 @@ public sealed partial class MainWindow
             panel.Children.Add(new TextBlock{Text=_resources.GetString("AboutNotices"),TextWrapping=TextWrapping.Wrap,Opacity=.8});
             var dialog=new ContentDialog
             {
-                XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("AboutTitle"),
+                XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("AboutTitle"),
                 Content=new ScrollViewer{MaxHeight=460,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=panel},
                 CloseButtonText=_resources.GetString("GuideClose")
             };

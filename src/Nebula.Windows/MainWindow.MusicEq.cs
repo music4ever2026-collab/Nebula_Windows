@@ -135,7 +135,7 @@ public sealed partial class MainWindow
             panel.Children.Add(active);
             panel.Children.Add(bandsEnabled);
             NumberBox Number(string label,double value,double min,double max,double step)=>new()
-            {Header=label,Value=value,Minimum=min,Maximum=max,SmallChange=step,SpinButtonPlacementMode=NumberBoxSpinButtonPlacementMode.Inline,MinWidth=88};
+            {Header=label,Value=value,Minimum=min,Maximum=max,SmallChange=step,SpinButtonPlacementMode=NumberBoxSpinButtonPlacementMode.Inline,MinWidth=88,FlowDirection=FlowDirection.LeftToRight};
             var bandControls=new List<(CheckBox Enable,NumberBox Hz,NumberBox Db,NumberBox Q)>();
             for(int i=0;i<profile.Bands.Length;i++)
             {
@@ -163,7 +163,7 @@ public sealed partial class MainWindow
             var boost=Number(T("MusicEqBoost")+" (%)",profile.BoostPercent,0,200,5);
             panel.Children.Add(preamp);panel.Children.Add(preampGain);panel.Children.Add(limiter);panel.Children.Add(boost);
             var scroll=new ScrollViewer{Content=panel,MaxHeight=460,HorizontalScrollMode=ScrollMode.Enabled,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=T("MusicEqTitle"),Content=scroll,
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=T("MusicEqTitle"),Content=scroll,
                 PrimaryButtonText=T("EpubApply"),CloseButtonText=T("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close};
             if(await dialog.ShowAsync()!=ContentDialogResult.Primary||_musicClosing)return;
             var newProfile=new EqProfile(bandsEnabled.IsChecked==true,

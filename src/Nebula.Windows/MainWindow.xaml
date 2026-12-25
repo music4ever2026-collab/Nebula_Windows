@@ -114,7 +114,7 @@
     </Grid>
     <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
       <Button x:Name="GuidePrevious" Click="GuidePrevious_Click"><FontIcon Glyph="&#xE70E;"/></Button>
-      <TextBlock x:Name="GuideCount" VerticalAlignment="Center"/>
+      <TextBlock x:Name="GuideCount" FlowDirection="LeftToRight" VerticalAlignment="Center"/>
       <Button x:Name="GuideNext" Click="GuideNext_Click"><FontIcon Glyph="&#xE70D;"/></Button>
       <Button x:Name="GuideChoose" x:Uid="GuideChoose" Click="GuideChoose_Click" IsEnabled="False"/>
       <TextBlock x:Name="GuideStatus" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
@@ -179,9 +179,9 @@
     <Grid Grid.Column="1" x:Name="MusicMediaHost" Height="132"/>
     <Grid Grid.Column="1" x:Name="MusicEqTransport" Visibility="Collapsed" RowSpacing="5" VerticalAlignment="Center">
       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-      <StackPanel Orientation="Horizontal" Spacing="8"><Button x:Name="MusicEqPlayPause" Click="MusicEqPlayPause_Click"/><TextBlock x:Name="MusicEqTime" VerticalAlignment="Center"/></StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="8"><Button x:Name="MusicEqPlayPause" Click="MusicEqPlayPause_Click"/><TextBlock x:Name="MusicEqTime" FlowDirection="LeftToRight" VerticalAlignment="Center"/></StackPanel>
       <Slider Grid.Row="1" x:Name="MusicEqSeek" Minimum="0" Maximum="1" StepFrequency="1" ValueChanged="MusicEqSeek_Changed"/>
-      <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8"><Button x:Name="MusicEqSeekButton" x:Uid="MusicEqSeekAction" Click="MusicEqSeek_Click" IsEnabled="False"/><TextBlock x:Name="MusicEqSeekTarget" VerticalAlignment="Center"/></StackPanel>
+      <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8"><Button x:Name="MusicEqSeekButton" x:Uid="MusicEqSeekAction" Click="MusicEqSeek_Click" IsEnabled="False"/><TextBlock x:Name="MusicEqSeekTarget" FlowDirection="LeftToRight" VerticalAlignment="Center"/></StackPanel>
     </Grid>
   </Grid>
 </Grid><Grid x:Name="MusicCockpitHost" Visibility="Collapsed"/></Grid>
@@ -283,7 +283,7 @@
     <Button x:Name="WebBack" Click="WebBack_Click" IsEnabled="False"><FontIcon Glyph="&#xE72B;"/></Button>
     <Button Grid.Column="1" x:Name="WebForward" Click="WebForward_Click" IsEnabled="False"><FontIcon Glyph="&#xE72A;"/></Button>
     <Button Grid.Column="2" Click="WebReload_Click"><FontIcon Glyph="&#xE72C;"/></Button>
-    <TextBox Grid.Column="3" x:Name="WebAddress" x:Uid="WebAddress" KeyDown="WebAddress_KeyDown"/>
+    <TextBox Grid.Column="3" x:Name="WebAddress" x:Uid="WebAddress" FlowDirection="LeftToRight" KeyDown="WebAddress_KeyDown"/>
     <Button Grid.Column="4" x:Uid="WebGo" Click="WebGo_Click"/>
     <Button Grid.Column="5" Click="WebHome_Click"><SymbolIcon Symbol="Home"/></Button>
   </Grid>
@@ -309,7 +309,7 @@
         <DataTemplate>
           <Grid ColumnSpacing="8">
             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+            <StackPanel Spacing="2" VerticalAlignment="Center"><TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/><TextBlock Text="{Binding Address}" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight" Opacity="0.7"/></StackPanel>
             <Button Grid.Column="1" Tag="{Binding}" Click="WebRemove_Click"><SymbolIcon Symbol="Delete"/></Button>
           </Grid>
         </DataTemplate>
@@ -442,7 +442,7 @@
     </Grid>
   </Grid>
 </Grid>
-<ScrollViewer x:Name="SettingsContent" Grid.Row="1" Visibility="Collapsed"><StackPanel Spacing="12" MaxWidth="760" HorizontalAlignment="Left"><TextBlock x:Uid="SettingsLanguage" FontSize="22" FontWeight="SemiBold"/><ComboBox x:Name="LanguageSelector" MinWidth="260" SelectedValuePath="Tag" SelectionChanged="LanguageSelector_SelectionChanged"><ComboBoxItem x:Uid="LanguageGerman" Tag="de-DE"/><ComboBoxItem x:Uid="LanguageEnglish" Tag="en-US"/><ComboBoxItem x:Uid="LanguageArabic" Tag="ar"/><ComboBoxItem x:Uid="LanguageFrench" Tag="fr"/><ComboBoxItem x:Uid="LanguageTurkish" Tag="tr"/><ComboBoxItem x:Uid="LanguageAmharic" Tag="am"/><ComboBoxItem x:Uid="LanguageRussian" Tag="ru"/><ComboBoxItem x:Uid="LanguageChechen" Tag="ce"/><ComboBoxItem x:Uid="LanguagePersian" Tag="fa"/><ComboBoxItem x:Uid="LanguageLatvian" Tag="lv"/></ComboBox><TextBlock x:Uid="SettingsLanguageHint" TextWrapping="Wrap" Opacity="0.75"/><TextBlock x:Uid="SettingsLanguageRestartHint" TextWrapping="Wrap" Opacity="0.75"/>
+<ScrollViewer x:Name="SettingsContent" Grid.Row="1" Visibility="Collapsed"><StackPanel Spacing="12" MaxWidth="760" HorizontalAlignment="Left"><TextBlock x:Uid="SettingsLanguage" FontSize="22" FontWeight="SemiBold"/><ComboBox x:Name="LanguageSelector" MinWidth="260" SelectedValuePath="Tag" SelectionChanged="LanguageSelector_SelectionChanged"><ComboBoxItem x:Uid="LanguageGerman" Tag="de-DE"/><ComboBoxItem x:Uid="LanguageEnglish" Tag="en-US"/><ComboBoxItem x:Uid="LanguageArabic" Tag="ar"/><ComboBoxItem x:Uid="LanguageFrench" Tag="fr"/><ComboBoxItem x:Uid="LanguageTurkish" Tag="tr"/><ComboBoxItem x:Uid="LanguageAmharic" Tag="am"/><ComboBoxItem x:Uid="LanguageRussian" Tag="ru"/><ComboBoxItem x:Uid="LanguageChechen" Tag="ce"/><ComboBoxItem x:Uid="LanguagePersian" Tag="fa"/><ComboBoxItem x:Uid="LanguageLatvian" Tag="lv"/></ComboBox><TextBlock x:Uid="SettingsLanguageHint" TextWrapping="Wrap" Opacity="0.75"/><TextBlock x:Uid="SettingsLanguageRestartHint" TextWrapping="Wrap" Opacity="0.75"/><TextBlock x:Name="LanguageSettingsStatus" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}"/>
 <Border Margin="0,12,0,0" Padding="14" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
   <StackPanel Spacing="8">
     <TextBlock x:Uid="BackupHeading" FontSize="22" FontWeight="SemiBold"/>
@@ -474,7 +474,7 @@
     <ListView x:Name="AlarmList" SelectionMode="Single" SelectionChanged="AlarmSelection_Changed" MaxHeight="300">
       <ListView.ItemTemplate><DataTemplate>
         <Grid ColumnSpacing="12" Padding="4"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-          <TextBlock Text="{Binding Time}" FontSize="26" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding Time}" FlowDirection="LeftToRight" FontSize="26" FontWeight="SemiBold"/>
           <StackPanel Grid.Column="1" Spacing="3"><TextBlock Text="{Binding Station}" TextWrapping="Wrap"/><TextBlock Text="{Binding Details}" TextWrapping="Wrap" Opacity="0.75"/></StackPanel>
         </Grid>
       </DataTemplate></ListView.ItemTemplate>
@@ -497,12 +497,12 @@
     <Button.Flyout>
       <Flyout>
         <StackPanel Width="260" Spacing="8">
-          <TextBlock x:Name="SleepDisplay" FontSize="26" FontWeight="SemiBold"/>
+          <TextBlock x:Name="SleepDisplay" FlowDirection="LeftToRight" FontSize="26" FontWeight="SemiBold"/>
           <StackPanel x:Name="SleepOptions" Spacing="4">
             <TextBlock x:Uid="SleepHourLabel"/>
-            <Slider x:Name="SleepHours" Minimum="0" Maximum="12" StepFrequency="1"/>
+            <Slider x:Name="SleepHours" FlowDirection="LeftToRight" Minimum="0" Maximum="12" StepFrequency="1"/>
             <TextBlock x:Uid="SleepMinuteLabel"/>
-            <Slider x:Name="SleepMinutes" Minimum="0" Maximum="55" StepFrequency="5" Value="30"/>
+            <Slider x:Name="SleepMinutes" FlowDirection="LeftToRight" Minimum="0" Maximum="55" StepFrequency="5" Value="30"/>
             <StackPanel x:Name="SleepPresets" Orientation="Horizontal" Spacing="6"/>
           </StackPanel>
           <CheckBox x:Name="SleepClose" x:Uid="SleepClose" Click="SleepClose_Click"/>

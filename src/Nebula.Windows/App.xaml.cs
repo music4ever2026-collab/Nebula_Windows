@@ -7,16 +7,27 @@ public partial class App : Application
     private Window? _window;
     private PublicBackupStartupScope? _backupScope;
     private PublicDiagnosticService? _diagnostics;
+    internal static string EffectiveLanguage {get;private set;}="de-DE";
     public App()
     {
-        var savedLanguage = LanguagePreferenceStore.Load();
-        if (savedLanguage is not null)
+        string selected=LanguagePreferenceStore.Load()??LanguagePreferenceStore.GetSystemLanguage();
+        try{ApplicationLanguages.PrimaryLanguageOverride=selected;EffectiveLanguage=selected;}
+        catch(Exception ex) when(ex is ArgumentException or InvalidOperationException or System.Runtime.InteropServices.COMException)
         {
-            ApplicationLanguages.PrimaryLanguageOverride = savedLanguage;
-            var culture = CultureInfo.GetCultureInfo(savedLanguage);
-            CultureInfo.DefaultThreadCurrentCulture = culture;
-            CultureInfo.DefaultThreadCurrentUICulture = culture;
+            try{ApplicationLanguages.PrimaryLanguageOverride="de-DE";}catch(Exception){}
+            EffectiveLanguage="de-DE";
         }
+        // Some Windows installations may not provide every neutral formatting
+        // culture. Keep the requested resource language available even if
+        // the OS cannot provide its date/number culture.
+        try
+        {
+            var culture=CultureInfo.GetCultureInfo(EffectiveLanguage);
+            CultureInfo.DefaultThreadCurrentCulture=culture;
+            CultureInfo.DefaultThreadCurrentUICulture=culture;
+            CultureInfo.CurrentCulture=culture;CultureInfo.CurrentUICulture=culture;
+        }
+        catch(CultureNotFoundException){}
         InitializeComponent();
         UnhandledException+=(_,_)=>_diagnostics?.Emergency(DiagnosticModule.App,DiagnosticCode.Unhandled);
     }
@@ -38,7 +49,7 @@ public partial class App : Application
         {
             var resources=new Microsoft.Windows.ApplicationModel.Resources.ResourceLoader();
             var window=new Window{Title=resources.GetString("PageDefault")};
-            var panel=new Microsoft.UI.Xaml.Controls.StackPanel {Spacing=12,Padding=new Thickness(24)};
+            var panel=new Microsoft.UI.Xaml.Controls.StackPanel {Spacing=12,Padding=new Thickness(24),FlowDirection=LanguagePreferenceStore.IsRtl(EffectiveLanguage)?FlowDirection.RightToLeft:FlowDirection.LeftToRight};
             panel.Children.Add(new Microsoft.UI.Xaml.Controls.TextBlock{FontSize=22,Text=resources.GetString("BackupRecoveryRequired"),TextWrapping=TextWrapping.Wrap});
             var close=new Microsoft.UI.Xaml.Controls.Button{Content=resources.GetString("GuideClose")};
             close.Click+=(_,_)=>window.Close();panel.Children.Add(close);

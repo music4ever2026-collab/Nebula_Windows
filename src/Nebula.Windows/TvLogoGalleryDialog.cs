@@ -28,7 +28,7 @@ internal sealed class TvLogoGalleryDialog
     private Task _worker=Task.CompletedTask;
     private bool _closed;
 
-    internal TvLogoGalleryDialog(ResourceLoader resources,XamlRoot root,string name,string? manual,CancellationToken lifetime)
+    internal TvLogoGalleryDialog(ResourceLoader resources,XamlRoot root,string name,string? manual,CancellationToken lifetime,FlowDirection direction)
     {
         _resources=resources;_state=new(manual);_lifetime=lifetime;
         var search=new TextBox{PlaceholderText=resources.GetString("TvLogoSearch"),MaxLength=128};
@@ -49,7 +49,7 @@ internal sealed class TvLogoGalleryDialog
         panel.Children.Add(_empty);panel.Children.Add(scroll);
         _dialog=new ContentDialog
         {
-            XamlRoot=root,Title=name,Content=panel,
+            XamlRoot=root,FlowDirection=direction,Title=name,Content=panel,
             PrimaryButtonText=resources.GetString("ChooseLogo"),SecondaryButtonText=resources.GetString("AutoLogo"),
             CloseButtonText=resources.GetString("RadioDialogCancel"),IsPrimaryButtonEnabled=_state.Selected!=null
         };

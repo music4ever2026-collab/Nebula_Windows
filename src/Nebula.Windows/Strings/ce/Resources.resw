@@ -24,8 +24,8 @@
   <data name="PageBrowser" xml:space="preserve"><value>Браузер</value></data>
   <data name="PageSettings" xml:space="preserve"><value>Настройкаш</value></data>
   <data name="PageDefault" xml:space="preserve"><value>NEBULA</value></data>
-  <data name="SettingsLanguage" xml:space="preserve"><value>Приложенин мотт</value></data>
-  <data name="SettingsLanguageHint" xml:space="preserve"><value>Хьан таллар мотт ларбан бу, NEBULA Windows кхинан хьалхарчу хенахь цу моттца болх беш хир бу.</value></data>
+  <data name="SettingsLanguage.Text" xml:space="preserve"><value>Приложенин мотт</value></data>
+  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>Хьан таллар мотт ларбан бу, NEBULA Windows кхинан хьалхарчу хенахь цу моттца болх беш хир бу.</value></data>
   <data name="LanguageGerman.Content" xml:space="preserve"><value>Немецкий</value></data>
   <data name="LanguageEnglish.Content" xml:space="preserve"><value>Английский</value></data>
   <data name="LanguageArabic.Content" xml:space="preserve"><value>Арабский</value></data>

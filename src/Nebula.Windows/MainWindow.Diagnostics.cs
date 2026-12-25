@@ -93,7 +93,7 @@ public sealed partial class MainWindow
                 TextWrapping=TextWrapping.Wrap,IsTextSelectionEnabled=true,FlowDirection=FlowDirection.LeftToRight};
             var dialog=new ContentDialog
             {
-                XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("DiagnosticPreviewTitle"),
+                XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("DiagnosticPreviewTitle"),
                 Content=new ScrollViewer{MaxHeight=400,Content=body},CloseButtonText=_resources.GetString("GuideClose")
             };
             await dialog.ShowAsync();
@@ -125,7 +125,7 @@ public sealed partial class MainWindow
         {
             var dialog=new ContentDialog
             {
-                XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("DiagnosticClearTitle"),
+                XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("DiagnosticClearTitle"),
                 Content=_resources.GetString("DiagnosticConfirmClear"),PrimaryButtonText=_resources.GetString("DiagnosticClearTitle"),
                 CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close
             };

@@ -227,7 +227,7 @@ public sealed partial class MainWindow
         if (_music.Lists.Count > 0) panel.Children.Add(existing);
         var dialog = new ContentDialog
         {
-            XamlRoot = RootLayout.XamlRoot, Content = panel,
+            XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Content = panel,
             PrimaryButtonText = _resources.GetString("RadioDialogAdd"),
             CloseButtonText = _resources.GetString("RadioDialogCancel")
         };
@@ -252,7 +252,7 @@ public sealed partial class MainWindow
         if (CurrentList is not { } current) return;
         var dialog = new ContentDialog
         {
-            XamlRoot = RootLayout.XamlRoot, Title = _resources.GetString("DeleteList"),
+            XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Title = _resources.GetString("DeleteList"),
             Content = current.Name, PrimaryButtonText = _resources.GetString("DeleteList"),
             CloseButtonText = _resources.GetString("RadioDialogCancel")
         };

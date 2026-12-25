@@ -50,7 +50,7 @@ public sealed partial class MainWindow
                 { Text = _resources.GetString("WebMediaEmpty"), TextWrapping = TextWrapping.Wrap });
             var dialog = new ContentDialog
             {
-                XamlRoot = RootLayout.XamlRoot, Title = _resources.GetString("WebMediaTitle"),
+                XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Title = _resources.GetString("WebMediaTitle"),
                 CloseButtonText = _resources.GetString("GuideClose"),
                 Content = new ScrollViewer { MaxHeight = 420, Content = content }
             };
@@ -60,8 +60,13 @@ public sealed partial class MainWindow
                 var uri = new Uri(item.Url);
                 content.Children.Add(new TextBlock
                 {
-                    Text = $"{_resources.GetString("WebKind" + item.Kind)}  {item.Details}\n{uri.Host}{uri.AbsolutePath}",
-                    TextWrapping = TextWrapping.Wrap, MaxLines = 4
+                    Text = $"{_resources.GetString("WebKind" + item.Kind)}  {item.Details}",
+                    TextWrapping = TextWrapping.Wrap
+                });
+                content.Children.Add(new TextBlock
+                {
+                    Text=$"{uri.Host}{uri.AbsolutePath}",FlowDirection=FlowDirection.LeftToRight,
+                    TextWrapping=TextWrapping.Wrap,MaxLines=4
                 });
                 if (item.Kind == "Stream") continue;
                 var download = new Button { Content = _resources.GetString("WebDownload") };

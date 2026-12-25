@@ -96,7 +96,7 @@ public sealed partial class MainWindow
         var body=new TextBlock{Text=_resources.GetString("BackupConfirm")+"\n\n"+summary,TextWrapping=TextWrapping.Wrap};
         var dialog=new ContentDialog
         {
-            XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("BackupDialogTitle"),
+            XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("BackupDialogTitle"),
             Content=new ScrollViewer{MaxHeight=380,Content=body},PrimaryButtonText=_resources.GetString("BackupQueueAction"),
             CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close
         };
@@ -117,7 +117,7 @@ public sealed partial class MainWindow
         {
             var dialog=new ContentDialog
             {
-                XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("BackupCancelActionLabel"),
+                XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("BackupCancelActionLabel"),
                 Content=_resources.GetString("BackupCancelConfirm"),PrimaryButtonText=_resources.GetString("BackupCancelActionLabel"),
                 CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close
             };

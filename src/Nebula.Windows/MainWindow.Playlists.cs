@@ -110,7 +110,7 @@ public sealed partial class MainWindow
         if (_library.Active is not { } current) return;
         var confirm = new ContentDialog
         {
-            XamlRoot = RootLayout.XamlRoot, Title = _resources.GetString("DeleteList"),
+            XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Title = _resources.GetString("DeleteList"),
             Content = current.Name, PrimaryButtonText = _resources.GetString("DeleteList"),
             CloseButtonText = _resources.GetString("RadioDialogCancel"),
             DefaultButton = ContentDialogButton.Close
@@ -126,7 +126,7 @@ public sealed partial class MainWindow
         try
         {
             var name = new TextBox { Header = _resources.GetString("ListName"), MaxLength = 100 };
-            var address = new TextBox { Header = _resources.GetString("PlaylistUrl") };
+            var address = new TextBox { Header = _resources.GetString("PlaylistUrl"),FlowDirection=FlowDirection.LeftToRight };
             var panel = new StackPanel { Spacing = 10 };
             panel.Children.Add(name);
             string? path = null;
@@ -145,7 +145,7 @@ public sealed partial class MainWindow
 
             var dialog = new ContentDialog
             {
-                XamlRoot = RootLayout.XamlRoot, Title = _resources.GetString("ImportList"),
+                XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Title = _resources.GetString("ImportList"),
                 Content = panel, PrimaryButtonText = _resources.GetString("RadioDialogAdd"),
                 CloseButtonText = _resources.GetString("RadioDialogCancel")
             };

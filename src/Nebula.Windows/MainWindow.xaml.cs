@@ -27,10 +27,10 @@ public sealed partial class MainWindow : Window
         InitializeWindowPresentation();
         InitializeTabletLayout();
         InitializeCockpit();
-        var language = LanguagePreferenceStore.Load() ?? LanguagePreferenceStore.GetSystemLanguage();
+        var language=App.EffectiveLanguage;
         LanguageSelector.SelectedValue = language;
         _isInitializingLanguageSelector = false;
-        RootLayout.FlowDirection = language is "ar" or "fa" ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        RootLayout.FlowDirection=LanguagePreferenceStore.IsRtl(language)?FlowDirection.RightToLeft:FlowDirection.LeftToRight;
         RadioResultsList.ItemsSource = _radioResults;
         RadioFavoritesList.ItemsSource = _radioFavorites;
         InitializeRadioRoute();
@@ -59,7 +59,12 @@ public sealed partial class MainWindow : Window
     private void LanguageSelector_SelectionChanged(object sender, SelectionChangedEventArgs args)
     {
         if (_isInitializingLanguageSelector || LanguageSelector.SelectedValue is not string language) return;
-        LanguagePreferenceStore.Save(language);
+        if(LanguagePreferenceStore.Save(language))LanguageSettingsStatus.Text="";
+        else
+        {
+            LanguageSettingsStatus.Text=_resources.GetString("LiveLoadError");
+            _isInitializingLanguageSelector=true;LanguageSelector.SelectedValue=App.EffectiveLanguage;_isInitializingLanguageSelector=false;
+        }
     }
 
     private void ShowPage(string page)
@@ -160,10 +165,10 @@ public sealed partial class MainWindow : Window
     private async void RadioAddCustomButton_Click(object sender, RoutedEventArgs e)
     {
         var nameBox = new TextBox { PlaceholderText = _resources.GetString("RadioCustomNamePlaceholder"), MinWidth = 320 };
-        var urlBox = new TextBox { PlaceholderText = _resources.GetString("RadioCustomUrlPlaceholder"), MinWidth = 320 };
+        var urlBox = new TextBox { PlaceholderText = _resources.GetString("RadioCustomUrlPlaceholder"), MinWidth = 320,FlowDirection=FlowDirection.LeftToRight };
         var panel = new StackPanel { Spacing = 10 };
         panel.Children.Add(nameBox); panel.Children.Add(urlBox);
-        var dialog = new ContentDialog { XamlRoot = RootLayout.XamlRoot, Title = _resources.GetString("RadioCustomDialogTitle"), Content = panel, PrimaryButtonText = _resources.GetString("RadioDialogAdd"), CloseButtonText = _resources.GetString("RadioDialogCancel"), DefaultButton = ContentDialogButton.Primary };
+        var dialog = new ContentDialog { XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Title = _resources.GetString("RadioCustomDialogTitle"), Content = panel, PrimaryButtonText = _resources.GetString("RadioDialogAdd"), CloseButtonText = _resources.GetString("RadioDialogCancel"), DefaultButton = ContentDialogButton.Primary };
         if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
         if (!Uri.TryCreate(urlBox.Text?.Trim(), UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https"))
         { RadioErrorText.Text = _resources.GetString("RadioCustomInvalid"); return; }

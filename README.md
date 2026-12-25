@@ -12,6 +12,8 @@ Navigation, Radio, Live TV/M3U/EPG, Musikbibliothek, Browser, Einschlaftimer und
 
 Der Windows-Browser erhält zusätzlich eine Quellcode-Ansicht: den aktuellen geladenen HTML-Seitenaufbau (DOM) kann man anzeigen, kopieren und als TXT speichern. Eine getrennte Original-HTML-Ansicht liest nach ausdrücklicher Bestätigung die tatsächlich verfügbare Antwort einer einmal erneut per GET geöffneten Seite. Original und DOM werden klar unterschieden. Der entsprechende Android-Viewer folgt als eigenes Arbeitspaket.
 
+Die [Windows-Abnahme- und Leistungstestliste](WINDOWS_ABNAHME.md) unterscheidet automatisierte CI-Prüfungen von noch offenen echten Tests am Windows-PC bzw. schwächeren Lenovo-Tablet.
+
 ## Technologie
 
 - C# und .NET 10 LTS

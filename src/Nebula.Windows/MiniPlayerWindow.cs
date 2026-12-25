@@ -73,7 +73,7 @@ internal sealed class MiniPlayerWindow : IDisposable
         var info=new StackPanel{Spacing=3};
         title=Text(window.Title,18);title.FontWeight=Microsoft.UI.Text.FontWeights.SemiBold;
         details=Text("",13);status=Text("",12);status.Foreground=Brush(0x65E6FF);
-        position=Text("",12);progress=new ProgressBar{Minimum=0,Maximum=1000,Height=5,Foreground=Brush(0x087BFF)};
+        position=Text("",12);position.FlowDirection=FlowDirection.LeftToRight;progress=new ProgressBar{Minimum=0,Maximum=1000,Height=5,Foreground=Brush(0x087BFF)};
         info.Children.Add(title);info.Children.Add(details);info.Children.Add(status);
         if(mode==MiniPlayback.Music){info.Children.Add(progress);info.Children.Add(position);}
         Grid.SetColumn(info,1);card.Children.Add(info);root.Children.Add(card);
@@ -93,7 +93,7 @@ internal sealed class MiniPlayerWindow : IDisposable
         var timerStack=new StackPanel{Spacing=6,Width=260};
         var note=new TextBlock{Text=t("MiniTimerNote"),TextWrapping=TextWrapping.Wrap};
         timerStack.Children.Add(note);
-        minutes=new NumberBox{Header=t("MiniMinutes"),Value=60,Minimum=1,Maximum=720,SmallChange=5,SpinButtonPlacementMode=NumberBoxSpinButtonPlacementMode.Inline};
+        minutes=new NumberBox{Header=t("MiniMinutes"),Value=60,Minimum=1,Maximum=720,SmallChange=5,SpinButtonPlacementMode=NumberBoxSpinButtonPlacementMode.Inline,FlowDirection=FlowDirection.LeftToRight};
         timerStack.Children.Add(minutes);
         timerStart=Button(t("SleepStart"));timerStart.Click+=(_,_)=>
         {if(double.IsFinite(minutes.Value)&&minutes.Value>=1&&minutes.Value<=720)SetTimer?.Invoke((int)minutes.Value);};

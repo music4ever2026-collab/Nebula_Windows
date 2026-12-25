@@ -83,7 +83,7 @@ public sealed partial class MainWindow : Window
             var stations=_radioFavorites.Where(s=>RadioAlarmClock.ValidStream(s.Url)).ToList();
             var station=new ComboBox{Header=_resources.GetString("AlarmStation"),ItemsSource=stations,DisplayMemberPath="Name",HorizontalAlignment=HorizontalAlignment.Stretch};
             if(old!=null)station.SelectedItem=stations.FirstOrDefault(s=>RadioAlarmClock.StationMatches(old,s.StationUuid,s.Url));
-            var time=new TimePicker{Header=_resources.GetString("AlarmTime"),ClockIdentifier="24HourClock",Time=new TimeSpan(old?.Hour??7,old?.Minute??0,0)};
+            var time=new TimePicker{Header=_resources.GetString("AlarmTime"),ClockIdentifier="24HourClock",Time=new TimeSpan(old?.Hour??7,old?.Minute??0,0),FlowDirection=FlowDirection.LeftToRight};
             var enabled=new CheckBox{Content=_resources.GetString("AlarmEnabled"),IsChecked=old?.Enabled??true};
             var dayPanel=new StackPanel{Spacing=3};
             dayPanel.Children.Add(new TextBlock{Text=_resources.GetString("AlarmRepeat")});
@@ -107,7 +107,7 @@ public sealed partial class MainWindow : Window
             panel.Children.Add(station);
             if(stations.Count==0)panel.Children.Add(new TextBlock{Text=_resources.GetString("AlarmNoFavorites"),TextWrapping=TextWrapping.Wrap});
             panel.Children.Add(new TextBlock{Text=_resources.GetString("AlarmFallback")});panel.Children.Add(toneLabel);panel.Children.Add(toneButtons);
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString(old==null?"AlarmNewTitle":"AlarmEditTitle"),
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString(old==null?"AlarmNewTitle":"AlarmEditTitle"),
                 Content=new ScrollViewer{MaxHeight=520,Content=panel},PrimaryButtonText=_resources.GetString("AlarmSave"),CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close,
                 IsPrimaryButtonEnabled=station.SelectedItem!=null};
             station.SelectionChanged+=(_,_)=>dialog.IsPrimaryButtonEnabled=station.SelectedItem!=null;
@@ -157,7 +157,7 @@ public sealed partial class MainWindow : Window
         _alarmEditing=true;UpdateAlarmControls();
         try
         {
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString("AlarmDeleteTitle"),
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("AlarmDeleteTitle"),
                 Content=row.Time+" · "+row.Station,PrimaryButtonText=_resources.GetString("AlarmConfirmDelete"),CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close};
             if(await dialog.ShowAsync()==ContentDialogResult.Primary&&!_alarmClosing&&PersistAlarmEdits(_alarms.Where(a=>a.Id!=row.Alarm.Id).ToList()))
             {if(_ringingAlarm?.Id==row.Alarm.Id)StopAlarm();RefreshAlarmRows();AlarmStatus.Text=_resources.GetString("AlarmSaved");}

@@ -24,8 +24,8 @@
   <data name="PageBrowser" xml:space="preserve"><value>አሳሽ</value></data>
   <data name="PageSettings" xml:space="preserve"><value>ቅንብሮች</value></data>
   <data name="PageDefault" xml:space="preserve"><value>NEBULA</value></data>
-  <data name="SettingsLanguage" xml:space="preserve"><value>የመተግበሪያ ቋንቋ</value></data>
-  <data name="SettingsLanguageHint" xml:space="preserve"><value>የመረጡት ቋንቋ ይቀመጣል እና NEBULA Windows በሚቀጥለው ጊዜ ሲከፈት ይጠቀማል።</value></data>
+  <data name="SettingsLanguage.Text" xml:space="preserve"><value>የመተግበሪያ ቋንቋ</value></data>
+  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>የመረጡት ቋንቋ ይቀመጣል እና NEBULA Windows በሚቀጥለው ጊዜ ሲከፈት ይጠቀማል።</value></data>
   <data name="LanguageGerman.Content" xml:space="preserve"><value>ጀርመንኛ</value></data>
   <data name="LanguageEnglish.Content" xml:space="preserve"><value>እንግሊዝኛ</value></data>
   <data name="LanguageArabic.Content" xml:space="preserve"><value>አረብኛ</value></data>

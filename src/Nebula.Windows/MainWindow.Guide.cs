@@ -87,7 +87,7 @@ public sealed partial class MainWindow
         _logoDialogOpen=true;
         try
         {
-            var gallery=new TvLogoGalleryDialog(_resources,RootLayout.XamlRoot,name,TvLogos.Manual(id,name,_logoChoices),_liveLifetime.Token);
+            var gallery=new TvLogoGalleryDialog(_resources,RootLayout.XamlRoot,name,TvLogos.Manual(id,name,_logoChoices),_liveLifetime.Token,RootLayout.FlowDirection);
             var result=await gallery.ShowAsync();
             if(result==ContentDialogResult.None||_liveClosing)return;
             if(result==ContentDialogResult.Primary&&gallery.Selected==null)return;
@@ -231,7 +231,7 @@ public sealed partial class MainWindow
         GuideCount.Text = rows.Count == 0 ? _resources.GetString("RadioNoResults") :
             $"{_guideOffset + 1}–{Math.Min(rows.Count, _guideOffset + PageSize)} / {rows.Count}";
         GuideRows.Children.Clear();
-        var header = new StackPanel { Orientation = Orientation.Horizontal };
+        var header = new StackPanel { Orientation = Orientation.Horizontal,FlowDirection=FlowDirection.LeftToRight };
         header.Children.Add(new TextBlock { Text = from.LocalDateTime.ToString("d"), Width = LabelWidth });
         for (int hour = 0; hour < 6; hour++)
             header.Children.Add(new TextBlock
@@ -242,8 +242,8 @@ public sealed partial class MainWindow
         GuideRows.Children.Add(header);
         foreach (var channel in rows.Skip(_guideOffset).Take(PageSize))
         {
-            var row = new StackPanel { Orientation = Orientation.Horizontal };
-            var label = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
+            var row = new StackPanel { Orientation = Orientation.Horizontal,FlowDirection=FlowDirection.LeftToRight };
+            var label = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6,FlowDirection=RootLayout.FlowDirection };
             var logo = TvLogos.Resolve(channel.Id, channel.Name, "", _logoChoices);
             if (logo != null)
                 label.Children.Add(new Image { Width = 36, Height = 36, Source = LogoBitmap(logo) });
@@ -268,9 +268,13 @@ public sealed partial class MainWindow
                     Width = Math.Max(1, slot.Duration * PixelsPerMinute - 1),
                     MinWidth = 0, Height = 56, Padding = new Thickness(4),
                     HorizontalContentAlignment = HorizontalAlignment.Left,
-                    Content = new TextBlock
+                    Content = new StackPanel
                     {
-                        Text = $"{text}\n{show.Title}", TextTrimming = TextTrimming.CharacterEllipsis
+                        Spacing=1,Children=
+                        {
+                            new TextBlock{Text=text,FlowDirection=FlowDirection.LeftToRight,TextTrimming=TextTrimming.CharacterEllipsis},
+                            new TextBlock{Text=show.Title,FlowDirection=RootLayout.FlowDirection,TextTrimming=TextTrimming.CharacterEllipsis}
+                        }
                     }
                 };
                 ToolTipService.SetToolTip(button, show.Title);
@@ -302,7 +306,7 @@ public sealed partial class MainWindow
                     }
                     var detail = new ContentDialog
                     {
-                        XamlRoot = RootLayout.XamlRoot, Title = show.Title,
+                        XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Title = show.Title,
                         CloseButtonText = _resources.GetString("GuideClose"),
                         Content = new ScrollViewer { MaxHeight = 340, Content = content }
                     };

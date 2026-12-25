@@ -24,8 +24,8 @@
   <data name="PageBrowser" xml:space="preserve"><value>Браузер</value></data>
   <data name="PageSettings" xml:space="preserve"><value>Настройки</value></data>
   <data name="PageDefault" xml:space="preserve"><value>NEBULA</value></data>
-  <data name="SettingsLanguage" xml:space="preserve"><value>Язык приложения</value></data>
-  <data name="SettingsLanguageHint" xml:space="preserve"><value>Выбранный язык сохраняется и будет использоваться при следующем запуске NEBULA Windows.</value></data>
+  <data name="SettingsLanguage.Text" xml:space="preserve"><value>Язык приложения</value></data>
+  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>Выбранный язык сохраняется и будет использоваться при следующем запуске NEBULA Windows.</value></data>
   <data name="LanguageGerman.Content" xml:space="preserve"><value>Немецкий</value></data>
   <data name="LanguageEnglish.Content" xml:space="preserve"><value>Английский</value></data>
   <data name="LanguageArabic.Content" xml:space="preserve"><value>Арабский</value></data>

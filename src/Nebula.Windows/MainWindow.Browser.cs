@@ -188,7 +188,7 @@ public sealed partial class MainWindow
     {
         var dialog = new ContentDialog
         {
-            XamlRoot = RootLayout.XamlRoot, Title = _resources.GetString(key), Content = details,
+            XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Title = _resources.GetString(key), Content = details,
             PrimaryButtonText = _resources.GetString(key),
             CloseButtonText = _resources.GetString("RadioDialogCancel"), DefaultButton = ContentDialogButton.Close
         };
