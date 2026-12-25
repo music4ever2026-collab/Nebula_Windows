@@ -67,3 +67,6 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 
 - [x] #95 Originalsymbol + Über 362 Tests und drei Builds grün.
 - [x] Low-End-Paket 1: Commander-Panes, Discovery-Merkliste, Browserfavoriten und TV-Guide-Vorgaben erst bei Nutzung; begrenzte Konfigurationsdateien, ungültige Vorgaben nicht überschreiben. Neun Tests, Folge-CI offen. Echte Messungen auf Lenovo noch ausstehend.
+
+- [x] #96 Low-End-Startpfad: 371 Tests und drei Builds grün.
+- [ ] Gemeinsame Umbenennung zu **Rocky Media Center** (Android und Windows) am Entwicklungsende. README-Hinweise dokumentiert; bestehende App-Identitäten, Signaturen und Datenpfade beibehalten, echtes Update prüfen.
