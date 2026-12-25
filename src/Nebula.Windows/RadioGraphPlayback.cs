@@ -148,9 +148,9 @@ internal sealed class RadioGraphPlayback : IDisposable
     {
         if(Interlocked.Exchange(ref disposed,1)!=0)return;
         Interlocked.Exchange(ref playing,0);Volatile.Read(ref analysis).Invalidate();
-        graph.QuantumStarted-=OnQuantumStarted;
-        graph.UnrecoverableErrorOccurred-=OnGraphError;
-        input.MediaSourceCompleted-=OnSourceEnded;
+        try{graph.QuantumStarted-=OnQuantumStarted;}catch(Exception){}
+        try{graph.UnrecoverableErrorOccurred-=OnGraphError;}catch(Exception){}
+        try{input.MediaSourceCompleted-=OnSourceEnded;}catch(Exception){}
         Close(graph,input,output,frames,source);
     }
     private static void Close(AudioGraph? graph,MediaSourceAudioInputNode? input,AudioDeviceOutputNode? output,AudioFrameOutputNode? frames,MediaSource? source)

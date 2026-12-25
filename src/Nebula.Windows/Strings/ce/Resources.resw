@@ -411,4 +411,8 @@
   <data name="VikingLoading" xml:space="preserve"><value>Viking чуйоккхуш…</value></data>
   <data name="VikingUnavailable" xml:space="preserve"><value>Viking видео ца кхочуш.</value></data>
   <data name="VikingControls" xml:space="preserve"><value>Viking панель гайта я къайлаяьккха</value></data>
+  <data name="RadioSpectrumEnable" xml:space="preserve"><value>Жима спектр дӀайала</value></data>
+  <data name="RadioSpectrumDisable" xml:space="preserve"><value>Жима спектр дӀаяй</value></data>
+  <data name="RadioSpectrumStarting" xml:space="preserve"><value>Радион спектр йолуш…</value></data>
+  <data name="RadioSpectrumFallback" xml:space="preserve"><value>Жима спектр ца кхочуш – стандартан плеер</value></data>
 </root>

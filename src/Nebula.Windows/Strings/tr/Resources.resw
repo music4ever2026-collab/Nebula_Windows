@@ -411,4 +411,8 @@
   <data name="VikingLoading" xml:space="preserve"><value>Viking yükleniyor…</value></data>
   <data name="VikingUnavailable" xml:space="preserve"><value>Viking videosu kullanılamıyor.</value></data>
   <data name="VikingControls" xml:space="preserve"><value>Viking kontrollerini göster veya gizle</value></data>
+  <data name="RadioSpectrumEnable" xml:space="preserve"><value>Canlı spektrumu aç</value></data>
+  <data name="RadioSpectrumDisable" xml:space="preserve"><value>Canlı spektrumu kapat</value></data>
+  <data name="RadioSpectrumStarting" xml:space="preserve"><value>Radyo spektrumu bağlanıyor…</value></data>
+  <data name="RadioSpectrumFallback" xml:space="preserve"><value>Canlı spektrum kullanılamıyor – standart oynatıcı</value></data>
 </root>

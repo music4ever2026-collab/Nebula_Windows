@@ -79,10 +79,10 @@ internal sealed class VikingControlPanel : IDisposable
     private void OnPointerPressed(object sender,PointerRoutedEventArgs args){if(!shown)SetOpen(true);else Touch();}
     private void OnPointerEntered(object sender,PointerRoutedEventArgs args){if(shown)Touch();}
     private void OnKeyDown(object sender,KeyRoutedEventArgs args)=>Touch();
-    private void OnDropDownOpened(object sender,object args){menuOpen=true;timer.Stop();}
-    private void OnDropDownClosed(object sender,object args){menuOpen=false;Touch();}
-    private void OnTimerOpened(object sender,object args){timerOpen=true;timer.Stop();}
-    private void OnTimerClosed(object sender,object args){timerOpen=false;Touch();}
+    private void OnDropDownOpened(object? sender,object args){menuOpen=true;timer.Stop();}
+    private void OnDropDownClosed(object? sender,object args){menuOpen=false;Touch();}
+    private void OnTimerOpened(object? sender,object args){timerOpen=true;timer.Stop();}
+    private void OnTimerClosed(object? sender,object args){timerOpen=false;Touch();}
     private void Touch()
     {
         if(disposed||!shown)return;

@@ -19,7 +19,7 @@ public sealed partial class MainWindow : Window
     private readonly ResourceLoader _resources = new();
     private readonly ObservableCollection<RadioStation> _radioResults = new();
     private readonly ObservableCollection<RadioStation> _radioFavorites = new();
-    private readonly MediaPlayer _radioPlayer = new();
+    private MediaPlayer? _radioPlayer;
     private readonly string _favoritesPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NEBULA", "Windows", "radio-favorites.json");
     private bool _isInitializingLanguageSelector = true;
     private RadioStation? _currentStation;
@@ -35,7 +35,7 @@ public sealed partial class MainWindow : Window
         RootLayout.FlowDirection = language is "ar" or "fa" ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         RadioResultsList.ItemsSource = _radioResults;
         RadioFavoritesList.ItemsSource = _radioFavorites;
-        RadioMediaElement.SetMediaPlayer(_radioPlayer);
+        InitializeRadioRoute();
         InitializeLive();
         InitializeMusic();
         InitializeBrowser();
@@ -196,52 +196,29 @@ public sealed partial class MainWindow : Window
 
     private void PlayStation(RadioStation station)
     {
-        if(_ringingAlarm!=null){StopAlarm();}
-        if (!Uri.TryCreate(station.Url, UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https"))
-        { RadioErrorText.Text = _resources.GetString("RadioCustomInvalid"); return; }
-        try
-        {
-            StopMusic();
-            StopDivx();
-            _currentStation = station;
-            RadioCurrentName.Text = station.Name;
-            RadioCurrentDetails.Text = string.Join(" • ", new[] { station.Country, station.Bitrate }.Where(s => !string.IsNullOrWhiteSpace(s)));
-            RadioMediaElement.SetMediaPlayer(_radioPlayer);
-            _radioPlayer.Source = MediaSource.CreateFromUri(uri);
-            _radioPlayer.Play();
-            RadioPlaybackStatus.Text = _resources.GetString("RadioPlaybackPlaying");
-            RadioPlayPauseButton.Content = _resources.GetString("RadioPauseButton");
-            RadioErrorText.Text = string.Empty;
-        }
-        catch (Exception) { RadioPlaybackStatus.Text = _resources.GetString("RadioPlaybackError"); }
+        if(_radioClosing)return;
+        if(!Uri.TryCreate(station.Url,UriKind.Absolute,out var uri)||uri.Scheme is not ("http" or "https"))
+        {RadioErrorText.Text=_resources.GetString("RadioCustomInvalid");return;}
+        if(_ringingAlarm!=null)StopAlarm();
+        StopMusic();StopDivx();if(_liveStation!=null)StopLive();
+        _currentStation=station;
+        RadioCurrentName.Text=station.Name;
+        RadioCurrentDetails.Text=string.Join(" • ",new[]{station.Country,station.Bitrate}.Where(v=>!string.IsNullOrWhiteSpace(v)));
+        RadioErrorText.Text=string.Empty;
+        RequestRadioRoute(false,true);
     }
 
-    private void RadioPlayPauseButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (_currentStation is null) return;
-        if (_radioPlayer.PlaybackSession.PlaybackState == MediaPlaybackState.Playing)
-        {
-            _radioPlayer.Pause();
-            RadioPlaybackStatus.Text = _resources.GetString("RadioPlaybackPaused");
-            RadioPlayPauseButton.Content = _resources.GetString("RadioResumeButton");
-        }
-        else if (_radioPlayer.Source is null) PlayStation(_currentStation);
-        else
-        {
-            _radioPlayer.Play();
-            RadioPlaybackStatus.Text = _resources.GetString("RadioPlaybackPlaying");
-            RadioPlayPauseButton.Content = _resources.GetString("RadioPauseButton");
-        }
-    }
+    private void RadioPlayPauseButton_Click(object sender,RoutedEventArgs e)=>ToggleRadioPlayback();
 
-    private void RadioStopButton_Click(object sender, RoutedEventArgs e) => StopRadio();
+    private void RadioStopButton_Click(object sender,RoutedEventArgs e)=>StopRadio();
 
     private void StopRadio()
     {
-        _radioPlayer.Pause(); _radioPlayer.Source = null; _currentStation = null;
-        RadioCurrentName.Text = string.Empty; RadioCurrentDetails.Text = string.Empty;
-        RadioPlaybackStatus.Text = _resources.GetString("RadioPlaybackStopped");
-        RadioPlayPauseButton.Content = _resources.GetString("RadioPlayButton");
+        _currentStation=null;RequestRadioRoute(false,false);
+        if(_radioClosing)return;
+        RadioCurrentName.Text=string.Empty;RadioCurrentDetails.Text=string.Empty;RadioErrorText.Text=string.Empty;
+        RadioPlaybackStatus.Text=_resources.GetString("RadioPlaybackStopped");
+        RadioPlayPauseButton.Content=_resources.GetString("MusicEqPlay");
     }
 
     private void RadioAddFavoriteButton_Click(object sender, RoutedEventArgs e)

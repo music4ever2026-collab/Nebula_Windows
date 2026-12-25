@@ -411,4 +411,8 @@
   <data name="VikingLoading" xml:space="preserve"><value>Chargement de Viking…</value></data>
   <data name="VikingUnavailable" xml:space="preserve"><value>Vidéo Viking indisponible.</value></data>
   <data name="VikingControls" xml:space="preserve"><value>Afficher ou masquer les commandes Viking</value></data>
+  <data name="RadioSpectrumEnable" xml:space="preserve"><value>Activer le spectre</value></data>
+  <data name="RadioSpectrumDisable" xml:space="preserve"><value>Désactiver le spectre</value></data>
+  <data name="RadioSpectrumStarting" xml:space="preserve"><value>Connexion du spectre radio…</value></data>
+  <data name="RadioSpectrumFallback" xml:space="preserve"><value>Spectre indisponible – lecteur standard</value></data>
 </root>

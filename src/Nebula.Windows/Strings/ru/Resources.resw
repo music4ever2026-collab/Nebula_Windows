@@ -411,4 +411,8 @@
   <data name="VikingLoading" xml:space="preserve"><value>Загрузка Viking…</value></data>
   <data name="VikingUnavailable" xml:space="preserve"><value>Видео Viking недоступно.</value></data>
   <data name="VikingControls" xml:space="preserve"><value>Показать или скрыть панель Viking</value></data>
+  <data name="RadioSpectrumEnable" xml:space="preserve"><value>Включить спектр</value></data>
+  <data name="RadioSpectrumDisable" xml:space="preserve"><value>Выключить спектр</value></data>
+  <data name="RadioSpectrumStarting" xml:space="preserve"><value>Подключение спектра радио…</value></data>
+  <data name="RadioSpectrumFallback" xml:space="preserve"><value>Живой спектр недоступен – стандартный плеер</value></data>
 </root>

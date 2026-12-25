@@ -12,11 +12,12 @@ public sealed partial class MainWindow
     private readonly float[] _cockpitBands=new float[Spectrum24.BandCount];
     private CockpitSkinView? _cockpitSkin;
     private EqLocalPlayback? _cockpitAnalyzedPlayer;
+    private RadioGraphPlayback? _cockpitAnalyzedRadio;
     private string? _cockpitMode;
     private bool _cockpitClosing,_cockpitInit;
     private ComboBox? _cockpitSelect;
     private TextBlock? _cockpitTime,_cockpitTitle,_cockpitInfo,_cockpitSignal;
-    private Button? _cockpitPlay,_cockpitStop;
+    private Button? _cockpitPlay,_cockpitStop,_cockpitRadioSpectrum;
     private Grid? _cockpitPanel;
     private StackPanel? _cockpitMeta,_cockpitActions;
     private ScrollViewer? _cockpitActionScroll;
@@ -77,6 +78,7 @@ public sealed partial class MainWindow
         actions.Children.Add(_cockpitSelect);
         Add(CockpitT("SleepName"),(sender,_)=>{if(sender is FrameworkElement anchor)SleepButton.Flyout?.ShowAt(anchor);});
         Add(CockpitT("CockpitAlarm"),(_,_)=>OpenCockpitAlarm());
+        if(mode=="radio")_cockpitRadioSpectrum=Add(CockpitT("RadioSpectrumEnable"),(_,_)=>ToggleRadioSpectrum());
         if(mode=="music")
         {
             Add("◀◀",(_,args)=>{MusicPrevious_Click(this,args);RefreshCockpit();});
@@ -111,6 +113,7 @@ public sealed partial class MainWindow
         var skin=_cockpitSkin;if(skin==null)return;
         string title=CockpitTrackTitle(),details=CockpitTrackDetails();
         DisableCockpitAnalyzer();
+        if(_cockpitMode=="radio"&&!RadioSkinCatalog.UsesSpectrum(choice))LeaveRadioSpectrum();
         SetVikingControls(choice=="NEBULA VIKING");
         try{await skin.SetSkinAsync(choice,title,details);}
         catch(Exception){}
@@ -127,7 +130,7 @@ public sealed partial class MainWindow
     {
         try
         {
-            return _cockpitMode=="radio"?_radioPlayer.PlaybackSession.PlaybackState==MediaPlaybackState.Playing:
+            return _cockpitMode=="radio"?RadioActuallyPlaying():
                 _musicEqPlayer!=null?_musicEqUserPlaying:_musicPlayer?.PlaybackSession.PlaybackState==MediaPlaybackState.Playing;
         }
         catch(Exception){return false;}
@@ -142,33 +145,48 @@ public sealed partial class MainWindow
         if(_cockpitInfo!=null)_cockpitInfo.Text=details;
         _cockpitSkin.SetMetadata(title,details,_cockpitMode=="music"?MusicCoverImage.Source:null);
         bool playing=CockpitPlaying(),selected=_cockpitMode=="radio"?_currentStation!=null:_queue.Current!=null;
-        if(_cockpitPlay!=null){_cockpitPlay.IsEnabled=selected;_cockpitPlay.Content=(_vikingPanel!=null?(playing?"Ⅱ ":"▶ "):"")+CockpitT(playing?"MusicEqPause":"MusicEqPlay");}
+        bool playIntent=_cockpitMode=="radio"?_radioIntent.Current.Play:playing;
+        if(_cockpitPlay!=null){_cockpitPlay.IsEnabled=selected;_cockpitPlay.Content=(_vikingPanel!=null?(playIntent?"Ⅱ ":"▶ "):"")+CockpitT(playIntent?"MusicEqPause":"MusicEqPlay");}
         if(_cockpitStop!=null)_cockpitStop.IsEnabled=selected;
         bool wantsSpectrum=RadioSkinCatalog.UsesSpectrum(_cockpitSkin.Skin);
-        var current=wantsSpectrum&&playing&&_cockpitMode=="music"?_musicEqPlayer:null;
-        if(current!=_cockpitAnalyzedPlayer)
+        if(_cockpitRadioSpectrum!=null)
+        {
+            _cockpitRadioSpectrum.Visibility=wantsSpectrum?Visibility.Visible:Visibility.Collapsed;
+            _cockpitRadioSpectrum.IsEnabled=selected;
+            _cockpitRadioSpectrum.Content=CockpitT(_radioIntent.Current.Graph?"RadioSpectrumDisable":"RadioSpectrumEnable");
+        }
+        var music=wantsSpectrum&&playing&&_cockpitMode=="music"?_musicEqPlayer:null;
+        var radio=wantsSpectrum&&playing&&_cockpitMode=="radio"?_radioGraph:null;
+        if(music!=_cockpitAnalyzedPlayer||radio!=_cockpitAnalyzedRadio)
         {
             DisableCockpitAnalyzer();
-            if(current!=null)
+            try
             {
-                try{current.EnableSpectrum(true);_cockpitAnalyzedPlayer=current;_cockpitSpectrumTimer.Start();}
-                catch(Exception){}
+                if(music!=null){music.EnableSpectrum(true);_cockpitAnalyzedPlayer=music;_cockpitSpectrumTimer.Start();}
+                else if(radio!=null){radio.EnableAnalysis(true);_cockpitAnalyzedRadio=radio;_cockpitSpectrumTimer.Start();}
             }
+            catch(Exception){}
         }
-        if(_cockpitAnalyzedPlayer==null&&_cockpitSignal!=null)
+        if(_cockpitAnalyzedPlayer==null&&_cockpitAnalyzedRadio==null&&_cockpitSignal!=null)
         {
-            _cockpitSignal.Text=wantsSpectrum&&playing?CockpitT("CockpitNoPcm"):string.Empty;
+            _cockpitSignal.Text=_cockpitMode=="radio"&&_radioPlaybackFailed?CockpitT("RadioPlaybackError"):
+                _cockpitMode=="radio"&&_radioStarting?CockpitT("RadioSpectrumStarting"):
+                _cockpitMode=="radio"&&_radioSpectrumFallback?CockpitT("RadioSpectrumFallback"):
+                wantsSpectrum&&playing?CockpitT("CockpitNoPcm"):string.Empty;
             _cockpitSkin.Signal(ReadOnlySpan<float>.Empty,false,0);
         }
     }
 
     private void ReadCockpitSpectrum()
     {
-        var eq=_cockpitAnalyzedPlayer;
-        if(_cockpitMode!="music"||_cockpitSkin==null||eq==null||_musicEqPlayer!=eq||!_musicEqUserPlaying)
-        {DisableCockpitAnalyzer();RefreshCockpit();return;}
-        bool actual=eq.TryCopySpectrum(_cockpitBands);
-        _cockpitSkin.Signal(_cockpitBands,actual,eq.BassRms);
+        if(_cockpitSkin==null){DisableCockpitAnalyzer();return;}
+        bool actual;float bass;
+        if(_cockpitMode=="radio"&&_cockpitAnalyzedRadio is {} radio&&ReferenceEquals(radio,_radioGraph)&&radio.IsPlaying)
+            actual=radio.TryCopySpectrum(_cockpitBands,out bass);
+        else if(_cockpitMode=="music"&&_cockpitAnalyzedPlayer is {} eq&&ReferenceEquals(eq,_musicEqPlayer)&&_musicEqUserPlaying)
+        {actual=eq.TryCopySpectrum(_cockpitBands);bass=eq.BassRms;}
+        else{DisableCockpitAnalyzer();RefreshCockpit();return;}
+        _cockpitSkin.Signal(_cockpitBands,actual,bass);
         if(_cockpitSignal!=null)_cockpitSignal.Text=actual?CockpitT("CockpitLivePcm"):CockpitT("CockpitNoPcm");
     }
 
@@ -177,6 +195,8 @@ public sealed partial class MainWindow
         _cockpitSpectrumTimer.Stop();
         var eq=_cockpitAnalyzedPlayer;_cockpitAnalyzedPlayer=null;
         if(eq!=null)try{eq.EnableSpectrum(false);}catch(Exception){}
+        var radio=_cockpitAnalyzedRadio;_cockpitAnalyzedRadio=null;
+        if(radio!=null)try{radio.EnableAnalysis(false);}catch(Exception){}
         Array.Clear(_cockpitBands);_cockpitSkin?.Signal(ReadOnlySpan<float>.Empty,false,0);
     }
 
@@ -230,10 +250,11 @@ public sealed partial class MainWindow
     private void CloseCockpit()
     {
         SetVikingControls(false);
+        if(_cockpitMode=="radio")LeaveRadioSpectrum();
         _cockpitClock.Stop();DisableCockpitAnalyzer();
         if(_cockpitSelect!=null)_cockpitSelect.SelectionChanged-=CockpitSelectionChanged;
         _cockpitSelect=null;_cockpitPanel=null;_cockpitMeta=_cockpitActions=null;_cockpitActionScroll=null;_cockpitSkin?.Dispose();_cockpitSkin=null;
-        _cockpitTime=_cockpitTitle=_cockpitInfo=_cockpitSignal=null;_cockpitPlay=_cockpitStop=null;_cockpitMode=null;
+        _cockpitTime=_cockpitTitle=_cockpitInfo=_cockpitSignal=null;_cockpitPlay=_cockpitStop=_cockpitRadioSpectrum=null;_cockpitMode=null;
         if(RadioCockpitHost!=null){RadioCockpitHost.Children.Clear();RadioCockpitHost.Visibility=Visibility.Collapsed;RadioStandardContent.Visibility=Visibility.Visible;}
         if(MusicCockpitHost!=null){MusicCockpitHost.Children.Clear();MusicCockpitHost.Visibility=Visibility.Collapsed;MusicStandardContent.Visibility=Visibility.Visible;}
     }

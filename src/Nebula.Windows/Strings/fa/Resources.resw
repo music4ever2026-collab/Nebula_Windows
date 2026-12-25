@@ -411,4 +411,8 @@
   <data name="VikingLoading" xml:space="preserve"><value>در حال بارگیری Viking…</value></data>
   <data name="VikingUnavailable" xml:space="preserve"><value>ویدیوی Viking در دسترس نیست.</value></data>
   <data name="VikingControls" xml:space="preserve"><value>نمایش یا پنهان کردن کنترل‌های Viking</value></data>
+  <data name="RadioSpectrumEnable" xml:space="preserve"><value>روشن کردن طیف زنده</value></data>
+  <data name="RadioSpectrumDisable" xml:space="preserve"><value>خاموش کردن طیف زنده</value></data>
+  <data name="RadioSpectrumStarting" xml:space="preserve"><value>در حال اتصال طیف رادیو…</value></data>
+  <data name="RadioSpectrumFallback" xml:space="preserve"><value>طیف زنده در دسترس نیست – پخش‌کننده استاندارد</value></data>
 </root>

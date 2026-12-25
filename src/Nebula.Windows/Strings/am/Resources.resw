@@ -411,4 +411,8 @@
   <data name="VikingLoading" xml:space="preserve"><value>Viking በመጫን ላይ…</value></data>
   <data name="VikingUnavailable" xml:space="preserve"><value>የ Viking ቪዲዮ አይገኝም።</value></data>
   <data name="VikingControls" xml:space="preserve"><value>የ Viking መቆጣጠሪያዎችን አሳይ ወይም ደብቅ</value></data>
+  <data name="RadioSpectrumEnable" xml:space="preserve"><value>የቀጥታ ስፔክትረም አንቃ</value></data>
+  <data name="RadioSpectrumDisable" xml:space="preserve"><value>የቀጥታ ስፔክትረም አጥፋ</value></data>
+  <data name="RadioSpectrumStarting" xml:space="preserve"><value>የሬዲዮ ስፔክትረም በመገናኘት ላይ…</value></data>
+  <data name="RadioSpectrumFallback" xml:space="preserve"><value>የቀጥታ ስፔክትረም አይገኝም – መደበኛ ማጫወቻ</value></data>
 </root>

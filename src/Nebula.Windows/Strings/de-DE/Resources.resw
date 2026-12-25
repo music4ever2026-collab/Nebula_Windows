@@ -411,4 +411,8 @@
   <data name="VikingLoading" xml:space="preserve"><value>Viking wird geladen…</value></data>
   <data name="VikingUnavailable" xml:space="preserve"><value>Viking-Video nicht verfügbar.</value></data>
   <data name="VikingControls" xml:space="preserve"><value>Viking-Steuerleiste ein- oder ausblenden</value></data>
+  <data name="RadioSpectrumEnable" xml:space="preserve"><value>Live-Spektrum an</value></data>
+  <data name="RadioSpectrumDisable" xml:space="preserve"><value>Live-Spektrum aus</value></data>
+  <data name="RadioSpectrumStarting" xml:space="preserve"><value>Radio-Spektrum wird verbunden…</value></data>
+  <data name="RadioSpectrumFallback" xml:space="preserve"><value>Live-Spektrum nicht verfügbar – Standardplayer</value></data>
 </root>

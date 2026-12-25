@@ -1146,6 +1146,18 @@ Check(radioPcmFixture.TryCopy(radioLevels,out var measuredRadioBass)&&measuredRa
 radioPcmFixture.Invalidate();
 Check(!radioPcmFixture.TryCopy(radioLevels,out noRadioBass)&&noRadioBass==0&&radioLevels.All(x=>x==0),"radio pause or stop invalidates old analysis");
 
+
+var radioRoute=new RadioRouteState();
+Check(!radioRoute.Current.Graph&&!radioRoute.Current.Play,"radio starts on stopped native route");
+var pausedGraph=radioRoute.Change(true,false);
+Check(radioRoute.IsCurrent(pausedGraph)&&!radioRoute.CanStart(pausedGraph),"radio graph selection while paused never autoplays");
+var playingGraph=radioRoute.Change(true,true);
+Check(radioRoute.CanStart(playingGraph)&&!radioRoute.IsCurrent(pausedGraph),"radio explicit play supersedes prior paused request");
+var nativeFallback=radioRoute.Change(false,true);
+Check(!radioRoute.IsCurrent(playingGraph)&&radioRoute.CanStart(nativeFallback)&&!nativeFallback.Graph,"radio late graph open cannot replace native fallback");
+var radioStopped=radioRoute.Change(false,false);
+Check(!radioRoute.CanStart(nativeFallback)&&!radioRoute.CanStart(radioStopped),"radio stop invalidates all pending play requests");
+
 sealed class EqFixtureWave : NAudio.Wave.IWaveProvider
 {
     private readonly byte[] input;

@@ -411,4 +411,8 @@
   <data name="VikingLoading" xml:space="preserve"><value>جارٍ تحميل Viking…</value></data>
   <data name="VikingUnavailable" xml:space="preserve"><value>فيديو Viking غير متاح.</value></data>
   <data name="VikingControls" xml:space="preserve"><value>إظهار أو إخفاء أدوات تحكم Viking</value></data>
+  <data name="RadioSpectrumEnable" xml:space="preserve"><value>تفعيل الطيف المباشر</value></data>
+  <data name="RadioSpectrumDisable" xml:space="preserve"><value>إيقاف الطيف المباشر</value></data>
+  <data name="RadioSpectrumStarting" xml:space="preserve"><value>جارٍ توصيل طيف الراديو…</value></data>
+  <data name="RadioSpectrumFallback" xml:space="preserve"><value>الطيف المباشر غير متاح – المشغل القياسي</value></data>
 </root>
