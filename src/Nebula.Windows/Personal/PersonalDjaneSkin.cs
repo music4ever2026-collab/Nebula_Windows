@@ -57,7 +57,7 @@ internal sealed class PersonalDjaneSkin:IDisposable
     {
         try
         {
-            string path=Path.Combine(AppContext.BaseDirectory,"Assets","Personal","nebula_djane.png");
+            string path=System.IO.Path.Combine(AppContext.BaseDirectory,"Assets","Personal","nebula_djane.png");
             if(_disposed||!File.Exists(path))return;
             var file=await StorageFile.GetFileFromPathAsync(path);
             using var stream=await file.OpenReadAsync();
