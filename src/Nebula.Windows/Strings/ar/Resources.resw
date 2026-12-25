@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 مساعدة</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 رجوع</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>مساعدة Commander</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>لوحتان مستقلتان. يحدد الاختيار المصدر واللوحة الأخرى الوجهة. يفتح F3 المجلد أو الملف المحدد. يعود F10 إلى الصفحة الرئيسية. · F2 إعادة تسمية / F5 نسخ / F6 نقل / F7 جديد / F8 حذف</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>لوحتان مستقلتان. يحدد الاختيار المصدر واللوحة الأخرى الوجهة. يفتح F3 المجلد أو الملف المحدد. يعود F10 إلى الصفحة الرئيسية. · F2 إعادة تسمية / F5 نسخ / F6 نقل / F7 جديد / F8 حذف / Alt+F5 ضغط / Alt+F9 استخراج</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 إعادة تسمية</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 نسخ</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 جديد</value></data>
@@ -226,4 +226,14 @@
   <data name="CommanderRemoved" xml:space="preserve"><value>أُزيل من المصدر:</value></data>
   <data name="CommanderRemaining" xml:space="preserve"><value>المصدر باقٍ أو غير مؤكد:</value></data>
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>الحالة غير مؤكدة. تحقق من المصدر والوجهة.</value></data>
+  <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 ضغط</value></data>
+  <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 استخراج</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>إنشاء ZIP</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>استخراج ZIP</value></data>
+  <data name="CommanderArchiveFolder" xml:space="preserve"><value>مجلد وجهة جديد</value></data>
+  <data name="CommanderArchiveName" xml:space="preserve"><value>اسم الأرشيف</value></data>
+  <data name="CommanderArchiveLevel" xml:space="preserve"><value>الضغط 0–9</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>يتم التحقق من ZIP غير المشفر واستخراجه في مجلد جديد (حتى 8 GiB بعد الاستخراج). لن يُستبدل أي ملف موجود.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>إنشاء ZIP غير مشفر من التحديد؛ تبقى الملفات الأصلية. كلمة المرور و7z وRAR ستضاف لاحقًا. الحد 8 GiB.</value></data>
+  <data name="CommanderArchiveDone" xml:space="preserve"><value>عناصر الأرشيف المكتملة:</value></data>
 </root>

@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 Справка</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Назад</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Справка Commander</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>Две независимые панели. Выбор задаёт источник, другая панель — назначение. F3 открывает выбранную папку или файл. F10 возвращает на главную. · F2 Имя / F5 Копировать / F6 Переместить / F7 Создать / F8 Удалить</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>Две независимые панели. Выбор задаёт источник, другая панель — назначение. F3 открывает выбранную папку или файл. F10 возвращает на главную. · F2 Имя / F5 Копировать / F6 Переместить / F7 Создать / F8 Удалить / Alt+F5 Упаковать / Alt+F9 Распаковать</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Имя</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Копировать</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Создать</value></data>
@@ -226,4 +226,14 @@
   <data name="CommanderRemoved" xml:space="preserve"><value>Удалено из источника:</value></data>
   <data name="CommanderRemaining" xml:space="preserve"><value>Источник сохранён или неясен:</value></data>
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Статус не подтверждён. Проверьте источник и назначение.</value></data>
+  <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 Упаковать</value></data>
+  <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 Распаковать</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>Создать ZIP</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>Распаковать ZIP</value></data>
+  <data name="CommanderArchiveFolder" xml:space="preserve"><value>Новая целевая папка</value></data>
+  <data name="CommanderArchiveName" xml:space="preserve"><value>Имя архива</value></data>
+  <data name="CommanderArchiveLevel" xml:space="preserve"><value>Сжатие 0–9</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>Незашифрованный ZIP проверяется и распаковывается в новую папку (до 8 ГиБ). Существующие файлы не перезаписываются.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>Создать незашифрованный ZIP из выбранного; оригиналы сохраняются. Пароль, 7z и RAR будут добавлены отдельно. До 8 ГиБ.</value></data>
+  <data name="CommanderArchiveDone" xml:space="preserve"><value>Обработано записей:</value></data>
 </root>

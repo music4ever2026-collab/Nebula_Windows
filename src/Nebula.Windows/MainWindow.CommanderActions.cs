@@ -20,6 +20,8 @@ public sealed partial class MainWindow
         CommanderMoveAction.IsEnabled=CommanderCopyAction.IsEnabled;
         CommanderRecycleAction.IsEnabled=hasSource&&MutableSelection(selected);
         CommanderNewFolderAction.IsEnabled=hasSource;
+        // ZIP creation/extraction may safely target the same directory if the chosen name is new.
+        UpdateCommanderArchiveButtons(selected,hasSource,_commander[1-pane.Index].Listing!=null&&_commander[1-pane.Index].Load==null);
         CommanderCancelAction.IsEnabled=_commanderOperationCancel!=null&&!_commanderOperationCancel.IsCancellationRequested;
     }
     private void CommanderCancelAction_Click(object sender,RoutedEventArgs e)
@@ -165,6 +167,11 @@ public sealed partial class MainWindow
             result=(ex.InnerException is OperationCanceledException?_resources.GetString("CommanderCancelled"):_resources.GetString("CommanderOperationError")+" "+ex.Message)
                 +" "+_resources.GetString("CommanderCopyDone")+" "+ex.Published+". "+_resources.GetString("CommanderSourceKept")
                 +(ex.Leftover==null?"":" "+_resources.GetString("CommanderTemporary")+" "+ex.Leftover);
+        }
+        catch(CommanderArchiveException ex)
+        {
+            result=(ex.InnerException is OperationCanceledException?_resources.GetString("CommanderCancelled"):_resources.GetString("CommanderOperationError")+" "+ex.Message)
+                +" "+_resources.GetString("CommanderSourceKept")+(ex.Temporary==null?"":" "+_resources.GetString("CommanderTemporary")+" "+ex.Temporary);
         }
         catch(OperationCanceledException){result=_resources.GetString("CommanderCancelled");}
         catch(Exception ex){result=_resources.GetString("CommanderOperationError")+" "+ex.Message;}

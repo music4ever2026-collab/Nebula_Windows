@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 Yardım</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Geri</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander yardımı</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>İki bağımsız panel. Seçim kaynağı, diğer panel hedefi belirler. F3 seçili klasörü veya dosyayı açar. F10 ana sayfaya döner. · F2 Ad değiştir / F5 Kopyala / F6 Taşı / F7 Yeni / F8 Sil</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>İki bağımsız panel. Seçim kaynağı, diğer panel hedefi belirler. F3 seçili klasörü veya dosyayı açar. F10 ana sayfaya döner. · F2 Ad değiştir / F5 Kopyala / F6 Taşı / F7 Yeni / F8 Sil / Alt+F5 Paketle / Alt+F9 Çıkart</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Ad değiştir</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Kopyala</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Yeni</value></data>
@@ -226,4 +226,14 @@
   <data name="CommanderRemoved" xml:space="preserve"><value>Kaynaktan kaldırıldı:</value></data>
   <data name="CommanderRemaining" xml:space="preserve"><value>Kaynak kaldı veya belirsiz:</value></data>
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Durum doğrulanmadı. Kaynağı ve hedefi kontrol edin.</value></data>
+  <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 Paketle</value></data>
+  <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 Çıkart</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>ZIP oluştur</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>ZIP çıkart</value></data>
+  <data name="CommanderArchiveFolder" xml:space="preserve"><value>Yeni hedef klasör</value></data>
+  <data name="CommanderArchiveName" xml:space="preserve"><value>Arşiv adı</value></data>
+  <data name="CommanderArchiveLevel" xml:space="preserve"><value>Sıkıştırma 0–9</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>Şifresiz ZIP denetlenip yeni klasöre çıkarılır (en fazla 8 GiB açılmış veri). Mevcut dosyaların üzerine yazılmaz.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>Seçimden şifresiz ZIP oluştur; orijinaller korunur. Parola, 7z ve RAR daha sonra. En fazla 8 GiB.</value></data>
+  <data name="CommanderArchiveDone" xml:space="preserve"><value>Tamamlanan arşiv öğeleri:</value></data>
 </root>

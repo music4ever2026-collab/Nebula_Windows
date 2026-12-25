@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 Aide</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Retour</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Aide Commander</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>Deux panneaux indépendants. La sélection définit la source, l’autre panneau est la cible. F3 ouvre le dossier ou fichier sélectionné. F10 revient à l’accueil. · F2 Renommer / F5 Copier / F6 Déplacer / F7 Nouveau / F8 Supprimer</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>Deux panneaux indépendants. La sélection définit la source, l’autre panneau est la cible. F3 ouvre le dossier ou fichier sélectionné. F10 revient à l’accueil. · F2 Renommer / F5 Copier / F6 Déplacer / F7 Nouveau / F8 Supprimer / Alt+F5 Compresser / Alt+F9 Extraire</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Renommer</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Copier</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Nouveau</value></data>
@@ -226,4 +226,14 @@
   <data name="CommanderRemoved" xml:space="preserve"><value>Retirés de la source :</value></data>
   <data name="CommanderRemaining" xml:space="preserve"><value>Source conservée ou incertaine :</value></data>
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>État non confirmé. Vérifiez la source et la cible.</value></data>
+  <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 Compresser</value></data>
+  <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 Extraire</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>Créer un ZIP</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>Extraire le ZIP</value></data>
+  <data name="CommanderArchiveFolder" xml:space="preserve"><value>Nouveau dossier cible</value></data>
+  <data name="CommanderArchiveName" xml:space="preserve"><value>Nom de l’archive</value></data>
+  <data name="CommanderArchiveLevel" xml:space="preserve"><value>Compression 0–9</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>Le ZIP non chiffré est contrôlé et extrait dans un nouveau dossier (8 Gio maximum après extraction). Aucun fichier existant n’est écrasé.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>Créer un ZIP non chiffré à partir de la sélection ; les originaux sont conservés. Mot de passe, 7z et RAR suivront. Maximum 8 Gio.</value></data>
+  <data name="CommanderArchiveDone" xml:space="preserve"><value>Entrées terminées :</value></data>
 </root>

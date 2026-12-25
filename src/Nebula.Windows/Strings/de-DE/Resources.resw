@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 Hilfe</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Zurück</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander-Hilfe</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>Zwei unabhängige Fenster. Eine Auswahl bestimmt die Quelle, das andere Fenster ist das Ziel. F3 öffnet den markierten Ordner oder die Datei. F10 kehrt zur Startseite zurück. · F2 Name / F5 Kopieren / F6 Verschieben / F7 Neu / F8 Löschen</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>Zwei unabhängige Fenster. Eine Auswahl bestimmt die Quelle, das andere Fenster ist das Ziel. F3 öffnet den markierten Ordner oder die Datei. F10 kehrt zur Startseite zurück. · F2 Name / F5 Kopieren / F6 Verschieben / F7 Neu / F8 Löschen / Alt+F5 Packen / Alt+F9 Entpacken</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Name</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Kopieren</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Neu</value></data>
@@ -226,4 +226,14 @@
   <data name="CommanderRemoved" xml:space="preserve"><value>Aus Quelle entfernt:</value></data>
   <data name="CommanderRemaining" xml:space="preserve"><value>Quelle vorhanden/unklar:</value></data>
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Status nicht sicher bestätigt. Quelle und Ziel prüfen.</value></data>
+  <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 Packen</value></data>
+  <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 Entpacken</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>ZIP erstellen</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>ZIP entpacken</value></data>
+  <data name="CommanderArchiveFolder" xml:space="preserve"><value>Neuer Zielordner</value></data>
+  <data name="CommanderArchiveName" xml:space="preserve"><value>Archivname</value></data>
+  <data name="CommanderArchiveLevel" xml:space="preserve"><value>Kompression 0–9</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>Das unverschlüsselte ZIP wird geprüft und in einen neuen Ordner entpackt (max. 8 GiB entpackt). Keine vorhandene Datei wird überschrieben.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>Auswahl als unverschlüsseltes ZIP erstellen; Originale bleiben erhalten. Passwort/7z/RAR folgen separat. Maximal 8 GiB.</value></data>
+  <data name="CommanderArchiveDone" xml:space="preserve"><value>Fertige Archiveinträge:</value></data>
 </root>

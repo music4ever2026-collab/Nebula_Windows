@@ -9,6 +9,7 @@ namespace Nebula.Windows;
 public sealed record CommanderCopyNode(string Relative,bool Folder,long Bytes,DateTime ModifiedUtc);
 public sealed record CommanderCopyRoot(string Name,IReadOnlyList<CommanderCopyNode> Nodes);
 public sealed record CommanderCopyPlan(string Source,string Destination,IReadOnlyList<CommanderCopyRoot> Roots);
+public sealed record CommanderArchiveSources(string Source,string Identity,IReadOnlyList<CommanderCopyRoot> Roots);
 public sealed record CommanderRemovalPlan(string Source,string Identity,IReadOnlyList<CommanderCopyRoot> Roots);
 public sealed record CommanderRemovalOutcome(int Recycled,int Removed,int Remaining,string? Error)
 {
@@ -51,7 +52,7 @@ public static class CommanderFileOperations
     }
     // A volume-GUID path resolves drive aliases (including SUBST) and short names.
     // Fail closed on network providers without a reliable canonical local volume.
-    private static string CanonicalDirectory(string path)
+    internal static string CanonicalDirectory(string path)
     {
         path=SafeDirectory(path);
         if(!OperatingSystem.IsWindows())return path;
@@ -84,7 +85,7 @@ public static class CommanderFileOperations
         }
         return existing;
     }
-    private static void RequireAbsent(string parent,string name,CancellationToken cancel)
+    internal static void RequireAbsent(string parent,string name,CancellationToken cancel)
     {
         if(!ValidName(name))throw new IOException("Invalid Windows name: "+name);
         if(ExistingNames(parent,cancel).Contains(name)||AttributesIfPresent(Path.Combine(parent,name))!=null)
@@ -146,6 +147,44 @@ public static class CommanderFileOperations
             throw new IOException("Selection changed; refresh: "+path);
         return path;
     }
+    public static CommanderArchiveSources PrepareArchive(string source,IReadOnlyList<CommanderEntry> selection,CancellationToken cancel)
+    {
+        cancel.ThrowIfCancellationRequested();
+        source=SafeDirectory(source);
+        string identity=CanonicalDirectory(source);
+        if(selection.Count==0||selection.Count>256)throw new IOException("Select up to 256 regular entries.");
+        int count=0;var seen=new HashSet<string>(Names);var roots=new List<CommanderCopyRoot>();
+        foreach(var entry in selection)
+        {
+            cancel.ThrowIfCancellationRequested();
+            SelectedPath(source,entry);
+            if(!seen.Add(entry.Name))throw new IOException("Duplicate archive selection.");
+            roots.Add(Snapshot(source,entry.Name,ref count,cancel));
+        }
+        return new(source,identity,roots);
+    }
+    public static void ValidateArchiveSources(CommanderArchiveSources plan,string destination,CancellationToken cancel)
+    {
+        string source=SafeDirectory(plan.Source),targetIdentity=CanonicalDirectory(destination);
+        if(!Names.Equals(CanonicalDirectory(source),plan.Identity)||plan.Roots.Count==0||plan.Roots.Count>256)
+            throw new IOException("Archive source location changed.");
+        int count=0;var seen=new HashSet<string>(Names);
+        foreach(var root in plan.Roots)
+        {
+            cancel.ThrowIfCancellationRequested();
+            if(!ValidName(root.Name)||!seen.Add(root.Name))throw new IOException("Invalid archive selection.");
+            string path=Path.Combine(source,root.Name);
+            if(Stat(path).Folder&&Within(targetIdentity,CanonicalDirectory(path)))
+                throw new IOException("Archive destination inside selected folder.");
+            if(!Snapshot(source,root.Name,ref count,cancel).Nodes.SequenceEqual(root.Nodes))
+                throw new IOException("Archive source changed: "+root.Name);
+        }
+    }
+    public static string ArchiveFile(string parent,CommanderEntry entry)
+    {
+        if(entry.IsFolder)throw new IOException("Choose one archive file.");
+        return SelectedPath(SafeDirectory(parent),entry);
+    }
     public static CommanderCopyPlan Prepare(string source,string destination,IReadOnlyList<CommanderEntry> selection,CancellationToken cancel)
     {
         cancel.ThrowIfCancellationRequested();
@@ -183,7 +222,7 @@ public static class CommanderFileOperations
             if(!fresh.Nodes.SequenceEqual(root.Nodes))throw new IOException("Source changed: "+root.Name);
         }
     }
-    private static void ExclusiveDirectory(string path)
+    internal static void ExclusiveDirectory(string path)
     {
         if(OperatingSystem.IsWindows())
         {

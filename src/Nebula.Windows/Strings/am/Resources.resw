@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 እገዛ</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 ተመለስ</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander እገዛ</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>ሁለት ነጻ መስኮቶች። ምርጫው ምንጭ ሲሆን ሌላው መድረሻ ነው። F3 የተመረጠውን ይከፍታል። F10 ወደ መነሻ ይመልሳል። · F2 ስም / F5 ቅዳ / F6 አንቀሳቅስ / F7 አዲስ / F8 ሰርዝ</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>ሁለት ነጻ መስኮቶች። ምርጫው ምንጭ ሲሆን ሌላው መድረሻ ነው። F3 የተመረጠውን ይከፍታል። F10 ወደ መነሻ ይመልሳል። · F2 ስም / F5 ቅዳ / F6 አንቀሳቅስ / F7 አዲስ / F8 ሰርዝ / Alt+F5 ጠቅልል / Alt+F9 ፍታ</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 ስም</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 ቅዳ</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 አዲስ</value></data>
@@ -226,4 +226,14 @@
   <data name="CommanderRemoved" xml:space="preserve"><value>ከምንጩ የተወገዱ፦</value></data>
   <data name="CommanderRemaining" xml:space="preserve"><value>ምንጩ ቀርቷል ወይም አልተረጋገጠም፦</value></data>
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>ሁኔታው አልተረጋገጠም። ምንጭና መድረሻን ያረጋግጡ።</value></data>
+  <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 ጠቅልል</value></data>
+  <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 ፍታ</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>ZIP ፍጠር</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>ZIP ፍታ</value></data>
+  <data name="CommanderArchiveFolder" xml:space="preserve"><value>አዲስ መድረሻ አቃፊ</value></data>
+  <data name="CommanderArchiveName" xml:space="preserve"><value>የማህደር ስም</value></data>
+  <data name="CommanderArchiveLevel" xml:space="preserve"><value>መጨመቅ 0–9</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>ያልተመሰጠረ ZIP ይመረመርና ወደ አዲስ አቃፊ ይፈታል (እስከ 8 GiB)። ያለ ፋይል አይተካም።</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>ከተመረጠው ያልተመሰጠረ ZIP ፍጠር፤ ዋናዎቹ ይቀመጣሉ። የይለፍ ቃል፣ 7z እና RAR በኋላ ይጨመራሉ። እስከ 8 GiB።</value></data>
+  <data name="CommanderArchiveDone" xml:space="preserve"><value>የተጠናቀቁ የማህደር ንጥሎች፦</value></data>
 </root>

@@ -364,3 +364,121 @@ try
         "Commander only confirmed full recycle is complete");
 }
 finally{removalRoot.Delete(true);}
+
+var zipRoot=Directory.CreateTempSubdirectory("nebula-zip-");
+try
+{
+    var sourceDir=zipRoot.CreateSubdirectory("source");
+    var targetDir=zipRoot.CreateSubdirectory("target");
+    var folder=sourceDir.CreateSubdirectory("Folder");
+    folder.CreateSubdirectory("Empty");
+    File.WriteAllText(Path.Combine(folder.FullName,"data.txt"),"unique zip payload 123");
+    File.WriteAllBytes(Path.Combine(sourceDir.FullName,"zero.dat"),[]);
+    var selected=CommanderLibrary.List(sourceDir.FullName,default).Entries;
+    var plan=CommanderFileOperations.PrepareArchive(sourceDir.FullName,selected,default);
+    Check(CommanderZip.Create(plan,targetDir.FullName,"sample",0,default)==4,"Commander ZIP pack regular files, empty file and directory");
+    CommanderEntry Find(string name)=>CommanderLibrary.List(targetDir.FullName,default).Entries.Single(e=>e.Name==name);
+    string sample=Path.Combine(targetDir.FullName,"sample.zip");
+    Check(CommanderZip.Extract(targetDir.FullName,Find("sample.zip"),targetDir.FullName,"Extracted",default)==4&&
+        File.ReadAllText(Path.Combine(targetDir.FullName,"Extracted","Folder","data.txt"))=="unique zip payload 123"&&
+        File.Exists(Path.Combine(targetDir.FullName,"Extracted","zero.dat"))&&Directory.Exists(Path.Combine(targetDir.FullName,"Extracted","Folder","Empty")),
+        "Commander ZIP roundtrip including empty items");
+    try{CommanderZip.Create(plan,targetDir.FullName,"SAMPLE.ZIP",5,default);throw new Exception("Archive collision allowed");}
+    catch(IOException){Check(File.Exists(sample)&&File.Exists(Path.Combine(folder.FullName,"data.txt")),"Commander ZIP pack never overwrite existing archive");}
+    try{CommanderZip.Extract(targetDir.FullName,Find("sample.zip"),targetDir.FullName,"EXTRACTED",default);throw new Exception("Extraction collision allowed");}
+    catch(IOException){Check(File.ReadAllText(Path.Combine(targetDir.FullName,"Extracted","Folder","data.txt"))=="unique zip payload 123","Commander ZIP extraction no merge or overwrite");}
+    try{CommanderZip.Create(plan,folder.FullName,"inside",5,default);throw new Exception("Nested archive target accepted");}
+    catch(IOException){Check(!File.Exists(Path.Combine(folder.FullName,"inside.zip")),"Commander ZIP rejects target inside selected folder");}
+    void Fixture(string file,params (string Name,string Data,int Attributes)[] entries)
+    {
+        using var output=File.Create(Path.Combine(targetDir.FullName,file));
+        using var zip=new System.IO.Compression.ZipArchive(output,System.IO.Compression.ZipArchiveMode.Create);
+        foreach(var item in entries)
+        {
+            var e=zip.CreateEntry(item.Name,System.IO.Compression.CompressionLevel.NoCompression);e.ExternalAttributes=item.Attributes;
+            using var w=new StreamWriter(e.Open());w.Write(item.Data);
+        }
+    }
+    void Reject(string name,string label)
+    {
+        string output="reject-"+Path.GetFileNameWithoutExtension(name);
+        try{CommanderZip.Extract(targetDir.FullName,Find(name),targetDir.FullName,output,default);throw new Exception("Malicious ZIP accepted: "+name);}
+        catch(Exception ex) when(ex is IOException or InvalidDataException)
+        {Check(!Directory.Exists(Path.Combine(targetDir.FullName,output))&&File.Exists(Path.Combine(targetDir.FullName,name))&&
+            !Directory.EnumerateDirectories(targetDir.FullName,".nebula-unzip-*").Any(),label);}
+    }
+    Fixture("traversal.zip",("../escape.txt","bad",0));
+    Reject("traversal.zip","Commander ZIP traversal rejected before output");
+    Check(!File.Exists(Path.Combine(targetDir.FullName,"escape.txt"))&&!File.Exists(Path.Combine(zipRoot.FullName,"escape.txt")),"Commander ZIP traversal cannot escape");
+    Fixture("device.zip",("C:/bad.txt","bad",0));
+    Reject("device.zip","Commander ZIP drive paths rejected");
+    Fixture("ads.zip",("file.txt:stream","bad",0));
+    Reject("ads.zip","Commander ZIP ADS rejected");
+    Fixture("link.zip",("link","target",unchecked((int)0xa0000000)));
+    Reject("link.zip","Commander ZIP symlink metadata rejected");
+    Fixture("case.zip",("A/data","one",0),("a/other","two",0));
+    Reject("case.zip","Commander ZIP case-colliding implicit parents rejected");
+    Fixture("duplicate.zip",("file","first",0),("file","second",0));
+    Reject("duplicate.zip","Commander ZIP duplicate entries rejected");
+    Fixture("prefix.zip",("file","first",0),("file/sub","second",0));
+    Reject("prefix.zip","Commander ZIP file-directory collision rejected");
+    int Signature(byte[] b,uint sig)
+    {
+        for(int i=0;i<=b.Length-4;i++)if(System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(b.AsSpan(i,4))==sig)return i;
+        throw new Exception("Synthetic ZIP signature missing.");
+    }
+    Fixture("encrypted.zip",("data","secret",0));
+    var encrypted=File.ReadAllBytes(Path.Combine(targetDir.FullName,"encrypted.zip"));
+    int central=Signature(encrypted,0x02014b50);encrypted[central+8]|=1;
+    File.WriteAllBytes(Path.Combine(targetDir.FullName,"encrypted.zip"),encrypted);
+    Reject("encrypted.zip","Commander ZIP encrypted header rejected");
+    Fixture("bomb.zip",("data","small",0));
+    var bomb=File.ReadAllBytes(Path.Combine(targetDir.FullName,"bomb.zip"));
+    central=Signature(bomb,0x02014b50);
+    System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(bomb.AsSpan(central+24,4),70*1024*1024);
+    File.WriteAllBytes(Path.Combine(targetDir.FullName,"bomb.zip"),bomb);
+    Reject("bomb.zip","Commander ZIP expansion limit before output");
+    Fixture("crc.zip",("data","CRC payload unique",0));
+    var bad=File.ReadAllBytes(Path.Combine(targetDir.FullName,"crc.zip"));
+    int local=Signature(bad,0x04034b50);
+    int data=local+30+System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(bad.AsSpan(local+26,2))+
+        System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(bad.AsSpan(local+28,2));
+    bad[data]^=1;File.WriteAllBytes(Path.Combine(targetDir.FullName,"crc.zip"),bad);
+    Reject("crc.zip","Commander ZIP CRC mismatch rolls back staging");
+    // A small synthetic ZIP64 end record exercises the same offset/count logic
+    // without creating multi-gigabyte test data.
+    var classic=File.ReadAllBytes(sample);
+    int classicEnd=Signature(classic,0x06054b50);
+    var zip64Bytes=new byte[classic.Length+76];
+    Buffer.BlockCopy(classic,0,zip64Bytes,0,classicEnd);
+    void W16(int offset,ushort value)=>System.Buffers.Binary.BinaryPrimitives.WriteUInt16LittleEndian(zip64Bytes.AsSpan(offset,2),value);
+    void W32(int offset,uint value)=>System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(zip64Bytes.AsSpan(offset,4),value);
+    void W64(int offset,ulong value)=>System.Buffers.Binary.BinaryPrimitives.WriteUInt64LittleEndian(zip64Bytes.AsSpan(offset,8),value);
+    W32(classicEnd,0x06064b50);W64(classicEnd+4,44);W16(classicEnd+12,45);W16(classicEnd+14,45);
+    ushort entryCount=System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(classic.AsSpan(classicEnd+10,2));
+    W64(classicEnd+24,entryCount);W64(classicEnd+32,entryCount);
+    W64(classicEnd+40,System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(classic.AsSpan(classicEnd+12,4)));
+    W64(classicEnd+48,System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(classic.AsSpan(classicEnd+16,4)));
+    int locator=classicEnd+56;W32(locator,0x07064b50);W64(locator+8,(ulong)classicEnd);W32(locator+16,1);
+    int end64=locator+20;Buffer.BlockCopy(classic,classicEnd,zip64Bytes,end64,classic.Length-classicEnd);
+    W16(end64+8,65535);W16(end64+10,65535);W32(end64+12,uint.MaxValue);W32(end64+16,uint.MaxValue);
+    File.WriteAllBytes(Path.Combine(targetDir.FullName,"zip64.zip"),zip64Bytes);
+    Check(CommanderZip.Extract(targetDir.FullName,Find("zip64.zip"),targetDir.FullName,"Zip64Extract",default)==4,
+        "Commander ZIP64 single-volume synthetic end record");
+    using(var packCancel=new CancellationTokenSource())
+    {
+        try{CommanderZip.Create(plan,targetDir.FullName,"CancelledPack",5,packCancel.Token,(done,total)=>packCancel.Cancel());throw new Exception("Pack cancellation ignored");}
+        catch(CommanderArchiveException ex){Check(ex.Temporary==null&&!File.Exists(Path.Combine(targetDir.FullName,"CancelledPack.zip"))&&
+            !Directory.EnumerateFiles(targetDir.FullName,".nebula-zip-*").Any()&&File.Exists(Path.Combine(folder.FullName,"data.txt")),"Commander ZIP cancelled packing removes only temporary archive");}
+    }
+    var countBad=File.ReadAllBytes(sample);
+    int eocd=Signature(countBad,0x06054b50);
+    System.Buffers.Binary.BinaryPrimitives.WriteUInt16LittleEndian(countBad.AsSpan(eocd+8,2),1);
+    System.Buffers.Binary.BinaryPrimitives.WriteUInt16LittleEndian(countBad.AsSpan(eocd+10,2),1);
+    File.WriteAllBytes(Path.Combine(targetDir.FullName,"count.zip"),countBad);
+    Reject("count.zip","Commander ZIP forged central entry count rejected");
+    using var cancel=new CancellationTokenSource();
+    try{CommanderZip.Extract(targetDir.FullName,Find("sample.zip"),targetDir.FullName,"CancelledZip",cancel.Token,(done,total)=>cancel.Cancel());throw new Exception("ZIP cancel ignored");}
+    catch(CommanderArchiveException ex){Check(ex.Temporary==null&&!Directory.Exists(Path.Combine(targetDir.FullName,"CancelledZip"))&&File.Exists(sample),"Commander ZIP cancellation rolls back staging");}
+}
+finally{zipRoot.Delete(true);}

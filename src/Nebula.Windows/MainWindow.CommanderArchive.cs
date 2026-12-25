@@ -1,0 +1,65 @@
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+
+namespace Nebula.Windows;
+
+public sealed partial class MainWindow
+{
+    private void UpdateCommanderArchiveButtons(CommanderEntry[] selection,bool hasSource,bool hasTarget)
+    {
+        CommanderPackAction.IsEnabled=hasSource&&hasTarget&&MutableSelection(selection);
+        CommanderUnpackAction.IsEnabled=hasSource&&hasTarget&&selection.Length==1&&MutableSelection(selection)&&!selection[0].IsFolder&&
+            string.Equals(Path.GetExtension(selection[0].Name),".zip",StringComparison.OrdinalIgnoreCase);
+    }
+    private async void CommanderPackAction_Click(object sender,RoutedEventArgs e)=>await CommanderArchiveAction(false);
+    private async void CommanderUnpackAction_Click(object sender,RoutedEventArgs e)=>await CommanderArchiveAction(true);
+    private async Task CommanderArchiveAction(bool unpack)
+    {
+        if(!_commanderPage||_commanderClosing||_commanderDialog)return;
+        var source=_commander[_commanderActive];var target=_commander[1-_commanderActive];
+        var selected=Chosen(source);string from=source.Path,to=target.Path;
+        if(source.Load!=null||target.Load!=null||source.Listing==null||target.Listing==null||!MutableSelection(selected)||
+           (unpack&&(selected.Length!=1||selected[0].IsFolder||!string.Equals(Path.GetExtension(selected[0].Name),".zip",StringComparison.OrdinalIgnoreCase))))return;
+        long session=_commanderSession;
+        _commanderDialog=true;UpdateAllCommanderButtons();
+        try
+        {
+            string suggestion=selected.Length==1?(unpack?Path.GetFileNameWithoutExtension(selected[0].Name):selected[0].Name+".zip"):"Archive.zip";
+            var input=new TextBox{Text=suggestion,Header=_resources.GetString(unpack?"CommanderArchiveFolder":"CommanderArchiveName")};
+            var level=new Slider{Minimum=0,Maximum=9,StepFrequency=1,Value=5,Header=_resources.GetString("CommanderArchiveLevel")};
+            var panel=new StackPanel{Spacing=8};
+            var description=_resources.GetString("CommanderSource")+": "+from+"\n"+_resources.GetString("CommanderTarget")+": "+to+
+                "\n"+_resources.GetString("CommanderSelected")+": "+selected.Length+"\n"+string.Join("\n",selected.Take(10).Select(e=>e.Name))+
+                (selected.Length>10?"\n…":"")+"\n\n"+_resources.GetString(unpack?"CommanderUnpackConfirm":"CommanderPackConfirm");
+            panel.Children.Add(new TextBlock{Text=description,TextWrapping=TextWrapping.Wrap});
+            panel.Children.Add(input);if(!unpack)panel.Children.Add(level);
+            var modal=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=_resources.GetString(unpack?"CommanderUnpackTitle":"CommanderPackTitle"),
+                Content=new ScrollViewer{MaxHeight=420,Content=panel},PrimaryButtonText=_resources.GetString("CommanderConfirm"),
+                CloseButtonText=_resources.GetString("GuideClose"),DefaultButton=ContentDialogButton.Close};
+            if(await modal.ShowAsync()!=ContentDialogResult.Primary||!SameCommanderSession(session))return;
+            string name=input.Text;int compression=(int)level.Value;
+            if(!CommanderFileOperations.ValidName(name))
+            {CommanderOperationStatus.Text=_resources.GetString("CommanderInvalidName");return;}
+            string doneLabel=_resources.GetString("CommanderArchiveDone"),workingLabel=_resources.GetString("CommanderWorking");
+            await RunCommanderAction(cancel=>
+            {
+                void Progress(int done,int total)
+                {
+                    if(done!=total&&done%10!=0)return;
+                    DispatcherQueue.TryEnqueue(()=>{if(SameCommanderSession(session)&&!cancel.IsCancellationRequested)
+                        CommanderOperationStatus.Text=workingLabel+" "+done+" / "+total;});
+                }
+                int count;
+                if(unpack)count=CommanderZip.Extract(from,selected[0],to,name,cancel,Progress);
+                else
+                {
+                    var plan=CommanderFileOperations.PrepareArchive(from,selected,cancel);
+                    count=CommanderZip.Create(plan,to,name,compression,cancel,Progress);
+                }
+                return doneLabel+" "+count;
+            });
+        }
+        catch(Exception ex){if(SameCommanderSession(session))CommanderOperationStatus.Text=_resources.GetString("CommanderOperationError")+" "+ex.Message;}
+        finally{_commanderDialog=false;if(!_commanderClosing)UpdateAllCommanderButtons();}
+    }
+}

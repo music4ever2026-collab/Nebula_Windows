@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 راهنما</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 بازگشت</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>راهنمای Commander</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>دو پنجره مستقل. انتخاب مبدأ و پنجره دیگر مقصد است. F3 پوشه یا فایل انتخاب‌شده را باز می‌کند. F10 به صفحه اصلی بازمی‌گردد. · F2 تغییر نام / F5 کپی / F6 انتقال / F7 جدید / F8 حذف</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>دو پنجره مستقل. انتخاب مبدأ و پنجره دیگر مقصد است. F3 پوشه یا فایل انتخاب‌شده را باز می‌کند. F10 به صفحه اصلی بازمی‌گردد. · F2 تغییر نام / F5 کپی / F6 انتقال / F7 جدید / F8 حذف / Alt+F5 فشرده‌سازی / Alt+F9 استخراج</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 تغییر نام</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 کپی</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 جدید</value></data>
@@ -226,4 +226,14 @@
   <data name="CommanderRemoved" xml:space="preserve"><value>از مبدأ حذف شد:</value></data>
   <data name="CommanderRemaining" xml:space="preserve"><value>مبدأ باقی مانده یا نامشخص:</value></data>
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>وضعیت تأیید نشده است. مبدأ و مقصد را بررسی کنید.</value></data>
+  <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 فشرده‌سازی</value></data>
+  <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 استخراج</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>ایجاد ZIP</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>استخراج ZIP</value></data>
+  <data name="CommanderArchiveFolder" xml:space="preserve"><value>پوشه مقصد جدید</value></data>
+  <data name="CommanderArchiveName" xml:space="preserve"><value>نام بایگانی</value></data>
+  <data name="CommanderArchiveLevel" xml:space="preserve"><value>فشرده‌سازی ۰–۹</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>ZIP بدون رمز بررسی و در پوشه جدید استخراج می‌شود (حداکثر ۸ GiB پس از استخراج). فایل موجود بازنویسی نمی‌شود.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>ZIP بدون رمز از انتخاب ایجاد می‌شود؛ اصل‌ها حفظ می‌شوند. گذرواژه، 7z و RAR بعداً اضافه می‌شوند. حداکثر ۸ GiB.</value></data>
+  <data name="CommanderArchiveDone" xml:space="preserve"><value>موارد تکمیل‌شده بایگانی:</value></data>
 </root>

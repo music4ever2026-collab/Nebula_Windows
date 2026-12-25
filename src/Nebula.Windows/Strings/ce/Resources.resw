@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 ГӀо</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Юха</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander гӀо</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>Ши къаьсттина кора. Хаьржинарг хьост бу, вукхарг Ӏалам бу. F3 хаьржина папка я файл йоьллу. F10 коьрта агӀоне юхавуьйлу. · F2 ЦӀе / F5 Копи / F6 Йаккха / F7 Керла / F8 ДӀайаккха</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>Ши къаьсттина кора. Хаьржинарг хьост бу, вукхарг Ӏалам бу. F3 хаьржина папка я файл йоьллу. F10 коьрта агӀоне юхавуьйлу. · F2 ЦӀе / F5 Копи / F6 Йаккха / F7 Керла / F8 ДӀайаккха / Alt+F5 Архив / Alt+F9 Йоьхку</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 ЦӀе</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Копи</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Керла</value></data>
@@ -226,4 +226,14 @@
   <data name="CommanderRemoved" xml:space="preserve"><value>Хьоста дӀаяьхна:</value></data>
   <data name="CommanderRemaining" xml:space="preserve"><value>Хьоста дисина я ца хаьа:</value></data>
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Хьал тӀечӀагӀделла дац. Хьост а Ӏалам а талла.</value></data>
+  <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 Архив</value></data>
+  <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 Йоьхку</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>ZIP кхолла</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>ZIP йоьхку</value></data>
+  <data name="CommanderArchiveFolder" xml:space="preserve"><value>Керла Ӏаламан папка</value></data>
+  <data name="CommanderArchiveName" xml:space="preserve"><value>Архиван цӀе</value></data>
+  <data name="CommanderArchiveLevel" xml:space="preserve"><value>Компресси 0–9</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>Шифр ца йина ZIP талла а керла папкане йоьллу (8 GiB тӀекхаччалц). Хьалха долу файл хийцар дац.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>Хаьржинарг шифр ца йина ZIP архиве кхолла; оригиналаш Ӏалашъелла. Пароль, 7z а RAR а тӀаьхьа. 8 GiB тӀекхаччалц.</value></data>
+  <data name="CommanderArchiveDone" xml:space="preserve"><value>Кийча архиван элементаш:</value></data>
 </root>

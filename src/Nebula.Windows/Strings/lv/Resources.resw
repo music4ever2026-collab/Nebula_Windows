@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 Palīdzība</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Atpakaļ</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander palīdzība</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>Divas neatkarīgas rūtis. Atlase nosaka avotu, otra rūts ir mērķis. F3 atver atlasīto mapi vai failu. F10 atgriežas sākumlapā. · F2 Pārdēvēt / F5 Kopēt / F6 Pārvietot / F7 Jauns / F8 Dzēst</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>Divas neatkarīgas rūtis. Atlase nosaka avotu, otra rūts ir mērķis. F3 atver atlasīto mapi vai failu. F10 atgriežas sākumlapā. · F2 Pārdēvēt / F5 Kopēt / F6 Pārvietot / F7 Jauns / F8 Dzēst / Alt+F5 Arhivēt / Alt+F9 Atarhivēt</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Pārdēvēt</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Kopēt</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 Jauns</value></data>
@@ -226,4 +226,14 @@
   <data name="CommanderRemoved" xml:space="preserve"><value>Noņemti no avota:</value></data>
   <data name="CommanderRemaining" xml:space="preserve"><value>Avots saglabāts vai neskaidrs:</value></data>
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Statuss nav apstiprināts. Pārbaudiet avotu un mērķi.</value></data>
+  <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 Arhivēt</value></data>
+  <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 Atarhivēt</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>Izveidot ZIP</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>Atarhivēt ZIP</value></data>
+  <data name="CommanderArchiveFolder" xml:space="preserve"><value>Jauna mērķa mape</value></data>
+  <data name="CommanderArchiveName" xml:space="preserve"><value>Arhīva nosaukums</value></data>
+  <data name="CommanderArchiveLevel" xml:space="preserve"><value>Saspiešana 0–9</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>Nešifrēts ZIP tiek pārbaudīts un atarhivēts jaunā mapē (līdz 8 GiB). Esošie faili netiek pārrakstīti.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>Izveidot nešifrētu ZIP no atlases; oriģināli paliek. Parole, 7z un RAR tiks pievienoti atsevišķi. Maksimums 8 GiB.</value></data>
+  <data name="CommanderArchiveDone" xml:space="preserve"><value>Pabeigtie arhīva ieraksti:</value></data>
 </root>

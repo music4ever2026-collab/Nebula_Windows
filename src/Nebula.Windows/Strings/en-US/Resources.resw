@@ -197,7 +197,7 @@
   <data name="CommanderHelpAction.Content" xml:space="preserve"><value>F1 Help</value></data>
   <data name="CommanderExitAction.Content" xml:space="preserve"><value>F10 Back</value></data>
   <data name="CommanderHelp" xml:space="preserve"><value>Commander help</value></data>
-  <data name="CommanderHelpText" xml:space="preserve"><value>Two independent panes. The selection defines the source, the other pane is the target. F3 opens the selected folder or file. F10 returns home. · F2 Rename / F5 Copy / F6 Move / F7 New / F8 Delete</value></data>
+  <data name="CommanderHelpText" xml:space="preserve"><value>Two independent panes. The selection defines the source, the other pane is the target. F3 opens the selected folder or file. F10 returns home. · F2 Rename / F5 Copy / F6 Move / F7 New / F8 Delete / Alt+F5 Pack / Alt+F9 Unpack</value></data>
   <data name="CommanderRenameAction.Content" xml:space="preserve"><value>F2 Rename</value></data>
   <data name="CommanderCopyAction.Content" xml:space="preserve"><value>F5 Copy</value></data>
   <data name="CommanderNewFolderAction.Content" xml:space="preserve"><value>F7 New</value></data>
@@ -226,4 +226,14 @@
   <data name="CommanderRemoved" xml:space="preserve"><value>Removed from source:</value></data>
   <data name="CommanderRemaining" xml:space="preserve"><value>Source retained or uncertain:</value></data>
   <data name="CommanderRemovalUnknown" xml:space="preserve"><value>Status not confirmed. Check source and target.</value></data>
+  <data name="CommanderPackAction.Content" xml:space="preserve"><value>Alt+F5 Pack</value></data>
+  <data name="CommanderUnpackAction.Content" xml:space="preserve"><value>Alt+F9 Unpack</value></data>
+  <data name="CommanderPackTitle" xml:space="preserve"><value>Create ZIP</value></data>
+  <data name="CommanderUnpackTitle" xml:space="preserve"><value>Extract ZIP</value></data>
+  <data name="CommanderArchiveFolder" xml:space="preserve"><value>New target folder</value></data>
+  <data name="CommanderArchiveName" xml:space="preserve"><value>Archive name</value></data>
+  <data name="CommanderArchiveLevel" xml:space="preserve"><value>Compression 0–9</value></data>
+  <data name="CommanderUnpackConfirm" xml:space="preserve"><value>The unencrypted ZIP is checked and extracted into a new folder (max. 8 GiB expanded). No existing file is overwritten.</value></data>
+  <data name="CommanderPackConfirm" xml:space="preserve"><value>Create an unencrypted ZIP from the selection; originals are kept. Password, 7z and RAR will follow separately. Maximum 8 GiB.</value></data>
+  <data name="CommanderArchiveDone" xml:space="preserve"><value>Completed archive entries:</value></data>
 </root>
