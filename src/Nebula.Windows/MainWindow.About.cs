@@ -33,7 +33,11 @@ public sealed partial class MainWindow
             void Row(string key,string value)=>panel.Children.Add(new TextBlock{Text=_resources.GetString(key)+": "+value,TextWrapping=TextWrapping.Wrap,IsTextSelectionEnabled=true});
             Row("AboutVersion",version);
             Row("AboutArchitecture",RuntimeInformation.ProcessArchitecture.ToString());
+#if NEBULA_PERSONAL
+            Row("AboutEdition",PT(Nebula.Windows.Personal.PersonalLabel.Edition));
+#else
             Row("AboutEdition",_resources.GetString("AboutDevelopmentEdition"));
+#endif
             Row("AboutDeveloper",developer);
             panel.Children.Add(new TextBlock{Text=_resources.GetString("AboutThanks"),TextWrapping=TextWrapping.Wrap,FontSize=17});
             string[] libraries=[".NET / Windows App SDK / WinUI 3","Microsoft WebView2","NAudio","SharpZipLib","SharpCompress","HtmlAgilityPack"];

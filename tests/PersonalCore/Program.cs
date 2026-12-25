@@ -5,6 +5,19 @@ static void Check(bool success,string scenario)
     if(!success)throw new InvalidOperationException(scenario);
     Console.WriteLine("OK "+scenario);
 }
+var entryGesture=new PersonalEntryGesture();var entryTime=DateTimeOffset.UtcNow;
+Check(Enumerable.Range(0,5).All(i=>!entryGesture.Tap(entryTime.AddMilliseconds(i*180)))&&entryGesture.Tap(entryTime.AddMilliseconds(900)),"Personal entry requires six continuous Commander title taps");
+Check(!entryGesture.Tap(entryTime.AddMilliseconds(1080)),"Personal entry resets after activation");
+entryGesture.Reset();
+for(int i=0;i<5;i++)entryGesture.Tap(entryTime.AddMilliseconds(i*100));
+Check(!entryGesture.Tap(entryTime.AddSeconds(4)),"Personal entry times out after idle gap");
+entryGesture.Reset();
+for(int i=0;i<5;i++)entryGesture.Tap(entryTime.AddMilliseconds(i*100));
+entryGesture.Reset();
+Check(!entryGesture.Tap(entryTime.AddMilliseconds(500)),"Personal navigation resets partial gesture");
+Check(new[]{"de-DE","en-US","ar","fr","tr","am","ru","ce","fa","lv"}.All(PersonalText.Complete)&&
+    PersonalText.Get("unknown",PersonalLabel.Unlock)==PersonalText.Get("en-US",PersonalLabel.Unlock),"Personal-only UI has complete ten language catalogs and fallback");
+
 var temporary=Directory.CreateTempSubdirectory("nebula-personal-fixture-");
 try
 {

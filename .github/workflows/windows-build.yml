@@ -114,7 +114,7 @@ jobs:
 
   personal-validation:
     needs: artwork
-    name: Validate Personal x64 (no distribution)
+    name: Build Personal Windows x64
     runs-on: windows-latest
     steps:
       - name: Checkout
@@ -159,4 +159,11 @@ jobs:
             if ($LASTEXITCODE -ne 0 -or $actual -ne $expected[$name]) { throw "Brand asset mismatch: $name" }
             Write-Host "Verified NEBULA brand asset: $name / $actual"
           }
-      # Deliberately no Personal artifact upload until distribution is decided.
+      - name: Upload separate Personal development build
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nebula-windows-personal-win-x64
+          path: src/Nebula.Windows/bin-personal/x64/Release/net10.0-windows10.0.19041.0/win-x64/
+          if-no-files-found: error
+          retention-days: 14

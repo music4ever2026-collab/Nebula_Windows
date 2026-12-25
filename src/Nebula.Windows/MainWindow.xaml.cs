@@ -46,6 +46,9 @@ public sealed partial class MainWindow : Window
         LoadRadioFavorites();
         InitializeAlarm();
         InitializeMiniPlayers();
+#if NEBULA_PERSONAL
+        InitializePersonalEdition();
+#endif
         RadioPlaybackStatus.Text = _resources.GetString("RadioPlaybackReady");
         AppNavigation.SelectedItem = AppNavigation.MenuItems[0];
         ShowPage("home");
@@ -104,6 +107,9 @@ public sealed partial class MainWindow : Window
             _ => "PageDefault"
         };
         PageTitle.Text = _resources.GetString(resourceKey);
+#if NEBULA_PERSONAL
+        UpdatePersonalPage(page);
+#endif
         ApplyStandardShellSpacing();
     }
 

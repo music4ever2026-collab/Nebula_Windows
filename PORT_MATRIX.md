@@ -97,3 +97,6 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 
 - [x] #104 öffentliche Portierung Code/Build: 439 Tests, alle drei Builds/Artefakte und zehn 510-Schlüssel-Sprachkataloge geprüft. Echte Geräteabnahme offen.
 - [x] Personal-x64 Paket 1: physisch getrennte Source-/Resource-/Buildkonfiguration, eigene Assembly, CI-Markerprüfung der drei öffentlichen Varianten und separater Personal-Validierungsjob (keine öffentliche Personal-Ausgabe bis Verteilungsentscheidung). Schlanker isolierter PIN-/Dateikern ohne TSL1 und ohne Container-Umpackung, 23 eigene synthetische Tests; Folge-CI, echte UI und Personal-only Inhalte/Assets offen.
+
+- [x] #105 separate Personal-x64-Kompilierung: 439 öffentliche und 23 Personal-Tests, alle vier Builds grün, drei Normal-DLLs ohne Personal-Kern.
+- [x] Personal-Paket 2: eigener öffentlicher Personal-x64-Artefaktpfad nach Nutzerauswahl, diskreter sechs-Tap Commander-Einstieg nur in Personal, PIN-/Passwortgate, Sperrung/Abbruch-Generation und interne Kategorienliste, 19 Personal-Texte je 10 Sprachen. 5 neue Personal-Tests; Folge-CI/echte UI-Prüfung offen. Dateiaktionen/Viewer folgen.

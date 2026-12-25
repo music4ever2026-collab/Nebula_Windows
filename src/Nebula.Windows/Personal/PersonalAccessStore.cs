@@ -111,10 +111,17 @@ internal sealed class PersonalSession
     internal bool SetupOrUnlock(string password,bool create=false,DateTimeOffset? now=null)
     {
         var time=now??DateTimeOffset.UtcNow;
+        long attempt;
         lock(_gate)
         {
             if(time<_retryAfter)return false;
-            bool ok=create?_access.TryCreate(password):_access.Verify(password);
+            _unlocked=false;attempt=++_generation;
+        }
+        // PBKDF2 and disk I/O do not block Lock() on the UI thread.
+        bool ok=create?_access.TryCreate(password):_access.Verify(password);
+        lock(_gate)
+        {
+            if(_generation!=attempt)return false; // lock or newer attempt won
             if(!ok)
             {
                 _unlocked=false;++_generation;
