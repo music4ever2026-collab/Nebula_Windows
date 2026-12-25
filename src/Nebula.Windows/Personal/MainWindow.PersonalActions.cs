@@ -11,7 +11,7 @@ public sealed partial class MainWindow
     private CancellationTokenSource? _personalOperation;
     private ContentDialog? _personalActionDialog;
     private bool _personalOperationBusy,_personalOwnedPicker,_personalWindowActive=true;
-    private Button? _personalImportAction,_personalExportAction,_personalRenameAction,_personalDeleteAction,_personalSelectAction,_personalCancelAction;
+    private Button? _personalImportAction,_personalExportAction,_personalRenameAction,_personalDeleteAction,_personalSelectAction,_personalCancelAction,_personalBackupAction,_personalRestoreAction;
 
     private sealed record PersonalActionResult(int Done,int Failed,bool Canceled=false);
 
@@ -38,7 +38,9 @@ public sealed partial class MainWindow
         _personalSelectAction=PersonalButton(PersonalLabel.SelectAll);
         _personalSelectAction.Click+=(_,_)=>TogglePersonalSelection();
         _personalCancelAction=PersonalActionButton(PersonalLabel.Cancel,"\uE711",()=>_personalOperation?.Cancel());
-        foreach(var button in new[]{_personalImportAction,_personalExportAction,_personalRenameAction,_personalDeleteAction,_personalSelectAction,_personalCancelAction})panel.Children.Add(button);
+        _personalBackupAction=PersonalActionButton(PersonalLabel.BackupCreate,"\uE74E",()=>_=CreatePersonalBackupAsync());
+        _personalRestoreAction=PersonalActionButton(PersonalLabel.BackupRestore,"\uE777",()=>_=RestorePersonalBackupAsync());
+        foreach(var button in new[]{_personalImportAction,_personalExportAction,_personalRenameAction,_personalDeleteAction,_personalSelectAction,_personalBackupAction,_personalRestoreAction,_personalCancelAction})panel.Children.Add(button);
         return new ScrollViewer{HorizontalScrollMode=ScrollMode.Enabled,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,
             VerticalScrollMode=ScrollMode.Disabled,VerticalScrollBarVisibility=ScrollBarVisibility.Disabled,Content=panel};
     }
@@ -60,6 +62,7 @@ public sealed partial class MainWindow
         int selected=_personalFiles.SelectedItems.Count;
         _personalCategory.IsEnabled=ready;_personalFiles.IsEnabled=ready;
         _personalImportAction.IsEnabled=ready;
+        _personalBackupAction!.IsEnabled=_personalRestoreAction!.IsEnabled=ready;
         _personalExportAction!.IsEnabled=_personalDeleteAction!.IsEnabled=ready&&selected>0;
         _personalRenameAction!.IsEnabled=ready&&selected==1;
         _personalSelectAction!.IsEnabled=ready&&_personalFiles.Items.Count>0;

@@ -12,5 +12,11 @@
     <Compile Include="../../src/Nebula.Windows/Personal/PersonalAccessStore.cs" Link="PersonalAccessStore.cs" />
     <Compile Include="../../src/Nebula.Windows/Personal/PersonalFileStore.cs" Link="PersonalFileStore.cs" />
     <Compile Include="../../src/Nebula.Windows/Personal/PersonalPreviewPolicy.cs" Link="PersonalPreviewPolicy.cs" />
+    <Compile Include="../../src/Nebula.Windows/Personal/PersonalBackupArchive.cs" Link="PersonalBackupArchive.cs" />
+    <Compile Include="../../src/Nebula.Windows/CommanderLibrary.cs" Link="CommanderLibrary.cs" />
+    <Compile Include="../../src/Nebula.Windows/CommanderFileOperations.cs" Link="CommanderFileOperations.cs" />
+    <Compile Include="../../src/Nebula.Windows/CommanderZip.cs" Link="CommanderZip.cs" />
+    <Compile Include="../../src/Nebula.Windows/CommanderAesZip.cs" Link="CommanderAesZip.cs" />
+    <PackageReference Include="SharpZipLib" Version="[1.4.2]" />
   </ItemGroup>
 </Project>

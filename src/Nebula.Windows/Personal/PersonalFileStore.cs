@@ -159,6 +159,52 @@ internal sealed class PersonalFileStore
         _session.Commit(lease,()=>File.Delete(path));
     }
 
+    internal string ExternalBackupFolder(string path)
+    {
+        string full=CommanderFileOperations.SafeDirectory(path);
+        string root=CommanderFileOperations.CanonicalDirectory(_root);
+        string candidate=CommanderFileOperations.CanonicalDirectory(full);
+        if(InsideRoot(full)||candidate.Equals(root,StringComparison.OrdinalIgnoreCase)||
+            candidate.StartsWith(root+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("Backup location must be outside Personal storage.");
+        return full;
+    }
+
+    internal void EnsureRestoreSpace(long bytes)=>CommanderZip.CheckSpace(_root,bytes);
+
+    // Additive restore only: no existing private file is replaced, even on a
+    // case-insensitive collision. Verify actual temp bytes before publication.
+    internal void RestoreVerifiedCopy(PersonalCategory category,string name,Stream source,long length,byte[] expected,long lease,CancellationToken cancel)
+    {
+        if(!SafeName(name)||!CommanderFileOperations.ValidName(name)||name.EndsWith(".personal-part",StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("Invalid restore name.");
+        if(!_session.Current(lease))throw new OperationCanceledException();
+        string folder=Folder(category);
+        if(Directory.EnumerateFiles(folder).Take(MaxVisibleItems).Count()>=MaxVisibleItems)throw new IOException("Personal list limit.");
+        var existing=new HashSet<string>(Directory.EnumerateFileSystemEntries(folder).Select(Path.GetFileName)!,StringComparer.OrdinalIgnoreCase);
+        string candidate=NextCopyName(name,n=>existing.Contains(n)||File.Exists(Path.Combine(folder,n))||Directory.Exists(Path.Combine(folder,n)));
+        string target=Path.Combine(folder,candidate);
+        string temp=Path.Combine(folder,"."+Guid.NewGuid().ToString("N")+".personal-part");
+        bool owned=false;
+        try
+        {
+            using(var output=new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None))
+            {
+                owned=true;
+                var hash=PersonalBackupArchive.CopyHash(source,output,length,()=>_session.Current(lease),cancel);
+                if(!CryptographicOperations.FixedTimeEquals(hash,expected))throw new InvalidDataException("Restore source differs.");
+                output.Flush(true);
+            }
+            using(var verify=new FileStream(temp,FileMode.Open,FileAccess.Read,FileShare.Read))
+            {
+                var hash=PersonalBackupArchive.CopyHash(verify,Stream.Null,length,()=>_session.Current(lease),cancel);
+                if(!CryptographicOperations.FixedTimeEquals(hash,expected))throw new InvalidDataException("Restore verification failed.");
+            }
+            _session.Commit(lease,()=>{cancel.ThrowIfCancellationRequested();File.Move(temp,target,false);owned=false;});
+        }
+        finally{if(owned)try{File.Delete(temp);}catch(IOException){}catch(UnauthorizedAccessException){}}
+    }
+
     private bool InsideRoot(string path)
     {
         var relative=Path.GetRelativePath(_root,path);

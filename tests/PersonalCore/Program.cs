@@ -1,4 +1,5 @@
 using Nebula.Windows.Personal;
+using ICSharpCode.SharpZipLib.Zip;
 
 static void Check(bool success,string scenario)
 {
@@ -27,6 +28,9 @@ Check(PersonalPreviewPolicy.TryDimensions(24,16,out w,out h)&&w==24&&h==16&&Pers
 Check(PersonalPreviewPolicy.ImageBytesAllowed(PersonalPreviewPolicy.MaxImageBytes)&&!PersonalPreviewPolicy.ImageBytesAllowed(PersonalPreviewPolicy.MaxImageBytes+1)&&!PersonalPreviewPolicy.ImageBytesAllowed(0),"Personal image file size bounded");
 Check(PersonalPreviewPolicy.ThumbnailTime(TimeSpan.FromMilliseconds(400))==TimeSpan.FromMilliseconds(100)&&PersonalPreviewPolicy.ThumbnailTime(TimeSpan.FromMinutes(1))==TimeSpan.FromSeconds(2)&&PersonalPreviewPolicy.ThumbnailTime(TimeSpan.Zero)==TimeSpan.Zero,"Personal video thumbnail offset bounded by clip duration");
 
+Check(PersonalBackupArchive.TryEntry("Bilder/foto.jpg",false,out var cat,out var filename)&&cat==PersonalCategory.Images&&filename=="foto.jpg"&&PersonalBackupArchive.TryEntry("Videos/",true,out cat,out _)&&cat==PersonalCategory.Videos,"NFC category paths follow Android format");
+Check(new[]{"../Dateien/x.txt","Dateien/../x.txt","Dateien/sub/x.txt","C:/Dateien/x.txt","/Videos/x.mp4","Videos\\x.mp4","Files/x.txt","Dateien/NUL.txt","Dateien/x.personal-part"}.All(x=>!PersonalBackupArchive.TryEntry(x,false,out _,out _)),"NFC rejects nested unsafe and unknown paths");
+Check(!PersonalBackupArchive.ValidPassword("short",true)&&PersonalBackupArchive.ValidPassword("fixture pass12",true)&&PersonalBackupArchive.ValidPassword("old",false),"new NFC backups need 12 characters while existing passwords may differ");
 var temporary=Directory.CreateTempSubdirectory("nebula-personal-fixture-");
 try
 {
@@ -91,6 +95,66 @@ try
     var canceledExport=Path.Combine(temporary.FullName,"cancel-export.mp4");
     try{await store.ExportAsync(renamed,canceledExport,new CancellationToken(true));throw new Exception("canceled export accepted");}
     catch(OperationCanceledException){Check(!File.Exists(canceledExport)&&File.Exists(store.OpenInternal(renamed))&&!Directory.EnumerateFiles(temporary.FullName,"*.personal-part",SearchOption.AllDirectories).Any(),"canceled verified export preserves source and removes partial file");}
+    var backup=new PersonalBackupArchive(store,session);
+    const string backupPassword="fixture pass12";
+    string backupName="fixture.NFC",backupPath=Path.Combine(temporary.FullName,backupName);
+    Check(backup.Create(temporary.FullName,backupName,backupPassword,default)==1&&File.Exists(backupPath)&&File.Exists(store.OpenInternal(renamed)),"NFC encrypted backup writes verified separate archive and leaves source alone");
+    using(var raw=new FileStream(backupPath,FileMode.Open,FileAccess.Read))
+    using(var zip=new ZipFile(raw,true))
+    {
+        var entries=zip.Cast<ZipEntry>().ToArray();
+        Check(entries.Count(e=>e.IsDirectory)==3&&entries.Single(e=>e.IsFile).Name=="Videos/renamed.mp4"&&entries.Single(e=>e.IsFile).AESKeySize==256,"NFC uses Android German paths and AES-256 files");
+    }
+    try{backup.Create(temporary.FullName,backupName,backupPassword,default);throw new Exception("backup overwritten");}
+    catch(IOException){Check(File.Exists(backupPath)&&store.List(PersonalCategory.Videos).Count==1,"NFC never overwrites existing backup");}
+    bool refused=false;
+    try{using var wrong=backup.OpenValidated(backupPath,"wrong password",default);}
+    catch(Exception){refused=true;}
+    Check(refused&&store.List(PersonalCategory.Videos).Count==1,"NFC rejects wrong password before restoring any file");
+    using(var plan=backup.OpenValidated(backupPath,backupPassword,default))
+    {
+        Check(plan.Count==1&&plan.Bytes==data.Length&&store.List(PersonalCategory.Videos).Count==1,"NFC validation previews file count without importing");
+        var restored=plan.Restore(default);
+        var duplicate=store.List(PersonalCategory.Videos).Single(x=>x.Name=="renamed (1).mp4");
+        Check(restored.Done==1&&restored.Failed==0&&File.ReadAllBytes(store.OpenInternal(duplicate)).SequenceEqual(data)&&File.ReadAllBytes(store.OpenInternal(renamed)).SequenceEqual(data),"NFC additive restore verifies content and never replaces an existing name");
+        store.DeleteConfirmed(duplicate);
+    }
+    using(var plan=backup.OpenValidated(backupPath,backupPassword,default))
+    {
+        var canceled=plan.Restore(new CancellationToken(true));
+        Check(canceled.Canceled&&canceled.Done==0&&store.List(PersonalCategory.Videos).Count==1,"NFC canceled restore adds no file");
+    }
+    var corruptPath=Path.Combine(temporary.FullName,"corrupt.NFC");
+    File.Copy(backupPath,corruptPath);
+    long corruptOffset;
+    using(var raw=new FileStream(corruptPath,FileMode.Open,FileAccess.Read))
+    using(var zip=new ZipFile(raw,true))
+    {
+        var entry=zip.Cast<ZipEntry>().Single(e=>e.IsFile);
+        var header=Nebula.Windows.CommanderZip.ReadAt(raw,entry.Offset,30);
+        corruptOffset=entry.Offset+30+Nebula.Windows.CommanderZip.U16(header,26)+Nebula.Windows.CommanderZip.U16(header,28)+18;
+    }
+    using(var file=new FileStream(corruptPath,FileMode.Open,FileAccess.ReadWrite))
+    {file.Position=corruptOffset;int value=file.ReadByte();file.Position=corruptOffset;file.WriteByte((byte)(value^1));}
+    refused=false;
+    try{using var corrupt=backup.OpenValidated(corruptPath,backupPassword,default);}
+    catch(Exception){refused=true;}
+    Check(refused&&store.List(PersonalCategory.Videos).Count==1,"NFC tampered encrypted bytes rejected before restoring");
+    string plainPath=Path.Combine(temporary.FullName,"plain.zip");
+    using(var file=File.Create(plainPath))
+    using(var zip=new ZipOutputStream(file))
+    {zip.PutNextEntry(new ZipEntry("Dateien/test.txt"){Size=1,ExternalFileAttributes=0x80});zip.WriteByte(125);zip.CloseEntry();}
+    refused=false;
+    try{using var plain=backup.OpenValidated(plainPath,backupPassword,default);}
+    catch(Exception){refused=true;}
+    Check(refused&&store.List(PersonalCategory.Files).Count==0,"NFC restore rejects unencrypted ZIP content");
+    try{backup.Create(temporary.FullName,"canceled.NFC",backupPassword,new CancellationToken(true));throw new Exception("cancel accepted");}
+    catch(OperationCanceledException){Check(!File.Exists(Path.Combine(temporary.FullName,"canceled.NFC"))&&!Directory.EnumerateFiles(temporary.FullName,"*.nfc-part").Any(),"NFC canceled backup publishes no partial archive");}
+    using(var plan=backup.OpenValidated(backupPath,backupPassword,default))
+    {
+        session.Lock();
+        Check(plan.Restore(default).Canceled&&session.SetupOrUnlock("123456"),"NFC restore lease invalidated by lock");
+    }
     long lease=session.Lease();
     session.Lock();
     Check(!session.Current(lease),"lock invalidates prior operation lease");

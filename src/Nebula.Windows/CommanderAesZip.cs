@@ -48,21 +48,24 @@ public static class CommanderAesZip
     // WinZip AES authenticates compressed/encrypted bytes, not file names/metadata.
     // Verify the raw HMAC before decompression regardless of inflater read-ahead.
     // The pinned library alone handles encryption and decryption.
-    private static void VerifyMac(Stream raw,Item item,long centralStart,string password,CancellationToken cancel)
+    private static void VerifyMac(Stream raw,Item item,long centralStart,string password,CancellationToken cancel)=>
+        VerifyRawMac(raw,item.Entry,item.Aes,centralStart,password,cancel);
+
+    internal static void VerifyRawMac(Stream raw,ZipEntry entry,CommanderZip.AesInfo? aes,long centralStart,string password,CancellationToken cancel)
     {
-        if(item.Aes is not {} info)return;
-        long offset=item.Entry.Offset;
+        if(aes is not {} info)return;
+        long offset=entry.Offset;
         if(offset<0||offset>centralStart-30)throw new InvalidDataException("Invalid AES local header offset.");
         var header=CommanderZip.ReadAt(raw,offset,30);
         ushort flags=CommanderZip.U16(header,6),method=CommanderZip.U16(header,8),name=CommanderZip.U16(header,26),extra=CommanderZip.U16(header,28);
         long start=offset+30L+name+extra;
         if(CommanderZip.U32(header,0)!=0x04034b50||method!=99||(flags&1)==0||(flags&(0x20|0x40|0x2000))!=0||
-           start>centralStart||item.Entry.CompressedSize>centralStart-start)
+           start>centralStart||entry.CompressedSize>centralStart-start)
             throw new InvalidDataException("Conflicting AES ZIP local header.");
         var local=CommanderZip.FindAesExtra(CommanderZip.ReadAt(raw,offset+30L+name,extra));
         if(local!=info)throw new InvalidDataException("Conflicting AES parameters.");
         int saltBytes=4*info.Strength+4,keyBytes=saltBytes*2;
-        long cipherBytes=item.Entry.CompressedSize-saltBytes-2-10;
+        long cipherBytes=entry.CompressedSize-saltBytes-2-10;
         if(cipherBytes<0)throw new InvalidDataException("Truncated AES ZIP data.");
         byte[] salt=CommanderZip.ReadAt(raw,start,saltBytes),verifier=CommanderZip.ReadAt(raw,start+saltBytes,2);
         byte[] material=Rfc2898DeriveBytes.Pbkdf2(password,salt,1000,HashAlgorithmName.SHA1,keyBytes*2+2);
