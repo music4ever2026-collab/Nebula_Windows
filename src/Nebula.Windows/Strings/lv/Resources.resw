@@ -6,26 +6,26 @@
   <data name="NavMusic.Content" xml:space="preserve"><value>Mūzika</value></data>
   <data name="NavSettings.Content" xml:space="preserve"><value>Iestatījumi</value></data>
   <data name="NavBrowser.Content" xml:space="preserve"><value>Pārlūks</value></data>
-  <data name="WelcomeTitle.Text" xml:space="preserve"><value>Laipni lūdzam NEBULA</value></data>
+  <data name="WelcomeTitle.Text" xml:space="preserve"><value>Laipni lūdzam Rocky Media Center</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Jūsu multivides centrs operētājsistēmai Windows</value></data>
   <data name="CardLiveTitle.Text" xml:space="preserve"><value>TV tiešraide</value></data>
   <data name="CardLiveBody.Text" xml:space="preserve"><value>Televīzija un straumēšana</value></data>
   <data name="CardRadioTitle.Text" xml:space="preserve"><value>Radio</value></data>
   <data name="CardRadioBody.Text" xml:space="preserve"><value>Atrodiet un klausieties radiostacijas</value></data>
   <data name="CardBrowserTitle.Text" xml:space="preserve"><value>Pārlūks</value></data>
-  <data name="CardBrowserBody.Text" xml:space="preserve"><value>Tīmeklis tieši NEBULA lietotnē</value></data>
+  <data name="CardBrowserBody.Text" xml:space="preserve"><value>Tīmeklis tieši Rocky Media Center lietotnē</value></data>
   <data name="FoundationTitle.Text" xml:space="preserve"><value>Ceļš ir sācies.</value></data>
   <data name="FoundationBody.Text" xml:space="preserve"><value>Windows pamata saskarne ir gatava. Nākamie būs multivides moduļi, sākot ar straumēšanu un pārlūku.</value></data>
-  <data name="Footer.Text" xml:space="preserve"><value>NEBULA Windows • Izstrādes versija</value></data>
-  <data name="PageHome" xml:space="preserve"><value>Laipni lūdzam NEBULA</value></data>
+  <data name="Footer.Text" xml:space="preserve"><value>Rocky Media Center • Izstrādes versija</value></data>
+  <data name="PageHome" xml:space="preserve"><value>Laipni lūdzam Rocky Media Center</value></data>
   <data name="PageLive" xml:space="preserve"><value>TV tiešraide</value></data>
   <data name="PageRadio" xml:space="preserve"><value>Radio</value></data>
   <data name="PageMusic" xml:space="preserve"><value>Mūzika</value></data>
   <data name="PageBrowser" xml:space="preserve"><value>Pārlūks</value></data>
   <data name="PageSettings" xml:space="preserve"><value>Iestatījumi</value></data>
-  <data name="PageDefault" xml:space="preserve"><value>NEBULA</value></data>
+  <data name="PageDefault" xml:space="preserve"><value>Rocky Media Center</value></data>
   <data name="SettingsLanguage.Text" xml:space="preserve"><value>Lietotnes valoda</value></data>
-  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>Izvēlētā valoda tiek saglabāta un tiks izmantota nākamajā NEBULA Windows palaišanas reizē.</value></data>
+  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>Izvēlētā valoda tiek saglabāta un tiks izmantota nākamajā Rocky Media Center palaišanas reizē.</value></data>
   <data name="LanguageGerman.Content" xml:space="preserve"><value>Vācu</value></data>
   <data name="LanguageEnglish.Content" xml:space="preserve"><value>Angļu</value></data>
   <data name="LanguageArabic.Content" xml:space="preserve"><value>Arābu</value></data>
@@ -36,7 +36,7 @@
   <data name="LanguageChechen.Content" xml:space="preserve"><value>Čečenu</value></data>
   <data name="LanguagePersian.Content" xml:space="preserve"><value>Persiešu</value></data>
   <data name="LanguageLatvian.Content" xml:space="preserve"><value>Latviešu</value></data>
-  <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>Lai lietotu jauno valodu visā programmā, restartējiet NEBULA Windows.</value></data>
+  <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>Lai lietotu jauno valodu visā programmā, restartējiet Rocky Media Center.</value></data>
   <data name="ModuleLiveDescription" xml:space="preserve"><value>Šeit varēs pārvaldīt TV tiešraides kanālus, atskaņošanas sarakstus un straumes.</value></data>
   <data name="ModuleRadioDescription" xml:space="preserve"><value>Šeit varēs atrast radiostacijas, sakārtot izlasi un klausīties radio.</value></data>
   <data name="ModuleMusicDescription" xml:space="preserve"><value>Šeit būs pieejama jūsu vietējā mūzikas bibliotēka, atskaņošanas saraksti un atskaņošanas vadīklas.</value></data>
@@ -140,7 +140,7 @@
   <data name="WebLimit" xml:space="preserve"><value>Ne vairāk kā desmit izlases vietnes.</value></data>
   <data name="WebAdded" xml:space="preserve"><value>Saglabāts izlasē.</value></data>
   <data name="WebRemoved" xml:space="preserve"><value>Izņemts no izlases.</value></data>
-  <data name="WebClearInfo" xml:space="preserve"><value>Dzēst NEBULA pārlūka vēsturi, sīkdatnes un datus, saglabājot izlasi?</value></data>
+  <data name="WebClearInfo" xml:space="preserve"><value>Dzēst Rocky Media Center pārlūka vēsturi, sīkdatnes un datus, saglabājot izlasi?</value></data>
   <data name="WebCleared" xml:space="preserve"><value>Dati dzēsti.</value></data>
   <data name="WebClearLabel" xml:space="preserve"><value>Dzēst datus</value></data>
   <data name="WebMedia.Content" xml:space="preserve"><value>Multivide</value></data>
@@ -153,7 +153,7 @@
   <data name="SleepName" xml:space="preserve"><value>Miega taimeris</value></data>
   <data name="SleepHourLabel.Text" xml:space="preserve"><value>Stundas</value></data>
   <data name="SleepMinuteLabel.Text" xml:space="preserve"><value>Minūtes</value></data>
-  <data name="SleepClose.Content" xml:space="preserve"><value>Beigās aizvērt NEBULA</value></data>
+  <data name="SleepClose.Content" xml:space="preserve"><value>Beigās aizvērt Rocky Media Center</value></data>
   <data name="SleepStart" xml:space="preserve"><value>Sākt</value></data>
   <data name="SleepCancel.Content" xml:space="preserve"><value>Atcelt</value></data>
   <data name="NavDivx.Content" xml:space="preserve"><value>DivX</value></data>
@@ -168,7 +168,7 @@
   <data name="DivxFullScreen" xml:space="preserve"><value>Pilnekrāns</value></data>
   <data name="DivxExitFullScreen" xml:space="preserve"><value>Iziet no pilnekrāna</value></data>
   <data name="NavCommander.Content" xml:space="preserve"><value>Commander</value></data>
-  <data name="PageCommander" xml:space="preserve"><value>NEBULA Commander</value></data>
+  <data name="PageCommander" xml:space="preserve"><value>Rocky Commander</value></data>
   <data name="CommanderLeft" xml:space="preserve"><value>Kreisā</value></data>
   <data name="CommanderRight" xml:space="preserve"><value>Labā</value></data>
   <data name="CommanderSource" xml:space="preserve"><value>AVOTS</value></data>
@@ -258,7 +258,7 @@
   <data name="EbookCount" xml:space="preserve"><value>Grāmatas:</value></data>
   <data name="EbookError" xml:space="preserve"><value>Darbība neizdevās: pārbaudiet failu, formātu vai krātuvi.</value></data>
   <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>Noņemt grāmatu</value></data>
-  <data name="EbookRemoveConfirm" xml:space="preserve"><value>Tiek noņemta tikai NEBULA kopija un tās vāks. Oriģināls paliek neskarts.</value></data>
+  <data name="EbookRemoveConfirm" xml:space="preserve"><value>Tiek noņemta tikai Rocky Media Center kopija un tās vāks. Oriģināls paliek neskarts.</value></data>
   <data name="EpubAa.Content" xml:space="preserve"><value>Aa</value></data>
   <data name="EpubSettingsTitle" xml:space="preserve"><value>Lasīšanas iestatījumi</value></data>
   <data name="EpubSize" xml:space="preserve"><value>Fonta lielums</value></data>
@@ -297,7 +297,7 @@
   <data name="AlarmRingingTitle.Text" xml:space="preserve"><value>Labrīt!</value></data>
   <data name="AlarmStop.Content" xml:space="preserve"><value>APTURĒT</value></data>
   <data name="AlarmTitle.Text" xml:space="preserve"><value>Radio modinātājs</value></data>
-  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>NEBULA jāpaliek atvērtai un ierīcei nomodā. Modinātājs nav garantēts, ja lietotne ir aizvērta vai ierīce guļ/izslēgta; miega taimeris nedrīkst aizvērt lietotni.</value></data>
+  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>Rocky Media Center jāpaliek atvērtai un ierīcei nomodā. Modinātājs nav garantēts, ja lietotne ir aizvērta vai ierīce guļ/izslēgta; miega taimeris nedrīkst aizvērt lietotni.</value></data>
   <data name="AlarmNew.Content" xml:space="preserve"><value>Pievienot modinātāju</value></data>
   <data name="AlarmEdit.Content" xml:space="preserve"><value>Rediģēt</value></data>
   <data name="AlarmDelete.Content" xml:space="preserve"><value>Dzēst</value></data>
@@ -310,7 +310,7 @@
   <data name="AlarmEnable" xml:space="preserve"><value>Ieslēgt</value></data>
   <data name="AlarmDisable" xml:space="preserve"><value>Izslēgt</value></data>
   <data name="AlarmRepeat" xml:space="preserve"><value>Atkārtot</value></data>
-  <data name="AlarmDefaultTone" xml:space="preserve"><value>NEBULA noklusējuma signāls</value></data>
+  <data name="AlarmDefaultTone" xml:space="preserve"><value>Rocky Media Center noklusējuma signāls</value></data>
   <data name="AlarmChooseTone" xml:space="preserve"><value>Izvēlēties audio failu</value></data>
   <data name="AlarmRepeatHint" xml:space="preserve"><value>Ja dienas nav atlasītas — vienreiz.</value></data>
   <data name="AlarmNoFavorites" xml:space="preserve"><value>Saglabājiet vai atlasiet radio staciju favorītos.</value></data>
@@ -371,7 +371,7 @@
   <data name="MusicImportSkipped" xml:space="preserve"><value>Saraksti bez atbilstībām:</value></data>
   <data name="MusicImportReplaced" xml:space="preserve"><value>Aizstāt sarakstus ar vienādu nosaukumu:</value></data>
   <data name="MusicImportConfirm" xml:space="preserve"><value>Tiek atlasīti tikai vietējie indeksētie ieraksti. Saraksti ar vienādu nosaukumu tiek aizstāti; oriģinālie faili paliek.</value></data>
-  <data name="MusicImportTitle" xml:space="preserve"><value>Importēt NEBULA atskaņošanas sarakstu dublējumu</value></data>
+  <data name="MusicImportTitle" xml:space="preserve"><value>Importēt Rocky Media Center atskaņošanas sarakstu dublējumu</value></data>
   <data name="MusicImportApply" xml:space="preserve"><value>Importēt</value></data>
   <data name="MusicImportError" xml:space="preserve"><value>Dublējumu neizdevās importēt.</value></data>
   <data name="MusicResume.Content" xml:space="preserve"><value>Turpināt</value></data>
@@ -417,13 +417,13 @@
   <data name="RadioSpectrumFallback" xml:space="preserve"><value>Tiešais spektrs nav pieejams – standarta atskaņotājs</value></data>
   <data name="MiniRadioOpen.Content" xml:space="preserve"><value>Radio mini</value></data>
   <data name="MiniMusicOpen.Content" xml:space="preserve"><value>Mūzikas mini</value></data>
-  <data name="MiniRadioTitle" xml:space="preserve"><value>NEBULA radio mini</value></data>
-  <data name="MiniMusicTitle" xml:space="preserve"><value>NEBULA mūzikas mini</value></data>
+  <data name="MiniRadioTitle" xml:space="preserve"><value>Rocky radio mini</value></data>
+  <data name="MiniMusicTitle" xml:space="preserve"><value>Rocky mūzikas mini</value></data>
   <data name="MiniFavorites" xml:space="preserve"><value>Radio favorīti</value></data>
   <data name="MiniPlaylists" xml:space="preserve"><value>Atskaņošanas saraksti</value></data>
   <data name="MiniAlwaysTop" xml:space="preserve"><value>Vienmēr priekšplānā</value></data>
   <data name="MiniMinutes" xml:space="preserve"><value>Minūtes</value></data>
-  <data name="MiniTimerNote" xml:space="preserve"><value>Taimeris aptur tikai šo atskaņošanu. NEBULA jāpaliek atvērtai.</value></data>
+  <data name="MiniTimerNote" xml:space="preserve"><value>Taimeris aptur tikai šo atskaņošanu. Rocky Media Center jāpaliek atvērtai.</value></data>
   <data name="DeviceCodecs.Content" xml:space="preserve"><value>Kodeki</value></data>
   <data name="DeviceCodecTitle" xml:space="preserve"><value>Instalētie dekoderi</value></data>
   <data name="DeviceCodecNote" xml:space="preserve"><value>Windows uzrāda instalētos audio un video dekoderus. Tas negarantē katra faila atskaņošanu vai aparatūras paātrinājumu.</value></data>
@@ -441,16 +441,16 @@
   <data name="BackupCancelPending.Content" xml:space="preserve"><value>Atcelt gaidošo atjaunošanu</value></data>
   <data name="BackupApplied" xml:space="preserve"><value>Dublējums atjaunots. Iepriekšējie iestatījumi saglabāti atsevišķi.</value></data>
   <data name="BackupRolledBack" xml:space="preserve"><value>Atjaunošana neizdevās; iepriekšējie iestatījumi atjaunoti.</value></data>
-  <data name="BackupQueued" xml:space="preserve"><value>Atjaunošana ieplānota. Aizveriet visus NEBULA logus un palaidiet programmu vēlreiz.</value></data>
+  <data name="BackupQueued" xml:space="preserve"><value>Atjaunošana ieplānota. Aizveriet visus Rocky Media Center logus un palaidiet programmu vēlreiz.</value></data>
   <data name="BackupFailed" xml:space="preserve"><value>Dublēšana nav iespējama vai fails nederīgs. Nedzēsiet jau uzsāktu atjaunošanu.</value></data>
   <data name="BackupExported" xml:space="preserve"><value>Dublējums saglabāts.</value></data>
   <data name="BackupCounts" xml:space="preserve"><value>Saraksti: {0} · kanāli: {1}&#10;TV ceļvedis: {2} · logotipi: {3}&#10;Radio izlase: {4} · pārlūka izlase: {5}</value></data>
-  <data name="BackupConfirm" xml:space="preserve"><value>Šīs piecas datu sadaļas tiks aizstātas nākamajā palaišanas reizē. Vispirms tiks saglabāti pašreizējie iestatījumi. Aizveriet visus NEBULA logus. Multivide un privātie dati netiks pārvietoti.</value></data>
+  <data name="BackupConfirm" xml:space="preserve"><value>Šīs piecas datu sadaļas tiks aizstātas nākamajā palaišanas reizē. Vispirms tiks saglabāti pašreizējie iestatījumi. Aizveriet visus Rocky Media Center logus. Multivide un privātie dati netiks pārvietoti.</value></data>
   <data name="BackupDialogTitle" xml:space="preserve"><value>Atjaunot dublējumu</value></data>
   <data name="BackupQueueAction" xml:space="preserve"><value>Ieplānot atjaunošanu</value></data>
   <data name="BackupCancelConfirm" xml:space="preserve"><value>Atcelt vēl nesākto atjaunošanu? Esošie iestatījumi paliks.</value></data>
   <data name="BackupCancelled" xml:space="preserve"><value>Gaidošā atjaunošana atcelta.</value></data>
-  <data name="BackupRecoveryRequired" xml:space="preserve"><value>Atjaunošanu nevarēja droši pabeigt. Aizveriet visus NEBULA logus un palaidiet vēlreiz. Iepriekšējais dublējums un žurnāls ir saglabāti. Iestatījumu aizsardzībai parastie moduļi nav atvērti.</value></data>
+  <data name="BackupRecoveryRequired" xml:space="preserve"><value>Atjaunošanu nevarēja droši pabeigt. Aizveriet visus Rocky Media Center logus un palaidiet vēlreiz. Iepriekšējais dublējums un žurnāls ir saglabāti. Iestatījumu aizsardzībai parastie moduļi nav atvērti.</value></data>
   <data name="BackupCancelActionLabel" xml:space="preserve"><value>Atcelt atjaunošanu</value></data>
   <data name="DiagnosticHeading.Text" xml:space="preserve"><value>Diagnostikas žurnāls</value></data>
   <data name="DiagnosticIntro.Text" xml:space="preserve"><value>Pēc noklusējuma izslēgts. Tikai fiksēti publisko moduļu/notikumu kodi un UTC laiks, bez URL, failu nosaukumiem vai privāta satura. Lokāli ne vairāk kā 2 MiB, bez telemetrijas.</value></data>
@@ -483,7 +483,7 @@
   <data name="DivxExternalHint" xml:space="preserve"><value>Ja nepieciešams, šim publiskajam failam izvēlieties citu Windows atskaņotāju. Tiks piemēroti tā vēstures iestatījumi.</value></data>
   <data name="DivxExternalChanged" xml:space="preserve"><value>Fails mainīts vai vairs nav pieejams lokāli. Atlasiet to vēlreiz.</value></data>
   <data name="DivxExternalUnavailable" xml:space="preserve"><value>Cits atskaņotājs netika palaists.</value></data>
-  <data name="AboutOpen.Content" xml:space="preserve"><value>Par NEBULA</value></data>
+  <data name="AboutOpen.Content" xml:space="preserve"><value>Par Rocky Media Center</value></data>
   <data name="AboutTagline" xml:space="preserve"><value>Jūsu personīgais multivides centrs</value></data>
   <data name="AboutVersion" xml:space="preserve"><value>Lietotnes versija</value></data>
   <data name="AboutArchitecture" xml:space="preserve"><value>Arhitektūra</value></data>
@@ -492,7 +492,7 @@
   <data name="AboutDeveloper" xml:space="preserve"><value>Izstrāde</value></data>
   <data name="AboutThanks" xml:space="preserve"><value>Pateicamies atvērtā pirmkoda projektiem un to uzturētājiem</value></data>
   <data name="AboutNotices" xml:space="preserve"><value>Pievienoto atvērtā pirmkoda bibliotēku licenču teksti ir mapē THIRD_PARTY_NOTICES.</value></data>
-  <data name="AboutTitle" xml:space="preserve"><value>Par NEBULA</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>Par Rocky Media Center</value></data>
   <data name="WebSourceAction.Content" xml:space="preserve"><value>Lapas kods</value></data>
   <data name="WebSourceTitle" xml:space="preserve"><value>Lapas pirmkods</value></data>
   <data name="WebSourceDom" xml:space="preserve"><value>Pašreizējā HTML struktūra (DOM)</value></data>

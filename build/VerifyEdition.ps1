@@ -10,6 +10,14 @@ $markers = @('PersonalEditionMarker','PersonalAccessStore','PersonalFileStore','
 # Andre 25.12 21:40: remove DJane from every Windows edition.
 $assembly = if($Edition -eq 'Public') { $publicDll } else { $personalDll }
 if(!(Test-Path -LiteralPath $assembly -PathType Leaf)) { throw 'Missing edition assembly' }
+$legacyExe = [IO.Path]::ChangeExtension($assembly, '.exe')
+if(!(Test-Path -LiteralPath $legacyExe -PathType Leaf)) { throw 'Missing compatible executable filename' }
+$expectedProduct = if($Edition -eq 'Public') { 'Rocky Media Center' } else { 'Rocky Media Center Personal' }
+$versionInfo = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($assembly)
+if($versionInfo.ProductName -ne $expectedProduct -or $versionInfo.FileVersion -ne '1.2.0.0') {
+    throw "Unexpected product metadata: $($versionInfo.ProductName) $($versionInfo.FileVersion)"
+}
+Write-Host "Verified product: $($versionInfo.ProductName) $($versionInfo.FileVersion); existing executable/assembly names retained"
 $raw = [IO.File]::ReadAllBytes($assembly)
 $ascii = [Text.Encoding]::ASCII.GetString($raw)
 $unicode = [Text.Encoding]::Unicode.GetString($raw)

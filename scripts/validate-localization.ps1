@@ -67,7 +67,7 @@ else {
                 if ($attribute.LocalName -notin $visibleProperties) { continue }
                 $value = $attribute.Value.Trim()
                 if ([string]::IsNullOrWhiteSpace($value) -or $value.StartsWith('{')) { continue }
-                if ($elementName -eq 'Window' -and $attribute.LocalName -eq 'Title' -and $value -eq 'NEBULA') { continue }
+                if ($elementName -eq 'Window' -and $attribute.LocalName -eq 'Title' -and $value -eq 'Rocky Media Center') { continue }
                 $checkedLiteralCount++
                 if (-not $uid) { $errors.Add("[XAML] Hardcoded visible text '$value' on '$elementName' in '$($xamlFile.Name)' has no x:Uid.") }
                 else {

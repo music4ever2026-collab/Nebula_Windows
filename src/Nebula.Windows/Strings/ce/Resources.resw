@@ -6,26 +6,26 @@
   <data name="NavMusic.Content" xml:space="preserve"><value>Музыка</value></data>
   <data name="NavSettings.Content" xml:space="preserve"><value>Настройкаш</value></data>
   <data name="NavBrowser.Content" xml:space="preserve"><value>Браузер</value></data>
-  <data name="WelcomeTitle.Text" xml:space="preserve"><value>NEBULA чуьра дика воьдийла</value></data>
+  <data name="WelcomeTitle.Text" xml:space="preserve"><value>Rocky Media Center чуьра дика воьдийла</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Windows чохь хьан медиа-центр</value></data>
   <data name="CardLiveTitle.Text" xml:space="preserve"><value>Лайна ТВ</value></data>
   <data name="CardLiveBody.Text" xml:space="preserve"><value>Телевидени а, трансляцеш а</value></data>
   <data name="CardRadioTitle.Text" xml:space="preserve"><value>Радио</value></data>
   <data name="CardRadioBody.Text" xml:space="preserve"><value>Станцеш лаха а, ладогӀа а</value></data>
   <data name="CardBrowserTitle.Text" xml:space="preserve"><value>Браузер</value></data>
-  <data name="CardBrowserBody.Text" xml:space="preserve"><value>Интернет NEBULA чохь</value></data>
+  <data name="CardBrowserBody.Text" xml:space="preserve"><value>Интернет Rocky Media Center чохь</value></data>
   <data name="FoundationTitle.Text" xml:space="preserve"><value>Хьалхарчу аьхка тӀехь ду.</value></data>
   <data name="FoundationBody.Text" xml:space="preserve"><value>Windows-н хьалхарчу интерфейс гӀирсина. Медиамодулеш тӀехь ду — хьалха трансляци а, браузер а.</value></data>
-  <data name="Footer.Text" xml:space="preserve"><value>NEBULA Windows • Деррига хилар</value></data>
-  <data name="PageHome" xml:space="preserve"><value>NEBULA чуьра дика воьдийла</value></data>
+  <data name="Footer.Text" xml:space="preserve"><value>Rocky Media Center • Деррига хилар</value></data>
+  <data name="PageHome" xml:space="preserve"><value>Rocky Media Center чуьра дика воьдийла</value></data>
   <data name="PageLive" xml:space="preserve"><value>Лайна ТВ</value></data>
   <data name="PageRadio" xml:space="preserve"><value>Радио</value></data>
   <data name="PageMusic" xml:space="preserve"><value>Музыка</value></data>
   <data name="PageBrowser" xml:space="preserve"><value>Браузер</value></data>
   <data name="PageSettings" xml:space="preserve"><value>Настройкаш</value></data>
-  <data name="PageDefault" xml:space="preserve"><value>NEBULA</value></data>
+  <data name="PageDefault" xml:space="preserve"><value>Rocky Media Center</value></data>
   <data name="SettingsLanguage.Text" xml:space="preserve"><value>Приложенин мотт</value></data>
-  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>Хьан таллар мотт ларбан бу, NEBULA Windows кхинан хьалхарчу хенахь цу моттца болх беш хир бу.</value></data>
+  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>Хьан таллар мотт ларбан бу, Rocky Media Center кхинан хьалхарчу хенахь цу моттца болх беш хир бу.</value></data>
   <data name="LanguageGerman.Content" xml:space="preserve"><value>Немецкий</value></data>
   <data name="LanguageEnglish.Content" xml:space="preserve"><value>Английский</value></data>
   <data name="LanguageArabic.Content" xml:space="preserve"><value>Арабский</value></data>
@@ -36,7 +36,7 @@
   <data name="LanguageChechen.Content" xml:space="preserve"><value>Нохчийн</value></data>
   <data name="LanguagePersian.Content" xml:space="preserve"><value>Персидский</value></data>
   <data name="LanguageLatvian.Content" xml:space="preserve"><value>Латышский</value></data>
-  <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>Кхин мотт программа чохь дӀадахьархьама NEBULA Windows кхин хьалха йаккха.</value></data>
+  <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>Кхин мотт программа чохь дӀадахьархьама Rocky Media Center кхин хьалха йаккха.</value></data>
   <data name="ModuleLiveDescription" xml:space="preserve"><value>Лайна ТВ-каналаш, плейлисташ а, трансляцеш а хьажа а, лелош а хир ду кхуза.</value></data>
   <data name="ModuleRadioDescription" xml:space="preserve"><value>Радиостанцеш лаха, декъашхойн тӀехьажарш ларде а, радио ладогӀа а хир ду кхуза.</value></data>
   <data name="ModuleMusicDescription" xml:space="preserve"><value>Хьан локальни музыкальни библиотека, плейлисташ а, воспроизведенин тӀехьажарш а кхуза хир ду.</value></data>
@@ -140,7 +140,7 @@
   <data name="WebLimit" xml:space="preserve"><value>Итт агӀо бен йиш яц.</value></data>
   <data name="WebAdded" xml:space="preserve"><value>Ӏалашйина.</value></data>
   <data name="WebRemoved" xml:space="preserve"><value>ДӀаяьккхина.</value></data>
-  <data name="WebClearInfo" xml:space="preserve"><value>NEBULA браузеран истори, cookie, хаамаш дӀабаха? Хаьржинарш дуьсу.</value></data>
+  <data name="WebClearInfo" xml:space="preserve"><value>Rocky Media Center браузеран истори, cookie, хаамаш дӀабаха? Хаьржинарш дуьсу.</value></data>
   <data name="WebCleared" xml:space="preserve"><value>Хаамаш дӀабаьхна.</value></data>
   <data name="WebClearLabel" xml:space="preserve"><value>Хаамаш цӀанбe</value></data>
   <data name="WebMedia.Content" xml:space="preserve"><value>Медиа</value></data>
@@ -153,7 +153,7 @@
   <data name="SleepName" xml:space="preserve"><value>Набар таймер</value></data>
   <data name="SleepHourLabel.Text" xml:space="preserve"><value>Сахьаташ</value></data>
   <data name="SleepMinuteLabel.Text" xml:space="preserve"><value>Миноташ</value></data>
-  <data name="SleepClose.Content" xml:space="preserve"><value>Чекхъяьлча NEBULA дӀакъовла</value></data>
+  <data name="SleepClose.Content" xml:space="preserve"><value>Чекхъяьлча Rocky Media Center дӀакъовла</value></data>
   <data name="SleepStart" xml:space="preserve"><value>Доладелла</value></data>
   <data name="SleepCancel.Content" xml:space="preserve"><value>Юхадаккха</value></data>
   <data name="NavDivx.Content" xml:space="preserve"><value>DivX</value></data>
@@ -168,7 +168,7 @@
   <data name="DivxFullScreen" xml:space="preserve"><value>Йуьзна экран</value></data>
   <data name="DivxExitFullScreen" xml:space="preserve"><value>Йуьзна экранора аравала</value></data>
   <data name="NavCommander.Content" xml:space="preserve"><value>Commander</value></data>
-  <data name="PageCommander" xml:space="preserve"><value>NEBULA Commander</value></data>
+  <data name="PageCommander" xml:space="preserve"><value>Rocky Commander</value></data>
   <data name="CommanderLeft" xml:space="preserve"><value>Аьрру</value></data>
   <data name="CommanderRight" xml:space="preserve"><value>Атту</value></data>
   <data name="CommanderSource" xml:space="preserve"><value>ХЬОСТ</value></data>
@@ -258,7 +258,7 @@
   <data name="EbookCount" xml:space="preserve"><value>Книжкаш:</value></data>
   <data name="EbookError" xml:space="preserve"><value>ГӀалат: файл, формат я лело моттиг таллая.</value></data>
   <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>Книжка дӀаяккха</value></data>
-  <data name="EbookRemoveConfirm" xml:space="preserve"><value>NEBULA-н копи а цуьнан кеп а бен дӀа йоьлу. Оригинал файл йисна ю.</value></data>
+  <data name="EbookRemoveConfirm" xml:space="preserve"><value>Rocky Media Center-н копи а цуьнан кеп а бен дӀа йоьлу. Оригинал файл йисна ю.</value></data>
   <data name="EpubAa.Content" xml:space="preserve"><value>Aa</value></data>
   <data name="EpubSettingsTitle" xml:space="preserve"><value>Йеша йозанаш</value></data>
   <data name="EpubSize" xml:space="preserve"><value>Жима хьажор</value></data>
@@ -297,7 +297,7 @@
   <data name="AlarmRingingTitle.Text" xml:space="preserve"><value>Ӏуьйре дика хуьлда!</value></data>
   <data name="AlarmStop.Content" xml:space="preserve"><value>СОЦА</value></data>
   <data name="AlarmTitle.Text" xml:space="preserve"><value>Радио-сахьт</value></data>
-  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>NEBULA схьайийлина, гӀирс гӀаттина хила беза. Программа дӀакъевлина, гӀирс наб йина я дӀабаьккхина делахь сахьт гӀора дац; наб таймеран программа дӀа ма къовла.</value></data>
+  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>Rocky Media Center схьайийлина, гӀирс гӀаттина хила беза. Программа дӀакъевлина, гӀирс наб йина я дӀабаьккхина делахь сахьт гӀора дац; наб таймеран программа дӀа ма къовла.</value></data>
   <data name="AlarmNew.Content" xml:space="preserve"><value>Сахьт тӀетоха</value></data>
   <data name="AlarmEdit.Content" xml:space="preserve"><value>Хийца</value></data>
   <data name="AlarmDelete.Content" xml:space="preserve"><value>ДӀаяккха</value></data>
@@ -310,7 +310,7 @@
   <data name="AlarmEnable" xml:space="preserve"><value>Лело</value></data>
   <data name="AlarmDisable" xml:space="preserve"><value>ДӀадаккха</value></data>
   <data name="AlarmRepeat" xml:space="preserve"><value>Йуха</value></data>
-  <data name="AlarmDefaultTone" xml:space="preserve"><value>NEBULA-н стандарт аз</value></data>
+  <data name="AlarmDefaultTone" xml:space="preserve"><value>Rocky Media Center-н стандарт аз</value></data>
   <data name="AlarmChooseTone" xml:space="preserve"><value>Аудио файл харжа</value></data>
   <data name="AlarmRepeatHint" xml:space="preserve"><value>Денош хаьржадоцуш цкъа бен дац.</value></data>
   <data name="AlarmNoFavorites" xml:space="preserve"><value>Йиш йолуш радио станци харжа.</value></data>
@@ -371,7 +371,7 @@
   <data name="MusicImportSkipped" xml:space="preserve"><value>Трекаш доцу мугӀарш:</value></data>
   <data name="MusicImportReplaced" xml:space="preserve"><value>Цхьана цӀера мугӀарш хийца:</value></data>
   <data name="MusicImportConfirm" xml:space="preserve"><value>Локальни индекс йина трекаш бен ца догӀу. Цхьана цӀера мугӀарш хийцина; оригинал файлаш йисна.</value></data>
-  <data name="MusicImportTitle" xml:space="preserve"><value>NEBULA-н плейлист копи импорт</value></data>
+  <data name="MusicImportTitle" xml:space="preserve"><value>Rocky Media Center-н плейлист копи импорт</value></data>
   <data name="MusicImportApply" xml:space="preserve"><value>Импорт</value></data>
   <data name="MusicImportError" xml:space="preserve"><value>Плейлист копи импорт ян ца хилла.</value></data>
   <data name="MusicResume.Content" xml:space="preserve"><value>ДӀадахьа</value></data>
@@ -417,13 +417,13 @@
   <data name="RadioSpectrumFallback" xml:space="preserve"><value>Жима спектр ца кхочуш – стандартан плеер</value></data>
   <data name="MiniRadioOpen.Content" xml:space="preserve"><value>Радио-мини</value></data>
   <data name="MiniMusicOpen.Content" xml:space="preserve"><value>Музыка-мини</value></data>
-  <data name="MiniRadioTitle" xml:space="preserve"><value>NEBULA Радио-мини</value></data>
-  <data name="MiniMusicTitle" xml:space="preserve"><value>NEBULA Музыка-мини</value></data>
+  <data name="MiniRadioTitle" xml:space="preserve"><value>Rocky Радио-мини</value></data>
+  <data name="MiniMusicTitle" xml:space="preserve"><value>Rocky Музыка-мини</value></data>
   <data name="MiniFavorites" xml:space="preserve"><value>Харжина радиостанцеш</value></data>
   <data name="MiniPlaylists" xml:space="preserve"><value>Плейлисташ</value></data>
   <data name="MiniAlwaysTop" xml:space="preserve"><value>Дайм а лакхахь</value></data>
   <data name="MiniMinutes" xml:space="preserve"><value>Миноташ</value></data>
-  <data name="MiniTimerNote" xml:space="preserve"><value>Таймеро хӀара локхар бен ца соцу. NEBULA дӀадийна хила деза.</value></data>
+  <data name="MiniTimerNote" xml:space="preserve"><value>Таймеро хӀара локхар бен ца соцу. Rocky Media Center дӀадийна хила деза.</value></data>
   <data name="DeviceCodecs.Content" xml:space="preserve"><value>Кодекш</value></data>
   <data name="DeviceCodecTitle" xml:space="preserve"><value>ДӀахӀиттийна декодераш</value></data>
   <data name="DeviceCodecNote" xml:space="preserve"><value>Windows-о дӀахӀиттийна аудио- а, видео-декодераш гайта. ХӀара фаьйл хӀора дӀаяларан я аппаратни сихо гаранти яц.</value></data>
@@ -441,16 +441,16 @@
   <data name="BackupCancelPending.Content" xml:space="preserve"><value>Хьалха гӀоьттина меттахӀоттар дӀадаккха</value></data>
   <data name="BackupApplied" xml:space="preserve"><value>Копи меттахӀоттийна. Хьалхара настройки къаьсттина лардина.</value></data>
   <data name="BackupRolledBack" xml:space="preserve"><value>МеттахӀоттар ца кхочуш хилла; хьалхара настройки юха хӀиттийна.</value></data>
-  <data name="BackupQueued" xml:space="preserve"><value>МеттахӀоттар планехь ду. NEBULA массо кор дӀакъовла, приложения юха йолае.</value></data>
+  <data name="BackupQueued" xml:space="preserve"><value>МеттахӀоттар планехь ду. Rocky Media Center массо кор дӀакъовла, приложения юха йолае.</value></data>
   <data name="BackupFailed" xml:space="preserve"><value>Копи хила йиш яц я файл нийса яц. Долош долу меттахӀоттар дӀа ма даккха.</value></data>
   <data name="BackupExported" xml:space="preserve"><value>Копи ларйина.</value></data>
   <data name="BackupCounts" xml:space="preserve"><value>Листаш: {0} · каналаш: {1}&#10;ТВ-программа: {2} · логотипаш: {3}&#10;Радион хаьржинарш: {4} · браузер: {5}</value></data>
-  <data name="BackupConfirm" xml:space="preserve"><value>ХӀара пхи дакъа кхин йолалуш хийцадо. Хьалха карара настройки ларйо. NEBULA массо кор дӀакъовла. Медиа а, къайла хаамаш а ца хийцо.</value></data>
+  <data name="BackupConfirm" xml:space="preserve"><value>ХӀара пхи дакъа кхин йолалуш хийцадо. Хьалха карара настройки ларйо. Rocky Media Center массо кор дӀакъовла. Медиа а, къайла хаамаш а ца хийцо.</value></data>
   <data name="BackupDialogTitle" xml:space="preserve"><value>Копи меттахӀоттае</value></data>
   <data name="BackupQueueAction" xml:space="preserve"><value>МеттахӀоттар план тӀе хӀоттаде</value></data>
   <data name="BackupCancelConfirm" xml:space="preserve"><value>Доладелла доцу меттахӀоттар дӀадаккхий? Карара настройки ларйо.</value></data>
   <data name="BackupCancelled" xml:space="preserve"><value>Планехь долу меттахӀоттар дӀадаьккхина.</value></data>
-  <data name="BackupRecoveryRequired" xml:space="preserve"><value>МеттахӀоттар кхерамза кхочушдан ца делла. NEBULA массо кор дӀакъовла, юха йолае. Хьалхара копи а журнал а лардина. Настройки ларъян модулаш дӀа ца йелли.</value></data>
+  <data name="BackupRecoveryRequired" xml:space="preserve"><value>МеттахӀоттар кхерамза кхочушдан ца делла. Rocky Media Center массо кор дӀакъовла, юха йолае. Хьалхара копи а журнал а лардина. Настройки ларъян модулаш дӀа ца йелли.</value></data>
   <data name="BackupCancelActionLabel" xml:space="preserve"><value>МеттахӀоттар дӀадаккха</value></data>
   <data name="DiagnosticHeading.Text" xml:space="preserve"><value>Диагностикин журнал</value></data>
   <data name="DiagnosticIntro.Text" xml:space="preserve"><value>Волюнца, стандартехь дӀадаьккхина. UTC ханца йукъара модулийн/хиллачу хӀуманийн кодаш бен дац; URL, файлийн цӀераш, къайла хаамаш дац. Локалехь 2 MiB алсам дац, телеметри яц.</value></data>
@@ -483,7 +483,7 @@
   <data name="DivxExternalHint" xml:space="preserve"><value>Оьшуш хилча, хӀара йукъара файллан Windows-ин кхин плеер харжа. Цу плееран шен историн настройки лелало.</value></data>
   <data name="DivxExternalChanged" xml:space="preserve"><value>Файл хийцина я локалехь яц. Юха харжа.</value></data>
   <data name="DivxExternalUnavailable" xml:space="preserve"><value>Кхин плеер ца йолаяьккхина.</value></data>
-  <data name="AboutOpen.Content" xml:space="preserve"><value>NEBULA-н хьокъехь</value></data>
+  <data name="AboutOpen.Content" xml:space="preserve"><value>Rocky Media Center-н хьокъехь</value></data>
   <data name="AboutTagline" xml:space="preserve"><value>Хьан медиа-юкъра</value></data>
   <data name="AboutVersion" xml:space="preserve"><value>Приложенин верси</value></data>
   <data name="AboutArchitecture" xml:space="preserve"><value>Архитектура</value></data>
@@ -492,7 +492,7 @@
   <data name="AboutDeveloper" xml:space="preserve"><value>Кхолларалла</value></data>
   <data name="AboutThanks" xml:space="preserve"><value>Дел реза хуьлда дӀайеллина код йолу проекташна а, уьш ларъеш болчарна а</value></data>
   <data name="AboutNotices" xml:space="preserve"><value>Йукъаяьхна библиотекашкахь лицензийн тексташ THIRD_PARTY_NOTICES папкехь ду.</value></data>
-  <data name="AboutTitle" xml:space="preserve"><value>NEBULA-н хьокъехь</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>Rocky Media Center-н хьокъехь</value></data>
   <data name="WebSourceAction.Content" xml:space="preserve"><value>АгӀонан код</value></data>
   <data name="WebSourceTitle" xml:space="preserve"><value>АгӀонан код</value></data>
   <data name="WebSourceDom" xml:space="preserve"><value>ХӀинца йолу HTML структура (DOM)</value></data>

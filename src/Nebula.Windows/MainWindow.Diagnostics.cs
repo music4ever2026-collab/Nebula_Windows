@@ -106,7 +106,7 @@ public sealed partial class MainWindow
         if(!BeginDiagnostic())return;
         try
         {
-            var picker=new FileSavePicker{SuggestedFileName="NEBULA-Diagnostics-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")};
+            var picker=new FileSavePicker{SuggestedFileName="Rocky-Media-Center-Diagnostics-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")};
             WinRT.Interop.InitializeWithWindow.Initialize(picker,WinRT.Interop.WindowNative.GetWindowHandle(this));
             picker.FileTypeChoices.Add("TXT",new List<string>{".txt"});
             var file=await picker.PickSaveFileAsync();

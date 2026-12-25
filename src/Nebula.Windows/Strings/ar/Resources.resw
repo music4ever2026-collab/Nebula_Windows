@@ -6,26 +6,26 @@
   <data name="NavMusic.Content" xml:space="preserve"><value>الموسيقى</value></data>
   <data name="NavSettings.Content" xml:space="preserve"><value>الإعدادات</value></data>
   <data name="NavBrowser.Content" xml:space="preserve"><value>المتصفح</value></data>
-  <data name="WelcomeTitle.Text" xml:space="preserve"><value>مرحبًا بك في NEBULA</value></data>
+  <data name="WelcomeTitle.Text" xml:space="preserve"><value>مرحبًا بك في Rocky Media Center</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>مركز الوسائط الخاص بك لنظام Windows</value></data>
   <data name="CardLiveTitle.Text" xml:space="preserve"><value>البث التلفزيوني المباشر</value></data>
   <data name="CardLiveBody.Text" xml:space="preserve"><value>التلفزيون والبث المباشر</value></data>
   <data name="CardRadioTitle.Text" xml:space="preserve"><value>الراديو</value></data>
   <data name="CardRadioBody.Text" xml:space="preserve"><value>ابحث عن المحطات واستمع إليها</value></data>
   <data name="CardBrowserTitle.Text" xml:space="preserve"><value>المتصفح</value></data>
-  <data name="CardBrowserBody.Text" xml:space="preserve"><value>الويب مباشرة داخل NEBULA</value></data>
+  <data name="CardBrowserBody.Text" xml:space="preserve"><value>الويب مباشرة داخل Rocky Media Center</value></data>
   <data name="FoundationTitle.Text" xml:space="preserve"><value>لقد بدأت الرحلة.</value></data>
   <data name="FoundationBody.Text" xml:space="preserve"><value>أصبحت واجهة Windows الأساسية جاهزة. وحدات الوسائط قادمة لاحقًا، بدءًا من البث والمتصفح.</value></data>
-  <data name="Footer.Text" xml:space="preserve"><value>NEBULA Windows • إصدار التطوير</value></data>
-  <data name="PageHome" xml:space="preserve"><value>مرحبًا بك في NEBULA</value></data>
+  <data name="Footer.Text" xml:space="preserve"><value>Rocky Media Center • إصدار التطوير</value></data>
+  <data name="PageHome" xml:space="preserve"><value>مرحبًا بك في Rocky Media Center</value></data>
   <data name="PageLive" xml:space="preserve"><value>البث التلفزيوني المباشر</value></data>
   <data name="PageRadio" xml:space="preserve"><value>الراديو</value></data>
   <data name="PageMusic" xml:space="preserve"><value>الموسيقى</value></data>
   <data name="PageBrowser" xml:space="preserve"><value>المتصفح</value></data>
   <data name="PageSettings" xml:space="preserve"><value>الإعدادات</value></data>
-  <data name="PageDefault" xml:space="preserve"><value>NEBULA</value></data>
+  <data name="PageDefault" xml:space="preserve"><value>Rocky Media Center</value></data>
   <data name="SettingsLanguage.Text" xml:space="preserve"><value>لغة التطبيق</value></data>
-  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>يتم حفظ اللغة المحددة واستخدامها عند تشغيل NEBULA Windows في المرة القادمة.</value></data>
+  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>يتم حفظ اللغة المحددة واستخدامها عند تشغيل Rocky Media Center في المرة القادمة.</value></data>
   <data name="LanguageGerman.Content" xml:space="preserve"><value>الألمانية</value></data>
   <data name="LanguageEnglish.Content" xml:space="preserve"><value>الإنجليزية</value></data>
   <data name="LanguageArabic.Content" xml:space="preserve"><value>العربية</value></data>
@@ -36,7 +36,7 @@
   <data name="LanguageChechen.Content" xml:space="preserve"><value>الشيشانية</value></data>
   <data name="LanguagePersian.Content" xml:space="preserve"><value>الفارسية</value></data>
   <data name="LanguageLatvian.Content" xml:space="preserve"><value>اللاتفية</value></data>
-  <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>يرجى إعادة تشغيل NEBULA Windows لتطبيق اللغة الجديدة في جميع أنحاء التطبيق.</value></data>
+  <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>يرجى إعادة تشغيل Rocky Media Center لتطبيق اللغة الجديدة في جميع أنحاء التطبيق.</value></data>
   <data name="ModuleLiveDescription" xml:space="preserve"><value>ستتم إدارة قنوات التلفزيون المباشر وقوائم التشغيل والبث هنا.</value></data>
   <data name="ModuleRadioDescription" xml:space="preserve"><value>اكتشف محطات الراديو ونظّم المفضلة واستمع إلى الراديو هنا.</value></data>
   <data name="ModuleMusicDescription" xml:space="preserve"><value>ستجد هنا مكتبة الموسيقى المحلية وقوائم التشغيل وأدوات التحكم في التشغيل.</value></data>
@@ -140,7 +140,7 @@
   <data name="WebLimit" xml:space="preserve"><value>عشر صفحات مفضلة كحد أقصى.</value></data>
   <data name="WebAdded" xml:space="preserve"><value>تم الحفظ.</value></data>
   <data name="WebRemoved" xml:space="preserve"><value>تمت الإزالة.</value></data>
-  <data name="WebClearInfo" xml:space="preserve"><value>هل تريد مسح السجل وملفات تعريف الارتباط وبيانات متصفح NEBULA؟ ستبقى المفضلة.</value></data>
+  <data name="WebClearInfo" xml:space="preserve"><value>هل تريد مسح السجل وملفات تعريف الارتباط وبيانات متصفح Rocky Media Center؟ ستبقى المفضلة.</value></data>
   <data name="WebCleared" xml:space="preserve"><value>تم مسح البيانات.</value></data>
   <data name="WebClearLabel" xml:space="preserve"><value>مسح البيانات</value></data>
   <data name="WebMedia.Content" xml:space="preserve"><value>الوسائط</value></data>
@@ -153,7 +153,7 @@
   <data name="SleepName" xml:space="preserve"><value>مؤقت النوم</value></data>
   <data name="SleepHourLabel.Text" xml:space="preserve"><value>ساعات</value></data>
   <data name="SleepMinuteLabel.Text" xml:space="preserve"><value>دقائق</value></data>
-  <data name="SleepClose.Content" xml:space="preserve"><value>إغلاق NEBULA عند الانتهاء</value></data>
+  <data name="SleepClose.Content" xml:space="preserve"><value>إغلاق Rocky Media Center عند الانتهاء</value></data>
   <data name="SleepStart" xml:space="preserve"><value>بدء</value></data>
   <data name="SleepCancel.Content" xml:space="preserve"><value>إلغاء</value></data>
   <data name="NavDivx.Content" xml:space="preserve"><value>DivX</value></data>
@@ -168,7 +168,7 @@
   <data name="DivxFullScreen" xml:space="preserve"><value>ملء الشاشة</value></data>
   <data name="DivxExitFullScreen" xml:space="preserve"><value>الخروج من ملء الشاشة</value></data>
   <data name="NavCommander.Content" xml:space="preserve"><value>Commander</value></data>
-  <data name="PageCommander" xml:space="preserve"><value>NEBULA Commander</value></data>
+  <data name="PageCommander" xml:space="preserve"><value>Rocky Commander</value></data>
   <data name="CommanderLeft" xml:space="preserve"><value>يسار</value></data>
   <data name="CommanderRight" xml:space="preserve"><value>يمين</value></data>
   <data name="CommanderSource" xml:space="preserve"><value>المصدر</value></data>
@@ -258,7 +258,7 @@
   <data name="EbookCount" xml:space="preserve"><value>الكتب:</value></data>
   <data name="EbookError" xml:space="preserve"><value>تعذرت العملية: تحقق من الملف أو التنسيق أو مساحة التخزين.</value></data>
   <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>إزالة الكتاب</value></data>
-  <data name="EbookRemoveConfirm" xml:space="preserve"><value>تُزال نسخة NEBULA وغلافها فقط. يبقى الملف الأصلي.</value></data>
+  <data name="EbookRemoveConfirm" xml:space="preserve"><value>تُزال نسخة Rocky Media Center وغلافها فقط. يبقى الملف الأصلي.</value></data>
   <data name="EpubAa.Content" xml:space="preserve"><value>Aa</value></data>
   <data name="EpubSettingsTitle" xml:space="preserve"><value>إعدادات القراءة</value></data>
   <data name="EpubSize" xml:space="preserve"><value>حجم الخط</value></data>
@@ -297,7 +297,7 @@
   <data name="AlarmRingingTitle.Text" xml:space="preserve"><value>صباح الخير!</value></data>
   <data name="AlarmStop.Content" xml:space="preserve"><value>إيقاف</value></data>
   <data name="AlarmTitle.Text" xml:space="preserve"><value>منبه الراديو</value></data>
-  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>يجب أن يبقى NEBULA مفتوحًا والجهاز مستيقظًا. لا يُضمن المنبه عند إغلاق التطبيق أو سكون الجهاز أو إيقافه؛ لا تدع مؤقت النوم يغلق التطبيق.</value></data>
+  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>يجب أن يبقى Rocky Media Center مفتوحًا والجهاز مستيقظًا. لا يُضمن المنبه عند إغلاق التطبيق أو سكون الجهاز أو إيقافه؛ لا تدع مؤقت النوم يغلق التطبيق.</value></data>
   <data name="AlarmNew.Content" xml:space="preserve"><value>إضافة منبه</value></data>
   <data name="AlarmEdit.Content" xml:space="preserve"><value>تعديل</value></data>
   <data name="AlarmDelete.Content" xml:space="preserve"><value>حذف</value></data>
@@ -310,7 +310,7 @@
   <data name="AlarmEnable" xml:space="preserve"><value>تفعيل</value></data>
   <data name="AlarmDisable" xml:space="preserve"><value>تعطيل</value></data>
   <data name="AlarmRepeat" xml:space="preserve"><value>تكرار</value></data>
-  <data name="AlarmDefaultTone" xml:space="preserve"><value>نغمة NEBULA الافتراضية</value></data>
+  <data name="AlarmDefaultTone" xml:space="preserve"><value>نغمة Rocky Media Center الافتراضية</value></data>
   <data name="AlarmChooseTone" xml:space="preserve"><value>اختيار ملف صوتي</value></data>
   <data name="AlarmRepeatHint" xml:space="preserve"><value>عدم اختيار أيام يعني مرة واحدة.</value></data>
   <data name="AlarmNoFavorites" xml:space="preserve"><value>احفظ أو اختر محطة راديو مفضلة.</value></data>
@@ -371,7 +371,7 @@
   <data name="MusicImportSkipped" xml:space="preserve"><value>القوائم دون مقاطع مطابقة:</value></data>
   <data name="MusicImportReplaced" xml:space="preserve"><value>استبدال القوائم بنفس الاسم:</value></data>
   <data name="MusicImportConfirm" xml:space="preserve"><value>تتم مطابقة المقاطع المحلية المفهرسة فقط. تُستبدل القوائم بنفس الاسم وتبقى الملفات الأصلية.</value></data>
-  <data name="MusicImportTitle" xml:space="preserve"><value>استيراد نسخة قوائم NEBULA</value></data>
+  <data name="MusicImportTitle" xml:space="preserve"><value>استيراد نسخة قوائم Rocky Media Center</value></data>
   <data name="MusicImportApply" xml:space="preserve"><value>استيراد</value></data>
   <data name="MusicImportError" xml:space="preserve"><value>تعذر استيراد النسخة الاحتياطية.</value></data>
   <data name="MusicResume.Content" xml:space="preserve"><value>متابعة</value></data>
@@ -417,13 +417,13 @@
   <data name="RadioSpectrumFallback" xml:space="preserve"><value>الطيف المباشر غير متاح – المشغل القياسي</value></data>
   <data name="MiniRadioOpen.Content" xml:space="preserve"><value>راديو مصغر</value></data>
   <data name="MiniMusicOpen.Content" xml:space="preserve"><value>موسيقى مصغرة</value></data>
-  <data name="MiniRadioTitle" xml:space="preserve"><value>NEBULA راديو مصغر</value></data>
-  <data name="MiniMusicTitle" xml:space="preserve"><value>NEBULA موسيقى مصغرة</value></data>
+  <data name="MiniRadioTitle" xml:space="preserve"><value>Rocky راديو مصغر</value></data>
+  <data name="MiniMusicTitle" xml:space="preserve"><value>Rocky موسيقى مصغرة</value></data>
   <data name="MiniFavorites" xml:space="preserve"><value>محطات الراديو المفضلة</value></data>
   <data name="MiniPlaylists" xml:space="preserve"><value>قوائم التشغيل</value></data>
   <data name="MiniAlwaysTop" xml:space="preserve"><value>دائمًا في المقدمة</value></data>
   <data name="MiniMinutes" xml:space="preserve"><value>دقائق</value></data>
-  <data name="MiniTimerNote" xml:space="preserve"><value>يوقف المؤقت هذا التشغيل فقط. يجب أن يظل NEBULA مفتوحًا.</value></data>
+  <data name="MiniTimerNote" xml:space="preserve"><value>يوقف المؤقت هذا التشغيل فقط. يجب أن يظل Rocky Media Center مفتوحًا.</value></data>
   <data name="DeviceCodecs.Content" xml:space="preserve"><value>الترميزات</value></data>
   <data name="DeviceCodecTitle" xml:space="preserve"><value>وحدات فك الترميز المثبتة</value></data>
   <data name="DeviceCodecNote" xml:space="preserve"><value>يعرض Windows وحدات فك ترميز الصوت والفيديو المثبتة. لا يضمن ذلك تشغيل كل ملف أو تسريع الأجهزة.</value></data>
@@ -441,16 +441,16 @@
   <data name="BackupCancelPending.Content" xml:space="preserve"><value>إلغاء الاستعادة المعلقة</value></data>
   <data name="BackupApplied" xml:space="preserve"><value>تمت الاستعادة. حُفظت الإعدادات السابقة بشكل منفصل.</value></data>
   <data name="BackupRolledBack" xml:space="preserve"><value>فشلت الاستعادة؛ أُعيدت الإعدادات السابقة.</value></data>
-  <data name="BackupQueued" xml:space="preserve"><value>الاستعادة مجدولة. أغلق جميع نوافذ NEBULA وأعد تشغيل التطبيق.</value></data>
+  <data name="BackupQueued" xml:space="preserve"><value>الاستعادة مجدولة. أغلق جميع نوافذ Rocky Media Center وأعد تشغيل التطبيق.</value></data>
   <data name="BackupFailed" xml:space="preserve"><value>النسخ غير متاح أو الملف غير صالح. لا تحذف استعادة بدأت بالفعل.</value></data>
   <data name="BackupExported" xml:space="preserve"><value>تم حفظ النسخة.</value></data>
   <data name="BackupCounts" xml:space="preserve"><value>القوائم: {0} · القنوات: {1}&#10;دليل التلفزيون: {2} · الشعارات: {3}&#10;مفضلات الراديو: {4} · المتصفح: {5}</value></data>
-  <data name="BackupConfirm" xml:space="preserve"><value>ستُستبدل هذه الأقسام الخمسة عند التشغيل التالي. سيُحفظ الإعداد الحالي أولاً. أغلق جميع نوافذ NEBULA. لن تُنقل الوسائط أو البيانات الخاصة.</value></data>
+  <data name="BackupConfirm" xml:space="preserve"><value>ستُستبدل هذه الأقسام الخمسة عند التشغيل التالي. سيُحفظ الإعداد الحالي أولاً. أغلق جميع نوافذ Rocky Media Center. لن تُنقل الوسائط أو البيانات الخاصة.</value></data>
   <data name="BackupDialogTitle" xml:space="preserve"><value>استعادة نسخة احتياطية</value></data>
   <data name="BackupQueueAction" xml:space="preserve"><value>جدولة الاستعادة</value></data>
   <data name="BackupCancelConfirm" xml:space="preserve"><value>إلغاء الاستعادة التي لم تبدأ بعد؟ ستبقى الإعدادات الحالية.</value></data>
   <data name="BackupCancelled" xml:space="preserve"><value>أُلغيت الاستعادة المعلقة.</value></data>
-  <data name="BackupRecoveryRequired" xml:space="preserve"><value>تعذر إكمال الاستعادة بأمان. أغلق جميع نوافذ NEBULA وأعد التشغيل. حُفظت النسخة السابقة وسجل الاستعادة. لن تُفتح الوحدات العادية لحماية الإعدادات.</value></data>
+  <data name="BackupRecoveryRequired" xml:space="preserve"><value>تعذر إكمال الاستعادة بأمان. أغلق جميع نوافذ Rocky Media Center وأعد التشغيل. حُفظت النسخة السابقة وسجل الاستعادة. لن تُفتح الوحدات العادية لحماية الإعدادات.</value></data>
   <data name="BackupCancelActionLabel" xml:space="preserve"><value>إلغاء الاستعادة</value></data>
   <data name="DiagnosticHeading.Text" xml:space="preserve"><value>سجل التشخيص</value></data>
   <data name="DiagnosticIntro.Text" xml:space="preserve"><value>اختياري ومعطل افتراضياً. رموز ثابتة للوحدات والأحداث العامة بتوقيت UTC فقط، دون روابط أو أسماء ملفات أو محتوى خاص. بحد أقصى 2 ميبيبايت محلياً، بلا إرسال بيانات.</value></data>
@@ -483,7 +483,7 @@
   <data name="DivxExternalHint" xml:space="preserve"><value>يمكنك عند الحاجة اختيار مشغل Windows آخر لهذا الملف العام. تنطبق إعدادات السجل الخاصة بذلك المشغل.</value></data>
   <data name="DivxExternalChanged" xml:space="preserve"><value>تغير الملف أو لم يعد متاحاً محلياً. يرجى اختياره مرة أخرى.</value></data>
   <data name="DivxExternalUnavailable" xml:space="preserve"><value>لم يتم تشغيل مشغل آخر.</value></data>
-  <data name="AboutOpen.Content" xml:space="preserve"><value>حول NEBULA</value></data>
+  <data name="AboutOpen.Content" xml:space="preserve"><value>حول Rocky Media Center</value></data>
   <data name="AboutTagline" xml:space="preserve"><value>مركز الوسائط الشخصي</value></data>
   <data name="AboutVersion" xml:space="preserve"><value>إصدار التطبيق</value></data>
   <data name="AboutArchitecture" xml:space="preserve"><value>البنية</value></data>
@@ -492,7 +492,7 @@
   <data name="AboutDeveloper" xml:space="preserve"><value>التطوير</value></data>
   <data name="AboutThanks" xml:space="preserve"><value>شكراً لمشروعات المصادر المفتوحة والقائمين عليها</value></data>
   <data name="AboutNotices" xml:space="preserve"><value>توجد نصوص تراخيص المكتبات الحرة المرفقة في مجلد THIRD_PARTY_NOTICES.</value></data>
-  <data name="AboutTitle" xml:space="preserve"><value>حول NEBULA</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>حول Rocky Media Center</value></data>
   <data name="WebSourceAction.Content" xml:space="preserve"><value>شفرة الصفحة</value></data>
   <data name="WebSourceTitle" xml:space="preserve"><value>شفرة الصفحة المصدرية</value></data>
   <data name="WebSourceDom" xml:space="preserve"><value>بنية HTML الحالية للصفحة (DOM)</value></data>

@@ -53,7 +53,7 @@ public sealed partial class MainWindow
         top.ColumnDefinitions.Add(new ColumnDefinition{Width=GridLength.Auto});
         var back=new Button{Content=CockpitT("CockpitBack"),MinHeight=42};
         back.Click+=(_,_)=>CloseCockpit();top.Children.Add(back);
-        var title=new TextBlock{Text="NEBULA",Foreground=new SolidColorBrush(new global::Windows.UI.Color{A=255,R=105,G=201,B=255}),FontSize=22,
+        var title=new TextBlock{Text=_resources.GetString("PageDefault"),Foreground=new SolidColorBrush(new global::Windows.UI.Color{A=255,R=105,G=201,B=255}),FontSize=22,
             TextTrimming=TextTrimming.CharacterEllipsis,VerticalAlignment=VerticalAlignment.Center};
         Grid.SetColumn(title,1);top.Children.Add(title);
         _cockpitTime=new TextBlock{FontSize=22,VerticalAlignment=VerticalAlignment.Center,Foreground=title.Foreground};
@@ -75,7 +75,7 @@ public sealed partial class MainWindow
         }
         _cockpitPlay=Add(CockpitT("MusicEqPlay"),(_,args)=>CockpitTogglePlayback(args));
         _cockpitStop=Add(CockpitT("CockpitStop"),(_,_)=>{if(mode=="radio")StopRadio();else StopMusic();RefreshCockpit();});
-        _cockpitSelect=new ComboBox{Header=CockpitT("CockpitSkins"),ItemsSource=RadioSkinCatalog.Names,MinWidth=160,VerticalAlignment=VerticalAlignment.Center};
+        _cockpitSelect=new ComboBox{Header=CockpitT("CockpitSkins"),ItemsSource=RadioSkinCatalog.Choices,DisplayMemberPath=nameof(RadioSkinChoice.Label),MinWidth=160,VerticalAlignment=VerticalAlignment.Center};
         actions.Children.Add(_cockpitSelect);
         Add(CockpitT("SleepName"),(sender,_)=>{if(sender is FrameworkElement anchor)SleepButton.Flyout?.ShowAt(anchor);});
         Add(CockpitT("CockpitAlarm"),(_,_)=>OpenCockpitAlarm());
@@ -94,7 +94,7 @@ public sealed partial class MainWindow
 
         string chosen;
         try{chosen=RadioSkinCatalog.Read(CockpitPath(mode));}catch(Exception){chosen=RadioSkinCatalog.Names[0];}
-        _cockpitInit=true;_cockpitSelect.SelectedItem=chosen;_cockpitInit=false;
+        _cockpitInit=true;_cockpitSelect.SelectedItem=RadioSkinCatalog.Choices.First(x=>x.Key==chosen);_cockpitInit=false;
         _cockpitSelect.SelectionChanged+=CockpitSelectionChanged;
         _=ChangeCockpitSkinAsync(chosen);
         _cockpitClock.Start();RefreshCockpit();
@@ -103,10 +103,10 @@ public sealed partial class MainWindow
 
     private async void CockpitSelectionChanged(object sender,SelectionChangedEventArgs e)
     {
-        if(_cockpitInit||_cockpitMode==null||!ReferenceEquals(sender,_cockpitSelect)||_cockpitSelect?.SelectedItem is not string choice)return;
-        try{RadioSkinCatalog.Save(CockpitPath(_cockpitMode),choice);}
+        if(_cockpitInit||_cockpitMode==null||!ReferenceEquals(sender,_cockpitSelect)||_cockpitSelect?.SelectedItem is not RadioSkinChoice choice)return;
+        try{RadioSkinCatalog.Save(CockpitPath(_cockpitMode),choice.Key);}
         catch(Exception){}
-        await ChangeCockpitSkinAsync(choice);
+        await ChangeCockpitSkinAsync(choice.Key);
     }
 
     private async Task ChangeCockpitSkinAsync(string choice)

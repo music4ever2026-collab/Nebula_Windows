@@ -4,6 +4,10 @@
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
     <RootNamespace>Nebula.Windows</RootNamespace>
+    <Product>Rocky Media Center</Product>
+    <AssemblyTitle>Rocky Media Center</AssemblyTitle>
+    <FileVersion>1.2.0.0</FileVersion>
+    <InformationalVersion>1.2.0</InformationalVersion>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets/Brand/NEBULA.ico</ApplicationIcon>
     <Platforms>x86;x64;ARM64</Platforms>
@@ -18,6 +22,8 @@
     <NebulaEdition Condition="'$(NebulaEdition)' == ''">Public</NebulaEdition>
     <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**;bin-personal/**;obj-personal/**</DefaultItemExcludes>
     <AssemblyName Condition="'$(NebulaEdition)' == 'Personal'">Nebula.Windows.Personal</AssemblyName>
+    <Product Condition="'$(NebulaEdition)' == 'Personal'">Rocky Media Center Personal</Product>
+    <AssemblyTitle Condition="'$(NebulaEdition)' == 'Personal'">Rocky Media Center Personal</AssemblyTitle>
     <DefineConstants Condition="'$(NebulaEdition)' == 'Personal'">$(DefineConstants);NEBULA_PERSONAL</DefineConstants>
   </PropertyGroup>
   <!-- The public matrix physically excludes Personal sources and resources. -->

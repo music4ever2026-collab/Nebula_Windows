@@ -4,5 +4,5 @@ namespace Nebula.Windows.Personal;
 // the actual compiled output, not merely a hidden menu.
 internal static class PersonalEditionMarker
 {
-    internal const string EditionName="NEBULA Personal";
+    internal const string EditionName="Rocky Media Center Personal";
 }

@@ -49,7 +49,7 @@ public sealed partial class MainWindow
         if(!BeginBackup())return;
         try
         {
-            var picker=new FileSavePicker{SuggestedFileName="NEBULA-Windows-Backup-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")};
+            var picker=new FileSavePicker{SuggestedFileName="Rocky-Media-Center-Windows-Backup-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")};
             WinRT.Interop.InitializeWithWindow.Initialize(picker,WinRT.Interop.WindowNative.GetWindowHandle(this));
             picker.FileTypeChoices.Add("JSON",new List<string>{".json"});
             var selected=await picker.PickSaveFileAsync();

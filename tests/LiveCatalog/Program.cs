@@ -1159,6 +1159,12 @@ try
     Check(RadioSkinCatalog.Read(file)=="NEBULA SKULL BASS","public skin selection persisted");
     File.WriteAllText(file,"NEBULA_VIKING");
     Check(RadioSkinCatalog.Read(file)=="NEBULA VIKING"&&RadioSkinCatalog.Normalize("DJANE")=="DAB SPACE"&&RadioSkinCatalog.Normalize("unknown")=="DAB SPACE","authorized Viking accepted; nonpublic or unknown skin refused");
+    Check(RadioSkinCatalog.Choices.Select(x=>x.Key).SequenceEqual(RadioSkinCatalog.Names)&&
+        RadioSkinCatalog.Choices.Single(x=>x.Key=="NEBULA VIKING").Label=="VIKING"&&
+        RadioSkinCatalog.Choices.Single(x=>x.Key=="NEBULA MUSIC").Label=="ROCKY MUSIC",
+        "rebranded display labels preserve all persisted skin keys");
+    RadioSkinCatalog.Save(file,RadioSkinCatalog.Choices.Single(x=>x.Label=="SKULL BASS").Key);
+    Check(RadioSkinCatalog.Read(file)=="NEBULA SKULL BASS","renamed visible Skull choice preserves technical stored preference");
     RadioSkinCatalog.Save(file,"NEBULA VIKING");
     Check(RadioSkinCatalog.Read(file)=="NEBULA VIKING"&&!RadioSkinCatalog.UsesSpectrum("NEBULA VIKING")&&RadioSkinCatalog.UsesSpectrum("NEBULA PULSE"),"Viking persists and does not request PCM spectrum");
 }

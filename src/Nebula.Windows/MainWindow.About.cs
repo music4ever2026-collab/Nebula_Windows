@@ -28,7 +28,8 @@ public sealed partial class MainWindow
             catch(Exception){}
             panel.Children.Add(new TextBlock{Text=_resources.GetString("PageDefault"),FontSize=26,FontWeight=Microsoft.UI.Text.FontWeights.Bold,HorizontalAlignment=HorizontalAlignment.Center});
             panel.Children.Add(new TextBlock{Text=_resources.GetString("AboutTagline"),TextWrapping=TextWrapping.Wrap,TextAlignment=TextAlignment.Center});
-            string version=Assembly.GetExecutingAssembly().GetName().Version?.ToString(3)??"—";
+            string version=Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]
+                ??Assembly.GetExecutingAssembly().GetName().Version?.ToString(3)??"—";
             string developer="Andre Schlüter"; // same public credit as NEBULA2026
             void Row(string key,string value)=>panel.Children.Add(new TextBlock{Text=_resources.GetString(key)+": "+value,TextWrapping=TextWrapping.Wrap,IsTextSelectionEnabled=true});
             Row("AboutVersion",version);

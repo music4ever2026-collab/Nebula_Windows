@@ -6,26 +6,26 @@
   <data name="NavMusic.Content" xml:space="preserve"><value>Müzik</value></data>
   <data name="NavSettings.Content" xml:space="preserve"><value>Ayarlar</value></data>
   <data name="NavBrowser.Content" xml:space="preserve"><value>Tarayıcı</value></data>
-  <data name="WelcomeTitle.Text" xml:space="preserve"><value>NEBULA'ya hoş geldiniz</value></data>
+  <data name="WelcomeTitle.Text" xml:space="preserve"><value>Rocky Media Center'ya hoş geldiniz</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Windows için medya merkeziniz</value></data>
   <data name="CardLiveTitle.Text" xml:space="preserve"><value>Canlı TV</value></data>
   <data name="CardLiveBody.Text" xml:space="preserve"><value>Televizyon ve yayınlar</value></data>
   <data name="CardRadioTitle.Text" xml:space="preserve"><value>Radyo</value></data>
   <data name="CardRadioBody.Text" xml:space="preserve"><value>İstasyonları bul ve dinle</value></data>
   <data name="CardBrowserTitle.Text" xml:space="preserve"><value>Tarayıcı</value></data>
-  <data name="CardBrowserBody.Text" xml:space="preserve"><value>Web doğrudan NEBULA içinde</value></data>
+  <data name="CardBrowserBody.Text" xml:space="preserve"><value>Web doğrudan Rocky Media Center içinde</value></data>
   <data name="FoundationTitle.Text" xml:space="preserve"><value>Yolculuk başladı.</value></data>
   <data name="FoundationBody.Text" xml:space="preserve"><value>Windows temel arayüzü hazır. Sırada medya modülleri var; önce yayın ve tarayıcı.</value></data>
-  <data name="Footer.Text" xml:space="preserve"><value>NEBULA Windows • Geliştirme sürümü</value></data>
-  <data name="PageHome" xml:space="preserve"><value>NEBULA'ya hoş geldiniz</value></data>
+  <data name="Footer.Text" xml:space="preserve"><value>Rocky Media Center • Geliştirme sürümü</value></data>
+  <data name="PageHome" xml:space="preserve"><value>Rocky Media Center'ya hoş geldiniz</value></data>
   <data name="PageLive" xml:space="preserve"><value>Canlı TV</value></data>
   <data name="PageRadio" xml:space="preserve"><value>Radyo</value></data>
   <data name="PageMusic" xml:space="preserve"><value>Müzik</value></data>
   <data name="PageBrowser" xml:space="preserve"><value>Tarayıcı</value></data>
   <data name="PageSettings" xml:space="preserve"><value>Ayarlar</value></data>
-  <data name="PageDefault" xml:space="preserve"><value>NEBULA</value></data>
+  <data name="PageDefault" xml:space="preserve"><value>Rocky Media Center</value></data>
   <data name="SettingsLanguage.Text" xml:space="preserve"><value>Uygulama dili</value></data>
-  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>Seçtiğiniz dil kaydedilir ve NEBULA Windows bir sonraki açılışında kullanılır.</value></data>
+  <data name="SettingsLanguageHint.Text" xml:space="preserve"><value>Seçtiğiniz dil kaydedilir ve Rocky Media Center bir sonraki açılışında kullanılır.</value></data>
   <data name="LanguageGerman.Content" xml:space="preserve"><value>Almanca</value></data>
   <data name="LanguageEnglish.Content" xml:space="preserve"><value>İngilizce</value></data>
   <data name="LanguageArabic.Content" xml:space="preserve"><value>Arapça</value></data>
@@ -36,7 +36,7 @@
   <data name="LanguageChechen.Content" xml:space="preserve"><value>Çeçence</value></data>
   <data name="LanguagePersian.Content" xml:space="preserve"><value>Farsça</value></data>
   <data name="LanguageLatvian.Content" xml:space="preserve"><value>Letonca</value></data>
-  <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>Yeni dili uygulamanın tamamında etkinleştirmek için NEBULA Windows'u yeniden başlatın.</value></data>
+  <data name="SettingsLanguageRestartHint.Text" xml:space="preserve"><value>Yeni dili uygulamanın tamamında etkinleştirmek için Rocky Media Center'u yeniden başlatın.</value></data>
   <data name="ModuleLiveDescription" xml:space="preserve"><value>Canlı TV kanalları, oynatma listeleri ve yayınlar burada yönetilecek.</value></data>
   <data name="ModuleRadioDescription" xml:space="preserve"><value>Burada radyo istasyonlarını keşfedebilir, favorilerinizi düzenleyebilir ve radyo dinleyebilirsiniz.</value></data>
   <data name="ModuleMusicDescription" xml:space="preserve"><value>Yerel müzik kitaplığınız, çalma listeleriniz ve oynatma denetimleriniz burada yer alacak.</value></data>
@@ -140,7 +140,7 @@
   <data name="WebLimit" xml:space="preserve"><value>En fazla on favori.</value></data>
   <data name="WebAdded" xml:space="preserve"><value>Favori kaydedildi.</value></data>
   <data name="WebRemoved" xml:space="preserve"><value>Favori kaldırıldı.</value></data>
-  <data name="WebClearInfo" xml:space="preserve"><value>NEBULA geçmişi, çerezleri ve tarayıcı verileri silinsin mi? Favoriler korunur.</value></data>
+  <data name="WebClearInfo" xml:space="preserve"><value>Rocky Media Center geçmişi, çerezleri ve tarayıcı verileri silinsin mi? Favoriler korunur.</value></data>
   <data name="WebCleared" xml:space="preserve"><value>Veriler temizlendi.</value></data>
   <data name="WebClearLabel" xml:space="preserve"><value>Verileri temizle</value></data>
   <data name="WebMedia.Content" xml:space="preserve"><value>Medya</value></data>
@@ -153,7 +153,7 @@
   <data name="SleepName" xml:space="preserve"><value>Uyku zamanlayıcısı</value></data>
   <data name="SleepHourLabel.Text" xml:space="preserve"><value>Saat</value></data>
   <data name="SleepMinuteLabel.Text" xml:space="preserve"><value>Dakika</value></data>
-  <data name="SleepClose.Content" xml:space="preserve"><value>Bitince NEBULA’yı kapat</value></data>
+  <data name="SleepClose.Content" xml:space="preserve"><value>Bitince Rocky Media Center’yı kapat</value></data>
   <data name="SleepStart" xml:space="preserve"><value>Başlat</value></data>
   <data name="SleepCancel.Content" xml:space="preserve"><value>İptal</value></data>
   <data name="NavDivx.Content" xml:space="preserve"><value>DivX</value></data>
@@ -168,7 +168,7 @@
   <data name="DivxFullScreen" xml:space="preserve"><value>Tam ekran</value></data>
   <data name="DivxExitFullScreen" xml:space="preserve"><value>Tam ekrandan çık</value></data>
   <data name="NavCommander.Content" xml:space="preserve"><value>Commander</value></data>
-  <data name="PageCommander" xml:space="preserve"><value>NEBULA Commander</value></data>
+  <data name="PageCommander" xml:space="preserve"><value>Rocky Commander</value></data>
   <data name="CommanderLeft" xml:space="preserve"><value>Sol</value></data>
   <data name="CommanderRight" xml:space="preserve"><value>Sağ</value></data>
   <data name="CommanderSource" xml:space="preserve"><value>KAYNAK</value></data>
@@ -258,7 +258,7 @@
   <data name="EbookCount" xml:space="preserve"><value>Kitaplar:</value></data>
   <data name="EbookError" xml:space="preserve"><value>İşlem başarısız: dosya, biçim veya depolamayı kontrol edin.</value></data>
   <data name="EbookRemoveDialogTitle" xml:space="preserve"><value>Kitabı kaldır</value></data>
-  <data name="EbookRemoveConfirm" xml:space="preserve"><value>Yalnızca NEBULA kopyası ve kapağı silinir. Orijinal dosya korunur.</value></data>
+  <data name="EbookRemoveConfirm" xml:space="preserve"><value>Yalnızca Rocky Media Center kopyası ve kapağı silinir. Orijinal dosya korunur.</value></data>
   <data name="EpubAa.Content" xml:space="preserve"><value>Aa</value></data>
   <data name="EpubSettingsTitle" xml:space="preserve"><value>Okuma ayarları</value></data>
   <data name="EpubSize" xml:space="preserve"><value>Yazı boyutu</value></data>
@@ -297,7 +297,7 @@
   <data name="AlarmRingingTitle.Text" xml:space="preserve"><value>Günaydın!</value></data>
   <data name="AlarmStop.Content" xml:space="preserve"><value>DURDUR</value></data>
   <data name="AlarmTitle.Text" xml:space="preserve"><value>Radyo alarmı</value></data>
-  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>NEBULA açık, cihaz uyanık kalmalıdır. Uygulama kapalı, cihaz uykuda veya kapalıyken alarm garanti edilmez; uyku zamanlayıcısı uygulamayı kapatmasın.</value></data>
+  <data name="AlarmLimitHint.Text" xml:space="preserve"><value>Rocky Media Center açık, cihaz uyanık kalmalıdır. Uygulama kapalı, cihaz uykuda veya kapalıyken alarm garanti edilmez; uyku zamanlayıcısı uygulamayı kapatmasın.</value></data>
   <data name="AlarmNew.Content" xml:space="preserve"><value>Alarm ekle</value></data>
   <data name="AlarmEdit.Content" xml:space="preserve"><value>Düzenle</value></data>
   <data name="AlarmDelete.Content" xml:space="preserve"><value>Sil</value></data>
@@ -310,7 +310,7 @@
   <data name="AlarmEnable" xml:space="preserve"><value>Etkinleştir</value></data>
   <data name="AlarmDisable" xml:space="preserve"><value>Devre dışı bırak</value></data>
   <data name="AlarmRepeat" xml:space="preserve"><value>Tekrar</value></data>
-  <data name="AlarmDefaultTone" xml:space="preserve"><value>NEBULA varsayılan sesi</value></data>
+  <data name="AlarmDefaultTone" xml:space="preserve"><value>Rocky Media Center varsayılan sesi</value></data>
   <data name="AlarmChooseTone" xml:space="preserve"><value>Ses dosyası seç</value></data>
   <data name="AlarmRepeatHint" xml:space="preserve"><value>Gün seçilmezse bir kez çalar.</value></data>
   <data name="AlarmNoFavorites" xml:space="preserve"><value>Bir favori radyo istasyonu kaydedin veya seçin.</value></data>
@@ -371,7 +371,7 @@
   <data name="MusicImportSkipped" xml:space="preserve"><value>Eşleşmesi olmayan listeler:</value></data>
   <data name="MusicImportReplaced" xml:space="preserve"><value>Aynı adlı listeleri değiştir:</value></data>
   <data name="MusicImportConfirm" xml:space="preserve"><value>Yalnız yerel ve önceden dizinlenmiş parçalar eşleştirilir. Aynı adlı listeler değiştirilir; orijinal dosyalar korunur.</value></data>
-  <data name="MusicImportTitle" xml:space="preserve"><value>NEBULA çalma listesi yedeğini içe aktar</value></data>
+  <data name="MusicImportTitle" xml:space="preserve"><value>Rocky Media Center çalma listesi yedeğini içe aktar</value></data>
   <data name="MusicImportApply" xml:space="preserve"><value>İçe aktar</value></data>
   <data name="MusicImportError" xml:space="preserve"><value>Çalma listesi yedeği içe aktarılamadı.</value></data>
   <data name="MusicResume.Content" xml:space="preserve"><value>Devam et</value></data>
@@ -417,13 +417,13 @@
   <data name="RadioSpectrumFallback" xml:space="preserve"><value>Canlı spektrum kullanılamıyor – standart oynatıcı</value></data>
   <data name="MiniRadioOpen.Content" xml:space="preserve"><value>Radyo mini</value></data>
   <data name="MiniMusicOpen.Content" xml:space="preserve"><value>Müzik mini</value></data>
-  <data name="MiniRadioTitle" xml:space="preserve"><value>NEBULA Radyo mini</value></data>
-  <data name="MiniMusicTitle" xml:space="preserve"><value>NEBULA Müzik mini</value></data>
+  <data name="MiniRadioTitle" xml:space="preserve"><value>Rocky Radyo mini</value></data>
+  <data name="MiniMusicTitle" xml:space="preserve"><value>Rocky Müzik mini</value></data>
   <data name="MiniFavorites" xml:space="preserve"><value>Radyo favorileri</value></data>
   <data name="MiniPlaylists" xml:space="preserve"><value>Çalma listeleri</value></data>
   <data name="MiniAlwaysTop" xml:space="preserve"><value>Her zaman üstte</value></data>
   <data name="MiniMinutes" xml:space="preserve"><value>Dakika</value></data>
-  <data name="MiniTimerNote" xml:space="preserve"><value>Zamanlayıcı yalnızca bu oynatmayı durdurur. NEBULA açık kalmalıdır.</value></data>
+  <data name="MiniTimerNote" xml:space="preserve"><value>Zamanlayıcı yalnızca bu oynatmayı durdurur. Rocky Media Center açık kalmalıdır.</value></data>
   <data name="DeviceCodecs.Content" xml:space="preserve"><value>Kodekler</value></data>
   <data name="DeviceCodecTitle" xml:space="preserve"><value>Yüklü kod çözücüler</value></data>
   <data name="DeviceCodecNote" xml:space="preserve"><value>Windows yüklü ses ve video kod çözücülerini bildirir. Bu, her dosyanın oynatılmasını veya donanım hızlandırmasını garanti etmez.</value></data>
@@ -441,16 +441,16 @@
   <data name="BackupCancelPending.Content" xml:space="preserve"><value>Bekleyen geri yüklemeyi iptal et</value></data>
   <data name="BackupApplied" xml:space="preserve"><value>Yedek geri yüklendi. Önceki ayarlar ayrı olarak yedeklendi.</value></data>
   <data name="BackupRolledBack" xml:space="preserve"><value>Geri yükleme başarısız; önceki ayarlar geri alındı.</value></data>
-  <data name="BackupQueued" xml:space="preserve"><value>Geri yükleme sıraya alındı. Tüm NEBULA pencerelerini kapatıp uygulamayı yeniden başlatın.</value></data>
+  <data name="BackupQueued" xml:space="preserve"><value>Geri yükleme sıraya alındı. Tüm Rocky Media Center pencerelerini kapatıp uygulamayı yeniden başlatın.</value></data>
   <data name="BackupFailed" xml:space="preserve"><value>Yedek alınamadı veya dosya geçersiz. Başlamış geri yüklemeyi silmeyin.</value></data>
   <data name="BackupExported" xml:space="preserve"><value>Yedek kaydedildi.</value></data>
   <data name="BackupCounts" xml:space="preserve"><value>Listeler: {0} · kanallar: {1}&#10;TV rehberi: {2} · logolar: {3}&#10;Radyo favorileri: {4} · tarayıcı favorileri: {5}</value></data>
-  <data name="BackupConfirm" xml:space="preserve"><value>Bu beş veri alanı sonraki açılışta değiştirilecek. Önce mevcut ayarlar yedeklenecek. Tüm NEBULA pencerelerini kapatın. Medya veya özel veriler taşınmayacak.</value></data>
+  <data name="BackupConfirm" xml:space="preserve"><value>Bu beş veri alanı sonraki açılışta değiştirilecek. Önce mevcut ayarlar yedeklenecek. Tüm Rocky Media Center pencerelerini kapatın. Medya veya özel veriler taşınmayacak.</value></data>
   <data name="BackupDialogTitle" xml:space="preserve"><value>Yedeği geri yükle</value></data>
   <data name="BackupQueueAction" xml:space="preserve"><value>Geri yüklemeyi sıraya al</value></data>
   <data name="BackupCancelConfirm" xml:space="preserve"><value>Henüz başlamamış geri yükleme iptal edilsin mi? Mevcut ayarlar korunur.</value></data>
   <data name="BackupCancelled" xml:space="preserve"><value>Bekleyen geri yükleme iptal edildi.</value></data>
-  <data name="BackupRecoveryRequired" xml:space="preserve"><value>Geri yükleme güvenli biçimde tamamlanamadı. Tüm NEBULA pencerelerini kapatıp yeniden başlatın. Önceki yedek ve günlük korunuyor. Ayarları korumak için normal modüller açılmadı.</value></data>
+  <data name="BackupRecoveryRequired" xml:space="preserve"><value>Geri yükleme güvenli biçimde tamamlanamadı. Tüm Rocky Media Center pencerelerini kapatıp yeniden başlatın. Önceki yedek ve günlük korunuyor. Ayarları korumak için normal modüller açılmadı.</value></data>
   <data name="BackupCancelActionLabel" xml:space="preserve"><value>Geri yüklemeyi iptal et</value></data>
   <data name="DiagnosticHeading.Text" xml:space="preserve"><value>Tanılama günlüğü</value></data>
   <data name="DiagnosticIntro.Text" xml:space="preserve"><value>İsteğe bağlı ve varsayılan olarak kapalıdır. Yalnızca UTC zamanlı sabit genel modül/olay kodları; URL, dosya adı veya özel içerik yoktur. Yerel en fazla 2 MiB, telemetri yok.</value></data>
@@ -483,7 +483,7 @@
   <data name="DivxExternalHint" xml:space="preserve"><value>Gerekirse bu genel dosya için başka bir Windows oynatıcısı seçin. O oynatıcının geçmiş ayarları geçerli olur.</value></data>
   <data name="DivxExternalChanged" xml:space="preserve"><value>Dosya değişti veya artık yerel olarak kullanılamıyor. Lütfen yeniden seçin.</value></data>
   <data name="DivxExternalUnavailable" xml:space="preserve"><value>Başka bir oynatıcı başlatılmadı.</value></data>
-  <data name="AboutOpen.Content" xml:space="preserve"><value>NEBULA hakkında</value></data>
+  <data name="AboutOpen.Content" xml:space="preserve"><value>Rocky Media Center hakkında</value></data>
   <data name="AboutTagline" xml:space="preserve"><value>Kişisel medya merkeziniz</value></data>
   <data name="AboutVersion" xml:space="preserve"><value>Uygulama sürümü</value></data>
   <data name="AboutArchitecture" xml:space="preserve"><value>Mimari</value></data>
@@ -492,7 +492,7 @@
   <data name="AboutDeveloper" xml:space="preserve"><value>Geliştirme</value></data>
   <data name="AboutThanks" xml:space="preserve"><value>Açık kaynak projelerine ve bakımcılarına teşekkürler</value></data>
   <data name="AboutNotices" xml:space="preserve"><value>Birlikte verilen açık kaynak kitaplık lisansları THIRD_PARTY_NOTICES klasöründedir.</value></data>
-  <data name="AboutTitle" xml:space="preserve"><value>NEBULA hakkında</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>Rocky Media Center hakkında</value></data>
   <data name="WebSourceAction.Content" xml:space="preserve"><value>Kaynak kodu</value></data>
   <data name="WebSourceTitle" xml:space="preserve"><value>Sayfa kaynak kodu</value></data>
   <data name="WebSourceDom" xml:space="preserve"><value>Sayfanın güncel HTML yapısı (DOM)</value></data>
