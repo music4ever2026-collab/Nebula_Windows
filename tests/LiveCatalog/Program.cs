@@ -1311,6 +1311,47 @@ try
 }
 finally{Directory.Delete(guardDir,true);}
 
+var diagnosticDir=Path.Combine(Path.GetTempPath(),"nebula-diagnostic-"+Guid.NewGuid().ToString("N"));
+var diagnosticStore=Path.Combine(diagnosticDir,"store");
+try
+{
+    var log=new PublicDiagnosticLog(diagnosticStore,256);
+    Check(!log.LoadOptions().Enabled&&!Directory.Exists(diagnosticStore),"diagnostics default off and no files created");
+    using(var service=new PublicDiagnosticService(log))
+    {
+        Check(service.Completion.IsCompleted&&!service.Record(DiagnosticModule.App,DiagnosticCode.Started)&&!Directory.Exists(diagnosticStore),"disabled diagnostics has no worker or log writes");
+        service.SetOptions(new(true,DiagnosticModule.Radio));
+        Check(log.LoadOptions().Enabled&&log.LoadOptions().Modules==DiagnosticModule.Radio,"diagnostics persists opt-in and module filter");
+        Check(!service.Record(DiagnosticModule.Browser,DiagnosticCode.Opened)&&!service.Record(DiagnosticModule.Radio,(DiagnosticCode)999),"diagnostics drops disabled module and unknown event code");
+        Check(service.Record(DiagnosticModule.Radio,DiagnosticCode.Started)&&service.Emergency(DiagnosticModule.Radio,DiagnosticCode.Failed),"diagnostics accepts explicitly enabled fixed event");
+        service.SetOptions(new(false,DiagnosticModule.Radio));await service.Completion;
+        Check(!service.Record(DiagnosticModule.Radio,DiagnosticCode.Started)&&!log.LoadOptions().Enabled,"diagnostics disable immediately blocks new writes");
+    }
+    var nowDiagnostic=new DateTimeOffset(2026,12,25,12,0,0,TimeSpan.Zero);
+    var diagEntry=new DiagnosticEntry(nowDiagnostic,DiagnosticModule.LiveTv,DiagnosticCode.Opened);
+    var validLine=PublicDiagnosticLog.Format(diagEntry);
+    Check(PublicDiagnosticLog.SafeLine(validLine)&&validLine.Contains("2026-12-25T12:00:00.000Z")&&!PublicDiagnosticLog.SafeLine(validLine+" | https://example.org/private"),"diagnostics only accepts exact fixed-format UTC rows");
+    Check(!PublicDiagnosticLog.SafeLine("2026-12-25T12:00:00.000Z | 2 | Started")&&!log.Append(new(nowDiagnostic,DiagnosticModule.All,DiagnosticCode.Failed)),"diagnostics rejects numeric and multi-module forged rows");
+    log.Clear();
+    bool allWritten=true;
+    for(int i=0;i<30;i++)allWritten&=log.Append(new(nowDiagnostic.AddSeconds(i),DiagnosticModule.LiveTv,DiagnosticCode.Opened));
+    string currentDiag=Path.Combine(diagnosticStore,PublicDiagnosticLog.CurrentFile),previousDiag=Path.Combine(diagnosticStore,PublicDiagnosticLog.PreviousFile);
+    Check(allWritten&&File.Exists(previousDiag)&&new FileInfo(currentDiag).Length<=256&&new FileInfo(previousDiag).Length<=256,"diagnostics rotates at two bounded files");
+    Check(log.Preview().Contains("12:00:29.000Z")&&!log.Preview().Contains("12:00:00.000Z"),"diagnostics preview keeps latest bounded records");
+    File.WriteAllText(currentDiag,validLine+"\nRAW PRIVATE CONTENT https://example.org/\n");
+    string diagExport=Path.Combine(diagnosticDir,"export.txt");
+    log.Export(diagExport);
+    Check(File.ReadAllText(diagExport).Contains(validLine)&&!File.ReadAllText(diagExport).Contains("RAW PRIVATE CONTENT"),"diagnostics export filters non-event content");
+    try{log.Export(Path.Combine(diagnosticStore,"overlap.txt"));throw new Exception("Export inside store accepted");}
+    catch(InvalidDataException){Check(!File.Exists(Path.Combine(diagnosticStore,"overlap.txt")),"diagnostics export cannot overwrite app store");}
+    File.WriteAllText(Path.Combine(diagnosticStore,"unrelated.json"),"{}");
+    log.Clear();log.Clear();
+    Check(log.Preview()==""&&File.Exists(Path.Combine(diagnosticStore,"unrelated.json"))&&File.Exists(Path.Combine(diagnosticStore,PublicDiagnosticLog.OptionsFile)),"diagnostics clear removes only its two log files");
+    using(var oversized=File.Create(currentDiag))oversized.SetLength(257);
+    Check(!log.Append(diagEntry)&&new FileInfo(currentDiag).Length==257,"diagnostics does not truncate unexpected oversized external log");
+}
+finally{Directory.Delete(diagnosticDir,true);}
+
 sealed class LiveLeaseFixture:IDisposable
 {
     internal int Disposals {get;private set;}

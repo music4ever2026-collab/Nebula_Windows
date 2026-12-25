@@ -15,6 +15,8 @@
     <Compile Include="../../src/Nebula.Windows/BrowserLibrary.cs" Link="BrowserLibrary.cs" />
     <Compile Include="../../src/Nebula.Windows/PublicBackupStore.cs" Link="PublicBackupStore.cs" />
     <Compile Include="../../src/Nebula.Windows/PublicBackupStartupScope.cs" Link="PublicBackupStartupScope.cs" />
+    <Compile Include="../../src/Nebula.Windows/PublicDiagnosticLog.cs" Link="PublicDiagnosticLog.cs" />
+    <Compile Include="../../src/Nebula.Windows/PublicDiagnosticService.cs" Link="PublicDiagnosticService.cs" />
     <Compile Include="../../src/Nebula.Windows/VideoLibrary.cs" Link="VideoLibrary.cs" />
     <Compile Include="../../src/Nebula.Windows/CodecInventory.cs" Link="CodecInventory.cs" />
     <Compile Include="../../src/Nebula.Windows/CommanderLibrary.cs" Link="CommanderLibrary.cs" />

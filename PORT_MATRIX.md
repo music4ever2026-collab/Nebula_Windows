@@ -47,3 +47,6 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 - [x] TV-Logo-Galerie: vorhandene 188 Pin-Logos, neun Kacheln je Seite, Suche, ausgewählte Zuordnung bestätigen oder automatisch zurücksetzen, kein Hintergrund-Massendownload; #84 303 Tests und drei Builds grün.
 
 - [x] Öffentliche Datensicherung Paket 1: Windows-eigenes Schema, fünf explizite öffentliche Store-Dateien, Validierung/Größenlimit, Export und vorgemerkte Wiederherstellung mit Sicherung; #85: 322 Tests und drei Builds grün. Paket 2 UI/Startintegration mit expliziter Voransicht, Bestätigung und separatem vorherigem Backup umgesetzt; Mehrinstanz-Sperre und Recovery-Schutz, sieben weitere Tests, Folge-CI offen. Android-Schema-Kompatibilität nicht behaupten; echte Windows-Picker/Neustarttests offen.
+
+- [x] #86 Backup-Oberfläche und geschützte Neustart-Wiederherstellung: 329 Tests und drei Builds grün, echte PC-Prüfung offen.
+- [x] Diagnose Paket 1: opt-in Core, öffentliche feste Modul-/Ereigniscodes, zwei begrenzte Logdateien, 128er-Queue, lokaler Export und gezieltes Löschen (14 Tests, Folge-CI offen). [ ] Paket 2 Oberfläche und Ereignisanbindung; keine privaten Logs, keine Rohdaten.
