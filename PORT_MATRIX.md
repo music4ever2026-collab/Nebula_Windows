@@ -103,3 +103,5 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 
 - [x] #106 Personal-Gate/Commander-Einstieg 439 öffentliche + 28 Personal-Funktionstests, vier Builds und fünf Artefakte grün.
 - [x] Personal Paket 3: interne Multi-Auswahl, Copy-Import mit Kopiesuffix, expliziter SHA256-geprüfter Export ohne Überschreiben, Rename, bestätigte permanente Löschung, Abbruch/Sperrlease. 33 Personal-only Texte je Sprache und 5 weitere synthetische Tests; Folge-CI/echte UI- und Dateitest offen. Größere Vorschau/Viewer folgen.
+
+- [x] #107: 33 Personal-Funktionstests und drei öffentliche Windows-Builds erfolgreich; Personal-WinUI-Kompilierung blockiert durch Namensraumauflösung `Nebula.Windows.Storage` an zwei Picker-Typen. Beide auf `global::Windows.Storage` qualifiziert; keine Funktionsänderung oder Testabschwächung. [ ] Folge-CI und echter Gerätetest.

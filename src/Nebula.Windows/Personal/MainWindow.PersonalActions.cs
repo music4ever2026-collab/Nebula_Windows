@@ -141,7 +141,7 @@ public sealed partial class MainWindow
         var category=(PersonalCategory)_personalCategory.SelectedIndex;
         var picker=new FileOpenPicker();
         picker.FileTypeFilter.Add("*");WinRT.Interop.InitializeWithWindow.Initialize(picker,WinRT.Interop.WindowNative.GetWindowHandle(this));
-        var files=await PersonalPickerAsync<IReadOnlyList<Windows.Storage.StorageFile>>(async()=>await picker.PickMultipleFilesAsync(),revision,cancel);
+        var files=await PersonalPickerAsync<IReadOnlyList<global::Windows.Storage.StorageFile>>(async()=>await picker.PickMultipleFilesAsync(),revision,cancel);
         if(files==null||files.Count==0||!PersonalCurrent(revision)||cancel.IsCancellationRequested)return new(0,0,true);
         return await PersonalBatchAsync(files,async file=>
         {
@@ -155,7 +155,7 @@ public sealed partial class MainWindow
         var selected=PersonalSelection();if(selected.Length==0)return new(0,1);
         var picker=new FolderPicker();
         picker.FileTypeFilter.Add("*");WinRT.Interop.InitializeWithWindow.Initialize(picker,WinRT.Interop.WindowNative.GetWindowHandle(this));
-        var folder=await PersonalPickerAsync<Windows.Storage.StorageFolder>(async()=>await picker.PickSingleFolderAsync(),revision,cancel);
+        var folder=await PersonalPickerAsync<global::Windows.Storage.StorageFolder>(async()=>await picker.PickSingleFolderAsync(),revision,cancel);
         if(folder==null||string.IsNullOrEmpty(folder.Path)||!PersonalCurrent(revision)||cancel.IsCancellationRequested)return new(0,0,true);
         return await PersonalBatchAsync(selected,async item=>await _personalStore!.ExportAsync(item,Path.Combine(folder.Path,item.Name),cancel),revision,cancel);
     });
