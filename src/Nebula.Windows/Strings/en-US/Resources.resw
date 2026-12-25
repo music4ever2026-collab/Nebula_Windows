@@ -483,4 +483,14 @@
   <data name="DivxExternalHint" xml:space="preserve"><value>If needed, choose another Windows player for this public file. That player's own history settings apply.</value></data>
   <data name="DivxExternalChanged" xml:space="preserve"><value>The file changed or is no longer available locally. Please select it again.</value></data>
   <data name="DivxExternalUnavailable" xml:space="preserve"><value>No other player was launched.</value></data>
+  <data name="AboutOpen.Content" xml:space="preserve"><value>About NEBULA</value></data>
+  <data name="AboutTagline" xml:space="preserve"><value>Your personal media center</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>App version</value></data>
+  <data name="AboutArchitecture" xml:space="preserve"><value>Architecture</value></data>
+  <data name="AboutEdition" xml:space="preserve"><value>Edition</value></data>
+  <data name="AboutDevelopmentEdition" xml:space="preserve"><value>Windows development build</value></data>
+  <data name="AboutDeveloper" xml:space="preserve"><value>Development</value></data>
+  <data name="AboutThanks" xml:space="preserve"><value>Thanks to the open-source projects and their maintainers</value></data>
+  <data name="AboutNotices" xml:space="preserve"><value>The supplied open-source library license texts are in the THIRD_PARTY_NOTICES folder.</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>About NEBULA</value></data>
 </root>

@@ -483,4 +483,14 @@
   <data name="DivxExternalHint" xml:space="preserve"><value>ካስፈለገ ለዚህ የሕዝብ ፋይል ሌላ የWindows ማጫወቻ ይምረጡ። የዚያ ማጫወቻ የታሪክ ቅንብር ይተገበራል።</value></data>
   <data name="DivxExternalChanged" xml:space="preserve"><value>ፋይሉ ተለውጧል ወይም በአካባቢው አይገኝም። እንደገና ይምረጡ።</value></data>
   <data name="DivxExternalUnavailable" xml:space="preserve"><value>ሌላ ማጫወቻ አልተጀመረም።</value></data>
+  <data name="AboutOpen.Content" xml:space="preserve"><value>ስለ NEBULA</value></data>
+  <data name="AboutTagline" xml:space="preserve"><value>የግል ሚዲያ ማዕከልዎ</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>የመተግበሪያ ስሪት</value></data>
+  <data name="AboutArchitecture" xml:space="preserve"><value>አርክቴክቸር</value></data>
+  <data name="AboutEdition" xml:space="preserve"><value>እትም</value></data>
+  <data name="AboutDevelopmentEdition" xml:space="preserve"><value>የWindows ልማት ስሪት</value></data>
+  <data name="AboutDeveloper" xml:space="preserve"><value>ልማት</value></data>
+  <data name="AboutThanks" xml:space="preserve"><value>ለክፍት ምንጭ ፕሮጀክቶችና አስተዳዳሪዎቻቸው ምስጋና</value></data>
+  <data name="AboutNotices" xml:space="preserve"><value>የክፍት ምንጭ ቤተ-መጻሕፍት የተካተቱ የፈቃድ ጽሑፎች በTHIRD_PARTY_NOTICES አቃፊ ውስጥ ይገኛሉ።</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>ስለ NEBULA</value></data>
 </root>

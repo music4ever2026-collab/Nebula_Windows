@@ -483,4 +483,14 @@
   <data name="DivxExternalHint" xml:space="preserve"><value>Bei Bedarf kannst du für diese öffentliche Datei einen anderen Windows-Player auswählen. Dort gelten dessen eigene Verlaufseinstellungen.</value></data>
   <data name="DivxExternalChanged" xml:space="preserve"><value>Die Datei wurde geändert oder ist nicht mehr lokal verfügbar. Bitte erneut auswählen.</value></data>
   <data name="DivxExternalUnavailable" xml:space="preserve"><value>Kein anderer Player gestartet.</value></data>
+  <data name="AboutOpen.Content" xml:space="preserve"><value>Über NEBULA</value></data>
+  <data name="AboutTagline" xml:space="preserve"><value>Dein persönliches Medienzentrum</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>App-Version</value></data>
+  <data name="AboutArchitecture" xml:space="preserve"><value>Architektur</value></data>
+  <data name="AboutEdition" xml:space="preserve"><value>Edition</value></data>
+  <data name="AboutDevelopmentEdition" xml:space="preserve"><value>Windows-Entwicklungsstand</value></data>
+  <data name="AboutDeveloper" xml:space="preserve"><value>Entwicklung</value></data>
+  <data name="AboutThanks" xml:space="preserve"><value>Mit Dank an die Open-Source-Projekte und ihre Maintainer</value></data>
+  <data name="AboutNotices" xml:space="preserve"><value>Die mitgelieferten Lizenztexte der freien Bibliotheken befinden sich im Ordner THIRD_PARTY_NOTICES.</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>Über NEBULA</value></data>
 </root>

@@ -483,4 +483,14 @@
   <data name="DivxExternalHint" xml:space="preserve"><value>يمكنك عند الحاجة اختيار مشغل Windows آخر لهذا الملف العام. تنطبق إعدادات السجل الخاصة بذلك المشغل.</value></data>
   <data name="DivxExternalChanged" xml:space="preserve"><value>تغير الملف أو لم يعد متاحاً محلياً. يرجى اختياره مرة أخرى.</value></data>
   <data name="DivxExternalUnavailable" xml:space="preserve"><value>لم يتم تشغيل مشغل آخر.</value></data>
+  <data name="AboutOpen.Content" xml:space="preserve"><value>حول NEBULA</value></data>
+  <data name="AboutTagline" xml:space="preserve"><value>مركز الوسائط الشخصي</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>إصدار التطبيق</value></data>
+  <data name="AboutArchitecture" xml:space="preserve"><value>البنية</value></data>
+  <data name="AboutEdition" xml:space="preserve"><value>النسخة</value></data>
+  <data name="AboutDevelopmentEdition" xml:space="preserve"><value>نسخة تطوير Windows</value></data>
+  <data name="AboutDeveloper" xml:space="preserve"><value>التطوير</value></data>
+  <data name="AboutThanks" xml:space="preserve"><value>شكراً لمشروعات المصادر المفتوحة والقائمين عليها</value></data>
+  <data name="AboutNotices" xml:space="preserve"><value>توجد نصوص تراخيص المكتبات الحرة المرفقة في مجلد THIRD_PARTY_NOTICES.</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>حول NEBULA</value></data>
 </root>

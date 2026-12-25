@@ -483,4 +483,14 @@
   <data name="DivxExternalHint" xml:space="preserve"><value>در صورت نیاز، پخش‌کننده دیگری در ویندوز برای این فایل عمومی انتخاب کنید. تنظیمات تاریخچه همان پخش‌کننده اعمال می‌شود.</value></data>
   <data name="DivxExternalChanged" xml:space="preserve"><value>فایل تغییر کرده یا دیگر به‌صورت محلی موجود نیست. لطفاً دوباره انتخاب کنید.</value></data>
   <data name="DivxExternalUnavailable" xml:space="preserve"><value>پخش‌کننده دیگری اجرا نشد.</value></data>
+  <data name="AboutOpen.Content" xml:space="preserve"><value>درباره NEBULA</value></data>
+  <data name="AboutTagline" xml:space="preserve"><value>مرکز رسانه شخصی شما</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>نسخه برنامه</value></data>
+  <data name="AboutArchitecture" xml:space="preserve"><value>معماری</value></data>
+  <data name="AboutEdition" xml:space="preserve"><value>ویرایش</value></data>
+  <data name="AboutDevelopmentEdition" xml:space="preserve"><value>نسخه توسعه ویندوز</value></data>
+  <data name="AboutDeveloper" xml:space="preserve"><value>توسعه</value></data>
+  <data name="AboutThanks" xml:space="preserve"><value>با سپاس از پروژه‌های متن‌باز و نگه‌دارندگان آن‌ها</value></data>
+  <data name="AboutNotices" xml:space="preserve"><value>متن مجوز کتابخانه‌های آزاد همراه برنامه در پوشه THIRD_PARTY_NOTICES است.</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>درباره NEBULA</value></data>
 </root>

@@ -477,6 +477,7 @@
     </ScrollViewer>
   </StackPanel>
 </Border>
+<Button x:Uid="AboutOpen" Click="About_Click" MinHeight="44"/>
 </StackPanel></ScrollViewer>
 <Grid Grid.Row="2" x:Name="FooterLabel" ColumnSpacing="10">
   <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>

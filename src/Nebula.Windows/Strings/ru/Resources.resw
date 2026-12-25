@@ -483,4 +483,14 @@
   <data name="DivxExternalHint" xml:space="preserve"><value>При необходимости выберите другой плеер Windows для этого общего файла. Будут действовать настройки истории этого плеера.</value></data>
   <data name="DivxExternalChanged" xml:space="preserve"><value>Файл изменился или больше не доступен локально. Выберите его снова.</value></data>
   <data name="DivxExternalUnavailable" xml:space="preserve"><value>Другой плеер не запущен.</value></data>
+  <data name="AboutOpen.Content" xml:space="preserve"><value>О NEBULA</value></data>
+  <data name="AboutTagline" xml:space="preserve"><value>Ваш персональный медиацентр</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>Версия приложения</value></data>
+  <data name="AboutArchitecture" xml:space="preserve"><value>Архитектура</value></data>
+  <data name="AboutEdition" xml:space="preserve"><value>Редакция</value></data>
+  <data name="AboutDevelopmentEdition" xml:space="preserve"><value>Версия Windows в разработке</value></data>
+  <data name="AboutDeveloper" xml:space="preserve"><value>Разработка</value></data>
+  <data name="AboutThanks" xml:space="preserve"><value>Благодарность проектам с открытым кодом и их разработчикам</value></data>
+  <data name="AboutNotices" xml:space="preserve"><value>Лицензии свободных библиотек находятся в папке THIRD_PARTY_NOTICES.</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>О NEBULA</value></data>
 </root>

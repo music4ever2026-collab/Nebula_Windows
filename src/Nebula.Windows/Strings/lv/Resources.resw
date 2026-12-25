@@ -483,4 +483,14 @@
   <data name="DivxExternalHint" xml:space="preserve"><value>Ja nepieciešams, šim publiskajam failam izvēlieties citu Windows atskaņotāju. Tiks piemēroti tā vēstures iestatījumi.</value></data>
   <data name="DivxExternalChanged" xml:space="preserve"><value>Fails mainīts vai vairs nav pieejams lokāli. Atlasiet to vēlreiz.</value></data>
   <data name="DivxExternalUnavailable" xml:space="preserve"><value>Cits atskaņotājs netika palaists.</value></data>
+  <data name="AboutOpen.Content" xml:space="preserve"><value>Par NEBULA</value></data>
+  <data name="AboutTagline" xml:space="preserve"><value>Jūsu personīgais multivides centrs</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>Lietotnes versija</value></data>
+  <data name="AboutArchitecture" xml:space="preserve"><value>Arhitektūra</value></data>
+  <data name="AboutEdition" xml:space="preserve"><value>Izdevums</value></data>
+  <data name="AboutDevelopmentEdition" xml:space="preserve"><value>Windows izstrādes versija</value></data>
+  <data name="AboutDeveloper" xml:space="preserve"><value>Izstrāde</value></data>
+  <data name="AboutThanks" xml:space="preserve"><value>Pateicamies atvērtā pirmkoda projektiem un to uzturētājiem</value></data>
+  <data name="AboutNotices" xml:space="preserve"><value>Pievienoto atvērtā pirmkoda bibliotēku licenču teksti ir mapē THIRD_PARTY_NOTICES.</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>Par NEBULA</value></data>
 </root>

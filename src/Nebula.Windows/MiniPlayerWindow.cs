@@ -58,6 +58,7 @@ internal sealed class MiniPlayerWindow : IDisposable
     {
         appWindow=window.AppWindow;this.mode=mode;labelPlay=t("MusicEqPlay");labelPause=t("MusicEqPause");labelTimer=t("SleepName");
         window.Title=t(mode==MiniPlayback.Radio?"MiniRadioTitle":"MiniMusicTitle");
+        AppBrand.TryApply(window);
         root=new Grid{RequestedTheme=ElementTheme.Dark,FlowDirection=flow,Background=Brush(0x07121F),Padding=new Thickness(10),RowSpacing=6};
         root.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         root.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});

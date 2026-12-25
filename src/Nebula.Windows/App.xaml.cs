@@ -61,6 +61,7 @@ public partial class App : Application
             _window=main;
         }
         _window.Closed+=(_,_)=>{_diagnostics?.Emergency(DiagnosticModule.App,DiagnosticCode.Closed);_diagnostics?.Dispose();_diagnostics=null;_backupScope?.Dispose();_backupScope=null;_window=null;};
+        AppBrand.TryApply(_window);
         _window.Activate();
     }
 }

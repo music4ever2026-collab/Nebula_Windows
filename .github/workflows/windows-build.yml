@@ -89,6 +89,15 @@ jobs:
           $output = 'src/Nebula.Windows/bin/${{ matrix.platform }}/Release/net10.0-windows10.0.19041.0/${{ matrix.rid }}/Assets/RadioSkins'
           ./build/RadioAssets.ps1 -Mode Verify -Directory $output
           Write-Host "Packaged and verified: all manifest public artwork"
+          $brand = Join-Path (Split-Path $output -Parent) Brand
+          $expected = @{"NEBULA.ico"="8ef53f4bc42eeaaafb13df282aa4ba2659012dd7";"NEBULA.png"="73cd63e92785445f3c99d3d4363e72e006fab6fe"}
+          foreach ($name in $expected.Keys) {
+            $path = Join-Path $brand $name
+            if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing brand asset: $name" }
+            $actual = git hash-object -- $path
+            if ($LASTEXITCODE -ne 0 -or $actual -ne $expected[$name]) { throw "Brand asset mismatch: $name" }
+            Write-Host "Verified NEBULA brand asset: $name / $actual"
+          }
 
       - name: Upload build output
         if: success()

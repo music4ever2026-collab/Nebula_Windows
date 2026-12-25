@@ -483,4 +483,14 @@
   <data name="DivxExternalHint" xml:space="preserve"><value>Gerekirse bu genel dosya için başka bir Windows oynatıcısı seçin. O oynatıcının geçmiş ayarları geçerli olur.</value></data>
   <data name="DivxExternalChanged" xml:space="preserve"><value>Dosya değişti veya artık yerel olarak kullanılamıyor. Lütfen yeniden seçin.</value></data>
   <data name="DivxExternalUnavailable" xml:space="preserve"><value>Başka bir oynatıcı başlatılmadı.</value></data>
+  <data name="AboutOpen.Content" xml:space="preserve"><value>NEBULA hakkında</value></data>
+  <data name="AboutTagline" xml:space="preserve"><value>Kişisel medya merkeziniz</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>Uygulama sürümü</value></data>
+  <data name="AboutArchitecture" xml:space="preserve"><value>Mimari</value></data>
+  <data name="AboutEdition" xml:space="preserve"><value>Sürüm</value></data>
+  <data name="AboutDevelopmentEdition" xml:space="preserve"><value>Windows geliştirme sürümü</value></data>
+  <data name="AboutDeveloper" xml:space="preserve"><value>Geliştirme</value></data>
+  <data name="AboutThanks" xml:space="preserve"><value>Açık kaynak projelerine ve bakımcılarına teşekkürler</value></data>
+  <data name="AboutNotices" xml:space="preserve"><value>Birlikte verilen açık kaynak kitaplık lisansları THIRD_PARTY_NOTICES klasöründedir.</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>NEBULA hakkında</value></data>
 </root>

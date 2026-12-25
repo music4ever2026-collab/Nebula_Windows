@@ -483,4 +483,14 @@
   <data name="DivxExternalHint" xml:space="preserve"><value>Оьшуш хилча, хӀара йукъара файллан Windows-ин кхин плеер харжа. Цу плееран шен историн настройки лелало.</value></data>
   <data name="DivxExternalChanged" xml:space="preserve"><value>Файл хийцина я локалехь яц. Юха харжа.</value></data>
   <data name="DivxExternalUnavailable" xml:space="preserve"><value>Кхин плеер ца йолаяьккхина.</value></data>
+  <data name="AboutOpen.Content" xml:space="preserve"><value>NEBULA-н хьокъехь</value></data>
+  <data name="AboutTagline" xml:space="preserve"><value>Хьан медиа-юкъра</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>Приложенин верси</value></data>
+  <data name="AboutArchitecture" xml:space="preserve"><value>Архитектура</value></data>
+  <data name="AboutEdition" xml:space="preserve"><value>Верси</value></data>
+  <data name="AboutDevelopmentEdition" xml:space="preserve"><value>Windows-ин кхиамехь йолу верси</value></data>
+  <data name="AboutDeveloper" xml:space="preserve"><value>Кхолларалла</value></data>
+  <data name="AboutThanks" xml:space="preserve"><value>Дел реза хуьлда дӀайеллина код йолу проекташна а, уьш ларъеш болчарна а</value></data>
+  <data name="AboutNotices" xml:space="preserve"><value>Йукъаяьхна библиотекашкахь лицензийн тексташ THIRD_PARTY_NOTICES папкехь ду.</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>NEBULA-н хьокъехь</value></data>
 </root>
