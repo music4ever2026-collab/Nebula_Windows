@@ -122,7 +122,8 @@ public static class CommanderOtherArchives
                 throw new InvalidDataException("7z entry CRC mismatch.");
             if(expectedCrc!=null&&(!expectedCrc.TryGetValue(item.Path,out uint expected)||expected!=crc))
                 throw new InvalidDataException("7z readback mismatch.");
-            progress?.Invoke(++done,plan.Items.Count);
+            done++;
+            progress?.Invoke(done,plan.Items.Count);
         }
         if(seven||archive.IsSolid)
         {
@@ -262,7 +263,8 @@ public static class CommanderOtherArchives
                         writer.Write(entryName,bounded,n.ModifiedUtc);
                         if(bounded.Position!=n.Bytes)throw new IOException("Incomplete archive source.");
                     }
-                    crcByPath.Add(entryName,crc);progress?.Invoke(++done,nodes.Count);
+                    crcByPath.Add(entryName,crc);done++;
+                    progress?.Invoke(done,nodes.Count);
                 }
             }
             CommanderFileOperations.ValidateArchiveSources(selections,destination,cancel);

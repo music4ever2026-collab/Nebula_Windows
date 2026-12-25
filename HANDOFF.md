@@ -417,3 +417,7 @@ Run #41 auf f8c0c23 brach in allen drei Jobs im XamlCompiler ab (MSB3073 ohne De
 - [x] Neun zusätzliche synthetische Regressionen: 7z Roundtrip und komprimierte Metadaten, unsichere Pfade/zu große Header, Abbruch, RAR4-Store-Fixture mit Traversal- und CRC-Negativfällen. Automatische CI und reale Windows-/Android-Archivtests noch offen. Keine vollständige Formatparität behaupten.
 - [ ] Folge-CI prüfen; danach nächstes öffentliches Modul eBook/Reader anhand Android-Referenz und aktuellem Windows-HEAD.
 - [x] Nutzerwunsch 25.12. 10:04: Verbesserung der Video-Dateiliste im versteckten Android-Bereich später, nach Windows-Portierung, auch für Personal-Windows vorgesehen; Details in [PERSONAL_WINDOWS_PLAN.md](PERSONAL_WINDOWS_PLAN.md). Android bleibt reine Lesereferenz. Main unverändert.
+
+### CI-Korrektur Paket 3C (#58)
+
+- [x] #58 [Run 51762456898](https://github.com/music4ever2026-collab/Nebula_Windows/actions/runs/51762456898), Commit `2e6411f8c83d6b3e8f2d04084ac255ef108041f2`: x86/ARM64 Build und Upload erfolgreich. Alle bisherigen 118 Pflichtprüfungen erfolgreich, erste 7z-Readback-Prüfung scheitert mit „Archive entry count changed“. Ursache: `progress?.Invoke(++done,...)` wertet Argumente bei fehlendem Callback nicht aus, obwohl alle Einträge gelesen wurden. Zähler deshalb unabhängig von optionalem Callback erhöhen, auch im Writer. Keine Sicherheits- oder Testabschwächung. Folge-CI offen.
