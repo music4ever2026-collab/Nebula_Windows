@@ -28,7 +28,7 @@ internal sealed class CockpitSkinView : IDisposable
     private VikingLoopView? _viking;
     private readonly string _videoLoading,_videoUnavailable;
     private Image? _skull,_dabLogo;
-    private ImageSource? _dabFallback;
+    private ImageSource? _dabFallback,_dabCover;
     private CompositeTransform? _skullTransform;
     private int _revision;
     private bool _disposed,_signalActive;
@@ -51,7 +51,8 @@ internal sealed class CockpitSkinView : IDisposable
     {
         if(_station!=null)_station.Text=title;
         if(_details!=null)_details.Text=details;
-        if(_dabLogo!=null&&(_dabFallback!=null||cover!=null))_dabLogo.Source=cover??_dabFallback;
+        _dabCover=cover;
+        if(_dabLogo!=null&&!ReferenceEquals(_dabLogo.Source,cover??_dabFallback))_dabLogo.Source=cover??_dabFallback;
     }
 
     public async Task SetSkinAsync(string requested,string title,string details)
@@ -60,7 +61,7 @@ internal sealed class CockpitSkinView : IDisposable
         int rev=++_revision;_skin=RadioSkinCatalog.Normalize(requested);
         _viking?.Dispose();_viking=null;
         _art.Children.Clear();_art.ColumnDefinitions.Clear();_canvas.Children.Clear();_station=null;_details=null;
-        _skull=null;_dabLogo=null;_dabFallback=null;_skullTransform=null;_frame.Clear();_bass=0;_signalActive=false;
+        _skull=null;_dabLogo=null;_dabFallback=null;_dabCover=null;_skullTransform=null;_frame.Clear();_bass=0;_signalActive=false;
         Root.Background=_dark;
         switch(_skin)
         {
@@ -83,7 +84,7 @@ internal sealed class CockpitSkinView : IDisposable
                 _art.Children.Add(background);_art.Children.Add(front);
                 await LoadLocalAsync(background,"nebula_radio_landscape_background.png",1280,rev);
                 await LoadLocalAsync(logo,"nebula_radio_placeholder.png",480,rev);
-                if(!_disposed&&rev==_revision)_dabFallback=logo.Source;
+                if(!_disposed&&rev==_revision){_dabFallback=logo.Source;logo.Source=_dabCover??_dabFallback;}
                 break;
             }
             case "NEON BARS":

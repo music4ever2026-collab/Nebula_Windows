@@ -1158,6 +1158,21 @@ Check(!radioRoute.IsCurrent(playingGraph)&&radioRoute.CanStart(nativeFallback)&&
 var radioStopped=radioRoute.Change(false,false);
 Check(!radioRoute.CanStart(nativeFallback)&&!radioRoute.CanStart(radioStopped),"radio stop invalidates all pending play requests");
 
+
+Check(RadioLogoPolicy.Parse("https://example.com/radio.png")!=null&&RadioLogoPolicy.Parse("http://example.com/logo.jpg")!=null,"radio logo eligible public default-port metadata URL");
+Check(RadioLogoPolicy.Parse("https://user:pass@example.com/logo.png")==null&&RadioLogoPolicy.Parse("https://example.com:8443/logo.png")==null&&RadioLogoPolicy.Parse("file:///C:/logo.png")==null,"radio logo credentials special ports and file rejected");
+Check(new[]{"http://127.1/a","http://2130706433/a","http://192.168.1.1/a","http://[::1]/a","http://[::ffff:10.0.0.1]/a","http://metadata.local/a","http://router/a"}.All(x=>RadioLogoPolicy.Parse(x)==null),"radio logo private literal loopback and local DNS refused");
+Check(RadioLogoPolicy.IsPublic(System.Net.IPAddress.Parse("8.8.8.8"))&&RadioLogoPolicy.IsPublic(System.Net.IPAddress.Parse("2606:4700:4700::1111"))&&!RadioLogoPolicy.IsPublic(System.Net.IPAddress.Parse("100.64.0.1"))&&!RadioLogoPolicy.IsPublic(System.Net.IPAddress.Parse("fe80::1")),"radio logo public addresses only");
+Check(!RadioLogoPolicy.ResolvedPublic([System.Net.IPAddress.Parse("8.8.8.8"),System.Net.IPAddress.Parse("169.254.169.254")]),"radio logo DNS mixed public and private refused");
+var radioLogoBase=new Uri("https://example.com/logo.png");
+Check(RadioLogoPolicy.Redirect(radioLogoBase,new Uri("/icon.png",UriKind.Relative))?.AbsoluteUri=="https://example.com/icon.png"&&RadioLogoPolicy.Redirect(radioLogoBase,new Uri("https://127.0.0.1/logo.png"))==null&&RadioLogoPolicy.Redirect(radioLogoBase,new Uri("http://example.com/logo.png"))==null,"radio logo validates redirect and blocks TLS downgrade");
+Check(RadioLogoPolicy.AllowsContent("image/png")&&!RadioLogoPolicy.AllowsContent("image/svg+xml")&&!RadioLogoPolicy.AllowsContent("text/html"),"radio logo only raster content type");
+Check(RadioLogoPolicy.AcceptDimensions(1024,1024)&&!RadioLogoPolicy.AcceptDimensions(5000,32)&&!RadioLogoPolicy.AcceptDimensions(4096,4096),"radio logo decoded dimensions and area bounded");
+byte[] logoHeader=[137,80,78,71,13,10,26,10,0,0,0,0];
+Check(await RadioLogoClient.ReadRasterAsync(new MemoryStream(logoHeader),CancellationToken.None)!=null&&await RadioLogoClient.ReadRasterAsync(new MemoryStream("<html>not an image</html>"u8.ToArray()),CancellationToken.None)==null,"radio logo validates binary signature without network");
+byte[] bigLogo=new byte[RadioLogoPolicy.MaxBytes+1];logoHeader.CopyTo(bigLogo,0);
+Check(await RadioLogoClient.ReadRasterAsync(new MemoryStream(bigLogo),CancellationToken.None)==null,"radio logo streaming hard size cap");
+
 sealed class EqFixtureWave : NAudio.Wave.IWaveProvider
 {
     private readonly byte[] input;

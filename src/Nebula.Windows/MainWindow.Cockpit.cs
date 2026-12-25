@@ -113,6 +113,7 @@ public sealed partial class MainWindow
         var skin=_cockpitSkin;if(skin==null)return;
         string title=CockpitTrackTitle(),details=CockpitTrackDetails();
         DisableCockpitAnalyzer();
+        if(choice!="DAB SPACE")ClearRadioLogo();
         if(_cockpitMode=="radio"&&!RadioSkinCatalog.UsesSpectrum(choice))LeaveRadioSpectrum();
         SetVikingControls(choice=="NEBULA VIKING");
         try{await skin.SetSkinAsync(choice,title,details);}
@@ -143,7 +144,8 @@ public sealed partial class MainWindow
         if(_cockpitTime!=null)_cockpitTime.Text=DateTime.Now.ToString("HH:mm");
         if(_cockpitTitle!=null)_cockpitTitle.Text=title;
         if(_cockpitInfo!=null)_cockpitInfo.Text=details;
-        _cockpitSkin.SetMetadata(title,details,_cockpitMode=="music"?MusicCoverImage.Source:null);
+        SyncRadioLogo();
+        _cockpitSkin.SetMetadata(title,details,_cockpitMode=="music"?MusicCoverImage.Source:_radioLogo);
         bool playing=CockpitPlaying(),selected=_cockpitMode=="radio"?_currentStation!=null:_queue.Current!=null;
         bool playIntent=_cockpitMode=="radio"?_radioIntent.Current.Play:playing;
         if(_cockpitPlay!=null){_cockpitPlay.IsEnabled=selected;_cockpitPlay.Content=(_vikingPanel!=null?(playIntent?"Ⅱ ":"▶ "):"")+CockpitT(playIntent?"MusicEqPause":"MusicEqPlay");}
@@ -249,7 +251,7 @@ public sealed partial class MainWindow
 
     private void CloseCockpit()
     {
-        SetVikingControls(false);
+        SetVikingControls(false);ClearRadioLogo();
         if(_cockpitMode=="radio")LeaveRadioSpectrum();
         _cockpitClock.Stop();DisableCockpitAnalyzer();
         if(_cockpitSelect!=null)_cockpitSelect.SelectionChanged-=CockpitSelectionChanged;
