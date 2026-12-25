@@ -1526,6 +1526,16 @@ try
 }
 finally{liveFeedDir.Delete(true);}
 
+Check(TabletLayoutPolicy.HomeColumns(1200)==3&&TabletLayoutPolicy.HomeColumns(820)==3,"tablet home uses three cards on wide content");
+Check(TabletLayoutPolicy.HomeColumns(819)==2&&TabletLayoutPolicy.HomeColumns(560)==2&&TabletLayoutPolicy.HomeColumns(559)==1,"tablet home card breakpoints");
+Check(TabletLayoutPolicy.RadioColumns(940)==3&&TabletLayoutPolicy.RadioColumns(939)==2&&TabletLayoutPolicy.RadioColumns(560)==2&&TabletLayoutPolicy.RadioColumns(559)==1,"tablet radio pane breakpoints use content width");
+Check(TabletLayoutPolicy.RadioHeight(3,200)==360&&TabletLayoutPolicy.RadioHeight(3,700)==700,"tablet radio wide pane minimum and full available height");
+Check(TabletLayoutPolicy.RadioHeight(2,450)==620&&TabletLayoutPolicy.RadioHeight(1,450)==1020,"tablet stacked panes have finite scrollable height");
+Check(TabletLayoutPolicy.RadioHeight(2,double.NaN)==620&&TabletLayoutPolicy.RadioHeight(1,double.PositiveInfinity)==1020,"tablet radio avoids infinite layout height");
+Check(TabletLayoutPolicy.CompactMusicFilters(559)&&!TabletLayoutPolicy.CompactMusicFilters(560)&&TabletLayoutPolicy.StackHomeActions(439),"tablet music search and home action wrapping");
+Check(TabletLayoutPolicy.CompactLiveControls(439)&&!TabletLayoutPolicy.CompactLiveControls(440),"tablet live TV source label is kept on its own row in narrow pane");
+Check(TabletLayoutPolicy.ShellPadding(1280)==32&&TabletLayoutPolicy.ShellPadding(1000)==16&&TabletLayoutPolicy.ShellPadding(600)==10&&TabletLayoutPolicy.ShellGap(600)==8,"tablet shell uses smaller margins without smaller fonts");
+
 sealed class RadioFixtureNonSeekStream(byte[] data):MemoryStream(data)
 {
     public override bool CanSeek=>false;

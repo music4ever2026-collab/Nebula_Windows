@@ -159,7 +159,7 @@ public sealed partial class MainWindow
         if(!_commanderPage)return;
         _commanderPage=false;++_commanderSession;
         AppNavigation.IsPaneVisible=true;AppNavigation.IsPaneOpen=_commanderPaneWasOpen;
-        PageLayout.Padding=new Thickness(32);PageLayout.RowSpacing=20;
+        ApplyStandardShellSpacing();
         PageTitle.Visibility=Visibility.Visible;
         CommanderBottomNav.Visibility=Visibility.Collapsed;
         foreach(var p in _commander)if(p.Load!=null){p.Loaded=false;p.Load.Cancel();}

@@ -78,3 +78,7 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 
 - [x] #98 Radiosuche/Favoriten 386 Tests und drei Builds grün.
 - [x] Low-End-Paket 4: TV/M3U/EPG-Download in begrenzte Tempdatei statt vollständiger Byte-/Textpuffer, zeilenweiser M3U-Parser, Gzip-EPG direkt aus Datei, validierte Cache-Promotion und sequenzielles Cache-JSON. 12 neue synthetische Tests inklusive 3005 Kanälen; Folge-CI und echte Geräte-/Netzprüfung offen.
+
+- [x] #99 TV/M3U/EPG-Streaming 398 Tests und drei Builds grün.
+- [x] Low-End-Paket 5: adaptive native Navigation, schmalere Außenabstände, Home- und Radio-Panes 3/2/1 Spalten, scrollbare endliche Radio-Panes/Favoriten-Virtualisierung, responsive Musik- und TV-Steuerleisten; Commander- und Vollbildregeln bewahrt. Neun synthetische Layout-Regeltests; Folge-CI und reale Tablet-/RTL-Prüfung offen.
+- [x] Windows TSL1 bewusst nicht integrieren (Andre, 25.12.2026 18:10 MEZ). Android-Lizenzsystem unverändert.

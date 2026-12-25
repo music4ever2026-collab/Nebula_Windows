@@ -369,8 +369,8 @@ public sealed partial class MainWindow : Window
         AppNavigation.IsPaneVisible=!focused;
         PageTitle.Visibility=FooterLabel.Visibility=DivxListPane.Visibility=
             focused?Visibility.Collapsed:Visibility.Visible;
-        PageLayout.Padding=new Thickness(focused?0:32);
-        PageLayout.RowSpacing=focused?0:20;
+        if(focused){PageLayout.Padding=new Thickness(0);PageLayout.RowSpacing=0;}
+        else ApplyStandardShellSpacing();
         DivxContent.ColumnSpacing=focused?0:12;
         DivxListColumn.MinWidth=focused?0:180;
         DivxListColumn.Width=focused?new GridLength(0):new GridLength(2,GridUnitType.Star);

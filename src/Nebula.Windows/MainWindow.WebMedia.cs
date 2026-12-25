@@ -21,8 +21,8 @@ public sealed partial class MainWindow
         AppNavigation.IsPaneVisible = !enabled;
         PageTitle.Visibility = FooterLabel.Visibility = AddressRow.Visibility =
             BrowserTools.Visibility = enabled ? Visibility.Collapsed : Visibility.Visible;
-        PageLayout.Padding = new Thickness(enabled ? 0 : 32);
-        PageLayout.RowSpacing = enabled ? 0 : 20;
+        if(enabled){PageLayout.Padding=new Thickness(0);PageLayout.RowSpacing=0;}
+        else ApplyStandardShellSpacing();
         BrowserContent.RowSpacing = enabled ? 0 : 6;
         ApplyWindowPresentation();
     }

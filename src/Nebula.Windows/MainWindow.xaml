@@ -16,7 +16,7 @@
     <Button Grid.Column="1" x:Uid="AlarmStop" Click="AlarmStop_Click" MinHeight="44" FontSize="20" VerticalAlignment="Center"/>
   </Grid>
 </Border>
-<NavigationView Grid.Row="2" x:Name="AppNavigation" PaneDisplayMode="Left" IsBackButtonVisible="Collapsed" IsSettingsVisible="False" SelectionChanged="AppNavigation_SelectionChanged">
+<NavigationView Grid.Row="2" x:Name="AppNavigation" PaneDisplayMode="Auto" CompactModeThresholdWidth="720" ExpandedModeThresholdWidth="1280" IsBackButtonVisible="Collapsed" IsSettingsVisible="False" SelectionChanged="AppNavigation_SelectionChanged">
 <NavigationView.MenuItems>
 <NavigationViewItem x:Uid="NavHome" Tag="home"><NavigationViewItem.Icon><SymbolIcon Symbol="Home"/></NavigationViewItem.Icon></NavigationViewItem>
 <NavigationViewItem x:Uid="NavLive" Tag="live"><NavigationViewItem.Icon><SymbolIcon Symbol="Video"/></NavigationViewItem.Icon></NavigationViewItem>
@@ -32,23 +32,29 @@
 <Grid x:Name="PageLayout" Padding="32" RowSpacing="20">
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
 <TextBlock x:Name="PageTitle" FontSize="13" FontWeight="SemiBold" Opacity="0.65"/>
-<Grid x:Name="HomeContent" Grid.Row="1" RowSpacing="20">
-<Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-<StackPanel Spacing="6"><TextBlock x:Uid="WelcomeTitle" FontSize="30" FontWeight="SemiBold"/><TextBlock x:Uid="WelcomeSubtitle" FontSize="15" Opacity="0.72"/><Button x:Uid="DiscoveryHome" Click="DiscoveryHome_Click"/><StackPanel Orientation="Horizontal" Spacing="8"><Button x:Uid="MiniRadioOpen" Click="MiniRadio_Click"/><Button x:Uid="MiniMusicOpen" Click="MiniMusic_Click"/></StackPanel></StackPanel>
-<Grid Grid.Row="1" ColumnSpacing="14"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-<Border Grid.Column="0" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="8"><SymbolIcon Symbol="Play"/><TextBlock x:Uid="CardLiveTitle" FontSize="18" FontWeight="SemiBold"/><TextBlock x:Uid="CardLiveBody" Opacity="0.7" TextWrapping="Wrap"/></StackPanel></Border>
-<Border Grid.Column="1" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="8"><SymbolIcon Symbol="Audio"/><TextBlock x:Uid="CardRadioTitle" FontSize="18" FontWeight="SemiBold"/><TextBlock x:Uid="CardRadioBody" Opacity="0.7" TextWrapping="Wrap"/></StackPanel></Border>
-<Border Grid.Column="2" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="8"><SymbolIcon Symbol="Globe"/><TextBlock x:Uid="CardBrowserTitle" FontSize="18" FontWeight="SemiBold"/><TextBlock x:Uid="CardBrowserBody" Opacity="0.7" TextWrapping="Wrap"/></StackPanel></Border></Grid>
-<Border Grid.Row="2" Padding="22" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="10" VerticalAlignment="Center"><TextBlock x:Uid="FoundationTitle" FontSize="22" FontWeight="SemiBold"/><TextBlock x:Uid="FoundationBody" TextWrapping="Wrap" MaxWidth="720" Opacity="0.78"/></StackPanel></Border>
-</Grid>
+<ScrollViewer x:Name="HomeContent" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+<Grid x:Name="HomeInner" RowSpacing="16">
+<Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<StackPanel Spacing="6"><TextBlock x:Uid="WelcomeTitle" FontSize="30" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock x:Uid="WelcomeSubtitle" FontSize="15" Opacity="0.72" TextWrapping="Wrap"/><Button x:Uid="DiscoveryHome" Click="DiscoveryHome_Click"/><StackPanel x:Name="HomeMiniActions" Orientation="Horizontal" Spacing="8"><Button x:Uid="MiniRadioOpen" Click="MiniRadio_Click"/><Button x:Uid="MiniMusicOpen" Click="MiniMusic_Click"/></StackPanel></StackPanel>
+<Grid x:Name="HomeCards" Grid.Row="1" ColumnSpacing="14" RowSpacing="10">
+<Grid.ColumnDefinitions><ColumnDefinition x:Name="HomeColumnOne" Width="*"/><ColumnDefinition x:Name="HomeColumnTwo" Width="*"/><ColumnDefinition x:Name="HomeColumnThree" Width="*"/></Grid.ColumnDefinitions>
+<Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<Border x:Name="HomeLiveCard" Grid.Column="0" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="8"><SymbolIcon Symbol="Play"/><TextBlock x:Uid="CardLiveTitle" TextWrapping="Wrap" FontSize="18" FontWeight="SemiBold"/><TextBlock x:Uid="CardLiveBody" Opacity="0.7" TextWrapping="Wrap"/></StackPanel></Border>
+<Border x:Name="HomeRadioCard" Grid.Column="1" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="8"><SymbolIcon Symbol="Audio"/><TextBlock x:Uid="CardRadioTitle" TextWrapping="Wrap" FontSize="18" FontWeight="SemiBold"/><TextBlock x:Uid="CardRadioBody" Opacity="0.7" TextWrapping="Wrap"/></StackPanel></Border>
+<Border x:Name="HomeBrowserCard" Grid.Column="2" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="8"><SymbolIcon Symbol="Globe"/><TextBlock x:Uid="CardBrowserTitle" TextWrapping="Wrap" FontSize="18" FontWeight="SemiBold"/><TextBlock x:Uid="CardBrowserBody" Opacity="0.7" TextWrapping="Wrap"/></StackPanel></Border></Grid>
+<Border Grid.Row="2" Padding="22" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="10" VerticalAlignment="Center"><TextBlock x:Uid="FoundationTitle" TextWrapping="Wrap" FontSize="22" FontWeight="SemiBold"/><TextBlock x:Uid="FoundationBody" TextWrapping="Wrap" MaxWidth="720" Opacity="0.78"/></StackPanel></Border>
+</Grid></ScrollViewer>
 <Grid x:Name="RadioContent" Grid.Row="1" Visibility="Collapsed"><Grid x:Name="RadioStandardContent" RowSpacing="14">
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-<Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel Spacing="4"><TextBlock x:Uid="RadioHeading" FontSize="26" FontWeight="SemiBold"/><TextBlock x:Uid="RadioSubheading" Opacity="0.68"/></StackPanel><StackPanel Grid.Column="1" Spacing="6"><Button x:Uid="CockpitOpen" Click="RadioCockpitOpen_Click"/><Button x:Uid="MiniRadioOpen" Click="MiniRadio_Click"/><TextBlock x:Uid="RadioLandscapeHint" VerticalAlignment="Center" Opacity="0.6"/></StackPanel></Grid>
-<Grid Grid.Row="1" ColumnSpacing="14"><Grid.ColumnDefinitions><ColumnDefinition Width="280"/><ColumnDefinition Width="*"/><ColumnDefinition Width="320"/></Grid.ColumnDefinitions>
-<Border Grid.Column="0" Padding="14" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><Grid RowSpacing="10"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions><TextBlock x:Uid="RadioSearchTitle" FontWeight="SemiBold"/><StackPanel Grid.Row="1" Spacing="8"><TextBox x:Name="RadioSearchBox" x:Uid="RadioSearchBox" KeyDown="RadioSearchBox_KeyDown"/><Button x:Uid="RadioSearchButton" Click="RadioSearchButton_Click" HorizontalAlignment="Stretch"/><Button x:Uid="RadioAddCustomButton" Click="RadioAddCustomButton_Click" HorizontalAlignment="Stretch"/></StackPanel><StackPanel Grid.Row="2" Spacing="8"><TextBlock x:Uid="RadioFavoritesTitle" FontWeight="SemiBold"/><ListView x:Name="RadioFavoritesList" SelectionMode="None"><ListView.ItemTemplate><DataTemplate><Grid Padding="2" ColumnSpacing="6"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><Button Content="{Binding Name}" Tag="{Binding}" Click="RadioPlayButton_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"/><Button Grid.Column="1" Content="×" Tag="{Binding}" Click="RadioRemoveFavoriteButton_Click"/></Grid></DataTemplate></ListView.ItemTemplate></ListView></StackPanel></Grid></Border>
-<Border Grid.Column="1" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><Grid RowSpacing="12"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><StackPanel Spacing="5"><TextBlock x:Uid="RadioNowPlaying" FontSize="12" FontWeight="SemiBold" Opacity="0.7"/><TextBlock x:Name="RadioCurrentName" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock x:Name="RadioCurrentDetails" Opacity="0.68"/><TextBlock x:Name="RadioPlaybackStatus" Opacity="0.68"/></StackPanel><Grid x:Name="RadioMediaHost" Grid.Row="1" MinHeight="90"/><StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center"><Button x:Name="RadioPlayPauseButton" x:Uid="RadioPlayButton" Click="RadioPlayPauseButton_Click" MinWidth="110"/><Button x:Uid="RadioStopButton" Click="RadioStopButton_Click" MinWidth="110"/></StackPanel></Grid></Border>
-<Border Grid.Column="2" Padding="14" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><Grid RowSpacing="8"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions><TextBlock x:Uid="RadioResultsTitle" FontWeight="SemiBold"/><ListView x:Name="RadioResultsList" Grid.Row="1" SelectionMode="None"><ListView.ItemTemplate><DataTemplate><Grid Padding="4" RowSpacing="3"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><Button Content="{Binding Name}" Tag="{Binding}" Click="RadioPlayButton_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"/><StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="6"><TextBlock Text="{Binding Country}" FontSize="11" Opacity="0.65"/><TextBlock Text="{Binding Bitrate}" FontSize="11" Opacity="0.65"/><Button Content="♡" Tag="{Binding}" Click="RadioAddFavoriteButton_Click" Padding="6,0"/></StackPanel></Grid></DataTemplate></ListView.ItemTemplate></ListView></Grid></Border>
-</Grid><TextBlock x:Name="RadioErrorText" Grid.Row="2" Foreground="{ThemeResource SystemFillColorCriticalBrush}" TextWrapping="Wrap"/>
+<Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel Spacing="4"><TextBlock x:Uid="RadioHeading" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock x:Uid="RadioSubheading" Opacity="0.68" TextWrapping="Wrap"/></StackPanel><StackPanel Grid.Column="1" Spacing="6"><Button x:Uid="CockpitOpen" Click="RadioCockpitOpen_Click"/><Button x:Uid="MiniRadioOpen" Click="MiniRadio_Click"/><TextBlock x:Name="RadioHeaderHint" x:Uid="RadioLandscapeHint" VerticalAlignment="Center" Opacity="0.6" TextWrapping="Wrap" MaxWidth="220"/></StackPanel></Grid>
+<ScrollViewer x:Name="RadioPanelScroll" Grid.Row="1" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch">
+<Grid x:Name="RadioPanels" Height="360" ColumnSpacing="14" RowSpacing="10">
+<Grid.ColumnDefinitions><ColumnDefinition x:Name="RadioColumnOne" Width="280"/><ColumnDefinition x:Name="RadioColumnTwo" Width="*"/><ColumnDefinition x:Name="RadioColumnThree" Width="320"/></Grid.ColumnDefinitions>
+<Grid.RowDefinitions><RowDefinition x:Name="RadioRowOne" Height="*"/><RowDefinition x:Name="RadioRowTwo" Height="0"/><RowDefinition x:Name="RadioRowThree" Height="0"/></Grid.RowDefinitions>
+<Border x:Name="RadioSearchPane" Grid.Column="0" Padding="14" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><Grid RowSpacing="10"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions><TextBlock x:Uid="RadioSearchTitle" FontWeight="SemiBold"/><StackPanel Grid.Row="1" Spacing="8"><TextBox x:Name="RadioSearchBox" x:Uid="RadioSearchBox" KeyDown="RadioSearchBox_KeyDown"/><Button x:Uid="RadioSearchButton" Click="RadioSearchButton_Click" HorizontalAlignment="Stretch"/><Button x:Uid="RadioAddCustomButton" Click="RadioAddCustomButton_Click" HorizontalAlignment="Stretch"/></StackPanel><Grid Grid.Row="2" RowSpacing="8"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions><TextBlock x:Uid="RadioFavoritesTitle" FontWeight="SemiBold"/><ListView Grid.Row="1" x:Name="RadioFavoritesList" SelectionMode="None"><ListView.ItemTemplate><DataTemplate><Grid Padding="2" ColumnSpacing="6"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><Button Content="{Binding Name}" Tag="{Binding}" Click="RadioPlayButton_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"/><Button Grid.Column="1" Content="×" Tag="{Binding}" Click="RadioRemoveFavoriteButton_Click"/></Grid></DataTemplate></ListView.ItemTemplate></ListView></Grid></Grid></Border>
+<Border x:Name="RadioNowPane" Grid.Column="1" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><Grid RowSpacing="12"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><StackPanel Spacing="5"><TextBlock x:Uid="RadioNowPlaying" FontSize="12" FontWeight="SemiBold" Opacity="0.7"/><TextBlock x:Name="RadioCurrentName" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock x:Name="RadioCurrentDetails" Opacity="0.68" TextWrapping="Wrap"/><TextBlock x:Name="RadioPlaybackStatus" Opacity="0.68" TextWrapping="Wrap"/></StackPanel><Grid x:Name="RadioMediaHost" Grid.Row="1" MinHeight="90"/><StackPanel x:Name="RadioPlaybackButtons" Grid.Row="2" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center"><Button x:Name="RadioPlayPauseButton" x:Uid="RadioPlayButton" Click="RadioPlayPauseButton_Click" MinWidth="110" MinHeight="44"/><Button x:Uid="RadioStopButton" Click="RadioStopButton_Click" MinWidth="110" MinHeight="44"/></StackPanel></Grid></Border>
+<Border x:Name="RadioResultsPane" Grid.Column="2" Padding="14" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><Grid RowSpacing="8"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions><TextBlock x:Uid="RadioResultsTitle" FontWeight="SemiBold"/><ListView x:Name="RadioResultsList" Grid.Row="1" SelectionMode="None"><ListView.ItemTemplate><DataTemplate><Grid Padding="4" RowSpacing="3"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><Button Content="{Binding Name}" Tag="{Binding}" Click="RadioPlayButton_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"/><StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="6"><TextBlock Text="{Binding Country}" FontSize="11" Opacity="0.65"/><TextBlock Text="{Binding Bitrate}" FontSize="11" Opacity="0.65"/><Button Content="♡" Tag="{Binding}" Click="RadioAddFavoriteButton_Click" Padding="6,0"/></StackPanel></Grid></DataTemplate></ListView.ItemTemplate></ListView></Grid></Border>
+</Grid></ScrollViewer><TextBlock x:Name="RadioErrorText" Grid.Row="2" Foreground="{ThemeResource SystemFillColorCriticalBrush}" TextWrapping="Wrap"/>
 </Grid><Grid x:Name="RadioCockpitHost" Visibility="Collapsed"/></Grid>
 <Grid x:Name="LiveContent" Grid.Row="1" Visibility="Collapsed" ColumnSpacing="16">
   <Grid.ColumnDefinitions><ColumnDefinition Width="2*" MinWidth="185"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
@@ -57,12 +63,13 @@
     <StackPanel Spacing="6">
       <ContentControl x:Name="PlaylistControls" IsEnabled="False" HorizontalContentAlignment="Stretch"><StackPanel Spacing="6">
         <ComboBox x:Name="PlaylistChoice" HorizontalAlignment="Stretch" SelectionChanged="PlaylistChoice_Changed"/>
-        <Grid ColumnSpacing="4">
-          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-          <Button x:Name="ImportFile" x:Uid="ImportFile" Click="ImportPlaylist_Click" HorizontalAlignment="Stretch"/>
-          <Button Grid.Column="1" x:Uid="ImportUrl" Click="ImportPlaylist_Click" HorizontalAlignment="Stretch"/>
-          <Button Grid.Column="2" x:Name="PlaylistDelete" Click="PlaylistDelete_Click"><SymbolIcon Symbol="Delete"/></Button>
-        </Grid>
+        <ScrollViewer HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+          <StackPanel Orientation="Horizontal" Spacing="4">
+            <Button x:Name="ImportFile" x:Uid="ImportFile" Click="ImportPlaylist_Click" MinHeight="44"/>
+            <Button x:Uid="ImportUrl" Click="ImportPlaylist_Click" MinHeight="44"/>
+            <Button x:Name="PlaylistDelete" Click="PlaylistDelete_Click" MinHeight="44"><SymbolIcon Symbol="Delete"/></Button>
+          </StackPanel>
+        </ScrollViewer>
       </StackPanel></ContentControl>
       <TextBlock x:Name="LibraryError" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}"/>
       <Button x:Name="RefreshLive" x:Uid="RefreshLive" HorizontalAlignment="Stretch" Click="RefreshLive_Click"/>
@@ -88,11 +95,12 @@
       <TextBlock Grid.Column="1" x:Name="LiveTitle" VerticalAlignment="Center" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
     </Grid>
     <Grid Grid.Row="1" x:Name="LiveVideoHost" Background="#000000"/>
-    <Grid Grid.Row="2" ColumnSpacing="8">
-      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <Grid x:Name="LiveVideoControls" Grid.Row="2" ColumnSpacing="8" RowSpacing="6">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition x:Name="LiveStopColumn" Width="Auto"/><ColumnDefinition x:Name="LiveGuideColumn" Width="Auto"/></Grid.ColumnDefinitions>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition x:Name="LiveControlsRow" Height="0"/></Grid.RowDefinitions>
       <ComboBox x:Name="LiveSources" HorizontalAlignment="Stretch" SelectionChanged="LiveSources_Changed"/>
-      <Button Grid.Column="1" x:Uid="RadioStopButton" Click="LiveStop_Click"/>
-      <Button Grid.Column="2" x:Name="LiveGuide" x:Uid="LiveGuide" Click="LiveGuide_Click"/>
+      <Button Grid.Column="1" x:Name="LiveStopButton" x:Uid="RadioStopButton" Click="LiveStop_Click" MinHeight="44"/>
+      <Button Grid.Column="2" x:Name="LiveGuide" x:Uid="LiveGuide" Click="LiveGuide_Click" MinHeight="44"/>
     </Grid>
     <ListView x:Name="LiveShows" Grid.Row="3" SelectionMode="None"/>
   </Grid>
@@ -134,8 +142,9 @@
       <Button x:Name="MusicCancelScan" x:Uid="MusicCancel" Click="MusicCancelScan_Click" IsEnabled="False"/>
     </StackPanel>
   </ScrollViewer>
-  <Grid Grid.Row="1" ColumnSpacing="8">
-    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+  <Grid x:Name="MusicFilterGrid" Grid.Row="1" ColumnSpacing="8" RowSpacing="6">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition x:Name="MusicSearchColumn" Width="2*"/></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition x:Name="MusicSearchRow" Height="0"/></Grid.RowDefinitions>
     <ComboBox x:Name="MusicMode" HorizontalAlignment="Stretch" SelectionChanged="MusicMode_Changed"/>
     <ComboBox Grid.Column="1" x:Name="MusicGroup" HorizontalAlignment="Stretch" SelectionChanged="MusicGroup_Changed"/>
     <TextBox Grid.Column="2" x:Name="MusicSearch" x:Uid="MusicSearch" TextChanged="MusicSearch_Changed"/>

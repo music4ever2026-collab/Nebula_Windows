@@ -1,0 +1,126 @@
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+
+namespace Nebula.Windows;
+
+public sealed partial class MainWindow
+{
+    private int _homeColumns,_radioColumns;
+    private bool? _musicCompactFilters,_liveCompactControls;
+
+    private void InitializeTabletLayout()
+    {
+        RootLayout.SizeChanged+=(_,_)=>ApplyStandardShellSpacing();
+        HomeCards.SizeChanged+=(_,_)=>AdaptHomeCards();
+        RadioPanelScroll.SizeChanged+=(_,_)=>AdaptRadioPanels();
+        MusicFilterGrid.SizeChanged+=(_,_)=>AdaptMusicFilters();
+        LiveVideoControls.SizeChanged+=(_,_)=>AdaptLiveControls();
+    }
+
+    // Focused video/browser and the dedicated Commander own their margins.
+    // On normal pages only, reserve more of the window for content.
+    private void ApplyStandardShellSpacing()
+    {
+        if(!AppNavigation.IsPaneVisible||_commanderPage||_windowPresentation.Video||_windowPresentation.Browser||_windowPresentation.Compact)return;
+        double width=RootLayout.ActualWidth;
+        if(!double.IsFinite(width)||width<=0)return;
+        PageLayout.Padding=new Thickness(TabletLayoutPolicy.ShellPadding(width));
+        PageLayout.RowSpacing=TabletLayoutPolicy.ShellGap(width);
+    }
+
+    private static void Place(FrameworkElement element,int row,int column,int span=1)
+    {
+        Grid.SetRow(element,row);Grid.SetColumn(element,column);Grid.SetColumnSpan(element,span);
+    }
+    private static GridLength Star(double value=1)=>new(value,GridUnitType.Star);
+    private static GridLength Pixels(double value)=>new(value);
+
+    private void AdaptHomeCards()
+    {
+        double width=HomeCards.ActualWidth;
+        if(!double.IsFinite(width)||width<=0)return;
+        HomeMiniActions.Orientation=TabletLayoutPolicy.StackHomeActions(width)?Orientation.Vertical:Orientation.Horizontal;
+        int columns=TabletLayoutPolicy.HomeColumns(width);
+        if(columns==_homeColumns)return;
+        _homeColumns=columns;
+        HomeColumnOne.Width=Star();HomeColumnTwo.Width=columns>=2?Star():Pixels(0);
+        HomeColumnThree.Width=columns==3?Star():Pixels(0);
+        if(columns==3)
+        {
+            Place(HomeLiveCard,0,0);Place(HomeRadioCard,0,1);Place(HomeBrowserCard,0,2);
+        }
+        else if(columns==2)
+        {
+            Place(HomeLiveCard,0,0);Place(HomeRadioCard,0,1);Place(HomeBrowserCard,1,0,2);
+        }
+        else
+        {
+            Place(HomeLiveCard,0,0);Place(HomeRadioCard,1,0);Place(HomeBrowserCard,2,0);
+        }
+    }
+
+    private void AdaptRadioPanels()
+    {
+        double width=RadioPanelScroll.ActualWidth,height=RadioPanelScroll.ActualHeight;
+        if(!double.IsFinite(width)||width<=0)return;
+        int columns=TabletLayoutPolicy.RadioColumns(width);
+        double contentHeight=TabletLayoutPolicy.RadioHeight(columns,height);
+        if(Math.Abs(RadioPanels.Height-contentHeight)>.5)RadioPanels.Height=contentHeight;
+        // A finite host height keeps its nested ListViews virtualized. The
+        // outer ScrollViewer exposes all panes even on short/small windows.
+        var buttonOrientation=width<320?Orientation.Vertical:Orientation.Horizontal;
+        RadioPlaybackButtons.Orientation=buttonOrientation;
+        RadioHeaderHint.Visibility=columns==1?Visibility.Collapsed:Visibility.Visible;
+        if(columns==_radioColumns)return;
+        _radioColumns=columns;
+        RadioMediaHost.MinHeight=columns==3?90:36;
+        if(columns==3)
+        {
+            RadioPanels.RowSpacing=0;RadioPanels.ColumnSpacing=14;
+            RadioColumnOne.Width=Pixels(280);RadioColumnTwo.Width=Star();RadioColumnThree.Width=Pixels(320);
+            RadioRowOne.Height=Star();RadioRowTwo.Height=Pixels(0);RadioRowThree.Height=Pixels(0);
+            Place(RadioSearchPane,0,0);Place(RadioNowPane,0,1);Place(RadioResultsPane,0,2);
+        }
+        else if(columns==2)
+        {
+            RadioPanels.RowSpacing=8;RadioPanels.ColumnSpacing=10;
+            RadioColumnOne.Width=Star();RadioColumnTwo.Width=Star();RadioColumnThree.Width=Pixels(0);
+            RadioRowOne.Height=Pixels(235);RadioRowTwo.Height=Star();RadioRowThree.Height=Pixels(0);
+            Place(RadioNowPane,0,0,2);Place(RadioSearchPane,1,0);Place(RadioResultsPane,1,1);
+        }
+        else
+        {
+            RadioPanels.RowSpacing=10;RadioPanels.ColumnSpacing=0;
+            RadioColumnOne.Width=Star();RadioColumnTwo.Width=Pixels(0);RadioColumnThree.Width=Pixels(0);
+            RadioRowOne.Height=Pixels(300);RadioRowTwo.Height=Star();RadioRowThree.Height=Star();
+            Place(RadioNowPane,0,0);Place(RadioSearchPane,1,0);Place(RadioResultsPane,2,0);
+        }
+    }
+
+    private void AdaptLiveControls()
+    {
+        double width=LiveVideoControls.ActualWidth;
+        if(!double.IsFinite(width)||width<=0)return;
+        bool compact=TabletLayoutPolicy.CompactLiveControls(width);
+        if(_liveCompactControls==compact)return;
+        _liveCompactControls=compact;
+        LiveStopColumn.Width=compact?Star():GridLength.Auto;
+        LiveGuideColumn.Width=compact?Pixels(0):GridLength.Auto;
+        LiveControlsRow.Height=compact?GridLength.Auto:Pixels(0);
+        Place(LiveSources,0,0,compact?2:1);
+        Place(LiveStopButton,compact?1:0,compact?0:1);
+        Place(LiveGuide,compact?1:0,compact?1:2);
+    }
+
+    private void AdaptMusicFilters()
+    {
+        double width=MusicFilterGrid.ActualWidth;
+        if(!double.IsFinite(width)||width<=0)return;
+        bool compact=TabletLayoutPolicy.CompactMusicFilters(width);
+        if(_musicCompactFilters==compact)return;
+        _musicCompactFilters=compact;
+        MusicSearchColumn.Width=compact?Pixels(0):Star(2);
+        MusicSearchRow.Height=compact?GridLength.Auto:Pixels(0);
+        Place(MusicSearch,compact?1:0,compact?0:2,compact?2:1);
+    }
+}

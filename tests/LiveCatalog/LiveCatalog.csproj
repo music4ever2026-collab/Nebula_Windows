@@ -34,6 +34,7 @@
     <Compile Include="../../src/Nebula.Windows/EbookLibrary.cs" Link="EbookLibrary.cs" />
     <Compile Include="../../src/Nebula.Windows/EpubReader.cs" Link="EpubReader.cs" />
     <Compile Include="../../src/Nebula.Windows/WindowPresentationState.cs" Link="WindowPresentationState.cs" />
+    <Compile Include="../../src/Nebula.Windows/TabletLayoutPolicy.cs" Link="TabletLayoutPolicy.cs" />
     <PackageReference Include="HtmlAgilityPack" Version="[1.13.2]" />
     <Compile Include="../../src/Nebula.Windows/MobileReadCatalog.cs" Link="MobileReadCatalog.cs" />
     <Compile Include="../../src/Nebula.Windows/RadioAlarmClock.cs" Link="RadioAlarmClock.cs" />

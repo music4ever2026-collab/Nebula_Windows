@@ -25,6 +25,7 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
         InitializeWindowPresentation();
+        InitializeTabletLayout();
         InitializeCockpit();
         var language = LanguagePreferenceStore.Load() ?? LanguagePreferenceStore.GetSystemLanguage();
         LanguageSelector.SelectedValue = language;
@@ -98,6 +99,7 @@ public sealed partial class MainWindow : Window
             _ => "PageDefault"
         };
         PageTitle.Text = _resources.GetString(resourceKey);
+        ApplyStandardShellSpacing();
     }
 
     private async void RadioSearchButton_Click(object sender, RoutedEventArgs e) => await SearchRadioStations();
