@@ -156,4 +156,13 @@
   <data name="SleepClose.Content" xml:space="preserve"><value>Закрыть NEBULA по окончании</value></data>
   <data name="SleepStart" xml:space="preserve"><value>Старт</value></data>
   <data name="SleepCancel.Content" xml:space="preserve"><value>Отмена</value></data>
+  <data name="NavDivx.Content" xml:space="preserve"><value>DivX</value></data>
+  <data name="PageDivx" xml:space="preserve"><value>DivX</value></data>
+  <data name="DivxOpenFile.Content" xml:space="preserve"><value>Открыть видеофайл</value></data>
+  <data name="DivxPrevious.Content" xml:space="preserve"><value>Предыдущее видео</value></data>
+  <data name="DivxNext.Content" xml:space="preserve"><value>Следующее видео</value></data>
+  <data name="DivxHint" xml:space="preserve"><value>Видео нет. Добавьте папку или откройте видеофайл.</value></data>
+  <data name="DivxMissing" xml:space="preserve"><value>Видеофайл недоступен.</value></data>
+  <data name="DivxLimit" xml:space="preserve"><value>В списке не более 20 000 видео.</value></data>
+  <data name="DivxCodecError" xml:space="preserve"><value>Windows не может воспроизвести это видео. Проверьте кодек.</value></data>
 </root>

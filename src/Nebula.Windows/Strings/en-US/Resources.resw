@@ -156,4 +156,13 @@
   <data name="SleepClose.Content" xml:space="preserve"><value>Close NEBULA when done</value></data>
   <data name="SleepStart" xml:space="preserve"><value>Start</value></data>
   <data name="SleepCancel.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="NavDivx.Content" xml:space="preserve"><value>DivX</value></data>
+  <data name="PageDivx" xml:space="preserve"><value>DivX</value></data>
+  <data name="DivxOpenFile.Content" xml:space="preserve"><value>Open video file</value></data>
+  <data name="DivxPrevious.Content" xml:space="preserve"><value>Previous video</value></data>
+  <data name="DivxNext.Content" xml:space="preserve"><value>Next video</value></data>
+  <data name="DivxHint" xml:space="preserve"><value>No videos. Add a folder or open a video file.</value></data>
+  <data name="DivxMissing" xml:space="preserve"><value>Video file unavailable.</value></data>
+  <data name="DivxLimit" xml:space="preserve"><value>Video index limited to 20,000 files.</value></data>
+  <data name="DivxCodecError" xml:space="preserve"><value>Windows cannot play this video. Check the codec.</value></data>
 </root>

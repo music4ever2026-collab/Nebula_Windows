@@ -156,4 +156,13 @@
   <data name="SleepClose.Content" xml:space="preserve"><value>ሲያበቃ NEBULA ዝጋ</value></data>
   <data name="SleepStart" xml:space="preserve"><value>ጀምር</value></data>
   <data name="SleepCancel.Content" xml:space="preserve"><value>ሰርዝ</value></data>
+  <data name="NavDivx.Content" xml:space="preserve"><value>DivX</value></data>
+  <data name="PageDivx" xml:space="preserve"><value>DivX</value></data>
+  <data name="DivxOpenFile.Content" xml:space="preserve"><value>የቪዲዮ ፋይል ክፈት</value></data>
+  <data name="DivxPrevious.Content" xml:space="preserve"><value>ቀዳሚ ቪዲዮ</value></data>
+  <data name="DivxNext.Content" xml:space="preserve"><value>ቀጣይ ቪዲዮ</value></data>
+  <data name="DivxHint" xml:space="preserve"><value>ቪዲዮ የለም። አቃፊ ያክሉ ወይም ፋይል ይክፈቱ።</value></data>
+  <data name="DivxMissing" xml:space="preserve"><value>የቪዲዮ ፋይል አይገኝም።</value></data>
+  <data name="DivxLimit" xml:space="preserve"><value>እስከ 20,000 ቪዲዮዎች።</value></data>
+  <data name="DivxCodecError" xml:space="preserve"><value>Windows ቪዲዮውን መጫወት አልቻለም።</value></data>
 </root>

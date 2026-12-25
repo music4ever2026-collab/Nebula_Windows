@@ -37,6 +37,7 @@ public sealed partial class MainWindow : Window
         InitializeLive();
         InitializeMusic();
         InitializeBrowser();
+        InitializeDivx();
         InitializeSleep();
         LoadRadioFavorites();
         RadioPlaybackStatus.Text = _resources.GetString("RadioPlaybackReady");
@@ -69,11 +70,13 @@ public sealed partial class MainWindow : Window
         if (page != "live" && _liveStation != null) StopLive();
         MusicContent.Visibility = page == "music" ? Visibility.Visible : Visibility.Collapsed;
         BrowserContent.Visibility = page == "browser" ? Visibility.Visible : Visibility.Collapsed;
+        DivxContent.Visibility = page == "divx" ? Visibility.Visible : Visibility.Collapsed;
+        if (page == "divx") OpenDivxPage(); else LeaveDivxPage();
         if (page != "browser" && _web != null) CloseWeb();
         var resourceKey = page switch
         {
             "home" => "PageHome", "live" => "PageLive", "radio" => "PageRadio",
-            "music" => "PageMusic", "browser" => "PageBrowser", "settings" => "PageSettings",
+            "music" => "PageMusic", "divx" => "PageDivx", "browser" => "PageBrowser", "settings" => "PageSettings",
             _ => "PageDefault"
         };
         PageTitle.Text = _resources.GetString(resourceKey);
@@ -181,6 +184,7 @@ public sealed partial class MainWindow : Window
         try
         {
             StopMusic();
+            StopDivx();
             _currentStation = station;
             RadioCurrentName.Text = station.Name;
             RadioCurrentDetails.Text = string.Join(" • ", new[] { station.Country, station.Bitrate }.Where(s => !string.IsNullOrWhiteSpace(s)));

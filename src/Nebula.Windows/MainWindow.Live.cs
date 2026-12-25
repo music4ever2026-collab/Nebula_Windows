@@ -164,6 +164,7 @@ public sealed partial class MainWindow
         {
             StopRadio();
             StopMusic();
+            StopDivx();
             LiveStatus.Text = "";
             _livePlayer.Source = MediaSource.CreateFromUri(new Uri(_liveStation.Sources[index].Url));
             _livePlayer.Play();

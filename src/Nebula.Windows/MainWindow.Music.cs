@@ -271,6 +271,7 @@ public sealed partial class MainWindow
         {
             if (!File.Exists(song.File) || !Path.IsPathFullyQualified(song.File)) throw new FileNotFoundException();
             StopRadio();
+            StopDivx();
             if (_liveStation != null) StopLive();
             _musicPlayer.Source = MediaSource.CreateFromUri(new Uri(song.File));
             _musicActive = true;

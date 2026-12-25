@@ -41,6 +41,7 @@ public sealed partial class MainWindow
                 StopRadio();
                 StopMusic();
                 StopLive();
+                StopDivx();
                 if (_web != null) CloseWeb();
                 if (exit) Close();
             }

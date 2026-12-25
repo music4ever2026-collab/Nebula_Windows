@@ -4,7 +4,7 @@ NEBULA für Windows 10 und Windows 11 – eigenständige Windows-Anwendung mit g
 
 ## Entwicklungsstand
 
-Dies ist das technische Grundgerüst. Die Navigation und die Startoberfläche sind vorbereitet; Streaming, Radio, Musikbibliothek und Browser werden schrittweise ergänzt.
+Navigation, Radio, Live TV/M3U/EPG, Musikbibliothek, Browser und Einschlaftimer sind in Entwicklung. DivX-Lokalvideoplayer wird ergänzt. Siehe [Portierungsübersicht](PORT_MATRIX.md) und [Handoff](HANDOFF.md) für geprüften CI-Stand, offene Windows-Gerätetests und die nächsten Pakete. Der Privatbereich bleibt ausgeschlossen.
 
 ## Technologie
 

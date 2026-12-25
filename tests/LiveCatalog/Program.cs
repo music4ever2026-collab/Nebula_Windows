@@ -189,3 +189,35 @@ var held = timer.Pause(start.AddMinutes(10));
 Check(!held.Running && held.Active && held.Remaining(start.AddDays(1)) == TimeSpan.FromMinutes(80), "sleep pause");
 var resumed = held.Resume(start.AddHours(2));
 Check(resumed.Remaining(start.AddHours(4)) == TimeSpan.Zero && resumed.Cancel().CloseApp && !resumed.Cancel().Active, "sleep resume, expiry and reset");
+
+var videoRoot=Directory.CreateTempSubdirectory("nebula-video-");
+try
+{
+    var child=videoRoot.CreateSubdirectory("movies");
+    var first=Path.Combine(child.FullName,"one.MP4");
+    var second=Path.Combine(videoRoot.FullName,"two.avi");
+    File.WriteAllBytes(first,new byte[]{1,2,3});File.WriteAllBytes(second,new byte[]{4,5});
+    File.WriteAllText(Path.Combine(videoRoot.FullName,"notes.txt"),"");
+    var videos=VideoLibrary.Scan([videoRoot.FullName,child.FullName],default,out var limited);
+    Check(videos.Count==2&&!limited&&videos.Any(v=>v.Name=="one.MP4"),"video folder scan and deduplication");
+    var one=videos.Single(v=>v.File==first);
+    Check(VideoLibrary.Filter(videos,child.FullName,"one").Single()==one&&VideoLibrary.Filter(videos,null,"missing").Count==0,
+        "video folder and search filter");
+    Check(VideoLibrary.Inspect("relative.mp4")==null&&VideoLibrary.Inspect(Path.Combine(videoRoot.FullName,"notes.txt"))==null,
+        "reject nonvideo and unqualified paths");
+    Check(VideoLibrary.MoveIndex(0,2,1)==1&&VideoLibrary.MoveIndex(1,2,1)==-1&&VideoLibrary.MoveIndex(0,2,-1)==-1,
+        "video queue boundaries");
+    var settings=VideoSettings.Empty() with { Roots=[videoRoot.FullName] };
+    settings=settings.WithPosition(one,12000,60000,123);
+    Check(settings.ResumeAt(one,60000)==12000&&settings.ResumeAt(one with { Bytes=4 },60000)==0&&settings.ResumeAt(one,21000)==0,
+        "video resume identity and duration");
+    Check(settings.WithPosition(one,55000,60000,124).ResumeAt(one,60000)==0,"clear resume near end");
+    string path=Path.Combine(videoRoot.FullName,"video.json");
+    VideoLibrary.Save(path,settings);
+    Check(VideoLibrary.Read(path).ResumeAt(one,60000)==12000&&VideoLibrary.Read(path).Roots.Single()==videoRoot.FullName,
+        "video settings round trip");
+    File.WriteAllText(path,"{broken");
+    try{VideoLibrary.Read(path);throw new Exception("Corrupt index was accepted");}
+    catch(System.Text.Json.JsonException){Check(File.ReadAllText(path)=="{broken","malformed video index preserved");}
+}
+finally {videoRoot.Delete(true);}
