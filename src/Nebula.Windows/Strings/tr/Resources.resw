@@ -408,4 +408,7 @@
   <data name="CockpitSelectTrack" xml:space="preserve"><value>Parça seç</value></data>
   <data name="CockpitNoPcm" xml:space="preserve"><value>Canlı spektrum kullanılamıyor</value></data>
   <data name="CockpitLivePcm" xml:space="preserve"><value>Canlı spektrum</value></data>
+  <data name="VikingLoading" xml:space="preserve"><value>Viking yükleniyor…</value></data>
+  <data name="VikingUnavailable" xml:space="preserve"><value>Viking videosu kullanılamıyor.</value></data>
+  <data name="VikingControls" xml:space="preserve"><value>Viking kontrollerini göster veya gizle</value></data>
 </root>

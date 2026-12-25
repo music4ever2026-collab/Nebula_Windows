@@ -17,6 +17,10 @@ public sealed partial class MainWindow
     private ComboBox? _cockpitSelect;
     private TextBlock? _cockpitTime,_cockpitTitle,_cockpitInfo,_cockpitSignal;
     private Button? _cockpitPlay,_cockpitStop;
+    private Grid? _cockpitPanel;
+    private StackPanel? _cockpitMeta,_cockpitActions;
+    private ScrollViewer? _cockpitActionScroll;
+    private VikingControlPanel? _vikingPanel;
     private string CockpitPath(string mode)=>Path.Combine(Path.GetDirectoryName(_liveCache)!,mode+"-skin.txt");
 
     private void InitializeCockpit()
@@ -36,6 +40,7 @@ public sealed partial class MainWindow
         if(_cockpitClosing)return;
         CloseCockpit();_cockpitMode=mode;
         var panel=new Grid{RowSpacing=8,Padding=new Thickness(10),Background=new SolidColorBrush(new global::Windows.UI.Color{A=255,R=2,G=7,B=17}),RequestedTheme=ElementTheme.Dark};
+        _cockpitPanel=panel;
         panel.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         panel.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1,GridUnitType.Star)});
         panel.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
@@ -52,15 +57,15 @@ public sealed partial class MainWindow
         _cockpitTime=new TextBlock{FontSize=22,VerticalAlignment=VerticalAlignment.Center,Foreground=title.Foreground};
         Grid.SetColumn(_cockpitTime,2);top.Children.Add(_cockpitTime);panel.Children.Add(top);
 
-        _cockpitSkin=new CockpitSkinView();Grid.SetRow(_cockpitSkin.Root,1);panel.Children.Add(_cockpitSkin.Root);
-        var meta=new StackPanel{Spacing=3};
+        _cockpitSkin=new CockpitSkinView(CockpitT("VikingLoading"),CockpitT("VikingUnavailable"));Grid.SetRow(_cockpitSkin.Root,1);panel.Children.Add(_cockpitSkin.Root);
+        var meta=new StackPanel{Spacing=3};_cockpitMeta=meta;
         _cockpitTitle=new TextBlock{FontSize=20,Foreground=new SolidColorBrush(new global::Windows.UI.Color{A=255,R=255,G=255,B=255}),TextWrapping=TextWrapping.Wrap,MaxLines=2};
         _cockpitInfo=new TextBlock{FontSize=13,TextWrapping=TextWrapping.Wrap,Opacity=.8};
         _cockpitSignal=new TextBlock{FontSize=13,TextWrapping=TextWrapping.Wrap,Foreground=title.Foreground};
         meta.Children.Add(_cockpitTitle);meta.Children.Add(_cockpitInfo);meta.Children.Add(_cockpitSignal);
         Grid.SetRow(meta,2);panel.Children.Add(meta);
 
-        var actions=new StackPanel{Orientation=Orientation.Horizontal,Spacing=8};
+        var actions=new StackPanel{Orientation=Orientation.Horizontal,Spacing=8};_cockpitActions=actions;
         Button Add(string text,RoutedEventHandler handler)
         {
             var button=new Button{Content=text,MinHeight=44,Padding=new Thickness(12,6,12,6)};
@@ -68,18 +73,18 @@ public sealed partial class MainWindow
         }
         _cockpitPlay=Add(CockpitT("MusicEqPlay"),(_,args)=>CockpitTogglePlayback(args));
         _cockpitStop=Add(CockpitT("CockpitStop"),(_,_)=>{if(mode=="radio")StopRadio();else StopMusic();RefreshCockpit();});
+        _cockpitSelect=new ComboBox{Header=CockpitT("CockpitSkins"),ItemsSource=RadioSkinCatalog.Names,MinWidth=160,VerticalAlignment=VerticalAlignment.Center};
+        actions.Children.Add(_cockpitSelect);
+        Add(CockpitT("SleepName"),(sender,_)=>{if(sender is FrameworkElement anchor)SleepButton.Flyout?.ShowAt(anchor);});
+        Add(CockpitT("CockpitAlarm"),(_,_)=>OpenCockpitAlarm());
         if(mode=="music")
         {
             Add("◀◀",(_,args)=>{MusicPrevious_Click(this,args);RefreshCockpit();});
             Add("▶▶",(_,args)=>{MusicNext_Click(this,args);RefreshCockpit();});
         }
-        _cockpitSelect=new ComboBox{Header=CockpitT("CockpitSkins"),ItemsSource=RadioSkinCatalog.Names,MinWidth=160,VerticalAlignment=VerticalAlignment.Center};
-        actions.Children.Add(_cockpitSelect);
-        Add(CockpitT("SleepName"),(sender,_)=>{if(sender is FrameworkElement anchor)SleepButton.Flyout?.ShowAt(anchor);});
-        Add(CockpitT("CockpitAlarm"),(_,_)=>OpenCockpitAlarm());
         var actionScroll=new ScrollViewer{Content=actions,HorizontalScrollMode=ScrollMode.Enabled,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,
             VerticalScrollMode=ScrollMode.Disabled,VerticalScrollBarVisibility=ScrollBarVisibility.Disabled};
-        Grid.SetRow(actionScroll,3);panel.Children.Add(actionScroll);
+        _cockpitActionScroll=actionScroll;Grid.SetRow(actionScroll,3);panel.Children.Add(actionScroll);
         var host=mode=="radio"?RadioCockpitHost:MusicCockpitHost;
         var standard=mode=="radio"?RadioStandardContent:MusicStandardContent;
         host.Children.Add(panel);standard.Visibility=Visibility.Collapsed;host.Visibility=Visibility.Visible;
@@ -106,6 +111,7 @@ public sealed partial class MainWindow
         var skin=_cockpitSkin;if(skin==null)return;
         string title=CockpitTrackTitle(),details=CockpitTrackDetails();
         DisableCockpitAnalyzer();
+        SetVikingControls(choice=="NEBULA VIKING");
         try{await skin.SetSkinAsync(choice,title,details);}
         catch(Exception){}
         if(skin!=_cockpitSkin||_cockpitClosing)return;
@@ -136,9 +142,9 @@ public sealed partial class MainWindow
         if(_cockpitInfo!=null)_cockpitInfo.Text=details;
         _cockpitSkin.SetMetadata(title,details,_cockpitMode=="music"?MusicCoverImage.Source:null);
         bool playing=CockpitPlaying(),selected=_cockpitMode=="radio"?_currentStation!=null:_queue.Current!=null;
-        if(_cockpitPlay!=null){_cockpitPlay.IsEnabled=selected;_cockpitPlay.Content=CockpitT(playing?"MusicEqPause":"MusicEqPlay");}
+        if(_cockpitPlay!=null){_cockpitPlay.IsEnabled=selected;_cockpitPlay.Content=(_vikingPanel!=null?(playing?"Ⅱ ":"▶ "):"")+CockpitT(playing?"MusicEqPause":"MusicEqPlay");}
         if(_cockpitStop!=null)_cockpitStop.IsEnabled=selected;
-        bool wantsSpectrum=_cockpitSkin.Skin!="DAB SPACE";
+        bool wantsSpectrum=RadioSkinCatalog.UsesSpectrum(_cockpitSkin.Skin);
         var current=wantsSpectrum&&playing&&_cockpitMode=="music"?_musicEqPlayer:null;
         if(current!=_cockpitAnalyzedPlayer)
         {
@@ -195,11 +201,38 @@ public sealed partial class MainWindow
         DispatcherQueue.TryEnqueue(()=>AlarmList.StartBringIntoView());
     }
 
+    private void SetVikingControls(bool active)
+    {
+        if(active&&_vikingPanel!=null)return;
+        if(_vikingPanel!=null)
+        {
+            _cockpitPanel?.Children.Remove(_vikingPanel.Root);_vikingPanel.Dispose();_vikingPanel=null;
+        }
+        if(_cockpitMeta!=null)_cockpitMeta.Visibility=active?Visibility.Collapsed:Visibility.Visible;
+        if(_cockpitActionScroll!=null)_cockpitActionScroll.Visibility=active?Visibility.Collapsed:Visibility.Visible;
+        if(active&&_cockpitPanel!=null&&_cockpitActions!=null&&_cockpitActionScroll!=null&&_cockpitSelect!=null)
+        {
+            try
+            {
+                _vikingPanel=new VikingControlPanel(_cockpitActions,_cockpitActionScroll,_cockpitSelect,SleepButton.Flyout,CockpitT("VikingControls"));
+                Grid.SetRow(_vikingPanel.Root,1);_cockpitPanel.Children.Add(_vikingPanel.Root);
+            }
+            catch(Exception)
+            {
+                if(_vikingPanel!=null){_cockpitPanel.Children.Remove(_vikingPanel.Root);_vikingPanel.Dispose();_vikingPanel=null;}
+                if(_cockpitActions.Parent is Panel parent)parent.Children.Remove(_cockpitActions);
+                _cockpitActions.Orientation=Orientation.Horizontal;_cockpitActionScroll.Content=_cockpitActions;
+                _cockpitActionScroll.Visibility=Visibility.Visible;if(_cockpitMeta!=null)_cockpitMeta.Visibility=Visibility.Visible;
+            }
+        }
+    }
+
     private void CloseCockpit()
     {
+        SetVikingControls(false);
         _cockpitClock.Stop();DisableCockpitAnalyzer();
         if(_cockpitSelect!=null)_cockpitSelect.SelectionChanged-=CockpitSelectionChanged;
-        _cockpitSelect=null;_cockpitSkin?.Dispose();_cockpitSkin=null;
+        _cockpitSelect=null;_cockpitPanel=null;_cockpitMeta=_cockpitActions=null;_cockpitActionScroll=null;_cockpitSkin?.Dispose();_cockpitSkin=null;
         _cockpitTime=_cockpitTitle=_cockpitInfo=_cockpitSignal=null;_cockpitPlay=_cockpitStop=null;_cockpitMode=null;
         if(RadioCockpitHost!=null){RadioCockpitHost.Children.Clear();RadioCockpitHost.Visibility=Visibility.Collapsed;RadioStandardContent.Visibility=Visibility.Visible;}
         if(MusicCockpitHost!=null){MusicCockpitHost.Children.Clear();MusicCockpitHost.Visibility=Visibility.Collapsed;MusicStandardContent.Visibility=Visibility.Visible;}

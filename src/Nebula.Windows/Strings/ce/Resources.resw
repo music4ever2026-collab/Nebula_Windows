@@ -408,4 +408,7 @@
   <data name="CockpitSelectTrack" xml:space="preserve"><value>Трек харжа</value></data>
   <data name="CockpitNoPcm" xml:space="preserve"><value>Жима спектр ца кхочуш</value></data>
   <data name="CockpitLivePcm" xml:space="preserve"><value>Жима спектр</value></data>
+  <data name="VikingLoading" xml:space="preserve"><value>Viking чуйоккхуш…</value></data>
+  <data name="VikingUnavailable" xml:space="preserve"><value>Viking видео ца кхочуш.</value></data>
+  <data name="VikingControls" xml:space="preserve"><value>Viking панель гайта я къайлаяьккха</value></data>
 </root>

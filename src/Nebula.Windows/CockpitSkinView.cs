@@ -9,7 +9,8 @@ using Windows.Storage;
 
 namespace Nebula.Windows;
 
-// Reusable visual-only panel. No audio device, network, or background timer.
+// Reusable visual-only panel: measured PCM shapes and one silent local video.
+// No audio capture, network source or background timer.
 // The owner supplies 24 measured bands; with no source the panel stays neutral.
 internal sealed class CockpitSkinView : IDisposable
 {
@@ -24,6 +25,8 @@ internal sealed class CockpitSkinView : IDisposable
     private readonly Ellipse[] _rings=new Ellipse[3];
     private readonly Polyline[] _pulses=new Polyline[4];
     private TextBlock? _station,_details;
+    private VikingLoopView? _viking;
+    private readonly string _videoLoading,_videoUnavailable;
     private Image? _skull,_dabLogo;
     private ImageSource? _dabFallback;
     private CompositeTransform? _skullTransform;
@@ -34,8 +37,9 @@ internal sealed class CockpitSkinView : IDisposable
     public Grid Root{get;}=new(){Background=Brush(0x020711)};
     public string Skin=>_skin;
 
-    public CockpitSkinView()
+    public CockpitSkinView(string videoLoading,string videoUnavailable)
     {
+        _videoLoading=videoLoading;_videoUnavailable=videoUnavailable;
         Root.Children.Add(_art);Root.Children.Add(_canvas);
         _canvas.SizeChanged+=(_,_)=>Draw();
     }
@@ -54,6 +58,7 @@ internal sealed class CockpitSkinView : IDisposable
     {
         if(_disposed)return;
         int rev=++_revision;_skin=RadioSkinCatalog.Normalize(requested);
+        _viking?.Dispose();_viking=null;
         _art.Children.Clear();_art.ColumnDefinitions.Clear();_canvas.Children.Clear();_station=null;_details=null;
         _skull=null;_dabLogo=null;_dabFallback=null;_skullTransform=null;_frame.Clear();_bass=0;_signalActive=false;
         Root.Background=_dark;
@@ -106,6 +111,10 @@ internal sealed class CockpitSkinView : IDisposable
                     _pulses[i]=new Polyline{Stroke=i<2?_blue:_white,StrokeThickness=i<2?6:1.8,Opacity=i<2 ? .65 : 1,Points=new PointCollection()};
                     _canvas.Children.Add(_pulses[i]);
                 }
+                break;
+            case "NEBULA VIKING":
+                Root.Background=Brush(0x000000);_viking=new VikingLoopView(_videoLoading,_videoUnavailable);
+                _art.Children.Add(_viking.Root);
                 break;
             case "NEBULA SKULL BASS":
                 Root.Background=_navy;
@@ -219,6 +228,6 @@ internal sealed class CockpitSkinView : IDisposable
 
     public void Dispose()
     {
-        _disposed=true;++_revision;_art.Children.Clear();_canvas.Children.Clear();_frame.Clear();
+        _disposed=true;++_revision;_viking?.Dispose();_viking=null;_art.Children.Clear();_canvas.Children.Clear();_frame.Clear();
     }
 }

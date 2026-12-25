@@ -408,4 +408,7 @@
   <data name="CockpitSelectTrack" xml:space="preserve"><value>آهنگ را انتخاب کنید</value></data>
   <data name="CockpitNoPcm" xml:space="preserve"><value>طیف زنده در دسترس نیست</value></data>
   <data name="CockpitLivePcm" xml:space="preserve"><value>طیف زنده</value></data>
+  <data name="VikingLoading" xml:space="preserve"><value>در حال بارگیری Viking…</value></data>
+  <data name="VikingUnavailable" xml:space="preserve"><value>ویدیوی Viking در دسترس نیست.</value></data>
+  <data name="VikingControls" xml:space="preserve"><value>نمایش یا پنهان کردن کنترل‌های Viking</value></data>
 </root>

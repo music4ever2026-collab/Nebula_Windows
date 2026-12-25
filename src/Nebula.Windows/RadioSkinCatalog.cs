@@ -3,8 +3,9 @@ namespace Nebula.Windows;
 // Public edition allowlist only. No Personal identifiers/assets accepted.
 public static class RadioSkinCatalog
 {
-    public static IReadOnlyList<string> Names {get;}=Array.AsReadOnly(new[]{"DAB SPACE","NEON BARS","NEBULA MUSIC","NEBULA PULSE","NEBULA SKULL BASS"});
-    public static string Normalize(string? name)=>Names.FirstOrDefault(x=>string.Equals(x,name,StringComparison.Ordinal))??Names[0];
+    public static IReadOnlyList<string> Names {get;}=Array.AsReadOnly(new[]{"DAB SPACE","NEON BARS","NEBULA MUSIC","NEBULA PULSE","NEBULA SKULL BASS","NEBULA VIKING"});
+    public static string Normalize(string? name)=>name=="NEBULA_VIKING"?"NEBULA VIKING":Names.FirstOrDefault(x=>string.Equals(x,name,StringComparison.Ordinal))??Names[0];
+    public static bool UsesSpectrum(string? name)=>Normalize(name) is not ("DAB SPACE" or "NEBULA VIKING");
     public static string Read(string path)
     {
         if(!File.Exists(path))return Names[0];

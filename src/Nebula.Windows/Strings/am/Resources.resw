@@ -408,4 +408,7 @@
   <data name="CockpitSelectTrack" xml:space="preserve"><value>ዘፈን ምረጥ</value></data>
   <data name="CockpitNoPcm" xml:space="preserve"><value>የቀጥታ ስፔክትረም አይገኝም</value></data>
   <data name="CockpitLivePcm" xml:space="preserve"><value>የቀጥታ ስፔክትረም</value></data>
+  <data name="VikingLoading" xml:space="preserve"><value>Viking በመጫን ላይ…</value></data>
+  <data name="VikingUnavailable" xml:space="preserve"><value>የ Viking ቪዲዮ አይገኝም።</value></data>
+  <data name="VikingControls" xml:space="preserve"><value>የ Viking መቆጣጠሪያዎችን አሳይ ወይም ደብቅ</value></data>
 </root>

@@ -408,4 +408,7 @@
   <data name="CockpitSelectTrack" xml:space="preserve"><value>Choisir un titre</value></data>
   <data name="CockpitNoPcm" xml:space="preserve"><value>Spectre en direct indisponible</value></data>
   <data name="CockpitLivePcm" xml:space="preserve"><value>Spectre en direct</value></data>
+  <data name="VikingLoading" xml:space="preserve"><value>Chargement de Viking…</value></data>
+  <data name="VikingUnavailable" xml:space="preserve"><value>Vidéo Viking indisponible.</value></data>
+  <data name="VikingControls" xml:space="preserve"><value>Afficher ou masquer les commandes Viking</value></data>
 </root>

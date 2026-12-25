@@ -408,4 +408,7 @@
   <data name="CockpitSelectTrack" xml:space="preserve"><value>Выберите трек</value></data>
   <data name="CockpitNoPcm" xml:space="preserve"><value>Живой спектр недоступен</value></data>
   <data name="CockpitLivePcm" xml:space="preserve"><value>Живой спектр</value></data>
+  <data name="VikingLoading" xml:space="preserve"><value>Загрузка Viking…</value></data>
+  <data name="VikingUnavailable" xml:space="preserve"><value>Видео Viking недоступно.</value></data>
+  <data name="VikingControls" xml:space="preserve"><value>Показать или скрыть панель Viking</value></data>
 </root>

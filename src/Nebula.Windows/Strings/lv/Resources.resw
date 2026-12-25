@@ -408,4 +408,7 @@
   <data name="CockpitSelectTrack" xml:space="preserve"><value>Izvēlieties dziesmu</value></data>
   <data name="CockpitNoPcm" xml:space="preserve"><value>Tiešais spektrs nav pieejams</value></data>
   <data name="CockpitLivePcm" xml:space="preserve"><value>Tiešais spektrs</value></data>
+  <data name="VikingLoading" xml:space="preserve"><value>Notiek Viking ielāde…</value></data>
+  <data name="VikingUnavailable" xml:space="preserve"><value>Viking video nav pieejams.</value></data>
+  <data name="VikingControls" xml:space="preserve"><value>Rādīt vai slēpt Viking vadīklas</value></data>
 </root>

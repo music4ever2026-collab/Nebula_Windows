@@ -1124,11 +1124,13 @@ var skDir=Directory.CreateTempSubdirectory("nebula-skin-");
 try
 {
     var file=Path.Combine(skDir.FullName,"skin.txt");
-    Check(RadioSkinCatalog.Read(file)=="DAB SPACE"&&RadioSkinCatalog.Names.Count==5,"public skin selection defaults DAB Space");
+    Check(RadioSkinCatalog.Read(file)=="DAB SPACE"&&RadioSkinCatalog.Names.Count==6,"public skin selection defaults DAB Space");
     RadioSkinCatalog.Save(file,"NEBULA SKULL BASS");
     Check(RadioSkinCatalog.Read(file)=="NEBULA SKULL BASS","public skin selection persisted");
     File.WriteAllText(file,"NEBULA_VIKING");
-    Check(RadioSkinCatalog.Read(file)=="DAB SPACE"&&RadioSkinCatalog.Normalize("DJANE")=="DAB SPACE","nonpublic or unknown skin refused");
+    Check(RadioSkinCatalog.Read(file)=="NEBULA VIKING"&&RadioSkinCatalog.Normalize("DJANE")=="DAB SPACE"&&RadioSkinCatalog.Normalize("unknown")=="DAB SPACE","authorized Viking accepted; nonpublic or unknown skin refused");
+    RadioSkinCatalog.Save(file,"NEBULA VIKING");
+    Check(RadioSkinCatalog.Read(file)=="NEBULA VIKING"&&!RadioSkinCatalog.UsesSpectrum("NEBULA VIKING")&&RadioSkinCatalog.UsesSpectrum("NEBULA PULSE"),"Viking persists and does not request PCM spectrum");
 }
 finally{skDir.Delete(true);}
 

@@ -18,6 +18,12 @@
       "Source": "app/src/main/res/drawable-nodpi/nebula_skull_bass.png",
       "Bytes": 2066911,
       "Sha": "e9f2fdf86680e030bfd88f652ab7f41a08da7f4f"
+    },
+    {
+      "Name": "NEBULA_VIKING_SKIN_LOOP_43s.mp4",
+      "Source": "app/src/main/assets/skins/NEBULA_VIKING_SKIN_LOOP_43s.mp4",
+      "Bytes": 20211013,
+      "Sha": "02b89575dfac0ac4c2e59568e6170684e7fbf573"
     }
   ]
 }
