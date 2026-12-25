@@ -506,4 +506,8 @@
   <data name="WebSourceCopied" xml:space="preserve"><value>Kaynak kodu kopyalandı.</value></data>
   <data name="WebSourceSaved" xml:space="preserve"><value>TXT kaydedildi.</value></data>
   <data name="WebSourceSaveError" xml:space="preserve"><value>Kaynak kodu kopyalanamadı veya kaydedilemedi.</value></data>
+  <data name="WebSourceOriginalLoad" xml:space="preserve"><value>Özgün HTML’yi aç</value></data>
+  <data name="WebSourceOriginalConfirm" xml:space="preserve"><value>Geçerli adres bir kez daha GET isteği ile açılır. Girdiler ve sayfa durumu kaybolabilir. Yalnızca ilgili alınan HTML yanıtı gösterilir.</value></data>
+  <data name="WebSourceOriginalTitle" xml:space="preserve"><value>Yeniden açılan sayfanın HTTP HTML’si (kodu çözülmüş metin)</value></data>
+  <data name="WebSourceOriginalUnavailable" xml:space="preserve"><value>Özgün HTML yanıtı kullanılamıyor veya çok büyük. Güncel sayfa yapısı (DOM) kullanılabilir.</value></data>
 </root>

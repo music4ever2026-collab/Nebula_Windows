@@ -88,3 +88,6 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 - [ ] Windows Original-HTTP-Dokument optional bei tatsächlich verfügbarer Antwort, separat gekennzeichnet und bei erneutem GET nur ausdrücklich auf Nutzerwunsch. Android eigener DOM/Quellcode-Viewer und TXT-SAF-Export am Ende ebenfalls ausdrücklich gewünscht. Keine Umgehung serverseitiger Zugangsschranken, kein Hintergrundtracking. Reale Browser-/Gerätetests offen.
 
 - #101 rot: CS0136 Testnamenkonflikt und CS1061 WinUI-Script-Aufruf. Beide Compile-Ursachen gezielt korrigiert, keine Tests entfernt; Folge-CI offen.
+
+- [x] #102 DOM-Quellcode-Viewer mit TXT/Kopie: 416 Tests und drei Builds grün.
+- [x] Windows Original-HTML als dekodierter HTTP-Text der ausdrücklich erneut per GET geöffneten Seite. Temporärer WebView2-Antworthandler nur aktuelle Hauptdokument-Navigation, Original/DOM klar getrennt, Körper-/Zeichengrenze, keine Zugriffsschutz-Umgehung/POST-Replay/automatische Erfassung. 12 neue Tests; Folge-CI und echte Geräteprüfung offen. Android-Viewer folgt separat.

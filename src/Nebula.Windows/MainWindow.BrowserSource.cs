@@ -15,9 +15,11 @@ public sealed partial class MainWindow
     private ContentDialog? _browserSourceDialog;
     private CancellationTokenSource? _browserSourceCancel;
 
-    private void InvalidateBrowserSource()
+    private enum SourceViewerAction { Close,Export,Original }
+    private void InvalidateBrowserSource(bool cancelOriginal=true)
     {
         ++_browserSourceRevision;
+        if(cancelOriginal)_browserOriginal?.Cancel();
         try{_browserSourceCancel?.Cancel();}catch(ObjectDisposedException){}
         try{_browserSourceDialog?.Hide();}catch(Exception){}
     }
@@ -42,10 +44,33 @@ public sealed partial class MainWindow
             var json=await ReadDomAsync().WaitAsync(TimeSpan.FromSeconds(10),cancel.Token);
             if(!SourceCurrent(core,revision,address)||cancel.IsCancellationRequested)return;
             var snapshot=BrowserSourceSnapshot.DecodeDom(json);
-            if(await ShowBrowserSourceAsync(snapshot,core,revision,address,cancel.Token))
+            var action=await ShowBrowserSourceAsync(snapshot,core,revision,address,cancel.Token);
+            if(action==SourceViewerAction.Export)
             {
                 if(!SourceCurrent(core,revision,address)||cancel.IsCancellationRequested)return;
                 await ExportBrowserSourceAsync(snapshot,core,revision,address,cancel.Token);
+            }
+            else if(action==SourceViewerAction.Original&&await ConfirmOriginalSourceAsync(core,revision,address,cancel.Token))
+            {
+                var original=await CaptureOriginalSourceAsync(core,address);
+                if(original==null)
+                {
+                    if(!_liveClosing&&_web?.CoreWebView2==core&&BrowserOriginalSource.SameDocument(address,core.Source))
+                        WebStatus.Text=_resources.GetString("WebSourceOriginalUnavailable");
+                    return;
+                }
+                // The explicitly confirmed GET is a new document generation.
+                // Its viewer needs a fresh lifetime, not the old canceled DOM.
+                using var originalCancel=CancellationTokenSource.CreateLinkedTokenSource(_liveLifetime.Token);
+                _browserSourceCancel=originalCancel;
+                var loadedAddress=core.Source;long loadedRevision=_browserSourceRevision;
+                try
+                {
+                    if(!SourceCurrent(core,loadedRevision,loadedAddress))return;
+                    if(await ShowBrowserSourceAsync(original,core,loadedRevision,loadedAddress,originalCancel.Token)==SourceViewerAction.Export)
+                        await ExportBrowserSourceAsync(original,core,loadedRevision,loadedAddress,originalCancel.Token);
+                }
+                finally{if(ReferenceEquals(_browserSourceCancel,originalCancel))_browserSourceCancel=null;}
             }
         }
         catch(OperationCanceledException) when(cancel.IsCancellationRequested){}
@@ -57,11 +82,11 @@ public sealed partial class MainWindow
         }
     }
 
-    private async Task<bool> ShowBrowserSourceAsync(BrowserSourceSnapshot snapshot,CoreWebView2 core,long revision,string address,CancellationToken cancel)
+    private async Task<SourceViewerAction> ShowBrowserSourceAsync(BrowserSourceSnapshot snapshot,CoreWebView2 core,long revision,string address,CancellationToken cancel)
     {
         string T(string key)=>_resources.GetString(key);
         var content=new StackPanel{Spacing=8};
-        content.Children.Add(new TextBlock{Text=T("WebSourceDom"),FontWeight=Microsoft.UI.Text.FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap});
+        content.Children.Add(new TextBlock{Text=T(snapshot.Original?"WebSourceOriginalTitle":"WebSourceDom"),FontWeight=Microsoft.UI.Text.FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap});
         content.Children.Add(new TextBlock{Text=T("WebSourceNote"),TextWrapping=TextWrapping.Wrap});
         if(snapshot.Truncated)content.Children.Add(new TextBlock{Text=T("WebSourceTruncated"),TextWrapping=TextWrapping.Wrap});
         var controls=new ScrollViewer{HorizontalScrollMode=ScrollMode.Enabled,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,
@@ -101,16 +126,22 @@ public sealed partial class MainWindow
             }
             catch(Exception){feedback.Text=T("WebSourceSaveError");}
         };
-        bool export=false;
+        var action=SourceViewerAction.Close;
         var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,Title=T("WebSourceTitle"),
             CloseButtonText=T("GuideClose"),DefaultButton=ContentDialogButton.Close,
             Content=new ScrollViewer{MaxHeight=520,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=content}};
-        save.Click+=(_,_)=>{if(!cancel.IsCancellationRequested&&SourceCurrent(core,revision,address)){export=true;dialog.Hide();}};
+        save.Click+=(_,_)=>{if(!cancel.IsCancellationRequested&&SourceCurrent(core,revision,address)){action=SourceViewerAction.Export;dialog.Hide();}};
+        if(!snapshot.Original)
+        {
+            var originalButton=new Button{Content=T("WebSourceOriginalLoad"),MinHeight=44};
+            originalButton.Click+=(_,_)=>{if(!cancel.IsCancellationRequested&&SourceCurrent(core,revision,address)){action=SourceViewerAction.Original;dialog.Hide();}};
+            content.Children.Insert(1,originalButton);
+        }
         Render();
         _browserSourceDialog=dialog;
         try{await dialog.ShowAsync();}
         finally{if(ReferenceEquals(_browserSourceDialog,dialog))_browserSourceDialog=null;code.Text="";}
-        return export&&!cancel.IsCancellationRequested&&SourceCurrent(core,revision,address);
+        return !cancel.IsCancellationRequested&&SourceCurrent(core,revision,address)?action:SourceViewerAction.Close;
     }
 
     private async Task ExportBrowserSourceAsync(BrowserSourceSnapshot snapshot,CoreWebView2 core,long revision,string address,CancellationToken cancel)

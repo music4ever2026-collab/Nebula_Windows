@@ -506,4 +506,8 @@
   <data name="WebSourceCopied" xml:space="preserve"><value>ኮዱ ተቀድቷል።</value></data>
   <data name="WebSourceSaved" xml:space="preserve"><value>TXT ተቀምጧል።</value></data>
   <data name="WebSourceSaveError" xml:space="preserve"><value>ኮዱን መቅዳት ወይም ማስቀመጥ አልተቻለም።</value></data>
+  <data name="WebSourceOriginalLoad" xml:space="preserve"><value>ዋናውን HTML ክፈት</value></data>
+  <data name="WebSourceOriginalConfirm" xml:space="preserve"><value>የአሁኑ አድራሻ በGET ጥያቄ እንደገና አንድ ጊዜ ይከፈታል። የገባ መረጃና የገጹ ሁኔታ ሊጠፉ ይችላሉ። የተቀበለው ተዛማጅ HTML ምላሽ ብቻ ይታያል።</value></data>
+  <data name="WebSourceOriginalTitle" xml:space="preserve"><value>ዳግም የተከፈተው ገጽ HTTP HTML (የተፈታ ጽሑፍ)</value></data>
+  <data name="WebSourceOriginalUnavailable" xml:space="preserve"><value>ዋናው HTML ምላሽ አልተገኘም ወይም በጣም ትልቅ ነው። የአሁኑ የገጽ መዋቅር (DOM) ይገኛል።</value></data>
 </root>

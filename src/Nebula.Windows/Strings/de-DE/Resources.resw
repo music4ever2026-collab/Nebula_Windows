@@ -506,4 +506,8 @@
   <data name="WebSourceCopied" xml:space="preserve"><value>Quellcode kopiert.</value></data>
   <data name="WebSourceSaved" xml:space="preserve"><value>TXT gespeichert.</value></data>
   <data name="WebSourceSaveError" xml:space="preserve"><value>Quellcode konnte nicht kopiert oder gespeichert werden.</value></data>
+  <data name="WebSourceOriginalLoad" xml:space="preserve"><value>Original-HTML öffnen</value></data>
+  <data name="WebSourceOriginalConfirm" xml:space="preserve"><value>Die aktuelle Adresse wird einmal neu als GET geöffnet. Eingaben und Seitenzustand können verloren gehen. Es wird nur die zugehörige gelieferte HTML-Antwort angezeigt.</value></data>
+  <data name="WebSourceOriginalTitle" xml:space="preserve"><value>HTTP-HTML der erneut geladenen Seite (dekodierter Text)</value></data>
+  <data name="WebSourceOriginalUnavailable" xml:space="preserve"><value>Original-HTML der Antwort ist nicht verfügbar oder zu groß. Der aktuelle Seitenaufbau (DOM) bleibt abrufbar.</value></data>
 </root>

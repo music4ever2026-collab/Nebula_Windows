@@ -506,4 +506,8 @@
   <data name="WebSourceCopied" xml:space="preserve"><value>Kods nokopēts.</value></data>
   <data name="WebSourceSaved" xml:space="preserve"><value>TXT saglabāts.</value></data>
   <data name="WebSourceSaveError" xml:space="preserve"><value>Neizdevās kopēt vai saglabāt kodu.</value></data>
+  <data name="WebSourceOriginalLoad" xml:space="preserve"><value>Atvērt sākotnējo HTML</value></data>
+  <data name="WebSourceOriginalConfirm" xml:space="preserve"><value>Pašreizējā adrese tiks vēlreiz atvērta ar GET pieprasījumu. Ievadītie dati un lapas stāvoklis var tikt zaudēti. Tiks parādīta tikai atbilstošā saņemtā HTML atbilde.</value></data>
+  <data name="WebSourceOriginalTitle" xml:space="preserve"><value>Atkārtoti atvērtās lapas HTTP HTML (dekodēts teksts)</value></data>
+  <data name="WebSourceOriginalUnavailable" xml:space="preserve"><value>Sākotnējais HTML nav pieejams vai ir pārāk liels. Pašreizējā struktūra (DOM) joprojām ir pieejama.</value></data>
 </root>

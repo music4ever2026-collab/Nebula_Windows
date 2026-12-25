@@ -506,4 +506,8 @@
   <data name="WebSourceCopied" xml:space="preserve"><value>تم نسخ الشفرة.</value></data>
   <data name="WebSourceSaved" xml:space="preserve"><value>تم حفظ ملف TXT.</value></data>
   <data name="WebSourceSaveError" xml:space="preserve"><value>تعذر نسخ الشفرة أو حفظها.</value></data>
+  <data name="WebSourceOriginalLoad" xml:space="preserve"><value>فتح HTML الأصلي</value></data>
+  <data name="WebSourceOriginalConfirm" xml:space="preserve"><value>سيُفتح العنوان الحالي مرة أخرى بطلب GET. قد تُفقد المدخلات وحالة الصفحة. سيُعرض رد HTML المستلَم المرتبط به فقط.</value></data>
+  <data name="WebSourceOriginalTitle" xml:space="preserve"><value>HTML من استجابة HTTP للصفحة المعاد فتحها (نص مفكوك الترميز)</value></data>
+  <data name="WebSourceOriginalUnavailable" xml:space="preserve"><value>HTML الأصلي غير متاح أو كبير جدًا. لا يزال بنية الصفحة الحالية (DOM) متاحًا.</value></data>
 </root>

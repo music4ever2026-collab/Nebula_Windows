@@ -506,4 +506,8 @@
   <data name="WebSourceCopied" xml:space="preserve"><value>کد کپی شد.</value></data>
   <data name="WebSourceSaved" xml:space="preserve"><value>فایل TXT ذخیره شد.</value></data>
   <data name="WebSourceSaveError" xml:space="preserve"><value>کپی یا ذخیرهٔ کد ممکن نبود.</value></data>
+  <data name="WebSourceOriginalLoad" xml:space="preserve"><value>باز کردن HTML اصلی</value></data>
+  <data name="WebSourceOriginalConfirm" xml:space="preserve"><value>نشانی فعلی یک بار دیگر با درخواست GET باز می‌شود. ممکن است ورودی‌ها و وضعیت صفحه از دست بروند. فقط پاسخ HTML مربوط و دریافت‌شده نمایش داده می‌شود.</value></data>
+  <data name="WebSourceOriginalTitle" xml:space="preserve"><value>HTML پاسخ HTTP صفحهٔ دوباره بازشده (متن رمزگشایی‌شده)</value></data>
+  <data name="WebSourceOriginalUnavailable" xml:space="preserve"><value>HTML پاسخ اصلی در دسترس نیست یا بیش از حد بزرگ است. ساختار فعلی صفحه (DOM) همچنان در دسترس است.</value></data>
 </root>

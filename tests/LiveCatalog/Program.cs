@@ -1562,6 +1562,30 @@ try
 }
 finally{pageSourceFixtureDirectory.Delete(true);}
 
+Check(BrowserOriginalSource.SameDocument("https://example.org/a?q=1#one","https://example.org/a?q=1#two")&&!BrowserOriginalSource.SameDocument("https://example.org/a?q=1","https://example.org/a?q=2"),"original HTML compares exact document address ignoring fragment only");
+Check(!BrowserOriginalSource.SameDocument("https://example.org/a","https://other.example.org/a")&&!BrowserOriginalSource.SameDocument("https://example.org/a","file:///a"),"original HTML refuses different origin and non-web URL");
+Check(BrowserOriginalSource.Eligible("https://example.org/a","https://example.org/a","GET","document",200,"text/html; charset=utf-8"),"original HTML accepts only matching successful document response");
+Check(!BrowserOriginalSource.Eligible("https://example.org/a","https://example.org/a","POST","document",200,"text/html")&&
+    !BrowserOriginalSource.Eligible("https://example.org/a","https://example.org/a","GET","iframe",200,"text/html")&&
+    !BrowserOriginalSource.Eligible("https://example.org/a","https://example.org/a","GET","empty",200,"text/html"),"original HTML never captures POST subframes or XHR");
+Check(!BrowserOriginalSource.Eligible("https://example.org/a","https://example.org/a","GET","document",403,"text/html")&&
+    !BrowserOriginalSource.Eligible("https://example.org/a","https://example.org/a","GET","document",200,"application/json"),"original HTML rejects access errors and non-HTML content");
+var originalLeaseFixture=new BrowserOriginalLease("https://example.org/a");
+Check(!originalLeaseFixture.TryClaim(7,"https://example.org/a","GET","document",200,"text/html")&&
+    originalLeaseFixture.ObserveNavigation(7,"https://example.org/a")&&
+    originalLeaseFixture.TryClaim(7,"https://example.org/a","GET","document",200,"text/html")&&
+    !originalLeaseFixture.TryClaim(7,"https://example.org/a","GET","document",200,"text/html"),"original HTML lease requires navigation and only captures once");
+Check(!originalLeaseFixture.ObserveNavigation(8,"https://example.org/a")&&!originalLeaseFixture.IsCurrent(7,"https://example.org/a"),"original HTML lease invalidated by new navigation even to same URL");
+var originalTextFixture=BrowserOriginalSource.Decode(System.Text.Encoding.UTF8.GetBytes("<html>ä</html>"),"text/html; charset=utf-8",null);
+Check(originalTextFixture.Original&&!originalTextFixture.Truncated&&originalTextFixture.Text=="<html>ä</html>","original HTML decoded without DOM rewriting");
+var originalBomFixture=BrowserOriginalSource.Decode(new byte[]{239,187,191,60,112,62,195,164,60,47,112,62},"text/html; charset=iso-8859-1",null);
+Check(originalBomFixture.Text=="<p>ä</p>","original HTML BOM precedes declared encoding");
+Check(BrowserOriginalSource.Decode(new byte[]{60,112,62,128,60,47,112,62},"text/html; charset=windows-1252",null).Text=="<p>€</p>","original HTML supports declared legacy encoding");
+var truncOriginalFixture=BrowserOriginalSource.Decode(System.Text.Encoding.UTF8.GetBytes(new string('a',BrowserSourceSnapshot.MaxCharacters+1)),"text/html","utf-8");
+Check(truncOriginalFixture.Original&&truncOriginalFixture.Truncated&&truncOriginalFixture.Text.Length==BrowserSourceSnapshot.MaxCharacters,"original HTML character bound separately marks truncation");
+try{BrowserOriginalSource.Decode(new byte[BrowserOriginalSource.MaxBytes+1],"text/html",null);throw new Exception("oversized original HTML accepted");}
+catch(InvalidDataException){Check(true,"original response byte bound");}
+
 sealed class RadioFixtureNonSeekStream(byte[] data):MemoryStream(data)
 {
     public override bool CanSeek=>false;
