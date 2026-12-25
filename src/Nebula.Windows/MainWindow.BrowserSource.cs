@@ -38,7 +38,8 @@ public sealed partial class MainWindow
         _browserSourceCancel=cancel;
         try
         {
-            var json=await core.ExecuteScriptAsync(BrowserSourceSnapshot.DomScript).WaitAsync(TimeSpan.FromSeconds(10),cancel.Token);
+            async Task<string> ReadDomAsync()=>await core.ExecuteScriptAsync(BrowserSourceSnapshot.DomScript);
+            var json=await ReadDomAsync().WaitAsync(TimeSpan.FromSeconds(10),cancel.Token);
             if(!SourceCurrent(core,revision,address)||cancel.IsCancellationRequested)return;
             var snapshot=BrowserSourceSnapshot.DecodeDom(json);
             if(await ShowBrowserSourceAsync(snapshot,core,revision,address,cancel.Token))

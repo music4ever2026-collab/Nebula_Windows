@@ -86,3 +86,5 @@ Basis: Windows `development` aa1a538a5f2cd8c1a869d69a0d9c530e23d89cf9 (#48 grün
 - [x] #100 adaptive Tablet-Regeln 407 Tests und drei Builds grün.
 - [x] Browser-Quellcode Windows Paket 1: explizite DOM-Ansicht (nicht HTTP-Originaltext), 512 Ki Zeichen / seitenweise Vorschau, vollständige erfasste Kopie und UTF-8-TXT-Dateiauswahl, Navigation invalidiert Ausgabe. 13 Schlüssel in zehn Katalogen, neun Tests, Folge-CI offen.
 - [ ] Windows Original-HTTP-Dokument optional bei tatsächlich verfügbarer Antwort, separat gekennzeichnet und bei erneutem GET nur ausdrücklich auf Nutzerwunsch. Android eigener DOM/Quellcode-Viewer und TXT-SAF-Export am Ende ebenfalls ausdrücklich gewünscht. Keine Umgehung serverseitiger Zugangsschranken, kein Hintergrundtracking. Reale Browser-/Gerätetests offen.
+
+- #101 rot: CS0136 Testnamenkonflikt und CS1061 WinUI-Script-Aufruf. Beide Compile-Ursachen gezielt korrigiert, keine Tests entfernt; Folge-CI offen.

@@ -1549,18 +1549,18 @@ catch(InvalidDataException){Check(true,"DOM source size limit");}
 var pageSource=new BrowserSourceSnapshot(new string('a',BrowserSourceSnapshot.PageCharacters-1)+"😀"+new string('b',BrowserSourceSnapshot.PageCharacters),false);
 Check(pageSource.PageCount==3&&string.Concat(Enumerable.Range(0,pageSource.PageCount).Select(pageSource.Page))==pageSource.Text&&
     pageSource.Page(1).StartsWith("😀",StringComparison.Ordinal),"source preview pages preserve Unicode pairs and complete capture");
-var sourceDir=Directory.CreateTempSubdirectory("nebula-page-source-");
+var pageSourceFixtureDirectory=Directory.CreateTempSubdirectory("nebula-page-source-");
 try
 {
-    var file=Path.Combine(sourceDir.FullName,"source.txt");
+    var file=Path.Combine(pageSourceFixtureDirectory.FullName,"source.txt");
     await pageSource.SaveTxtAsync(file,default);
     Check(File.ReadAllText(file)==pageSource.Text,"source TXT export saves entire snapshot not visible page");
-    try{await pageSource.SaveTxtAsync(Path.Combine(sourceDir.FullName,"source.html"),default);throw new Exception("non-TXT source export accepted");}
-    catch(InvalidDataException){Check(!File.Exists(Path.Combine(sourceDir.FullName,"source.html")),"source export restricted to TXT");}
+    try{await pageSource.SaveTxtAsync(Path.Combine(pageSourceFixtureDirectory.FullName,"source.html"),default);throw new Exception("non-TXT source export accepted");}
+    catch(InvalidDataException){Check(!File.Exists(Path.Combine(pageSourceFixtureDirectory.FullName,"source.html")),"source export restricted to TXT");}
     try{await sourceSnapshot.SaveTxtAsync(file,new CancellationToken(true));throw new Exception("canceled TXT export accepted");}
-    catch(OperationCanceledException){Check(File.ReadAllText(file)==pageSource.Text&&!Directory.EnumerateFiles(sourceDir.FullName,"*.tmp").Any(),"canceled source export preserves existing file");}
+    catch(OperationCanceledException){Check(File.ReadAllText(file)==pageSource.Text&&!Directory.EnumerateFiles(pageSourceFixtureDirectory.FullName,"*.tmp").Any(),"canceled source export preserves existing file");}
 }
-finally{sourceDir.Delete(true);}
+finally{pageSourceFixtureDirectory.Delete(true);}
 
 sealed class RadioFixtureNonSeekStream(byte[] data):MemoryStream(data)
 {
