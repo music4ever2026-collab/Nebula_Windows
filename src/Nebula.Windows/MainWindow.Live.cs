@@ -23,10 +23,12 @@ public sealed partial class MainWindow
     private List<TvEntry> _channels = [];
     private TvGuide? _guide;
     private TvEntry? _liveStation;
+    private bool _livePaneWasOpen;
 
     private void InitializeLive()
     {
         InitializeGuide();
+        LiveFullscreenButton.Content=_resources.GetString("DivxFullScreen");
         Closed += (_, _) =>
         {
             _liveClosing=true;
@@ -169,9 +171,10 @@ public sealed partial class MainWindow
             var session=new LivePlaybackSession(new Uri(_liveStation.Sources[index].Url));
             _livePlayback.Own(session);
             // Create the view and native player only for an explicitly selected source.
-            session.View=new MediaPlayerElement {AreTransportControlsEnabled=true,AutoPlay=false};
+            session.View=new MediaPlayerElement {AreTransportControlsEnabled=true,AutoPlay=false,Stretch=Microsoft.UI.Xaml.Media.Stretch.Uniform};
             session.View.SetMediaPlayer(session.Player);
             LiveVideoHost.Children.Add(session.View);
+            LiveFullscreenButton.IsEnabled=true;
             session.Player.MediaFailed+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
             {
                 if(_liveClosing||!_livePlayback.IsCurrent(session))return;
@@ -191,6 +194,27 @@ public sealed partial class MainWindow
         }
     }
 
+    private void LiveFullscreen_Click(object sender,RoutedEventArgs e)=>SetLiveFullScreen(!_windowPresentation.Live);
+
+    private void SetLiveFullScreen(bool enabled)
+    {
+        if(_liveClosing||_windowPresentationClosing||_windowPresentation.Live==enabled||enabled&&_livePlayback.Current==null)return;
+        if(enabled)_livePaneWasOpen=AppNavigation.IsPaneOpen;
+        _windowPresentation=_windowPresentation.WithLive(enabled);
+        AppNavigation.IsPaneOpen=!enabled&&_livePaneWasOpen;
+        AppNavigation.IsPaneVisible=!enabled;
+        var show=enabled?Visibility.Collapsed:Visibility.Visible;
+        PageTitle.Visibility=FooterLabel.Visibility=LiveListPane.Visibility=LiveTitleRow.Visibility=LiveVideoControls.Visibility=LiveShows.Visibility=show;
+        LiveListColumn.MinWidth=enabled?0:185;
+        LiveListColumn.Width=enabled?new GridLength(0):new GridLength(2,GridUnitType.Star);
+        LiveContent.ColumnSpacing=enabled?0:16;
+        LiveVideoPane.RowSpacing=enabled?0:10;
+        LiveGuideRow.Height=enabled?new GridLength(0):new GridLength(2,GridUnitType.Star);
+        if(enabled){PageLayout.Padding=new Thickness(0);PageLayout.RowSpacing=0;}
+        else ApplyStandardShellSpacing();
+        if(!ApplyWindowPresentation()&&enabled){SetLiveFullScreen(false);WindowPresentationError.Text=_resources.GetString("WindowFullscreenError");WindowPresentationError.Visibility=Visibility.Visible;}
+    }
+
     private void LiveStop_Click(object sender, RoutedEventArgs e) => StopLive();
 
     private void StopLive()
@@ -207,6 +231,7 @@ public sealed partial class MainWindow
 
     private void ReleaseLivePlayback()
     {
+        if(!_liveClosing){if(_windowPresentation.Live)SetLiveFullScreen(false);LiveFullscreenButton.IsEnabled=false;}
         if(_livePlayback.Current==null)return;
         // The slot invalidates pending callbacks before Pause/Dispose.
         try{_livePlayback.Clear();}

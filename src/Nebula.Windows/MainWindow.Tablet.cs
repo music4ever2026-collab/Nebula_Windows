@@ -21,7 +21,7 @@ public sealed partial class MainWindow
     // On normal pages only, reserve more of the window for content.
     private void ApplyStandardShellSpacing()
     {
-        if(!AppNavigation.IsPaneVisible||_commanderPage||_windowPresentation.Video||_windowPresentation.Browser||_windowPresentation.Compact)return;
+        if(!AppNavigation.IsPaneVisible||_commanderPage||_windowPresentation.FocusedMedia||_windowPresentation.Compact)return;
         double width=RootLayout.ActualWidth;
         if(!double.IsFinite(width)||width<=0)return;
         PageLayout.Padding=new Thickness(TabletLayoutPolicy.ShellPadding(width));

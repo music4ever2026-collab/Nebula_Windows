@@ -16,6 +16,7 @@ public sealed partial class MainWindow : Window
     private RectInt32? _savedWindowBounds;
     private bool _windowPresentationClosing;
     private bool _changingPresentation;
+    private bool _audioPaneWasOpen;
     private void InitializeWindowPresentation()
     {
         AppWindow.Changed+=WindowPresenterChanged;
@@ -37,6 +38,14 @@ public sealed partial class MainWindow : Window
     private void UpdateFullscreenButton()
     {
         if(_windowPresentationClosing||WindowFullscreenButton==null)return;
+        bool focused=_windowPresentation.FocusedMedia;
+#if NEBULA_PERSONAL
+        focused|=_personalExpanded;
+#endif
+        // The global return control overlays content instead of reserving a grey row.
+        Grid.SetRow(WindowFullscreenBar,focused?2:0);
+        WindowFullscreenBar.HorizontalAlignment=focused?HorizontalAlignment.Right:HorizontalAlignment.Stretch;
+        WindowFullscreenBar.VerticalAlignment=focused?VerticalAlignment.Top:VerticalAlignment.Stretch;
         bool full=_windowPresentation.FullScreen||NativeFullscreen;
         var label=_resources.GetString(_windowPresentation.Compact||NativeCompact?"DivxCompactExit":full?"WindowFullscreenExit":"WindowFullscreenEnter");
         WindowFullscreenButton.Content=label;
@@ -107,7 +116,7 @@ public sealed partial class MainWindow : Window
         {
             if(_windowPresentation.Mode==WindowMode.Normal&&(NativeFullscreen||NativeCompact))
                 try{AppWindow.SetPresenter(AppWindowPresenterKind.Default);}catch(Exception){}
-            if(!NativeFullscreen&&!_windowPresentation.Compact&&_windowPresentation.App&&!_windowPresentation.Video&&!_windowPresentation.Browser)
+            if(!NativeFullscreen&&!_windowPresentation.Compact&&_windowPresentation.App&&!_windowPresentation.FocusedMedia)
                 _windowPresentation=_windowPresentation.WithApp(false);
             WindowPresentationError.Text=_resources.GetString("WindowFullscreenError");
             WindowPresentationError.Visibility=Visibility.Visible;
@@ -127,6 +136,8 @@ public sealed partial class MainWindow : Window
             // A global exit returns to ordinary windowed navigation, even
             // when a video/document temporarily requested focused media mode.
             _windowPresentation=_windowPresentation.WithApp(false);
+            if(_windowPresentation.Live)SetLiveFullScreen(false);
+            if(_windowPresentation.Audio)SetAudioFullscreen(false);
             if(_videoFullScreen)SetDivxFullScreen(false);
             if(_webFullScreen)
             {
@@ -136,8 +147,24 @@ public sealed partial class MainWindow : Window
             }
             _windowPresentation=_windowPresentation.ExitAll();
         }
+        else if(LiveContent.Visibility==Visibility.Visible&&_livePlayback.Current!=null){SetLiveFullScreen(true);return;}
+        else if(DivxContent.Visibility==Visibility.Visible&&_videoPlayer!=null){SetDivxFullScreen(true);return;}
+        else if(BrowserContent.Visibility==Visibility.Visible&&_web!=null){BrowserFullScreen(true);return;}
+        else if(_cockpitMode!=null){SetAudioFullscreen(true);return;}
         else _windowPresentation=_windowPresentation.WithApp(true);
         ApplyWindowPresentation();
+    }
+    private void SetAudioFullscreen(bool enabled)
+    {
+        if(_windowPresentationClosing||_windowPresentation.Audio==enabled)return;
+        if(enabled)_audioPaneWasOpen=AppNavigation.IsPaneOpen;
+        _windowPresentation=_windowPresentation.WithAudio(enabled);
+        AppNavigation.IsPaneOpen=!enabled&&_audioPaneWasOpen;
+        AppNavigation.IsPaneVisible=!enabled;
+        PageTitle.Visibility=FooterLabel.Visibility=enabled?Visibility.Collapsed:Visibility.Visible;
+        if(enabled){PageLayout.Padding=new Thickness(0);PageLayout.RowSpacing=0;}
+        else ApplyStandardShellSpacing();
+        if(!ApplyWindowPresentation()&&enabled){SetAudioFullscreen(false);WindowPresentationError.Text=_resources.GetString("WindowFullscreenError");WindowPresentationError.Visibility=Visibility.Visible;}
     }
     private static async Task ExitDocumentFullscreenAsync(CoreWebView2 core)
     {
@@ -153,20 +180,19 @@ public sealed partial class MainWindow : Window
     }
     private void WindowEscape_Invoked(KeyboardAccelerator sender,KeyboardAcceleratorInvokedEventArgs args)
     {
-        // Never steal Escape from a dialog, or the browser's/video's own
-        // focused-media mode. F12 and the visible button always provide exit.
+        // Dialogs own Escape; otherwise leave any immersive player mode.
         if(args.Handled||_windowPresentationClosing||WindowPopupOpen())return;
 #if NEBULA_PERSONAL
         if(_personalExpanded){args.Handled=true;SetPersonalExpanded(false);return;}
 #endif
         if(_windowPresentation.Compact||NativeCompact){args.Handled=true;SetDivxCompact(false);return;}
-        if(!_windowPresentation.App||_windowPresentation.Video||_windowPresentation.Browser)return;
+        if(!_windowPresentation.FullScreen&&!NativeFullscreen)return;
         args.Handled=true;ToggleWindowFullscreen();
     }
     private void AddBrowserWindowAccelerator(WebView2 web)
     {
         // WebView2 focus may route accelerators differently from native XAML
-        // controls. Keep the independent, non-overlaid touch button reachable.
+        // controls. Keep the independent touch return button reachable.
         web.KeyboardAcceleratorPlacementMode=KeyboardAcceleratorPlacementMode.Hidden;
         var f12=new KeyboardAccelerator{Key=global::Windows.System.VirtualKey.F12,ScopeOwner=web};
         f12.Invoked+=WindowF12_Invoked;web.KeyboardAccelerators.Add(f12);

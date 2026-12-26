@@ -795,6 +795,9 @@ Check(!defaultWindow.FullScreen&&defaultWindow.WithApp(true).FullScreen,"window 
 var appWindowMode=defaultWindow.WithApp(true);
 Check(appWindowMode.WithVideo(true).WithVideo(false)==appWindowMode,"window app fullscreen survives DivX focus and exit");
 Check(appWindowMode.WithBrowser(true).WithBrowser(false)==appWindowMode,"window app fullscreen survives browser media and exit");
+Check(defaultWindow.WithLive(true).FullScreen&&defaultWindow.WithLive(true).FocusedMedia&&!defaultWindow.WithLive(true).WithLive(false).FullScreen,"live TV focused fullscreen returns to normal");
+Check(defaultWindow.WithAudio(true).FullScreen&&defaultWindow.WithAudio(true).FocusedMedia&&appWindowMode.WithAudio(true).WithAudio(false)==appWindowMode,"audio cockpit fullscreen preserves app intent");
+Check(!defaultWindow.WithApp(true).FocusedMedia&&!defaultWindow.WithLive(true).WithAudio(true).ExitAll().FocusedMedia,"focused chrome independent of app fullscreen and global exit");
 Check(!defaultWindow.WithVideo(true).WithVideo(false).FullScreen&&!defaultWindow.WithBrowser(true).WithBrowser(false).FullScreen,"window media-only fullscreen returns to ordinary window");
 Check(!appWindowMode.WithVideo(true).WithBrowser(true).ExitAll().FullScreen,"window global exit clears all fullscreen requests");
 Check(WindowPresentationState.FitsWorkArea(-1700,50,1000,700,-1920,0,0,40,1920,1040),"window restore negative secondary-monitor coordinates");

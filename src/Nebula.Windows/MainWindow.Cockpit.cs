@@ -258,6 +258,7 @@ public sealed partial class MainWindow
 
     private void CloseCockpit()
     {
+        if(_windowPresentation.Audio&&!_cockpitClosing)SetAudioFullscreen(false);
         SetVikingControls(false);if(!RadioMiniVisible)ClearRadioLogo();
         if(_cockpitMode=="radio")LeaveRadioSpectrum();
         _cockpitClock.Stop();DisableCockpitAnalyzer();

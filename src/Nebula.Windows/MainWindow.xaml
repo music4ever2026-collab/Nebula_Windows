@@ -5,11 +5,6 @@
   <KeyboardAccelerator Key="F12" Invoked="WindowF12_Invoked"/>
   <KeyboardAccelerator Key="Escape" Invoked="WindowEscape_Invoked"/>
 </Grid.KeyboardAccelerators>
-<Grid Grid.Row="0" ColumnSpacing="8" Padding="6,3" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
-  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-  <TextBlock x:Name="WindowPresentationError" VerticalAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed"/>
-  <Button x:Name="WindowFullscreenButton" Grid.Column="1" MinHeight="40" Padding="10,4" HorizontalAlignment="Right" Click="WindowFullscreen_Click"/>
-</Grid>
 <Border Grid.Row="1" x:Name="AlarmRingingBanner" Visibility="Collapsed" Background="#0B3255" Padding="12">
   <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
     <StackPanel><TextBlock x:Uid="AlarmRingingTitle" Foreground="White" FontSize="20" FontWeight="SemiBold"/><TextBlock x:Name="AlarmRingingText" Foreground="#DAF0FF" TextWrapping="Wrap" FontSize="15"/></StackPanel>
@@ -57,8 +52,8 @@
 </Grid></ScrollViewer><TextBlock x:Name="RadioErrorText" Grid.Row="2" Foreground="{ThemeResource SystemFillColorCriticalBrush}" TextWrapping="Wrap"/>
 </Grid><Grid x:Name="RadioCockpitHost" Visibility="Collapsed"/></Grid>
 <Grid x:Name="LiveContent" Grid.Row="1" Visibility="Collapsed" ColumnSpacing="16">
-  <Grid.ColumnDefinitions><ColumnDefinition Width="2*" MinWidth="185"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
-  <Grid RowSpacing="10">
+  <Grid.ColumnDefinitions><ColumnDefinition x:Name="LiveListColumn" Width="2*" MinWidth="185"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
+  <Grid x:Name="LiveListPane" RowSpacing="10">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <StackPanel Spacing="6">
       <StackPanel x:Name="LivePlaylistHost"><StackPanel x:Name="PlaylistEditorPanel" Spacing="6">
@@ -86,10 +81,10 @@
     <ListView Grid.Row="2" x:Name="LiveStations" SelectionMode="None" IsItemClickEnabled="True" ItemClick="LiveStations_Click"/>
     <TextBlock Grid.Row="3" x:Name="LiveStatus" TextWrapping="Wrap" Opacity="0.8"/>
   </Grid>
-  <Grid Grid.Column="1" RowSpacing="10">
-    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="3*"/><RowDefinition Height="Auto"/><RowDefinition Height="2*"/></Grid.RowDefinitions>
-    <Grid ColumnSpacing="8">
-      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Grid Grid.Column="1" x:Name="LiveVideoPane" RowSpacing="10">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="3*"/><RowDefinition Height="Auto"/><RowDefinition x:Name="LiveGuideRow" Height="2*"/></Grid.RowDefinitions>
+    <Grid x:Name="LiveTitleRow" ColumnSpacing="8">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
       <Button x:Name="LogoButton" Click="LogoButton_Click" Visibility="Collapsed" Padding="4">
         <Grid Width="54" Height="42">
           <FontIcon x:Name="LogoFallback" Glyph="&#xE91B;"/>
@@ -97,6 +92,7 @@
         </Grid>
       </Button>
       <TextBlock Grid.Column="1" x:Name="LiveTitle" VerticalAlignment="Center" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+      <Button Grid.Column="2" x:Name="LiveFullscreenButton" MinHeight="44" IsEnabled="False" Click="LiveFullscreen_Click"/>
     </Grid>
     <Grid Grid.Row="1" x:Name="LiveVideoHost" Background="#000000"/>
     <Grid x:Name="LiveVideoControls" Grid.Row="2" ColumnSpacing="8" RowSpacing="6">
@@ -220,7 +216,7 @@
   <Grid Grid.Column="1" x:Name="DivxVideoPane" RowSpacing="8">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <TextBlock x:Name="DivxNow" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-    <Grid Grid.Row="1" x:Name="DivxMediaHost"/>
+    <Grid Grid.Row="1" x:Name="DivxMediaHost" Background="#000000"/>
     <Grid Grid.Row="2" x:Name="DivxToolRow" ColumnSpacing="8">
       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
       <ScrollViewer HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
@@ -549,4 +545,10 @@
     <Button x:Uid="NavSettings" Tag="settings" Click="CommanderNavigate_Click"/>
   </StackPanel>
 </ScrollViewer>
-</Grid></NavigationView></Grid></Window>
+</Grid></NavigationView>
+<Grid x:Name="WindowFullscreenBar" Grid.Row="0" ColumnSpacing="8" Padding="6,3" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+  <TextBlock x:Name="WindowPresentationError" VerticalAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed"/>
+  <Button x:Name="WindowFullscreenButton" Grid.Column="1" MinHeight="40" Padding="10,4" HorizontalAlignment="Right" Click="WindowFullscreen_Click"/>
+</Grid>
+</Grid></Window>

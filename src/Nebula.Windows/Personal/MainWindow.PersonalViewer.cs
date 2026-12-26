@@ -9,6 +9,7 @@ public sealed partial class MainWindow
 {
     private CancellationTokenSource? _personalAudioCancel;
     private ContentDialog? _personalAudioDialog;
+    private bool _personalViewerPaneWasOpen;
 
     private void AddPersonalViewerControls(StackPanel controls)
     {
@@ -60,14 +61,30 @@ public sealed partial class MainWindow
         ArrangePersonalViewer();UpdatePersonalViewerControls();
         if(expand)
         {
+            _personalViewerPaneWasOpen=AppNavigation.IsPaneOpen;
+            AppNavigation.IsPaneOpen=false;AppNavigation.IsPaneVisible=false;
+            PageTitle.Visibility=FooterLabel.Visibility=Visibility.Collapsed;
+            PageLayout.Padding=new Thickness(0);PageLayout.RowSpacing=0;
             _personalOwnFullscreen=!NativeFullscreen&&!_windowPresentation.FullScreen&&!_windowPresentation.Compact;
-            if(_personalOwnFullscreen){_windowPresentation=_windowPresentation.WithApp(true);if(!ApplyWindowPresentation())_personalOwnFullscreen=false;}
+            if(_personalOwnFullscreen){_windowPresentation=_windowPresentation.WithApp(true);if(!ApplyWindowPresentation()){_personalOwnFullscreen=false;SetPersonalExpanded(false);return;}}
+            else UpdateFullscreenButton();
         }
         else
         {
+            if(_personalActive&&!_personalClosing&&!_windowPresentationClosing)
+            {
+                AppNavigation.IsPaneVisible=true;AppNavigation.IsPaneOpen=_personalViewerPaneWasOpen;
+                PageTitle.Visibility=FooterLabel.Visibility=Visibility.Visible;ApplyStandardShellSpacing();
+            }
+            else if(!_personalClosing&&!_windowPresentationClosing&&!_windowPresentation.FocusedMedia)
+            {
+                FooterLabel.Visibility=Visibility.Visible;
+                if(!_commanderPage){AppNavigation.IsPaneVisible=true;AppNavigation.IsPaneOpen=_personalViewerPaneWasOpen;PageTitle.Visibility=Visibility.Visible;ApplyStandardShellSpacing();}
+            }
             bool restore=_personalOwnFullscreen;_personalOwnFullscreen=false;
             if(restore&&!_personalClosing&&!_windowPresentationClosing)
             {_windowPresentation=_windowPresentation.WithApp(false);ApplyWindowPresentation();}
+            else UpdateFullscreenButton();
         }
     }
 
