@@ -24,6 +24,8 @@ Version 1.2.0; native Windows-App ohne MSIX. Die automatische Build-Matrix erzeu
 | Standard ARM64 | `rocky-media-center-win-arm64` | `Nebula.Windows.exe` |
 | Personal x64 | `rocky-media-center-personal-win-x64` | `Nebula.Windows.Personal.exe` |
 
+**Setup empfohlen:** Unter Actions das passende `rocky-media-center-setup-win-x86/x64/arm64` bzw. `rocky-media-center-personal-setup-win-x64`-Artefakt herunterladen, ZIP öffnen/entpacken und die enthaltene Setup-EXE starten. `nebula-public-radio-artwork` ist nur ein internes Build-Artefakt, nicht benötigt. Der Assistent installiert offline und erhält die AppData-Einstellungen. Die Setups selbst sind nicht code-signiert; die mitgelieferte SHA256SUMS.txt ermöglicht die Dateiprüfung.
+
 Die vollständigen ZIP-Artefakte unter [Actions](https://github.com/music4ever2026-collab/Nebula_Windows/actions) herunterladen, in einen neuen Ordner entpacken und die passende EXE daraus starten. Die ZIPs enthalten .NET 10 und Windows App SDK app-lokal; keine separate Installation dieser Laufzeiten ist vorgesehen. Browser und einzelne Medienfunktionen können weiterhin systemseitige Komponenten (WebView2, Codecs) benötigen. Nicht nur die EXE einzeln herauskopieren. Für Personal ist ausschließlich der x64-Build vorgesehen.
 
 **Kompatibilität:** Die bestehenden internen Assembly-/EXE-Namen, Manifest-Identität, Datenpfade `%LOCALAPPDATA%/NEBULA/Windows` und `%LOCALAPPDATA%/NEBULA/PersonalWindows` sowie Sicherungsformate und Einstellungen bleiben absichtlich unverändert. Neue sichtbare Produktnamen und Dateiversionsinformationen sind davon getrennt. Bestehende Originalgrafiken/Icons und Viking-Video bleiben unverändert; die Auswahl verwendet weiterhin die alten stabilen Skin-Schlüssel. Kein Windows-TSL1-System. Reale Geräteabnahme sowie Laufzeit-, Speicher-, Codec- und Update-Tests am PC/Tablet folgen gemeinsam; CI ersetzt sie nicht.
@@ -54,3 +56,11 @@ Entwickelt gemeinsam von Andre Schlüter und Robo-Rocky. 🤝
 - [x] Minimales lokales Startfehlerprotokoll in `%LOCALAPPDATA%/NEBULA/Windows/startup-error.txt` bzw. `PersonalWindows/startup-error.txt` für verwaltete Ausnahmen während App-Initialisierung oder Fenstereinrichtung. Nur Zeit, Phase, Ausnahmetyp, HRESULT; kein Nutzerinhalt.
 - [ ] Automatische CI und echter Start auf Windows-PC/Tablet prüfen. WebView2 Runtime für Browser und unterstützte Windows-Media-Codecs bleiben mögliche funktionsabhängige Systemvoraussetzungen; CI-Dateiprüfung ersetzt keinen Gerätetest.
 Quelle: [Microsoft – Self-contained Windows App SDK](https://learn.microsoft.com/en-gb/windows/apps/package-and-deploy/self-contained-deploy/deploy-self-contained-apps).
+
+
+### Offline-Setup (26.12.2026)
+- [x] #125: 482 + 91 Funktionstests, alle vier Selbstenthaltungs-Ausgaben und die richtigen nativen Laufzeiten tatsächlich in CI bestätigt. Der Erststart am Gerät bleibt separat zu bestätigen.
+- [x] Andre wünscht ein schönes Setup im Rocky-Media-Center-Stil und Installation ohne Internet. Vier separate Installationsprogramme (Standard x86/x64/ARM64 und Personal x64). Dunkler Assistent mit blauem Akzent, exakt vorhandenem Logo/Icon, klarer Editions-/Architekturkennung und Deutsch/Englisch als Setup-Sprachen; App weiterhin zehn Sprachen.
+- [x] Der komplette geprüfte Publish-Ordner inklusive .NET 10 und Windows App SDK, Grafik-/Videoassets sowie Drittanbieterhinweisen steckt lokal in Setup. Kein Runtime-Download bei Installation; Browser/Codecs bleiben funktionsabhängig. Per-user ohne Adminpflicht, eigener fester Programmordner je Edition und Architektur, Startmenü und optionaler Desktop-Eintrag, Deinstallation nur installierter Programmdateien. Bestehende AppData-Daten und Playlists bleiben unberührt.
+- [x] Inno Setup 6.7.4 (nichtkommerzielles Projekt) aus gepinnter offizieller Release-Datei, SHA256 und Herausgeber-Signatur auf dem CI-Runner geprüft. Setup selbst ist nicht code-signiert; Defender/SmartScreen nicht deaktivieren. Checksumme je Setup wird mitgeliefert.
+- [ ] Automatische Setup-Kompilierung, vier Artefakte und realer Installations-/Start-/Deinstallationstest (auch offline am Lenovo) prüfen.

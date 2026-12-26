@@ -115,6 +115,17 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Build branded offline Setup
+        shell: pwsh
+        run: ./build/BuildSetup.ps1 -Edition Public -Rid '${{ matrix.rid }}' -Directory 'src/Nebula.Windows/bin/${{ matrix.platform }}/Release/net10.0-windows10.0.19041.0/${{ matrix.rid }}/publish' -OutputDirectory 'setup-out'
+      - name: Upload offline Setup
+        uses: actions/upload-artifact@v4
+        with:
+          name: rocky-media-center-setup-${{ matrix.rid }}
+          path: setup-out/
+          if-no-files-found: error
+          retention-days: 14
+
   personal-validation:
     needs: artwork
     name: Build Personal Windows x64
@@ -171,5 +182,16 @@ jobs:
         with:
           name: rocky-media-center-personal-win-x64
           path: src/Nebula.Windows/bin-personal/x64/Release/net10.0-windows10.0.19041.0/win-x64/publish/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Build branded offline Personal Setup
+        shell: pwsh
+        run: ./build/BuildSetup.ps1 -Edition Personal -Rid win-x64 -Directory 'src/Nebula.Windows/bin-personal/x64/Release/net10.0-windows10.0.19041.0/win-x64/publish' -OutputDirectory 'setup-out'
+      - name: Upload offline Personal Setup
+        uses: actions/upload-artifact@v4
+        with:
+          name: rocky-media-center-personal-setup-win-x64
+          path: setup-out/
           if-no-files-found: error
           retention-days: 14
