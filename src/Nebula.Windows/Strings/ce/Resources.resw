@@ -583,4 +583,12 @@
   <data name="MovieActiveShelf" xml:space="preserve"><value>Активни полка</value></data>
   <data name="MovieShelfExists" xml:space="preserve"><value>Хьалха долу полка харжина</value></data>
   <data name="MovieShelfNameError" xml:space="preserve"><value>Полкан цӀе нийса дац, хьалха ду я лимит кхаьчна.</value></data>
+  <data name="MusicCoverChoose" xml:space="preserve"><value>Кеп харжа</value></data>
+  <data name="MusicCoverFolder" xml:space="preserve"><value>Музыкин папка</value></data>
+  <data name="MusicCoverBrowse" xml:space="preserve"><value>Кхин суьрт харжа</value></data>
+  <data name="MusicCoverReset" xml:space="preserve"><value>Автоматически кеп</value></data>
+  <data name="MusicCoverResetDone" xml:space="preserve"><value>Автоматически кеп юха йина.</value></data>
+  <data name="MusicCoverSaved" xml:space="preserve"><value>Кеп Ӏалашъина.</value></data>
+  <data name="MusicCoverError" xml:space="preserve"><value>Кеп Ӏалашъян аьтто ца баьлла. JPG я PNG файл харжа.</value></data>
+  <data name="MusicCoverNone" xml:space="preserve"><value>ХӀокху папкин чохь суьрташ яц.</value></data>
 </root>

@@ -583,4 +583,12 @@
   <data name="MovieActiveShelf" xml:space="preserve"><value>قفسهٔ فعال</value></data>
   <data name="MovieShelfExists" xml:space="preserve"><value>قفسهٔ موجود انتخاب شد</value></data>
   <data name="MovieShelfNameError" xml:space="preserve"><value>نام قفسه نامعتبر یا تکراری است، یا محدودیت قفسه‌ها رسیده است.</value></data>
+  <data name="MusicCoverChoose" xml:space="preserve"><value>انتخاب جلد</value></data>
+  <data name="MusicCoverFolder" xml:space="preserve"><value>پوشهٔ موسیقی</value></data>
+  <data name="MusicCoverBrowse" xml:space="preserve"><value>انتخاب تصویر دیگر</value></data>
+  <data name="MusicCoverReset" xml:space="preserve"><value>استفاده از جلد خودکار</value></data>
+  <data name="MusicCoverResetDone" xml:space="preserve"><value>انتخاب خودکار جلد بازیابی شد.</value></data>
+  <data name="MusicCoverSaved" xml:space="preserve"><value>جلد ذخیره شد.</value></data>
+  <data name="MusicCoverError" xml:space="preserve"><value>ذخیرهٔ جلد ممکن نشد. یک فایل JPG یا PNG محلی انتخاب کنید.</value></data>
+  <data name="MusicCoverNone" xml:space="preserve"><value>تصویر مناسبی در این پوشه نیست.</value></data>
 </root>

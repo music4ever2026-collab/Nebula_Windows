@@ -583,4 +583,12 @@
   <data name="MovieActiveShelf" xml:space="preserve"><value>الرف النشط</value></data>
   <data name="MovieShelfExists" xml:space="preserve"><value>تم اختيار الرف الموجود</value></data>
   <data name="MovieShelfNameError" xml:space="preserve"><value>اسم رف غير صالح أو مكرر، أو تم بلوغ حد الرفوف.</value></data>
+  <data name="MusicCoverChoose" xml:space="preserve"><value>اختيار الغلاف</value></data>
+  <data name="MusicCoverFolder" xml:space="preserve"><value>مجلد الموسيقى</value></data>
+  <data name="MusicCoverBrowse" xml:space="preserve"><value>اختيار صورة أخرى</value></data>
+  <data name="MusicCoverReset" xml:space="preserve"><value>استخدام الغلاف التلقائي</value></data>
+  <data name="MusicCoverResetDone" xml:space="preserve"><value>تمت استعادة اختيار الغلاف التلقائي.</value></data>
+  <data name="MusicCoverSaved" xml:space="preserve"><value>تم حفظ الغلاف.</value></data>
+  <data name="MusicCoverError" xml:space="preserve"><value>تعذر حفظ الغلاف. اختر ملف JPG أو PNG محليًا.</value></data>
+  <data name="MusicCoverNone" xml:space="preserve"><value>لا توجد صور مناسبة في هذا المجلد.</value></data>
 </root>

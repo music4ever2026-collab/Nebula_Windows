@@ -367,12 +367,13 @@
         <StackPanel Spacing="12">
           <Grid ColumnSpacing="12">
             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-            <Border x:Name="MusicCoverFrame" Width="112" Height="112" CornerRadius="8" Background="#102A3D">
+            <Button x:Name="MusicCoverFrame" Width="112" Height="112" CornerRadius="8" Background="#102A3D" Padding="0"
+                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Click="MusicCover_Click" IsEnabled="False">
               <Grid>
                 <SymbolIcon x:Name="MusicCoverFallback" Symbol="MusicInfo" Foreground="{ThemeResource NebulaAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 <Image x:Name="MusicCoverImage" Stretch="UniformToFill" Visibility="Collapsed"/>
               </Grid>
-            </Border>
+            </Button>
             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
               <TextBlock x:Uid="RadioNowPlaying" FontSize="13" Foreground="{ThemeResource NebulaAccentBrush}" TextWrapping="Wrap"/>
               <TextBlock x:Name="MusicNow" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis"/>

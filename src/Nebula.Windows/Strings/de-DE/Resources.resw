@@ -583,4 +583,12 @@
   <data name="MovieActiveShelf" xml:space="preserve"><value>Aktives Regal</value></data>
   <data name="MovieShelfExists" xml:space="preserve"><value>Vorhandenes Regal ausgewählt</value></data>
   <data name="MovieShelfNameError" xml:space="preserve"><value>Regalname ungültig, bereits vergeben oder Regallimit erreicht.</value></data>
+  <data name="MusicCoverChoose" xml:space="preserve"><value>Cover auswählen</value></data>
+  <data name="MusicCoverFolder" xml:space="preserve"><value>Musikordner</value></data>
+  <data name="MusicCoverBrowse" xml:space="preserve"><value>Andere Bilddatei</value></data>
+  <data name="MusicCoverReset" xml:space="preserve"><value>Automatisches Cover verwenden</value></data>
+  <data name="MusicCoverResetDone" xml:space="preserve"><value>Automatische Coverauswahl wieder aktiv.</value></data>
+  <data name="MusicCoverSaved" xml:space="preserve"><value>Cover gespeichert.</value></data>
+  <data name="MusicCoverError" xml:space="preserve"><value>Cover konnte nicht gespeichert werden. Bitte eine lokale JPG- oder PNG-Datei wählen.</value></data>
+  <data name="MusicCoverNone" xml:space="preserve"><value>Keine passenden Bilder in diesem Ordner.</value></data>
 </root>

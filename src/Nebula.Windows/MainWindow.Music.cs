@@ -30,6 +30,9 @@ public sealed partial class MainWindow
     private void InitializeMusic()
     {
         InitializeMusicSession();
+        var coverLabel=_resources.GetString("MusicCoverChoose");
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(MusicCoverFrame,coverLabel);
+        ToolTipService.SetToolTip(MusicCoverFrame,coverLabel);
         Closed+=(_,_)=>{SaveMusicProgress(true);_musicClosing=true;_musicPage=false;_musicEqUiTimer.Stop();_musicScan?.Cancel();ClearMusicCover();ReleaseMusicPlayer();_musicCheckpointTimer.Stop();_musicOptionTimer.Stop();};
     }
 

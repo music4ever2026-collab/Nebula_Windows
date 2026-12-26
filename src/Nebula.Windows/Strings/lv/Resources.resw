@@ -583,4 +583,12 @@
   <data name="MovieActiveShelf" xml:space="preserve"><value>Aktīvais plaukts</value></data>
   <data name="MovieShelfExists" xml:space="preserve"><value>Atlasīts esošais plaukts</value></data>
   <data name="MovieShelfNameError" xml:space="preserve"><value>Nederīgs vai dublēts plaukta nosaukums, vai sasniegts limits.</value></data>
+  <data name="MusicCoverChoose" xml:space="preserve"><value>Izvēlēties vāku</value></data>
+  <data name="MusicCoverFolder" xml:space="preserve"><value>Mūzikas mape</value></data>
+  <data name="MusicCoverBrowse" xml:space="preserve"><value>Izvēlēties citu attēlu</value></data>
+  <data name="MusicCoverReset" xml:space="preserve"><value>Lietot automātisko vāku</value></data>
+  <data name="MusicCoverResetDone" xml:space="preserve"><value>Atjaunota automātiskā vāka izvēle.</value></data>
+  <data name="MusicCoverSaved" xml:space="preserve"><value>Vāks saglabāts.</value></data>
+  <data name="MusicCoverError" xml:space="preserve"><value>Neizdevās saglabāt vāku. Izvēlieties lokālu JPG vai PNG failu.</value></data>
+  <data name="MusicCoverNone" xml:space="preserve"><value>Šajā mapē nav piemērotu attēlu.</value></data>
 </root>

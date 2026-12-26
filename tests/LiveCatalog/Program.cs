@@ -1051,6 +1051,56 @@ try
     using(var large=new FileStream(coverPath,FileMode.Create,FileAccess.Write)){large.SetLength(MusicArtworkPath.MaxCoverBytes+1L);}
     Check(MusicArtworkPath.FolderCover(aSongFile)==folderPath,"music oversized cover skipped for local fallback");
     Check(MusicArtworkPath.FolderCover(bSongFile)==null&&!MusicLibrary.Valid(musicFixture with{Songs=[songA,songA]}),"music no cross-folder artwork and duplicate library IDs rejected");
+    // Synthetic ID3 metadata and fake image signatures only: no song/audio content.
+    byte[] SyncSize(int value)=>[(byte)((value>>21)&127),(byte)((value>>14)&127),(byte)((value>>7)&127),(byte)(value&127)];
+    byte[] TagFrame(int version,string id,byte[] payload,int flags=0)
+    {
+        var name=System.Text.Encoding.ASCII.GetBytes(id);
+        byte[] length=version==2 ? [(byte)(payload.Length>>16),(byte)(payload.Length>>8),(byte)payload.Length]:
+            version==4?SyncSize(payload.Length):[(byte)(payload.Length>>24),(byte)(payload.Length>>16),(byte)(payload.Length>>8),(byte)payload.Length];
+        return version==2 ? [..name,..length,..payload] : [..name,..length,0,(byte)flags,..payload];
+    }
+    byte[] Tag(int version,int flags,params byte[][] frames)
+    {
+        byte[] body=frames.SelectMany(frame=>frame).ToArray();
+        return [73,68,51,(byte)version,0,(byte)flags,..SyncSize(body.Length),..body];
+    }
+    byte[] pictureBytes=[0xff,0xd8,0xff,0xe0,0x01];
+    byte[] otherPicture=[0xff,0xd8,0xff,0xe1,0x02];
+    byte[] pngSignature=[0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a,7];
+    byte[] Apic(byte type,byte[] image)=>[0,..System.Text.Encoding.ASCII.GetBytes("image/jpeg"),0,type,0,..image];
+    byte[]? Cover(byte[] tag){using var stream=new MemoryStream(tag,false);return MusicEmbeddedArtwork.Read(stream);}
+    Check(Cover(Tag(3,0,TagFrame(3,"APIC",Apic(4,otherPicture)),TagFrame(3,"APIC",Apic(3,pictureBytes))))?.SequenceEqual(pictureBytes)==true,
+        "ID3v2.3 front cover preferred over other attached picture");
+    byte[] unicode=[1,..System.Text.Encoding.ASCII.GetBytes("image/jpeg"),0,3,0xff,0xfe,65,0,0,0,..pictureBytes];
+    var unsynced=new List<byte>();foreach(byte value in unicode){unsynced.Add(value);if(value==0xff)unsynced.Add(0);}
+    Check(Cover(Tag(4,0,TagFrame(4,"APIC",unsynced.ToArray(),2)))?.SequenceEqual(pictureBytes)==true,
+        "ID3v2.4 frame unsynchronisation and UTF16 description");
+    byte[] pic=[0,80,78,71,3,0,..pngSignature];
+    Check(Cover(Tag(2,0,TagFrame(2,"PIC",pic)))?.SequenceEqual(pngSignature)==true,"ID3v2.2 bounded PNG picture");
+    byte[] linked=[0,45,45,62,0,3,0,..pictureBytes];
+    Check(Cover(Tag(3,0,TagFrame(3,"APIC",linked)))==null&&Cover(Tag(3,0,TagFrame(3,"APIC",Apic(3,pictureBytes),0x80)))==null,
+        "ID3 linked and compressed picture frames are not accessed");
+    byte[] oversized=[73,68,51,3,0,0,..SyncSize(MusicEmbeddedArtwork.MaxTagBytes+1)];
+    var broken=Tag(3,0,TagFrame(3,"APIC",Apic(3,pictureBytes)));
+    Check(Cover(oversized)==null&&Cover(broken[..^1])==null&&Cover([73,68,51,3,0,0,0,0,0,0,..broken])==null,
+        "ID3 oversized, truncated and out-of-tag picture bytes rejected");
+    string embeddedPath=Path.Combine(aFolder.FullName,"embedded.mp3");
+    File.WriteAllBytes(embeddedPath,broken);
+    Check(MusicEmbeddedArtwork.ReadLocal(embeddedPath)?.SequenceEqual(pictureBytes)==true&&File.ReadAllBytes(embeddedPath).SequenceEqual(broken),
+        "embedded cover reads only local tags without changing original file");
+    Check(MusicManualCoverStore.FolderImages(aSongFile).SequenceEqual(new[]{folderPath})&&MusicManualCoverStore.FolderImages(bSongFile).Length==0,
+        "manual cover chooser lists only bounded local same-folder image candidates");
+    var overrideRoot=Path.Combine(musicArtRoot.FullName,"app","covers");
+    Check(MusicManualCoverStore.Save(overrideRoot,aSongFile,pngSignature,default)&&
+        MusicManualCoverStore.Find(overrideRoot,aSongFile) is {} manualPath&&File.ReadAllBytes(manualPath).SequenceEqual(pngSignature)&&
+        MusicManualCoverStore.Find(overrideRoot,bSongFile)==null&&MusicManualCoverStore.Key(aSongFile)!=MusicManualCoverStore.Key(bSongFile),
+        "manual cover copy is per full track path even for identical filenames");
+    Check(!MusicManualCoverStore.Save(overrideRoot,aSongFile,otherPicture,default)&&
+        !MusicManualCoverStore.Save(overrideRoot,aSongFile,pngSignature,new CancellationToken(true))&&
+        MusicManualCoverStore.Find(overrideRoot,aSongFile)!=null&&MusicManualCoverStore.Clear(overrideRoot,aSongFile)&&
+        MusicManualCoverStore.Find(overrideRoot,aSongFile)==null&&File.ReadAllText(aSongFile)=="fixture A"&&File.Exists(folderPath),
+        "manual cover reset and cancelled/invalid save leave original music and album images untouched");
     using(var cancelled=new CancellationTokenSource())
     {
         cancelled.Cancel();try{_ = MusicLibrary.Files([musicArtRoot.FullName],cancelled.Token).ToArray();throw new Exception("Music scan cancellation ignored");}
@@ -1913,6 +1963,9 @@ foreach(var (headerName,bodyName) in new[]{("BrowserHeaderScroll","WebHost"),("D
        (double?)header.Attribute("MaxHeight")==240&&header.Parent==body.Parent&&!header.Descendants().Contains(body),
        "bounded "+headerName+" scrolls controls without wrapping its media or virtualized list");
 }
+var musicCoverControl=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="MusicCoverFrame");
+Check(musicCoverControl.Name.LocalName=="Button"&&(string?)musicCoverControl.Attribute("Click")=="MusicCover_Click"&&
+    musicCoverControl.Descendants().Any(n=>(string?)n.Attribute(xamlNamespace+"Name")=="MusicCoverImage"),"music cover placeholder is directly mouse and keyboard selectable");
 var musicManage=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="MusicLibraryExpander");
 var musicTrackList=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="MusicTracks");
 Check((int?)musicManage.Attribute("Grid.Row")==2&&(int?)musicTrackList.Attribute("Grid.Row")==3,"music management is visible above the track list");
