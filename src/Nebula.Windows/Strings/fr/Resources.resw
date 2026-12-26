@@ -579,4 +579,8 @@
   <data name="CommanderClearSelection" xml:space="preserve"><value>Effacer la sélection</value></data>
   <data name="CommanderSelectionLimit" xml:space="preserve"><value>256 éléments au maximum par opération de fichiers. Sélectionnez-en moins.</value></data>
   <data name="MovieFolderTarget" xml:space="preserve"><value>Étagère pour ce dossier (saisir un nom ou réutiliser un nom existant)</value></data>
+  <data name="MovieShelves" xml:space="preserve"><value>Étagères</value></data>
+  <data name="MovieActiveShelf" xml:space="preserve"><value>Étagère active</value></data>
+  <data name="MovieShelfExists" xml:space="preserve"><value>Étagère existante sélectionnée</value></data>
+  <data name="MovieShelfNameError" xml:space="preserve"><value>Nom d’étagère invalide ou déjà utilisé, ou limite atteinte.</value></data>
 </root>

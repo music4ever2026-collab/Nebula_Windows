@@ -579,4 +579,8 @@
   <data name="CommanderClearSelection" xml:space="preserve"><value>ምርጫውን አጽዳ</value></data>
   <data name="CommanderSelectionLimit" xml:space="preserve"><value>በአንድ የፋይል ተግባር እስከ 256 ንጥሎች። ያነሱ ንጥሎችን ይምረጡ።</value></data>
   <data name="MovieFolderTarget" xml:space="preserve"><value>የዚህ አቃፊ መደርደሪያ (ስም ያስገቡ ወይም ነባር ስም ይጠቀሙ)</value></data>
+  <data name="MovieShelves" xml:space="preserve"><value>መደርደሪያዎች</value></data>
+  <data name="MovieActiveShelf" xml:space="preserve"><value>ንቁ መደርደሪያ</value></data>
+  <data name="MovieShelfExists" xml:space="preserve"><value>ነባር መደርደሪያ ተመርጧል</value></data>
+  <data name="MovieShelfNameError" xml:space="preserve"><value>ልክ ያልሆነ ወይም የተደገመ ስም፣ ወይም የመደርደሪያ ገደብ።</value></data>
 </root>

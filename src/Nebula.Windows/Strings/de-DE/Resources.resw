@@ -579,4 +579,8 @@
   <data name="CommanderClearSelection" xml:space="preserve"><value>Markierung aufheben</value></data>
   <data name="CommanderSelectionLimit" xml:space="preserve"><value>Maximal 256 Einträge pro Dateioperation. Bitte kleinere Auswahl markieren.</value></data>
   <data name="MovieFolderTarget" xml:space="preserve"><value>Regal für diesen Ordner (Name eingeben oder vorhandenen Namen verwenden)</value></data>
+  <data name="MovieShelves" xml:space="preserve"><value>Regale</value></data>
+  <data name="MovieActiveShelf" xml:space="preserve"><value>Aktives Regal</value></data>
+  <data name="MovieShelfExists" xml:space="preserve"><value>Vorhandenes Regal ausgewählt</value></data>
+  <data name="MovieShelfNameError" xml:space="preserve"><value>Regalname ungültig, bereits vergeben oder Regallimit erreicht.</value></data>
 </root>

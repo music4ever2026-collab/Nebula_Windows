@@ -579,4 +579,8 @@
   <data name="CommanderClearSelection" xml:space="preserve"><value>لغو انتخاب</value></data>
   <data name="CommanderSelectionLimit" xml:space="preserve"><value>حداکثر ۲۵۶ مورد در هر عملیات فایل. موارد کمتری انتخاب کنید.</value></data>
   <data name="MovieFolderTarget" xml:space="preserve"><value>قفسهٔ این پوشه (نام وارد کنید یا از نام موجود استفاده کنید)</value></data>
+  <data name="MovieShelves" xml:space="preserve"><value>قفسه‌ها</value></data>
+  <data name="MovieActiveShelf" xml:space="preserve"><value>قفسهٔ فعال</value></data>
+  <data name="MovieShelfExists" xml:space="preserve"><value>قفسهٔ موجود انتخاب شد</value></data>
+  <data name="MovieShelfNameError" xml:space="preserve"><value>نام قفسه نامعتبر یا تکراری است، یا محدودیت قفسه‌ها رسیده است.</value></data>
 </root>

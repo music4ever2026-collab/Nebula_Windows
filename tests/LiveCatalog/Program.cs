@@ -1908,7 +1908,12 @@ var movieDivxSource=File.ReadAllText(Path.Combine(resourceProjectDir,"MainWindow
 var musicUiSourceForShelf=File.ReadAllText(Path.Combine(resourceProjectDir,"MainWindow.Music.cs"));
 var movieCoreSource=File.ReadAllText(Path.Combine(resourceProjectDir,"MovieLibrary.cs"));
 Check(movieUiSource.Contains("\"movies\"")&&movieCoreSource.Contains("\"library.json\"")&&musicUiSourceForShelf.Contains("\"music.json\"")&&!movieUiSource.Contains("CommitMusicAsync"),"movie shelf and music playlists remain independently stored");
-Check(movieUiSource.Contains("_movieChoices.Select(x=>x.Name).ToArray()")&&movieUiSource.Contains("_movieShelfChoice.SelectedIndex=index")&&movieUiSource.Contains("UpdateMovieShelfButtons()"),"movie shelf list uses simple labels and explicit identity mapping");
+Check(movieUiSource.Contains("tab.Click+=(_,_)=>SelectMovieShelf(option)")&&movieUiSource.Contains("_movieFilterShelf=selected.Id")&&
+    movieUiSource.Contains("tab.IsChecked=active")&&movieUiSource.Contains("MovieActiveShelf")&&!movieUiSource.Contains("_movieShelfChoice"),
+    "movie shelf selector uses visible named tabs with explicit managed identity and active heading");
+Check(movieUiSource.Contains("dialog.DefaultButton=ContentDialogButton.Primary")&&movieUiSource.Contains("input.SelectAll()")&&
+    movieUiSource.Contains("MovieShelfNameError")&&movieUiSource.Contains("MovieShelfExists"),
+    "movie shelf name forms save on Enter and communicate invalid or existing names");
 var divxUi=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="DivxContent");
 foreach(var (scrollName,listName,playerName) in new[]{("LiveMediaScroll","LiveStations","LiveVideoHost"),("DivxMediaScroll","DivxFiles","DivxMediaHost"),("CommanderPaneScroll","CommanderLeftHost","CommanderRightHost")})
 {

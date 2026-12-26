@@ -579,4 +579,8 @@
   <data name="CommanderClearSelection" xml:space="preserve"><value>Clear selection</value></data>
   <data name="CommanderSelectionLimit" xml:space="preserve"><value>At most 256 items per file operation. Select fewer items.</value></data>
   <data name="MovieFolderTarget" xml:space="preserve"><value>Shelf for this folder (enter a name or reuse an existing name)</value></data>
+  <data name="MovieShelves" xml:space="preserve"><value>Shelves</value></data>
+  <data name="MovieActiveShelf" xml:space="preserve"><value>Active shelf</value></data>
+  <data name="MovieShelfExists" xml:space="preserve"><value>Existing shelf selected</value></data>
+  <data name="MovieShelfNameError" xml:space="preserve"><value>Invalid or duplicate shelf name, or shelf limit reached.</value></data>
 </root>

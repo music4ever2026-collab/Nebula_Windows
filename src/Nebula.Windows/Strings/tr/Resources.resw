@@ -579,4 +579,8 @@
   <data name="CommanderClearSelection" xml:space="preserve"><value>Seçimi temizle</value></data>
   <data name="CommanderSelectionLimit" xml:space="preserve"><value>Dosya işlemi başına en fazla 256 öğe. Daha az öğe seçin.</value></data>
   <data name="MovieFolderTarget" xml:space="preserve"><value>Bu klasör için raf (ad girin veya mevcut bir adı kullanın)</value></data>
+  <data name="MovieShelves" xml:space="preserve"><value>Raflar</value></data>
+  <data name="MovieActiveShelf" xml:space="preserve"><value>Etkin raf</value></data>
+  <data name="MovieShelfExists" xml:space="preserve"><value>Mevcut raf seçildi</value></data>
+  <data name="MovieShelfNameError" xml:space="preserve"><value>Geçersiz veya yinelenen raf adı ya da raf sınırına ulaşıldı.</value></data>
 </root>

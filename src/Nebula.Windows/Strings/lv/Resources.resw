@@ -579,4 +579,8 @@
   <data name="CommanderClearSelection" xml:space="preserve"><value>Notīrīt atlasi</value></data>
   <data name="CommanderSelectionLimit" xml:space="preserve"><value>Ne vairāk kā 256 vienumi vienā failu darbībā. Atlasiet mazāk vienumu.</value></data>
   <data name="MovieFolderTarget" xml:space="preserve"><value>Plaukts šai mapei (ievadiet nosaukumu vai izmantojiet esošu)</value></data>
+  <data name="MovieShelves" xml:space="preserve"><value>Plaukti</value></data>
+  <data name="MovieActiveShelf" xml:space="preserve"><value>Aktīvais plaukts</value></data>
+  <data name="MovieShelfExists" xml:space="preserve"><value>Atlasīts esošais plaukts</value></data>
+  <data name="MovieShelfNameError" xml:space="preserve"><value>Nederīgs vai dublēts plaukta nosaukums, vai sasniegts limits.</value></data>
 </root>

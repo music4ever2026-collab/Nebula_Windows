@@ -579,4 +579,8 @@
   <data name="CommanderClearSelection" xml:space="preserve"><value>Харжам дӀабаккха</value></data>
   <data name="CommanderSelectionLimit" xml:space="preserve"><value>Цхьана файлан операцешка 256 элементонаш кхаччалц. КӀезиг харжа.</value></data>
   <data name="MovieFolderTarget" xml:space="preserve"><value>ХӀокху папкан полка (цӀе дохка я хьалха долу цӀе лелае)</value></data>
+  <data name="MovieShelves" xml:space="preserve"><value>Полкаш</value></data>
+  <data name="MovieActiveShelf" xml:space="preserve"><value>Активни полка</value></data>
+  <data name="MovieShelfExists" xml:space="preserve"><value>Хьалха долу полка харжина</value></data>
+  <data name="MovieShelfNameError" xml:space="preserve"><value>Полкан цӀе нийса дац, хьалха ду я лимит кхаьчна.</value></data>
 </root>
