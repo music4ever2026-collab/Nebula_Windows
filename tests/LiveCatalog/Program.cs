@@ -1484,7 +1484,18 @@ try
 finally{Directory.Delete(diagnosticDir,true);}
 
 Check(VideoTransportMath.Next(VideoAspectMode.Fit)==VideoAspectMode.Fill&&VideoTransportMath.Next(VideoAspectMode.Fill)==VideoAspectMode.Zoom&&
-    VideoTransportMath.Next(VideoAspectMode.Zoom)==VideoAspectMode.Fit&&VideoTransportMath.Next((VideoAspectMode)99)==VideoAspectMode.Fit,"video aspect cycles fit fill zoom safely");
+    VideoTransportMath.Next(VideoAspectMode.Zoom)==VideoAspectMode.FourThree&&VideoTransportMath.Next(VideoAspectMode.FourThree)==VideoAspectMode.SixteenNine&&
+    VideoTransportMath.Next(VideoAspectMode.SixteenNine)==VideoAspectMode.Fit&&VideoTransportMath.Next((VideoAspectMode)99)==VideoAspectMode.Fit,"video aspect cycles fit stretch zoom 4:3 and 16:9 safely");
+Check(VideoTransportMath.FixedAspect(1920,1080,VideoAspectMode.FourThree)==(1440d,1080d)&&
+    VideoTransportMath.FixedAspect(1200,900,VideoAspectMode.SixteenNine)==(1200d,675d)&&
+    VideoTransportMath.FixedAspect(1920,1080,VideoAspectMode.Fit)==null&&VideoTransportMath.FixedAspect(0,100,VideoAspectMode.FourThree)==null,
+    "forced aspect fits requested ratio inside viewport while natural mode stays unconstrained");
+Check(VideoTransportMath.ShowFocusedControls(true,false,false,TimeSpan.FromSeconds(2))&&
+    !VideoTransportMath.ShowFocusedControls(true,false,false,TimeSpan.FromSeconds(5))&&
+    VideoTransportMath.ShowFocusedControls(false,false,false,TimeSpan.FromSeconds(20))&&
+    VideoTransportMath.ShowFocusedControls(true,true,false,TimeSpan.FromSeconds(20))&&
+    VideoTransportMath.ShowFocusedControls(true,false,true,TimeSpan.FromSeconds(20)),
+    "focused video controls hide only while playing and idle without pointer or pending seek");
 Check(VideoTransportMath.Volume(.4)==.4&&VideoTransportMath.Volume(-1)==0&&VideoTransportMath.Volume(2)==1&&VideoTransportMath.Volume(double.NaN)==1,"video per-player volume bounds");
 var vidDuration=TimeSpan.FromMinutes(2);
 Check(VideoTransportMath.TryStep(true,vidDuration,TimeSpan.FromSeconds(30),1,out var jump)&&jump==TimeSpan.FromSeconds(40),"video forward ten seconds");
@@ -1861,6 +1872,16 @@ Check(CommanderLibrary.OperationSelectionLimit==256&&CommanderLibrary.BulkSelect
     !CommanderLibrary.BulkSelectable(new CommanderEntry("parent","..",true,false,0,DateTime.MinValue,true))&&
     !CommanderLibrary.BulkSelectable(new CommanderEntry("link","Link",true,true,0,DateTime.MinValue)),"commander bulk marking excludes parent and links without weakening operation limit");
 var settingsDocument=System.Xml.Linq.XDocument.Load(Path.Combine(resourceProjectDir,"MainWindow.xaml"));
+var focusRoot=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="FocusedVideoRoot");
+var rootLayout=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="RootLayout");
+Check(focusRoot.Parent==rootLayout&&(int?)focusRoot.Attribute("Grid.RowSpan")==3&&rootLayout.Elements().Last()==focusRoot&&
+    (string?)focusRoot.Attribute("Background")=="#000000"&&(string?)focusRoot.Attribute("Visibility")=="Collapsed",
+    "focused video surface overlays the entire black root outside navigation and starts hidden");
+var focusedVideoSource=File.ReadAllText(Path.Combine(resourceProjectDir,"MainWindow.FocusedVideo.cs"));
+Check(focusedVideoSource.Contains("original.SetMediaPlayer(null);")&&focusedVideoSource.Contains("view.SetMediaPlayer(player);")&&
+    focusedVideoSource.Contains("original.SetMediaPlayer(player)")&&!focusedVideoSource.Contains("new MediaPlayer(")&&
+    focusedVideoSource.Contains("_focusedExit.Click+=(_,_)=>ToggleWindowFullscreen()"),
+    "focused video transfers a single existing player view and keeps a reachable return control");
 var musicManage=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="MusicLibraryExpander");
 var musicTrackList=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="MusicTracks");
 Check((int?)musicManage.Attribute("Grid.Row")==2&&(int?)musicTrackList.Attribute("Grid.Row")==3,"music management is visible above the track list");

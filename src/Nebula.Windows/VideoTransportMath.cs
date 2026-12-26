@@ -1,14 +1,25 @@
 namespace Nebula.Windows;
 
-internal enum VideoAspectMode { Fit,Fill,Zoom }
+internal enum VideoAspectMode { Fit,Fill,Zoom,FourThree,SixteenNine }
 internal static class VideoTransportMath
 {
     internal static VideoAspectMode Next(VideoAspectMode mode)=>mode switch
     {
         VideoAspectMode.Fit=>VideoAspectMode.Fill,
         VideoAspectMode.Fill=>VideoAspectMode.Zoom,
+        VideoAspectMode.Zoom=>VideoAspectMode.FourThree,
+        VideoAspectMode.FourThree=>VideoAspectMode.SixteenNine,
         _=>VideoAspectMode.Fit
     };
+    internal static (double Width,double Height)? FixedAspect(double width,double height,VideoAspectMode mode)
+    {
+        if(!double.IsFinite(width)||!double.IsFinite(height)||width<=0||height<=0)return null;
+        double ratio=mode switch{VideoAspectMode.FourThree=>4d/3,VideoAspectMode.SixteenNine=>16d/9,_=>0};
+        if(ratio<=0)return null;
+        return width/height>ratio?(height*ratio,height):(width,width/ratio);
+    }
+    internal static bool ShowFocusedControls(bool playing,bool hover,bool pendingSeek,TimeSpan idle)
+        =>!playing||hover||pendingSeek||idle<TimeSpan.FromSeconds(4);
     internal static double Volume(double value)=>double.IsFinite(value)?Math.Clamp(value,0,1):1;
     internal static bool CanStep(bool canSeek,TimeSpan duration)=>canSeek&&duration>TimeSpan.Zero;
     internal static bool TryStep(bool canSeek,TimeSpan duration,TimeSpan position,int direction,out TimeSpan target)

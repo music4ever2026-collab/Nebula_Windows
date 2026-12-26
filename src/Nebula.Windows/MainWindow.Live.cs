@@ -29,6 +29,7 @@ public sealed partial class MainWindow
     {
         InitializeGuide();
         LiveFullscreenButton.Content=_resources.GetString("DivxFullScreen");
+        ApplyLiveAspect(_liveVideoAspect);
         Closed += (_, _) =>
         {
             _liveClosing=true;
@@ -171,13 +172,15 @@ public sealed partial class MainWindow
             StopDivx();
             LiveStatus.Text = "";
             var session=new LivePlaybackSession(new Uri(_liveStation.Sources[index].Url));
+            session.Player.Volume=VideoTransportMath.Volume(_liveVideoVolume);
             _livePlayback.Own(session);
             UpdateWeatherHeader();
             // Create the view and native player only for an explicitly selected source.
             session.View=new MediaPlayerElement {AreTransportControlsEnabled=true,AutoPlay=false,Stretch=Microsoft.UI.Xaml.Media.Stretch.Uniform};
             session.View.SetMediaPlayer(session.Player);
             LiveVideoHost.Children.Add(session.View);
-            LiveFullscreenButton.IsEnabled=true;
+            ApplyLiveAspect(_liveVideoAspect);
+            LiveAspectButton.IsEnabled=LiveFullscreenButton.IsEnabled=true;
             session.Player.MediaFailed+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
             {
                 if(_liveClosing||!_livePlayback.IsCurrent(session))return;
@@ -232,8 +235,9 @@ public sealed partial class MainWindow
 
     private void ReleaseLivePlayback()
     {
-        if(!_liveClosing){if(_windowPresentation.Live)SetLiveFullScreen(false);LiveFullscreenButton.IsEnabled=false;}
+        if(!_liveClosing){if(_windowPresentation.Live)SetLiveFullScreen(false);LiveAspectButton.IsEnabled=LiveFullscreenButton.IsEnabled=false;}
         if(_livePlayback.Current==null)return;
+        try{_liveVideoVolume=VideoTransportMath.Volume(_livePlayback.Current.Player.Volume);}catch(Exception){}
         // The slot invalidates pending callbacks before Pause/Dispose.
         try{_livePlayback.Clear();}
         finally

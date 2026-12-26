@@ -324,18 +324,9 @@ public sealed partial class MainWindow : Window
     private void ApplyDivxAspect(VideoAspectMode mode)
     {
         _videoAspect=mode;
-        if(_divxMediaView is {} view)view.Stretch=mode switch
-        {
-            VideoAspectMode.Fill=>Stretch.Fill,
-            VideoAspectMode.Zoom=>Stretch.UniformToFill,
-            _=>Stretch.Uniform
-        };
-        DivxAspectButton.Content=_resources.GetString(mode switch
-        {
-            VideoAspectMode.Fill=>"DivxAspectFill",
-            VideoAspectMode.Zoom=>"DivxAspectZoom",
-            _=>"DivxAspectFit"
-        });
+        if(_divxMediaView is {} view)FitVideoView(view,DivxMediaHost,mode);
+        if(!_focusedLive&&_focusedView is {} fullscreen)FitVideoView(fullscreen,FocusedVideoSurface,mode);
+        DivxAspectButton.Content=VideoLabel(mode);
     }
     private void DivxAspect_Click(object sender,RoutedEventArgs e)
     {

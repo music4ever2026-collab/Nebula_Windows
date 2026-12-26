@@ -21,7 +21,8 @@ public sealed partial class MainWindow : Window
     {
         AppWindow.Changed+=WindowPresenterChanged;
         RootLayout.Loaded+=(_,_)=>TryApplyMainTitleBar();
-        Closed+=(_,_)=>{_windowPresentationClosing=true;try{AppWindow.Changed-=WindowPresenterChanged;}catch(Exception){}_savedWindowPresenter=null;_savedWindowBounds=null;};
+        InitializeFocusedVideo();
+        Closed+=(_,_)=>{_windowPresentationClosing=true;DetachFocusedVideo(false);try{AppWindow.Changed-=WindowPresenterChanged;}catch(Exception){}_savedWindowPresenter=null;_savedWindowBounds=null;};
         UpdateFullscreenButton();
     }
     private bool NativeFullscreen=>AppWindow.Presenter.Kind==AppWindowPresenterKind.FullScreen;
@@ -39,6 +40,8 @@ public sealed partial class MainWindow : Window
     private void UpdateFullscreenButton()
     {
         if(_windowPresentationClosing||WindowFullscreenButton==null)return;
+        SyncFocusedVideo();
+        WindowFullscreenBar.Visibility=FocusedVideoRoot.Visibility==Visibility.Visible?Visibility.Collapsed:Visibility.Visible;
         bool focused=_windowPresentation.FocusedMedia;
 #if NEBULA_PERSONAL
         focused|=_personalExpanded;

@@ -290,10 +290,11 @@
     <Grid Grid.Row="1" x:Name="LiveVideoHost" Background="#000000"/>
     <Grid x:Name="LiveVideoControls" Grid.Row="2" ColumnSpacing="8" RowSpacing="6">
       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition x:Name="LiveStopColumn" Width="Auto"/><ColumnDefinition x:Name="LiveGuideColumn" Width="Auto"/></Grid.ColumnDefinitions>
-      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition x:Name="LiveControlsRow" Height="0"/></Grid.RowDefinitions>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition x:Name="LiveControlsRow" Height="0"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
       <ComboBox x:Name="LiveSources" HorizontalAlignment="Stretch" SelectionChanged="LiveSources_Changed"/>
       <Button Grid.Column="1" x:Name="LiveStopButton" x:Uid="RadioStopButton" Click="LiveStop_Click" MinHeight="44"/>
       <Button Grid.Column="2" x:Name="LiveGuide" x:Uid="LiveGuide" Click="LiveGuide_Click" MinHeight="44"/>
+      <Button Grid.Row="2" Grid.ColumnSpan="3" x:Name="LiveAspectButton" IsEnabled="False" Click="LiveAspect_Click" MinHeight="44" HorizontalAlignment="Stretch"/>
     </Grid>
     <ListView x:Name="LiveShows" Grid.Row="3" SelectionMode="None"/>
   </Grid>
@@ -811,5 +812,8 @@
     </HyperlinkButton>
     <TextBlock x:Name="WeatherClock" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{ThemeResource NebulaAccentBrush}"/>
   </StackPanel>
+</Grid>
+<Grid x:Name="FocusedVideoRoot" Grid.RowSpan="3" Visibility="Collapsed" Background="#000000">
+    <Grid x:Name="FocusedVideoSurface" Background="#000000"/>
 </Grid>
 </Grid></Window>
