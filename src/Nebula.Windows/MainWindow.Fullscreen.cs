@@ -20,6 +20,7 @@ public sealed partial class MainWindow : Window
     private void InitializeWindowPresentation()
     {
         AppWindow.Changed+=WindowPresenterChanged;
+        RootLayout.Loaded+=(_,_)=>TryApplyMainTitleBar();
         Closed+=(_,_)=>{_windowPresentationClosing=true;try{AppWindow.Changed-=WindowPresenterChanged;}catch(Exception){}_savedWindowPresenter=null;_savedWindowBounds=null;};
         UpdateFullscreenButton();
     }

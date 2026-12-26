@@ -7,7 +7,7 @@ public sealed partial class MainWindow
 {
     private CancellationTokenSource? _commanderOperationCancel;
     private static CommanderEntry[] Chosen(CommanderPane pane)=>pane.Files.SelectedItems.OfType<CommanderEntry>().ToArray();
-    private static bool MutableSelection(CommanderEntry[] selection)=>selection.Length>0&&selection.Length<=256&&selection.All(e=>!e.IsParent&&!e.IsLink);
+    private static bool MutableSelection(CommanderEntry[] selection)=>selection.Length>0&&selection.Length<=CommanderLibrary.OperationSelectionLimit&&selection.All(CommanderLibrary.BulkSelectable);
     private void UpdateCommanderActions(CommanderPane pane,bool ready)
     {
         if(pane.Index!=_commanderActive)return;
@@ -19,8 +19,9 @@ public sealed partial class MainWindow
         CommanderCopyAction.IsEnabled=hasSource&&hasTarget&&MutableSelection(selected);
         CommanderMoveAction.IsEnabled=CommanderCopyAction.IsEnabled;
         bool needTarget=hasSource&&MutableSelection(selected)&&!hasTarget;
-        CommanderTransferHint.Text=needTarget?_resources.GetString("CommanderTargetHint"):string.Empty;
-        CommanderTransferHint.Visibility=needTarget?Visibility.Visible:Visibility.Collapsed;
+        bool tooMany=hasSource&&selected.Length>CommanderLibrary.OperationSelectionLimit;
+        CommanderTransferHint.Text=tooMany?_resources.GetString("CommanderSelectionLimit"):needTarget?_resources.GetString("CommanderTargetHint"):string.Empty;
+        CommanderTransferHint.Visibility=needTarget||tooMany?Visibility.Visible:Visibility.Collapsed;
         CommanderRecycleAction.IsEnabled=hasSource&&MutableSelection(selected);
         CommanderNewFolderAction.IsEnabled=hasSource;
         // ZIP creation/extraction may safely target the same directory if the chosen name is new.
@@ -50,6 +51,7 @@ public sealed partial class MainWindow
             panel.Children.Add(input);
             var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString(rename?"CommanderRenameTitle":"CommanderFolderTitle"),
                 Content=panel,PrimaryButtonText=_resources.GetString("CommanderConfirm"),CloseButtonText=_resources.GetString("GuideClose"),DefaultButton=ContentDialogButton.Close};
+            StyleRmcDialog(dialog);
             if(await dialog.ShowAsync()!=ContentDialogResult.Primary||!SameCommanderSession(session))return;
             string name=input.Text;
             if(!CommanderFileOperations.ValidName(name))
@@ -85,6 +87,7 @@ public sealed partial class MainWindow
             var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString(move?"CommanderMoveTitle":"CommanderCopyTitle"),
                 Content=new ScrollViewer{MaxHeight=380,Content=new TextBlock{Text=summary,TextWrapping=TextWrapping.Wrap}},
                 PrimaryButtonText=_resources.GetString("CommanderConfirm"),CloseButtonText=_resources.GetString("GuideClose"),DefaultButton=ContentDialogButton.Close};
+            StyleRmcDialog(dialog);
             if(await dialog.ShowAsync()!=ContentDialogResult.Primary||!SameCommanderSession(session))return;
             string doneLabel=_resources.GetString("CommanderCopyDone"),workingLabel=_resources.GetString("CommanderWorking");
             string kept=_resources.GetString("CommanderSourceKept"),unknown=_resources.GetString("CommanderRemovalUnknown");
@@ -143,6 +146,7 @@ public sealed partial class MainWindow
             var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("CommanderRecycleTitle"),
                 Content=new ScrollViewer{MaxHeight=380,Content=new TextBlock{Text=summary,TextWrapping=TextWrapping.Wrap}},
                 PrimaryButtonText=_resources.GetString("CommanderConfirm"),CloseButtonText=_resources.GetString("GuideClose"),DefaultButton=ContentDialogButton.Close};
+            StyleRmcDialog(dialog);
             if(await dialog.ShowAsync()!=ContentDialogResult.Primary||!SameCommanderSession(session))return;
             var labels=RemovalLabels();
             var owner=WinRT.Interop.WindowNative.GetWindowHandle(this);

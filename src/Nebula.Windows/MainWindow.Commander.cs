@@ -23,7 +23,7 @@ public sealed partial class MainWindow
         public readonly TextBlock Status=new(){TextWrapping=TextWrapping.Wrap};
         public readonly TextBlock Counts=new(){TextWrapping=TextWrapping.Wrap};
         public readonly Button Header=new(){HorizontalAlignment=HorizontalAlignment.Stretch};
-        public readonly Button Up=new(),Refresh=new(),Folder=new(),Drive=new(),Direction=new();
+        public readonly Button Up=new(),Refresh=new(),Folder=new(),Drive=new(),Direction=new(),SelectAll=new(),ClearSelection=new();
         public readonly Border Frame=new(){BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(8),Padding=new Thickness(8)};
     }
     private CommanderPane[] _commander=[];
@@ -87,6 +87,7 @@ public sealed partial class MainWindow
         var searchRow=new Grid{RowSpacing=4,ColumnSpacing=4};
         searchRow.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         searchRow.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
+        searchRow.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         searchRow.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star)});
         searchRow.ColumnDefinitions.Add(new ColumnDefinition{Width=GridLength.Auto});
         p.Search.PlaceholderText=_resources.GetString("CommanderSearch");
@@ -96,14 +97,17 @@ public sealed partial class MainWindow
         Grid.SetRow(p.Sort,1);searchRow.Children.Add(p.Sort);
         p.Direction.Content="↑";Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(p.Direction,_resources.GetString("CommanderOrder"));
         Grid.SetRow(p.Direction,1);Grid.SetColumn(p.Direction,1);searchRow.Children.Add(p.Direction);
+        p.SelectAll.MinHeight=p.ClearSelection.MinHeight=44;
+        p.SelectAll.Click+=(_,_)=>MarkCommanderVisible(p,true);
+        p.ClearSelection.Click+=(_,_)=>MarkCommanderVisible(p,false);
+        var markActions=Buttons(Label(p.SelectAll,"MusicPlaylistSelectAll"),Label(p.ClearSelection,"CommanderClearSelection"));
+        Grid.SetRow(markActions,2);Grid.SetColumnSpan(markActions,2);searchRow.Children.Add(markActions);
         Add(searchRow,3);
         p.Search.TextChanged+=(_,_)=>{ActivateCommander(p);RenderCommander(p);};
         p.Sort.SelectionChanged+=(_,_)=>{ActivateCommander(p);RenderCommander(p);};
         p.Direction.Click+=(_,_)=>{ActivateCommander(p);p.Descending=!p.Descending;p.Direction.Content=p.Descending?"↓":"↑";RenderCommander(p);};
         p.Files.ItemTemplate=(DataTemplate)CommanderContent.Resources["CommanderEntryTemplate"];
-        var itemStyle=new Style(typeof(ListViewItem));
-        itemStyle.Setters.Add(new Setter(Control.HorizontalContentAlignmentProperty,HorizontalAlignment.Stretch));
-        p.Files.ItemContainerStyle=itemStyle;
+        ConfigureMarkedList(p.Files);
         p.Files.AddHandler(UIElement.DoubleTappedEvent,new Microsoft.UI.Xaml.Input.DoubleTappedEventHandler(async(_,e)=>
         {
             // Resolve the clicked row itself, not a stale or multiple selection.
@@ -137,6 +141,25 @@ public sealed partial class MainWindow
         p.Frame.Child=grid;
         UpdateCommanderButtons(p);
     }
+    private void MarkCommanderVisible(CommanderPane p,bool mark)
+    {
+        if(!_commanderPage||_commanderClosing||_commanderDialog||p.Load!=null||p.Listing==null)return;
+        ActivateCommander(p);
+        _commanderSelectionChanging=true;
+        try
+        {
+            if(mark)
+            {
+                p.Files.SelectAll();
+                foreach(var excluded in p.Files.SelectedItems.OfType<CommanderEntry>().Where(x=>!CommanderLibrary.BulkSelectable(x)).ToArray())
+                    p.Files.SelectedItems.Remove(excluded);
+            }
+            else p.Files.SelectedItems.Clear();
+        }
+        finally{_commanderSelectionChanging=false;}
+        UpdateCommanderButtons(p);
+    }
+
     private void ActivateCommander(CommanderPane p)
     {
         if(_commander.Length!=2)return;
@@ -237,6 +260,8 @@ public sealed partial class MainWindow
         p.Files.IsEnabled=ready;
         p.Header.IsEnabled=p.Search.IsEnabled=p.Sort.IsEnabled=p.Direction.IsEnabled=ready;
         var selection=p.Files.SelectedItems.OfType<CommanderEntry>().ToList();
+        p.SelectAll.IsEnabled=ready&&p.Listing!=null&&p.Files.Items.OfType<CommanderEntry>().Any(CommanderLibrary.BulkSelectable);
+        p.ClearSelection.IsEnabled=ready&&selection.Count>0;
         bool single=ready&&selection.Count==1;
         if(p.Index==_commanderActive)
         {
@@ -276,6 +301,7 @@ public sealed partial class MainWindow
             var choices=new ComboBox{ItemsSource=drives,SelectedIndex=drives.Count>0?0:-1,HorizontalAlignment=HorizontalAlignment.Stretch};
             var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("CommanderDrive"),Content=choices,
                 PrimaryButtonText=_resources.GetString("CommanderOpen"),CloseButtonText=_resources.GetString("GuideClose"),IsPrimaryButtonEnabled=drives.Count>0};
+            StyleRmcDialog(dialog);
             if(await dialog.ShowAsync()==ContentDialogResult.Primary&&choices.SelectedItem is string root&&_commanderPage&&!_commanderClosing&&session==_commanderSession)
                 await LoadCommanderAsync(p,root);
         }

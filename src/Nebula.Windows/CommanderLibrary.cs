@@ -15,6 +15,8 @@ public sealed record CommanderLocations(string Left,string Right);
 public static class CommanderLibrary
 {
     public const int Limit=10000;
+    public const int OperationSelectionLimit=256;
+    public static bool BulkSelectable(CommanderEntry entry)=>!entry.IsParent&&!entry.IsLink;
     public static string Absolute(string path)
     {
         if(string.IsNullOrWhiteSpace(path)||!Path.IsPathFullyQualified(path))throw new ArgumentException("Absolute path required.");

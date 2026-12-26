@@ -8,36 +8,177 @@
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
             </ResourceDictionary.MergedDictionaries>
             <ResourceDictionary.ThemeDictionaries>
-                <ResourceDictionary x:Key="Default">
-                    <SolidColorBrush x:Key="NebulaAccentBrush" Color="#00A8FF" />
-                </ResourceDictionary>
-                <ResourceDictionary x:Key="Dark">
-                    <!-- Android NebulaTheme: black, ink-blue panels, cyan, white and muted steel text. -->
-                    <SolidColorBrush x:Key="NebulaAccentBrush" Color="#00A8FF" />
-                    <SolidColorBrush x:Key="ApplicationPageBackgroundThemeBrush" Color="#000000" />
-                    <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="#000000" />
-                    <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#080B12" />
-                    <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#FFFFFF" />
-                    <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#9AA9B8" />
-                    <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#101A27" />
-                    <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#15354B" />
-                    <SolidColorBrush x:Key="ControlFillColorTertiaryBrush" Color="#0B2437" />
-                    <SolidColorBrush x:Key="ButtonBackground" Color="#101A27" />
-                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#15354B" />
-                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#0B2437" />
-                    <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#080B12" />
-                    <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#080B12" />
-                    <SolidColorBrush x:Key="NavigationViewTopPaneBackground" Color="#080B12" />
-                    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#102A3D" />
-                    <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#69C9FF" />
-                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#00A8FF" />
-                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#69C9FF" />
-                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#0090DC" />
-                </ResourceDictionary>
-                <ResourceDictionary x:Key="HighContrast">
-                    <SolidColorBrush x:Key="NebulaAccentBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
-                </ResourceDictionary>
-            </ResourceDictionary.ThemeDictionaries>
+<ResourceDictionary x:Key="Default">
+<SolidColorBrush x:Key="RmcPageBrush" Color="#000000" />
+<SolidColorBrush x:Key="ApplicationPageBackgroundThemeBrush" Color="#000000" />
+<SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="#000000" />
+<SolidColorBrush x:Key="NavigationViewContentBackground" Color="#000000" />
+<SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#000000" />
+<SolidColorBrush x:Key="RmcPanelBrush" Color="#080B12" />
+<SolidColorBrush x:Key="SolidBackgroundFillColorSecondaryBrush" Color="#080B12" />
+<SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#080B12" />
+<SolidColorBrush x:Key="TextControlBackground" Color="#080B12" />
+<SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#080B12" />
+<SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#080B12" />
+<SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#080B12" />
+<SolidColorBrush x:Key="NavigationViewTopPaneBackground" Color="#080B12" />
+<SolidColorBrush x:Key="ContentDialogBackground" Color="#080B12" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxBrush" Color="#080B12" />
+<SolidColorBrush x:Key="RmcTextBrush" Color="#FFFFFF" />
+<SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#FFFFFF" />
+<SolidColorBrush x:Key="TextControlForeground" Color="#FFFFFF" />
+<SolidColorBrush x:Key="TextControlForegroundFocused" Color="#FFFFFF" />
+<SolidColorBrush x:Key="ComboBoxForeground" Color="#FFFFFF" />
+<SolidColorBrush x:Key="NavigationViewItemForeground" Color="#FFFFFF" />
+<SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FFFFFF" />
+<SolidColorBrush x:Key="ListViewItemCheckBrush" Color="#FFFFFF" />
+<SolidColorBrush x:Key="ListViewItemCheckPressedBrush" Color="#FFFFFF" />
+<SolidColorBrush x:Key="ListViewItemForeground" Color="#FFFFFF" />
+<SolidColorBrush x:Key="ListViewItemForegroundSelected" Color="#FFFFFF" />
+<SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#9AA9B8" />
+<SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#9AA9B8" />
+<SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#101A27" />
+<SolidColorBrush x:Key="ButtonBackground" Color="#101A27" />
+<SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#101A27" />
+<SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#101A27" />
+<SolidColorBrush x:Key="ComboBoxBackground" Color="#101A27" />
+<SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#101A27" />
+<SolidColorBrush x:Key="ContentDialogTopOverlay" Color="#101A27" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxPointerOverBrush" Color="#101A27" />
+<SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#15354B" />
+<SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#15354B" />
+<SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#15354B" />
+<SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#15354B" />
+<SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#15354B" />
+<SolidColorBrush x:Key="ControlFillColorTertiaryBrush" Color="#0B2437" />
+<SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#0B2437" />
+<SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#0B2437" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxPressedBrush" Color="#0B2437" />
+<SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#0B2437" />
+<SolidColorBrush x:Key="ButtonForeground" Color="#F4FBFF" />
+<SolidColorBrush x:Key="ContentDialogForeground" Color="#F4FBFF" />
+<SolidColorBrush x:Key="ButtonBorderBrush" Color="#173247" />
+<SolidColorBrush x:Key="TextControlBorderBrush" Color="#173247" />
+<SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#173247" />
+<SolidColorBrush x:Key="ContentDialogSeparatorBorderBrush" Color="#173247" />
+<SolidColorBrush x:Key="ControlStrongStrokeColorDefaultBrush" Color="#69C9FF" />
+<SolidColorBrush x:Key="ButtonForegroundPressed" Color="#69C9FF" />
+<SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#69C9FF" />
+<SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#69C9FF" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxBorderBrush" Color="#69C9FF" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxPointerOverBorderBrush" Color="#69C9FF" />
+<SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#69C9FF" />
+<SolidColorBrush x:Key="NebulaAccentBrush" Color="#00A8FF" />
+<SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#00A8FF" />
+<SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#00A8FF" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxPressedBorderBrush" Color="#00A8FF" />
+<SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#102A3D" />
+<SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#102A3D" />
+<SolidColorBrush x:Key="ContentDialogBorderBrush" Color="#19547B" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxSelectedBrush" Color="#00679F" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxSelectedPointerOverBrush" Color="#075D8F" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxSelectedPressedBrush" Color="#0B4A72" />
+<SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#0090DC" />
+<Thickness x:Key="NavigationViewContentGridBorderThickness">0</Thickness>
+<Thickness x:Key="NavigationViewContentMargin">0</Thickness>
+<Thickness x:Key="NavigationViewContentPresenterMargin">0</Thickness>
+<Thickness x:Key="NavigationViewMinimalContentGridBorderThickness">0</Thickness>
+<Thickness x:Key="NavigationViewMinimalContentMargin">0</Thickness>
+<Thickness x:Key="TopNavigationViewContentGridBorderThickness">0</Thickness>
+<Thickness x:Key="TopNavigationViewContentMargin">0</Thickness>
+<CornerRadius x:Key="NavigationViewContentGridCornerRadius">0</CornerRadius>
+<CornerRadius x:Key="NavigationViewMinimalContentGridCornerRadius">0</CornerRadius>
+<CornerRadius x:Key="TopNavigationViewContentGridCornerRadius">0</CornerRadius>
+</ResourceDictionary>
+<ResourceDictionary x:Key="Dark">
+<SolidColorBrush x:Key="RmcPageBrush" Color="#000000" />
+<SolidColorBrush x:Key="ApplicationPageBackgroundThemeBrush" Color="#000000" />
+<SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="#000000" />
+<SolidColorBrush x:Key="NavigationViewContentBackground" Color="#000000" />
+<SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#000000" />
+<SolidColorBrush x:Key="RmcPanelBrush" Color="#080B12" />
+<SolidColorBrush x:Key="SolidBackgroundFillColorSecondaryBrush" Color="#080B12" />
+<SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#080B12" />
+<SolidColorBrush x:Key="TextControlBackground" Color="#080B12" />
+<SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#080B12" />
+<SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#080B12" />
+<SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#080B12" />
+<SolidColorBrush x:Key="NavigationViewTopPaneBackground" Color="#080B12" />
+<SolidColorBrush x:Key="ContentDialogBackground" Color="#080B12" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxBrush" Color="#080B12" />
+<SolidColorBrush x:Key="RmcTextBrush" Color="#FFFFFF" />
+<SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#FFFFFF" />
+<SolidColorBrush x:Key="TextControlForeground" Color="#FFFFFF" />
+<SolidColorBrush x:Key="TextControlForegroundFocused" Color="#FFFFFF" />
+<SolidColorBrush x:Key="ComboBoxForeground" Color="#FFFFFF" />
+<SolidColorBrush x:Key="NavigationViewItemForeground" Color="#FFFFFF" />
+<SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FFFFFF" />
+<SolidColorBrush x:Key="ListViewItemCheckBrush" Color="#FFFFFF" />
+<SolidColorBrush x:Key="ListViewItemCheckPressedBrush" Color="#FFFFFF" />
+<SolidColorBrush x:Key="ListViewItemForeground" Color="#FFFFFF" />
+<SolidColorBrush x:Key="ListViewItemForegroundSelected" Color="#FFFFFF" />
+<SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#9AA9B8" />
+<SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#9AA9B8" />
+<SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#101A27" />
+<SolidColorBrush x:Key="ButtonBackground" Color="#101A27" />
+<SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#101A27" />
+<SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#101A27" />
+<SolidColorBrush x:Key="ComboBoxBackground" Color="#101A27" />
+<SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#101A27" />
+<SolidColorBrush x:Key="ContentDialogTopOverlay" Color="#101A27" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxPointerOverBrush" Color="#101A27" />
+<SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#15354B" />
+<SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#15354B" />
+<SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#15354B" />
+<SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#15354B" />
+<SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#15354B" />
+<SolidColorBrush x:Key="ControlFillColorTertiaryBrush" Color="#0B2437" />
+<SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#0B2437" />
+<SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#0B2437" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxPressedBrush" Color="#0B2437" />
+<SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#0B2437" />
+<SolidColorBrush x:Key="ButtonForeground" Color="#F4FBFF" />
+<SolidColorBrush x:Key="ContentDialogForeground" Color="#F4FBFF" />
+<SolidColorBrush x:Key="ButtonBorderBrush" Color="#173247" />
+<SolidColorBrush x:Key="TextControlBorderBrush" Color="#173247" />
+<SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#173247" />
+<SolidColorBrush x:Key="ContentDialogSeparatorBorderBrush" Color="#173247" />
+<SolidColorBrush x:Key="ControlStrongStrokeColorDefaultBrush" Color="#69C9FF" />
+<SolidColorBrush x:Key="ButtonForegroundPressed" Color="#69C9FF" />
+<SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#69C9FF" />
+<SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#69C9FF" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxBorderBrush" Color="#69C9FF" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxPointerOverBorderBrush" Color="#69C9FF" />
+<SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#69C9FF" />
+<SolidColorBrush x:Key="NebulaAccentBrush" Color="#00A8FF" />
+<SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#00A8FF" />
+<SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#00A8FF" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxPressedBorderBrush" Color="#00A8FF" />
+<SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#102A3D" />
+<SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#102A3D" />
+<SolidColorBrush x:Key="ContentDialogBorderBrush" Color="#19547B" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxSelectedBrush" Color="#00679F" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxSelectedPointerOverBrush" Color="#075D8F" />
+<SolidColorBrush x:Key="ListViewItemCheckBoxSelectedPressedBrush" Color="#0B4A72" />
+<SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#0090DC" />
+<Thickness x:Key="NavigationViewContentGridBorderThickness">0</Thickness>
+<Thickness x:Key="NavigationViewContentMargin">0</Thickness>
+<Thickness x:Key="NavigationViewContentPresenterMargin">0</Thickness>
+<Thickness x:Key="NavigationViewMinimalContentGridBorderThickness">0</Thickness>
+<Thickness x:Key="NavigationViewMinimalContentMargin">0</Thickness>
+<Thickness x:Key="TopNavigationViewContentGridBorderThickness">0</Thickness>
+<Thickness x:Key="TopNavigationViewContentMargin">0</Thickness>
+<CornerRadius x:Key="NavigationViewContentGridCornerRadius">0</CornerRadius>
+<CornerRadius x:Key="NavigationViewMinimalContentGridCornerRadius">0</CornerRadius>
+<CornerRadius x:Key="TopNavigationViewContentGridCornerRadius">0</CornerRadius>
+</ResourceDictionary>
+<ResourceDictionary x:Key="HighContrast">
+<SolidColorBrush x:Key="NebulaAccentBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+<SolidColorBrush x:Key="RmcPageBrush" Color="{ThemeResource SystemColorWindowColor}" />
+<SolidColorBrush x:Key="RmcPanelBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+<SolidColorBrush x:Key="RmcTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+</ResourceDictionary>
+</ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

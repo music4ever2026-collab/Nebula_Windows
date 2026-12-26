@@ -576,4 +576,6 @@
   <data name="WeatherSearch" xml:space="preserve"><value>Ara</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>Eşleşen konum bulunamadı.</value></data>
   <data name="CommanderTargetHint" xml:space="preserve"><value>Kopyalamak veya taşımak için diğer bölmede farklı bir hedef klasör açın.</value></data>
+  <data name="CommanderClearSelection" xml:space="preserve"><value>Seçimi temizle</value></data>
+  <data name="CommanderSelectionLimit" xml:space="preserve"><value>Dosya işlemi başına en fazla 256 öğe. Daha az öğe seçin.</value></data>
 </root>

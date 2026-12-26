@@ -576,4 +576,6 @@
   <data name="WeatherSearch" xml:space="preserve"><value>Лахар</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>ЙогӀу меттиг ца карийра.</value></data>
   <data name="CommanderTargetHint" xml:space="preserve"><value>Язйан я дӀакхачо вукху корахь кхин целеви папка елла.</value></data>
+  <data name="CommanderClearSelection" xml:space="preserve"><value>Харжам дӀабаккха</value></data>
+  <data name="CommanderSelectionLimit" xml:space="preserve"><value>Цхьана файлан операцешка 256 элементонаш кхаччалц. КӀезиг харжа.</value></data>
 </root>

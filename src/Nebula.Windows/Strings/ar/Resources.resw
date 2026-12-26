@@ -576,4 +576,6 @@
   <data name="WeatherSearch" xml:space="preserve"><value>بحث</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>لم يتم العثور على مواقع مطابقة.</value></data>
   <data name="CommanderTargetHint" xml:space="preserve"><value>افتح مجلد وجهة مختلفًا في اللوحة الأخرى للنسخ أو النقل.</value></data>
+  <data name="CommanderClearSelection" xml:space="preserve"><value>إلغاء التحديد</value></data>
+  <data name="CommanderSelectionLimit" xml:space="preserve"><value>الحد الأقصى 256 عنصرًا لكل عملية ملفات. حدد عناصر أقل.</value></data>
 </root>

@@ -1660,7 +1660,7 @@ Check(TabletLayoutPolicy.CompactMusicFilters(559)&&!TabletLayoutPolicy.CompactMu
 Check(TabletLayoutPolicy.SplitVideo(720)&&!TabletLayoutPolicy.SplitVideo(719)&&!TabletLayoutPolicy.SplitVideo(double.NaN),"tablet video uses stacked layout below desktop breakpoint");
 Check(TabletLayoutPolicy.MediaLayoutHeight(350,true,false)==620&&TabletLayoutPolicy.MediaLayoutHeight(350,false,false)==1080&&TabletLayoutPolicy.MediaLayoutHeight(900,true,false)==900,"tablet video list and controls remain reachable with finite outer scroll");
 Check(TabletLayoutPolicy.MediaLayoutHeight(350,false,true)==350&&TabletLayoutPolicy.MediaLayoutHeight(1080,true,true)==1080,"focused video uses exact viewport without tablet margins");
-Check(TabletLayoutPolicy.SplitCommander(580)&&!TabletLayoutPolicy.SplitCommander(579)&&TabletLayoutPolicy.CommanderLayoutHeight(250,true)==440&&TabletLayoutPolicy.CommanderLayoutHeight(250,false)==888,"commander retains equal finite panes on wide and narrow tablet");
+Check(TabletLayoutPolicy.SplitCommander(580)&&!TabletLayoutPolicy.SplitCommander(579)&&TabletLayoutPolicy.CommanderLayoutHeight(250,true)==500&&TabletLayoutPolicy.CommanderLayoutHeight(250,false)==1008,"commander retains equal finite panes on wide and narrow tablet");
 Check(TabletLayoutPolicy.CompactLiveControls(439)&&!TabletLayoutPolicy.CompactLiveControls(440),"tablet live TV source label is kept on its own row in narrow pane");
 Check(TabletLayoutPolicy.ShellPadding(1280)==24&&TabletLayoutPolicy.ShellPadding(1000)==16&&TabletLayoutPolicy.ShellPadding(600)==10&&TabletLayoutPolicy.ShellGap(600)==8,"tablet shell uses smaller margins without smaller fonts");
 Check(TabletLayoutPolicy.HomeRows(9,3)==3&&TabletLayoutPolicy.HomeRows(9,2)==5&&TabletLayoutPolicy.HomeRows(9,1)==9,"media-center home keeps all nine destinations by adding scroll rows");
@@ -1842,7 +1842,20 @@ Check(new CommanderEntry("folder","Folder",true,false,0,DateTime.MinValue).CanOp
     !new CommanderEntry("link","Link",true,true,0,DateTime.MinValue).CanOpenFolder&&
     !new CommanderEntry("file","File",false,false,0,DateTime.MinValue).CanOpenFolder,
     "commander inline open is available for folders and parent, never files or links");
+Check(CommanderLibrary.OperationSelectionLimit==256&&CommanderLibrary.BulkSelectable(new CommanderEntry("dir","Dir",true,false,0,DateTime.MinValue))&&
+    CommanderLibrary.BulkSelectable(new CommanderEntry("file","File",false,false,0,DateTime.MinValue))&&
+    !CommanderLibrary.BulkSelectable(new CommanderEntry("parent","..",true,false,0,DateTime.MinValue,true))&&
+    !CommanderLibrary.BulkSelectable(new CommanderEntry("link","Link",true,true,0,DateTime.MinValue)),"commander bulk marking excludes parent and links without weakening operation limit");
 var settingsDocument=System.Xml.Linq.XDocument.Load(Path.Combine(resourceProjectDir,"MainWindow.xaml"));
+var appTheme=System.Xml.Linq.XDocument.Load(Path.Combine(resourceProjectDir,"App.xaml"));
+foreach(var (doc,scope) in new[]{(appTheme,"application"),(settingsDocument,"shell")})
+{
+    var dark=doc.Descendants().Single(n=>n.Name.LocalName=="ResourceDictionary"&&(string?)n.Attribute(xamlNamespace+"Key")=="Dark");
+    string? ColorOf(string key)=>(string?)dark.Elements().Single(n=>(string?)n.Attribute(xamlNamespace+"Key")==key).Attribute("Color");
+    Check(ColorOf("RmcPageBrush")=="#000000"&&ColorOf("RmcPanelBrush")=="#080B12"&&ColorOf("ContentDialogBackground")=="#080B12"&&
+        ColorOf("ListViewItemCheckBrush")=="#FFFFFF"&&ColorOf("ListViewItemCheckBoxBorderBrush")=="#69C9FF"&&
+        ColorOf("ListViewItemCheckBoxSelectedBrush")=="#00679F","RMC dark palette and high visibility marking in "+scope);
+}
 var settingsRoot=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="SettingsContent");
 var settingsExpanders=settingsRoot.Descendants().Where(n=>n.Name.LocalName=="Expander").ToArray();
 var expectedSettingsGroups=new[]{"SettingsPlaylistExpander","SettingsAlarmExpander","SettingsWeatherExpander","SettingsLanguageExpander","SettingsDiagnosticExpander","SettingsBackupExpander"};

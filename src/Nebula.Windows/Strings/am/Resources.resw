@@ -576,4 +576,6 @@
   <data name="WeatherSearch" xml:space="preserve"><value>ፈልግ</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>የሚዛመድ ቦታ አልተገኘም።</value></data>
   <data name="CommanderTargetHint" xml:space="preserve"><value>ለመቅዳት ወይም ለማንቀሳቀስ በሌላው መስኮት የተለየ መድረሻ አቃፊ ይክፈቱ።</value></data>
+  <data name="CommanderClearSelection" xml:space="preserve"><value>ምርጫውን አጽዳ</value></data>
+  <data name="CommanderSelectionLimit" xml:space="preserve"><value>በአንድ የፋይል ተግባር እስከ 256 ንጥሎች። ያነሱ ንጥሎችን ይምረጡ።</value></data>
 </root>

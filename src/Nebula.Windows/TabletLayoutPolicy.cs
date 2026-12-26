@@ -27,7 +27,7 @@ internal static class TabletLayoutPolicy
         return focused?viewport:Math.Max(viewport,split?620:1080);
     }
     internal static double CommanderLayoutHeight(double height,bool split)
-        =>Math.Max(double.IsFinite(height)&&height>0?height:0,split?440:888);
+        =>Math.Max(double.IsFinite(height)&&height>0?height:0,split?500:1008);
     internal static bool CompactLiveControls(double width)=>width<440;
     internal static bool StackHomeActions(double width)=>width<440;
     internal static int HomeRows(int items,int columns)=>items<=0?1:1+(items-1)/Math.Max(1,columns);

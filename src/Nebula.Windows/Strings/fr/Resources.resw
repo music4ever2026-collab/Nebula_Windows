@@ -576,4 +576,6 @@
   <data name="WeatherSearch" xml:space="preserve"><value>Rechercher</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>Aucun lieu correspondant.</value></data>
   <data name="CommanderTargetHint" xml:space="preserve"><value>Ouvrez un autre dossier de destination dans le second volet pour copier ou déplacer.</value></data>
+  <data name="CommanderClearSelection" xml:space="preserve"><value>Effacer la sélection</value></data>
+  <data name="CommanderSelectionLimit" xml:space="preserve"><value>256 éléments au maximum par opération de fichiers. Sélectionnez-en moins.</value></data>
 </root>

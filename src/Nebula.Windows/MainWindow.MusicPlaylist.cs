@@ -38,6 +38,7 @@ public sealed partial class MainWindow
                 nameDialog.IsPrimaryButtonEnabled=valid;
                 status.Text=valid||string.IsNullOrWhiteSpace(name.Text)?string.Empty:T("MusicPlaylistNameError");
             };
+            StyleRmcDialog(nameDialog);
             if(await nameDialog.ShowAsync()!=ContentDialogResult.Primary||!_musicPage||_musicClosing||
                 !MusicLibrary.CanCreatePlaylist(_music,name.Text))return;
             string title=name.Text.Trim();
@@ -77,10 +78,9 @@ public sealed partial class MainWindow
         var count=new TextBlock{FontSize=16,FontWeight=Microsoft.UI.Text.FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap};
         var source=new ListView{SelectionMode=ListViewSelectionMode.Multiple,IsItemClickEnabled=false,
             ItemTemplate=(DataTemplate)RootLayout.Resources["MusicPickerEntryTemplate"]};
-        var pickerItemStyle=new Style(typeof(ListViewItem));
-        pickerItemStyle.Setters.Add(new Setter(Control.HorizontalContentAlignmentProperty,HorizontalAlignment.Stretch));
-        source.ItemContainerStyle=pickerItemStyle;
+        ConfigureMarkedList(source);
         var target=new ListView{SelectionMode=ListViewSelectionMode.Multiple,DisplayMemberPath=nameof(MusicPickerEntry.FullPath)};
+        ConfigureMarkedList(target);
         ScrollViewer.SetHorizontalScrollMode(source,ScrollMode.Enabled);ScrollViewer.SetHorizontalScrollBarVisibility(source,ScrollBarVisibility.Auto);
         ScrollViewer.SetHorizontalScrollMode(target,ScrollMode.Enabled);ScrollViewer.SetHorizontalScrollBarVisibility(target,ScrollBarVisibility.Auto);
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(source,T("CommanderSource"));
@@ -118,6 +118,7 @@ public sealed partial class MainWindow
         var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,FullSizeDesired=true,
             Title=title,Content=root,PrimaryButtonText=T("RadioDialogAdd"),CloseButtonText=T("RadioDialogCancel"),IsPrimaryButtonEnabled=false};
 
+        StyleRmcDialog(dialog);
         string current=string.Empty;
         List<MusicPickerEntry> listing=[],visible=[],selected=[];
         var ids=new HashSet<string>(StringComparer.OrdinalIgnoreCase);

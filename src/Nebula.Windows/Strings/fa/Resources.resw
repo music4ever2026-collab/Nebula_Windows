@@ -576,4 +576,6 @@
   <data name="WeatherSearch" xml:space="preserve"><value>جستجو</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>مکان منطبقی پیدا نشد.</value></data>
   <data name="CommanderTargetHint" xml:space="preserve"><value>برای کپی یا جابه‌جایی، در پنجرهٔ دیگر پوشهٔ مقصد متفاوتی باز کنید.</value></data>
+  <data name="CommanderClearSelection" xml:space="preserve"><value>لغو انتخاب</value></data>
+  <data name="CommanderSelectionLimit" xml:space="preserve"><value>حداکثر ۲۵۶ مورد در هر عملیات فایل. موارد کمتری انتخاب کنید.</value></data>
 </root>

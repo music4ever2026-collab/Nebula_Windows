@@ -576,4 +576,6 @@
   <data name="WeatherSearch" xml:space="preserve"><value>Meklēt</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>Nav atrasta atbilstoša vieta.</value></data>
   <data name="CommanderTargetHint" xml:space="preserve"><value>Lai kopētu vai pārvietotu, otrā rūtī atveriet citu mērķa mapi.</value></data>
+  <data name="CommanderClearSelection" xml:space="preserve"><value>Notīrīt atlasi</value></data>
+  <data name="CommanderSelectionLimit" xml:space="preserve"><value>Ne vairāk kā 256 vienumi vienā failu darbībā. Atlasiet mazāk vienumu.</value></data>
 </root>
