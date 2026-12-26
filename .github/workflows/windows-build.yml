@@ -195,3 +195,29 @@ jobs:
           path: setup-out/
           if-no-files-found: error
           retention-days: 14
+
+  publish-setups:
+    name: Publish direct Setup downloads
+    needs: [build, personal-validation]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/development'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout tested revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download all four verified installer artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: rocky-media-center*setup-win-*
+          path: release-input
+          merge-multiple: false
+
+      - name: Verify and publish development prerelease
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./build/PublishSetupRelease.ps1 -InputDirectory release-input
