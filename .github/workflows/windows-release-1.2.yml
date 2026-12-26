@@ -1,0 +1,33 @@
+name: Rocky Media Center Windows 1.2 Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/windows-release-1.2.yml'
+      - 'build/PublishWindows12.ps1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rocky-windows-official-1-2
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Promote verified #158 standard installers
+    if: github.repository_id == '1488893819' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout approved main revision
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify and publish exactly three standard installers
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./build/PublishWindows12.ps1

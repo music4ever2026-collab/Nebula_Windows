@@ -1,115 +1,125 @@
-# Rocky Media Center – Windows
+<div align="center">
 
-Ehemals **NEBULA Windows**. Eigenständiges Windows-Mediacenter für Windows 10 (ab Build 19041) und Windows 11, im gemeinsamen Stil der Android-App. Weil bereits andere Medien-Apps Nebula heißen, erhält das gemeinsame Projekt den Namen **Rocky Media Center**.
+<img src="src/Nebula.Windows/Assets/Brand/NEBULA.png" width="104" alt="Rocky Media Center">
 
-## Funktionsumfang
+# Rocky Media Center
 
-- Live-TV, M3U-Dateien und URL-Listen mit Umbenennen, Senderkategorien und TV-Zeitung.
-- Internetradio, Musikbibliothek, Playlists, Equalizer/Bass-Lab, Radio-Wecker, Sleep-Timer, Mini-Player.
-- Originale Skins einschließlich Viking (Full HD) und Skull; drei eigene Retro-Visualisierungen: RETRO LCD, ANALOG RMS und CRT SCOPE.
-- DivX mit nativer Wiedergabe/Codecübersicht, Vollbild, Bild-im-Bild, Filmregale mit Cover/Weiterschauen ohne Kopie der Originalvideos.
-- Commander mit zwei Fenstern, F-Tastenleiste, sicheren Dateioperationen und Archivfunktionen (ZIP, AES-ZIP, 7z, unverschlüsseltes RAR entpacken).
-- eBook-Regal für PDF und EPUB, Discovery, Browser mit DOM-/verfügbarer Original-HTML-Ansicht und TXT-Export.
-- F12 für echtes App-Vollbild (sichtbare Touch-Rückkehr), kompakte Einstellungen, zehn Sprachkataloge.
-- Separate Personal-Version mit eigenem geschütztem App-Ordner, lokalen internen Viewern, privater M3U-Verwaltung und weiteren Personal-Funktionen. Kein Personal-Code oder Personal-Ressourcen in den drei Standard-Builds. DJane bleibt ausschließlich Android; Viking ist in allen Windows-Versionen enthalten.
+**Version 1.2 · Windows 10 &amp; 11**
 
-## Entwicklungsbuilds
+Dein Medienzentrum für Windows. Fernsehen, Radio, Musik, Filme, Bücher und mehr in einer einzigen App.
 
-Version 1.2.0; native Windows-App ohne MSIX. Die automatische Build-Matrix erzeugt:
+[**Download 1.2**](https://github.com/music4ever2026-collab/Rocky-Media-Center-Windows/releases/tag/v1.2.0) · [Android-Projekt](https://github.com/music4ever2026-collab/Nebula2026) · [🇬🇧 English](#english)
 
-| Ausgabe | Actions-Artefakt | Ausführbare Datei im entpackten Ordner |
-| --- | --- | --- |
-| Standard x86 | `rocky-media-center-win-x86` | `Nebula.Windows.exe` |
-| Standard x64 | `rocky-media-center-win-x64` | `Nebula.Windows.exe` |
-| Standard ARM64 | `rocky-media-center-win-arm64` | `Nebula.Windows.exe` |
-| Personal x64 | `rocky-media-center-personal-win-x64` | `Nebula.Windows.Personal.exe` |
+</div>
 
-**Direkter Setup-Download:** Unter [Releases](https://github.com/music4ever2026-collab/Rocky-Media-Center-Windows/releases) die passende Setup-EXE des aktuellen Entwicklungs-Prerelease herunterladen, ohne ZIP. Alternativ unter Actions das passende `rocky-media-center-setup-win-x86/x64/arm64` bzw. `rocky-media-center-personal-setup-win-x64`-Artefakt herunterladen, ZIP öffnen/entpacken und die enthaltene Setup-EXE starten. `nebula-public-radio-artwork` ist nur ein internes Build-Artefakt, nicht benötigt. Der Assistent installiert offline und erhält die AppData-Einstellungen. Die Setups selbst sind nicht code-signiert; die mitgelieferte SHA256SUMS.txt ermöglicht die Dateiprüfung.
+## Willkommen bei Rocky Media Center
 
-Die vollständigen ZIP-Artefakte unter [Actions](https://github.com/music4ever2026-collab/Rocky-Media-Center-Windows/actions) herunterladen, in einen neuen Ordner entpacken und die passende EXE daraus starten. Die ZIPs enthalten .NET 10 und Windows App SDK app-lokal; keine separate Installation dieser Laufzeiten ist vorgesehen. Browser und einzelne Medienfunktionen können weiterhin systemseitige Komponenten (WebView2, Codecs) benötigen. Nicht nur die EXE einzeln herauskopieren. Für Personal ist ausschließlich der x64-Build vorgesehen.
+Rocky Media Center (kurz **RMC**, ehemals NEBULA Windows) ist ein eigenständiges, natives Medienzentrum. Inspiriert von klassischen Mediacenter-Oberflächen und Retro-Musikplayern verbinden wir eine klare Bedienung mit dem dunkelblauen RMC-Design. Auf dem PC, Laptop oder Windows-Tablet hast du deine Medien an einem Ort, ohne einen Android-Emulator.
 
-**Kompatibilität:** Die bestehenden internen Assembly-/EXE-Namen, Manifest-Identität, Datenpfade `%LOCALAPPDATA%/NEBULA/Windows` und `%LOCALAPPDATA%/NEBULA/PersonalWindows` sowie Sicherungsformate und Einstellungen bleiben absichtlich unverändert. Neue sichtbare Produktnamen und Dateiversionsinformationen sind davon getrennt. Bestehende Originalgrafiken/Icons und Viking-Video bleiben unverändert; die Auswahl verwendet weiterhin die alten stabilen Skin-Schlüssel. Kein Windows-TSL1-System. Reale Geräteabnahme sowie Laufzeit-, Speicher-, Codec- und Update-Tests am PC/Tablet folgen gemeinsam; CI ersetzt sie nicht.
+## ⬇️ Download
 
-## Entwicklung
+| Windows-System | Direktes Offline-Setup |
+| --- | --- |
+| 64-Bit Intel / AMD (empfohlen) | [Windows x64](https://github.com/music4ever2026-collab/Rocky-Media-Center-Windows/releases/download/v1.2.0/Rocky-Media-Center-Setup-x64.exe) |
+| 32-Bit Intel / AMD | [Windows x86](https://github.com/music4ever2026-collab/Rocky-Media-Center-Windows/releases/download/v1.2.0/Rocky-Media-Center-Setup-x86.exe) |
+| Windows auf ARM | [Windows ARM64](https://github.com/music4ever2026-collab/Rocky-Media-Center-Windows/releases/download/v1.2.0/Rocky-Media-Center-Setup-arm64.exe) |
 
-- C# und .NET 10, WinUI 3 / Windows App SDK, Visual Studio 2026 mit .NET-Desktopentwicklung.
-- Technische Projektdateien `Nebula.Windows.sln` und `src/Nebula.Windows/Nebula.Windows.csproj` bleiben aus Kompatibilitätsgründen bestehen.
-- Ausschließlich Branch `development`. `main` bleibt unangetastet, solange Andre nicht ausdrücklich „Please Main überschreiben“ sagt. Keine manuell ausgelösten Builds oder Hardwaretests durch den Assistenten.
-- Automatischer Build und Prüfungen aller vier Editionen; [Geräteabnahme](WINDOWS_ABNAHME.md) und [Übergabe](HANDOFF.md) dokumentieren tatsächliche Prüfungen und offene Punkte.
+**Keine ZIP-Datei entpacken.** Einfach das passende Setup herunterladen und installieren. Die notwendigen .NET- und Windows-App-SDK-Laufzeiten sind enthalten. Das öffentliche Release 1.2 enthält ausschließlich die Standardversion.
 
-Android: [Rocky Media Center 1.2](https://github.com/music4ever2026-collab/Nebula2026/releases). Android-Paket-ID und Signaturkonfiguration wurden bei der Umbenennung beibehalten; dieselbe Edition ohne Deinstallation aktualisieren.
+[SHA256-Prüfsummen](https://github.com/music4ever2026-collab/Rocky-Media-Center-Windows/releases/download/v1.2.0/SHA256SUMS.txt) · [Alle Releases](https://github.com/music4ever2026-collab/Rocky-Media-Center-Windows/releases)
 
-Entwickelt gemeinsam von Andre Schlüter und Robo-Rocky. 🤝
+## Was steckt alles in RMC?
 
+### 📺 Live-TV
 
-### M3U-Export (26.12.2026)
-- [x] Gespeicherte TV-/Radio-M3U-Playlisten als portable UTF-8-M3U-Datei direkt aus der lokalen Bibliothek exportieren, auch ohne ursprüngliche Import-URL. Die Liste bleibt unverändert; mehrere gespeicherte Quellen werden als einzelne Einträge ausgegeben; Namen, Gruppen, Logo, TVG-ID/-Typ und Stream-Adressen werden übernommen (Steuerzeichen und Anführungszeichen in Metadaten normalisiert).
-- [x] Ziel durch System-Dateidialog wählen; Hinweis auf möglicherweise enthaltene Zugangsdaten. Kein erneuter Netzwerkabruf; kein automatischer Upload; private Playlist-Verwaltung bleibt getrennt.
-- [x] Begrenzte, dateibasierte Ausgabe und synthetische Export-/Import-Tests ergänzt.
-- [ ] Automatische CI und echter Export-/Reimport-Test am Gerät prüfen. Es können nur bereits gespeicherte Stream-Adressen exportiert werden, nicht verloren gegangene ursprüngliche Listen-URLs oder nicht gespeicherte Zusatzheader. Abgelaufene Links werden durch Export nicht erneuert.
+- Fernsehen und Streams über gespeicherte Senderlisten, Kategorien und Favoriten.
+- Eigene M3U-Dateien und URL-Listen importieren, verwalten, umbenennen und exportieren.
+- TV-Zeitung und Senderinformationen.
+- Randloser Vollbildplayer mit ausblendbarer Bedienleiste, Lautstärke, Wiedergabesteuerung und Bildformaten: Original, Stretch, Zoom, 4:3 und 16:9.
+- Rückkehr per F12, Escape oder sichtbarer Touch-Bedienung.
 
+### 📻 Internetradio
 
-### Erststart / portable Windows-Veröffentlichung (26.12.2026)
-- [x] #124 war auf CI-Ebene grün. Erster realer Start bei Andre fehlgeschlagen, zunächst .NET-Installationsaufforderung (erledigt), danach kurzer Defender-Hinweis und kein Fenster. Genaue zweite Ursache noch offen; Defender bleibt aktiv.
-- [x] Festgestellte Paketierungslücke: bisher frameworkabhängige Build-Ausgabe statt vollständiger .NET-/Windows-App-SDK-Laufzeiten. Alle vier Editionen jetzt als unverpackter, nicht getrimmter Self-contained-Publish-Ordner; vollständiges ZIP neu entpacken. Keine Paket-/Assembly- oder Datenpfadänderung.
-- [x] Verifikation der tatsächlichen veröffentlichten Laufzeitdateien, .NET-Runtimekonfiguration, nativen PE-Architektur und vorhandenen PRI-Ressourcen in bestehende automatische CI integriert. Bestehende Funktions-, Grafik- und Editionsprüfungen bleiben.
-- [x] Minimales lokales Startfehlerprotokoll in `%LOCALAPPDATA%/NEBULA/Windows/startup-error.txt` bzw. `PersonalWindows/startup-error.txt` für verwaltete Ausnahmen während App-Initialisierung oder Fenstereinrichtung. Nur Zeit, Phase, Ausnahmetyp, HRESULT; kein Nutzerinhalt.
-- [ ] Automatische CI und echter Start auf Windows-PC/Tablet prüfen. WebView2 Runtime für Browser und unterstützte Windows-Media-Codecs bleiben mögliche funktionsabhängige Systemvoraussetzungen; CI-Dateiprüfung ersetzt keinen Gerätetest.
-Quelle: [Microsoft – Self-contained Windows App SDK](https://learn.microsoft.com/en-gb/windows/apps/package-and-deploy/self-contained-deploy/deploy-self-contained-apps).
+- Radiosender suchen, eigene Sender hinzufügen, Favoriten verwalten.
+- Radio-Cockpit, Senderlogos, verschiedene Skins und separater Retro-Mini-Player.
+- Lautstärke direkt in der App, Radio-Wecker mit Wochentagen und Einschlaftimer.
 
+### 🎵 Musikplayer
 
-### Offline-Setup (26.12.2026)
-- [x] #125: 482 + 91 Funktionstests, alle vier Selbstenthaltungs-Ausgaben und die richtigen nativen Laufzeiten tatsächlich in CI bestätigt. Der Erststart am Gerät bleibt separat zu bestätigen.
-- [x] Andre wünscht ein schönes Setup im Rocky-Media-Center-Stil und Installation ohne Internet. Vier separate Installationsprogramme (Standard x86/x64/ARM64 und Personal x64). Dunkler Assistent mit blauem Akzent, exakt vorhandenem Logo/Icon, klarer Editions-/Architekturkennung und Deutsch/Englisch als Setup-Sprachen; App weiterhin zehn Sprachen.
-- [x] Der komplette geprüfte Publish-Ordner inklusive .NET 10 und Windows App SDK, Grafik-/Videoassets sowie Drittanbieterhinweisen steckt lokal in Setup. Kein Runtime-Download bei Installation; Browser/Codecs bleiben funktionsabhängig. Per-user ohne Adminpflicht, eigener fester Programmordner je Edition und Architektur, Startmenü und optionaler Desktop-Eintrag, Deinstallation nur installierter Programmdateien. Bestehende AppData-Daten und Playlists bleiben unberührt.
-- [x] Inno Setup 6.7.4 (nichtkommerzielles Projekt) aus gepinnter offizieller Release-Datei, SHA256 und Herausgeber-Signatur auf dem CI-Runner geprüft. Setup selbst ist nicht code-signiert; Defender/SmartScreen nicht deaktivieren. Checksumme je Setup wird mitgeliefert.
-- [ ] Automatische Setup-Kompilierung, vier Artefakte und realer Installations-/Start-/Deinstallationstest (auch offline am Lenovo) prüfen.
+- Musikordner direkt abspielen, ohne erst die gesamte Sammlung in eine Bibliothek einzulesen.
+- Eigene Playlists erstellen, einzelne oder mehrere Ordner und Titel hinzufügen; Bibliothek, Suche, Favoriten und Warteschlange.
+- Zufallswiedergabe, Wiederholung, Fortschritt speichern und auf Wunsch weiterhören.
+- Equalizer, Bass-Lab, eigener Lautstärkeregler und kompakter Retro-Mini-Player mit digitaler Titel-/Zeit-Anzeige.
+- Automatische Cover aus eingebetteten MP3-Tags und lokalen Ordnerbildern; Cover auch manuell auswählen und zurücksetzen. Die Musikdateien bleiben unverändert.
 
-### Startdiagnose und Setup-Korrektur (26.12.2026)
-- [x] Andre testete #125 Personal x64: Fenster startet nicht. Lokales Protokoll 06:30:58 UTC: App.LaunchWindow, System.IO.FileNotFoundException, 0x80070002. Screenshot der entpackten Dateien zeigt keine App-PRI. #126 Setup-Kompilierprotokoll bestätigt fehlenden eigenen Index: nur Microsoft.UI.pri, Microsoft.UI.Xaml.Controls.pri und Microsoft.WindowsAppRuntime.pri. Bekannte WinAppSDK-Publish-Lücke ([#6720](https://github.com/microsoft/WindowsAppSDK/issues/6720)) und Standarddateinamen-Problem bei 1.8 ([#5832](https://github.com/microsoft/WindowsAppSDK/issues/5832)).
-- [x] Den tatsächlichen erzeugten Projektindex beim Publish explizit als resources.pri und AssemblyName.pri mitliefern, vorhandene kompilierte XAML-Dateien erhalten. Harte CI-Prüfung beider identischer Dateien und MakePRI-Dump tatsächlicher App-Strings mit mehreren Sprachkandidaten; kein bloßer SDK-PRI-Existenztest mehr. Ausdrücklicher Ressourcenpfad im App-Code. Startdiagnose mit detaillierteren festen Phasen und maximal acht Methodennamen ohne private Inhalt-/Pfadangaben.
-- [x] #126: alle vier Setup-Kompilierungen erfolgreich, aber PE-Metadaten-/Größenprüfung danach rot. Metadaten direkt über FileVersionInfo statt PowerShell-Erweiterung lesen, NUL-/Randzeichen normalisieren, tatsächlichen Produktnamen/Größe ausgeben; exakte Produkt- und Mindestgrößenprüfung bleiben.
-- [ ] Neue automatische CI und Windows-Start mit Setup verifizieren. Defender unverändert aktiv.
+### 🌌 Visualisierungen & Skins
 
+- Eigene, auf das tatsächliche Audiosignal reagierende Live-Visualisierungen, darunter **RMC Flow**, Neon Bars, Analog RMS und CRT Scope.
+- Originale Viking- und Skull-Grafiken sowie weitere eigene Skins.
+- Musik und Radio nutzen die gewählte Live-Visualisierung, soweit der Analyse-Wiedergabeweg verfügbar ist. Keine künstlich erzeugten Pegel.
 
-### #127 Korrektur (26.12.2026)
-- [x] Der tatsächliche eigene App-Index wurde nachweislich in die Publish-Ausgabe kopiert, Standard- und Personal-x64-Kompilierungen erfolgreich. Nachgelagerte PowerShell-Prüfung scheiterte am versehentlich verdoppelten Skriptblock im regulären Ausdruck (ParserError). Nur diesen Block bereinigt; die strenge App-PRI-Inhaltsprüfung und Architekturprüfungen bleiben unverändert.
-- [ ] #128 CI, Setup und echten Start prüfen.
+### 🎬 DivX und Videothek
 
-### Startdiagnose #128 / XAML (26.12.2026)
-- [x] #128 vollständig grün: 482 + 91 Funktionstests, vier portable Pakete und vier Offline-Setups (ca. 72–76 MB), tatsächliche App-PRI und 10 Sprachkandidaten je geprüfter Ressource in allen Ausgaben. User hat Personal auf PC getestet; neues Protokoll 06:44:38 UTC: MainWindow.InitializeComponent, Microsoft.UI.Xaml.Markup.XamlParseException, 0x802B000A, App PRI present=True. Damit erfolgte ein weiterer Startschritt nach Korrektur des Dateifehlers, aber Fenster noch nicht sichtbar.
-- [x] In App.xaml fehlte die standardmäßige WinUI-Controls-Ressourcensammlung. Vor eigene Theme-Ressourcen eingefügt wie Microsofts [WinUI-Beispiel](https://learn.microsoft.com/en-us/windows/apps/winui/winui3/desktop-winui3-app-with-basic-interop); mutmaßliche Ursache der XAML-Parse-Ausnahme, echter Startnachweis steht aus.
-- [x] Andre wünscht ein leicht auffindbares Startlog. Neuer frühe Modul-Initialisierung, synchroner schrittweiser Starttrace auf Desktop `RMC-Startlog-Standard.txt` oder `RMC-Startlog-Personal.txt` und AppData-Fallback. Log pro Start neu, max. 160 Einträge, Uhrzeit/OS/Architektur/Runtime/Ressourcen-Präsenz/Startphasen und bei Fehler Typ/HRESULT/Methoden; nur bei statischem XAML-Parser tatsächlicher Fehlermeldungstext mit lokalen Pfaden redigiert. Keine Medien-/Playlist-/Privatbereichsdaten, keine Netzwerkübermittlung. Ausfall der Logdatei blockiert die App nicht.
-- [ ] Neue automatische CI und Windows-Start mit Setup prüfen. Gleiche Edition/Architektur darüber installieren, App schließen; AppData unverändert.
+- Lokale Videos mit Windows-Medienwiedergabe, Codecübersicht, Bild-im-Bild und randlosem Vollbild.
+- Videothek mit eigenen Regalen, übersichtlicher Coveransicht, Suche und „Weiterschauen“.
+- Filme und ganze Ordner hinzufügen, Cover zuweisen, Regal umbenennen oder entfernen. Die Originalvideos bleiben an ihrem Speicherort.
+- Formatauswahl und Wiedergabesteuerung direkt im Player.
 
-### #129 Gerätetest / #130 Korrektur (26.12.2026)
-- [x] #129 vollständig grün: 482 + 91 Funktionsprüfungen, vier PRI-/Sprachprüfungen, vier selbstenthaltende ZIPs und Offline-Setups. Andre testet Personal am PC; Desktop-Starttrace 06:52 UTC: .NET 10.0.16, x64, alle vier protokollierten PRI-/XBF-Dateien vorhanden; App.InitializeComponent returned, danach COMException 0x8000FFFF in Application.get_Resources durch die zusätzliche Diagnostikabfrage der MergedDictionaries.Count vor Aktivierung.
-- [x] Ausschließlich die riskante native Ressourcenabfrage aus dem Starttrace entfernt, separate Phase vor der bestehenden UnhandledException-Registrierung und Rückkehr protokolliert. Standardmäßige XamlControlsResources, PRI-Korrektur, alle Funktionen und Prüfungen bleiben unverändert.
-- [ ] #130 automatische CI und echter Windows-Start prüfen.
+### 🗂️ Rocky Commander
 
-### Direkte Setup-Downloads und spätere Portable-EXE (26.12.2026)
-- [x] #130 vollständige CI und vier Offline-Setups (482 + 91 Funktionsprüfungen, App-PRI-Inhalt, Editionen und Originalgrafiken geprüft). Startfehlerkorrektur am echten Gerät noch zu bestätigen.
-- [x] Andre wünscht direkte Setup-EXE-Downloads ohne ZIP. Nach sämtlichen erfolgreichen Entwicklungsbuilds prüft ein separater Release-Job nochmals die vier genau benannten Setup-EXEs und ihre SHA256 aus den Build-Artefakten. Nur diese vier EXEs und gemeinsame SHA256SUMS.txt werden als öffentliches GitHub-**Prerelease** mit eindeutigem Build-/Versuchs-Tag an den tatsächlich getesteten Entwicklungscommit veröffentlicht. Kein Main-Update, keine ältere Release überschrieben, kein automatisches Stable-/Latest-Release. Download-Artefakte mit ZIP bleiben optional erhalten. Der Release-Job verwendet nur sein eigenes begrenztes contents:write-Token.
-- [ ] Automatische Veröffentlichung und tatsächliche Assets samt Prüfsumme/Tag bestätigen.
-- [ ] Spätere Idee nach stabilem Windows-Gerätetest: einzelne portable EXE ohne Setup (WinUI/.NET Self-contained/Self-extract, eigener separater Test, Originalgrafiken, Sprachindizes und Datenpfade prüfen). Keine sofortige Änderung am funktionalen Code und kein Versprechen einer entpackungsfreien Ein-Datei-App.
+- Klassischer Zwei-Fenster-Dateimanager im Commander-Stil, für Maus, Touch und Tastatur.
+- F-Tastenleiste, Ordner öffnen, Dateien markieren, kopieren, verschieben, umbenennen und neue Ordner anlegen.
+- Archivfunktionen für ZIP, AES-ZIP und 7z sowie das Entpacken unverschlüsselter RAR-Archive.
+- Sicherheitsabfragen bei Dateioperationen und Schutz vor unbeabsichtigtem Überschreiben.
 
-### Repository-Umbenennung (26.12.2026)
-- [x] Andre hat das öffentliche Windows-Repository von Nebula_Windows zu [Rocky-Media-Center-Windows](https://github.com/music4ever2026-collab/Rocky-Media-Center-Windows) umbenannt. GitHub-Repository-ID 1488893819, Entwicklungsbranch und #131-Commit unverändert; App-ID, Assembly, Dateinamen und AppData bleiben bewusst bestehen.
-- [x] Release-Guard auf die unveränderliche GitHub-Repository-ID und den ursprünglichen Eigentümer umgestellt, damit die erlaubte öffentliche Prerelease-Veröffentlichung bei dieser reinen Namensänderung nicht blockiert; alle weiteren Prüfungen und Branch-Schutz unverändert. Setup-Publisher-URL und Dokumentationslinks aktualisiert.
-- [ ] Automatische CI der reinen Veröffentlichungs-/Dokumentationskorrektur verifizieren; Gerätetest von #131 läuft separat.
+### 📖 eBooks, Discovery und Browser
 
-### Startdiagnose nach #130/#131 (26.12.2026)
-- [x] #132 CI, vier Setups und direkte Release-EXEs im umbenannten Repository erfolgreich geprüft; Namenswechsel ist damit abgesichert.
-- [x] Andre testete Personal x64; Desktop-Starttrace 07:11:05 UTC bestätigt App.InitializeComponent, MainWindow.InitializeComponent sowie alle Modul-Initialisierungen erfolgreich. Erst MainWindow.Home scheitert mit COMException 0x800F1000 bei UIElementCollection.Add → MovePlaylistEditorToSettings → ShowPage.
-- [x] PlaylistEditorPanel ist in XAML anfangs bereits Kind von LivePlaylistHost. FrameworkElement.Parent/ReferenceEquals ist vor visueller Anbindung und bei WinRT-Projektionen keine zuverlässige Besitzprüfung; die bisherige Logik konnte das gleiche Element erneut hinzufügen.
-- [x] Explizite initiale Host-Zuordnung, dadurch keine Aktion bei Home/Live-Erststart. Bei tatsächlichem Wechsel gezieltes Entfernen aus der bekannten Quell-Children-Sammlung vor Einfügen in Ziel; native Mitgliedschaft prüfen, kein doppeltes Anhängen, keine Kopie der Listen und keine Veränderung von Daten. Falls die native Anbindung abgelehnt wird, Rückkehr zur Quellsammlung und lokaler Fehlerstatus statt App-Absturz.
-- [ ] Automatische CI und echten Start/Navigationswechsel Einstellungen ↔ Live-TV prüfen. Desktop-Starttrace weiterhin vorhanden.
+- Bücherregal für PDF und EPUB: lokale Bücher, Cover, Leseposition, Zoom und Leseeinstellungen.
+- Integrierter eBook-Katalog mit Quellen- und Rechtehinweisen.
+- Discovery durchsucht unterstützte Mediathek- und Dokumentationsangebote und führt zu den Originalseiten.
+- Eigener Browser auf WebView2-Basis mit Lesezeichen, Vollbild, Seiteninformationen und optionalem TXT-Quelltext-Export.
 
-### Windows-Gerätefeedback: Korrekturliste (26.12.2026)
-- [x] #133 Personal startet auf Andres PC. Gerätetest: Radio/Live-TV und Musik sind sichtbar; tatsächliche Funktionsabnahme läuft.
-- [x] DAB SPACE aus den Windows-Radio- und Musik-Skins entfernt. Alte gespeicherte Auswahl wird ohne Datenverlust auf NEON BARS normalisiert; die übrigen acht Skins inkl. Viking/Skull bleiben. DAB-Rendering und unnötige DAB-Logo-Abruflogik entfernt, Mini-Player-Logos bleiben. Originale Dateien/Hashprüfungen bewusst unverändert. Android-Skins unverändert.
-- [x] Automatische F12-Accelerator-Hinweisplatzierung am Root-Grid/Browser deaktiviert. F12/Return-Button behalten Funktion. Stets sichtbaren Text „Rocky Media Center · Entwicklungsstand“ unten rechts entfernt; vorhandener Sleeptimer bleibt.
-- [ ] Echtes Player-Vollbild in Live-TV, DivX, Browser, Musik-/Radio-Cockpit und vorhandenen Personal-Playern: keine grauen App-Rahmen, Rückweg jederzeit sichtbar/über F12/Escape, Seitenverhältnis respektieren.
-- [ ] Windows-Musikplayer an Android ausrichten: Ordner direkt temporär abspielen statt erzwungenem Bibliotheksimport, Playlist erstellen → eindeutiger Name → Commander-artige Mehrfach-Dateiauswahl → Hinzufügen, klare Wiedergabeleiste, seltene Funktionen gruppiert, große Bestände speicherschonend. Musik-Mini zusätzlich eigener Winamp-inspirierter Retro-Stil (kompakte digitale Titel-/Zeit-Anzeige, klassische Transporttasten, Lautstärke, echte vorhandene Pegeldaten soweit verfügbar, keine fremden Originalgrafiken).
-- [ ] Windows-Oberflächenfarben an Android (tiefschwarz/dunkelblau/neonblau) angleichen und neues gemeinsames RMC-Icon für Android/Windows inkl. Setup. Bestehende Updateidentitäten und AppData erhalten.
-- [ ] CI und echter Gerätetest der gezielten Korrekturen.
+### 🌦️ Oberfläche und Extras
+
+- RMC-Schwarz/Blau mit leuchtenden Akzenten, klarer Navigation und großen Touch-Flächen.
+- Anpassbare, scrollbare Menüs für kleinere Bildschirme; echtes App-Vollbild mit F12.
+- Optionale Wetteranzeige von Open-Meteo und Uhrzeit in den Menüs. Ort und Aktualisierungsintervall sind einstellbar.
+- Einschlaftimer, Radio-Wecker, Datensicherung, Diagnoseprotokoll und zehn Sprachkataloge.
+
+## Installation & Systemvoraussetzungen
+
+- Windows 10 ab Build 19041 oder Windows 11; passende Architektur wählen (x86, x64 oder ARM64).
+- RMC wird im Benutzerprofil installiert, ohne dass für den normalen Installationsvorgang Administratorrechte nötig sind. Startmenü-Eintrag und optionales Desktop-Symbol stehen zur Verfügung.
+- Internet ist nicht für das Setup erforderlich. Online-Radio, TV, Browser und Wetter benötigen natürlich eine Verbindung; Browser und bestimmte Medienformate können systemseitige WebView2-/Codec-Komponenten benötigen.
+- **Update:** RMC vorher schließen und das Setup derselben Architektur und Edition darüber installieren. Bestehende Einstellungen und AppData bleiben erhalten; keine Originalmedien werden geändert.
+- Die Windows-Setups sind nicht code-signiert. Prüfsummen stehen oben bereit; Windows Defender nicht abschalten.
+
+## Entwicklungsstand und Qualität
+
+Version 1.2 basiert auf dem überprüften Build **#158**. Im automatischen Build wurden 582 allgemeine Funktions- und Regressionstests ausgeführt. Die drei Standard-Installationspakete wurden kompiliert und auf Architektur, enthaltene Laufzeiten, Sprachressourcen und Prüfsummen geprüft. Der Windows-Erststart ist am Test-PC bestätigt; die zusätzliche reale Funktionsabnahme auf weiteren PCs und Tablets läuft separat.
+
+RMC ist in **C# / .NET 10** mit **WinUI 3 und Windows App SDK** entwickelt. Technische NEBULA-Dateinamen und AppData-Pfade bleiben absichtlich erhalten, damit bestehende Installationen und Nutzerdaten kompatibel bleiben. Die Entwicklung erfolgt auf `development`; `main` dient der freigegebenen Veröffentlichung. [Entwicklungsdokumentation](docs/) · [Geräteabnahme](WINDOWS_ABNAHME.md)
+
+### Hinweise
+
+RMC ist ein Player und Medienwerkzeug. Es stellt keine kostenpflichtigen Sender-Abonnements bereit. Verwende nur frei zugängliche oder für dich autorisierte Medien und Streams. Externe Dienste, Senderlisten und Codecs können sich ändern. Wetterdaten: [Open-Meteo](https://open-meteo.com/).
+
+## Das Team
+
+**Andre Schlüter &amp; Robo-Rocky** 🤝
+
+Gemeinsam entwickelt, mit vielen Ideen, Tests am echten Gerät und Liebe zu den klassischen Medienplayern.
+
+---
+
+## English
+
+**Rocky Media Center 1.2** is a native Windows 10/11 media center with a distinctive dark-blue interface for PCs, laptops and tablets.
+
+- Live TV and M3U import/export, radio, music folder playback, playlists, equalizer, mini-players and audio-reactive visualizations.
+- Local video playback, full-screen controls and movie shelves with cover art; PDF and EPUB reader, two-pane file manager, discovery and integrated browser.
+- Optional weather and clock, alarms, sleep timer, backup and tablet-friendly navigation.
+
+Choose the [x64](https://github.com/music4ever2026-collab/Rocky-Media-Center-Windows/releases/download/v1.2.0/Rocky-Media-Center-Setup-x64.exe), [x86](https://github.com/music4ever2026-collab/Rocky-Media-Center-Windows/releases/download/v1.2.0/Rocky-Media-Center-Setup-x86.exe) or [ARM64](https://github.com/music4ever2026-collab/Rocky-Media-Center-Windows/releases/download/v1.2.0/Rocky-Media-Center-Setup-arm64.exe) installer. Setup includes the app-local runtimes and needs no ZIP extraction. Install the same architecture and edition over the existing installation to retain your settings. Installers are unsigned; check the published SHA256 sums. Device testing is separate from automated CI.
+
+Created by **Andre Schlüter &amp; Robo-Rocky**.
