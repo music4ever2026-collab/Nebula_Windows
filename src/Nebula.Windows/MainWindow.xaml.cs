@@ -13,7 +13,7 @@ public sealed partial class MainWindow : Window
     private readonly SemaphoreSlim _radioSearchLease=new(1,1);
     private CancellationTokenSource? _radioSearchCancel;
     private bool _radioFavoritesCanSave=true;
-    private readonly ResourceLoader _resources = new();
+    private readonly ResourceLoader _resources;
     private readonly ObservableCollection<RadioStation> _radioResults = new();
     private readonly ObservableCollection<RadioStation> _radioFavorites = new();
     private MediaPlayer? _radioPlayer;
@@ -23,9 +23,15 @@ public sealed partial class MainWindow : Window
 
     public MainWindow()
     {
+        App.StartupStage="MainWindow.ResourceLoader";
+        _resources=App.OpenResources();
+        App.StartupStage="MainWindow.InitializeComponent";
         InitializeComponent();
+        App.StartupStage="MainWindow.InitializeWindowPresentation";
         InitializeWindowPresentation();
+        App.StartupStage="MainWindow.InitializeTabletLayout";
         InitializeTabletLayout();
+        App.StartupStage="MainWindow.InitializeCockpit";
         InitializeCockpit();
         var language=App.EffectiveLanguage;
         LanguageSelector.SelectedValue = language;
@@ -33,22 +39,36 @@ public sealed partial class MainWindow : Window
         RootLayout.FlowDirection=LanguagePreferenceStore.IsRtl(language)?FlowDirection.RightToLeft:FlowDirection.LeftToRight;
         RadioResultsList.ItemsSource = _radioResults;
         RadioFavoritesList.ItemsSource = _radioFavorites;
+        App.StartupStage="MainWindow.InitializeRadioRoute";
         InitializeRadioRoute();
         Closed+=(_,_)=>CancelRadioSearch();
+        App.StartupStage="MainWindow.InitializeLive";
         InitializeLive();
+        App.StartupStage="MainWindow.InitializeMusic";
         InitializeMusic();
+        App.StartupStage="MainWindow.InitializeBrowser";
         InitializeBrowser();
+        App.StartupStage="MainWindow.InitializeDivx";
         InitializeDivx();
+        App.StartupStage="MainWindow.InitializeCommander";
         InitializeCommander();
+        App.StartupStage="MainWindow.InitializeEbook";
         InitializeEbook();
+        App.StartupStage="MainWindow.InitializeDiscovery";
         InitializeDiscovery();
+        App.StartupStage="MainWindow.InitializeSleep";
         InitializeSleep();
+        App.StartupStage="MainWindow.LoadRadioFavorites";
         LoadRadioFavorites();
+        App.StartupStage="MainWindow.InitializeAlarm";
         InitializeAlarm();
+        App.StartupStage="MainWindow.InitializeMiniPlayers";
         InitializeMiniPlayers();
 #if NEBULA_PERSONAL
+        App.StartupStage="MainWindow.InitializePersonalEdition";
         InitializePersonalEdition();
 #endif
+        App.StartupStage="MainWindow.Home";
         RadioPlaybackStatus.Text = _resources.GetString("RadioPlaybackReady");
         AppNavigation.SelectedItem = AppNavigation.MenuItems[0];
         ShowPage("home");

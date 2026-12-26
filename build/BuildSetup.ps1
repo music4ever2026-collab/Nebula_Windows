@@ -120,7 +120,11 @@ if ($LASTEXITCODE -ne 0) { throw "Installer compilation failed: $LASTEXITCODE" }
 $file=Join-Path $output "$filename.exe"
 if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw 'Installer is missing.' }
 $info=Get-Item -LiteralPath $file
-if ($info.Length -lt 20000000 -or $info.VersionInfo.ProductName -ne $product) { throw 'Installer payload or product metadata mismatch.' }
+$version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($file)
+$actualProduct = ([string]$version.ProductName).TrimEnd([char]0).Trim()
+Write-Host "Compiled Setup metadata: ProductName='$actualProduct'; FileVersion='$($version.FileVersion)'; size=$($info.Length)"
+if ($info.Length -lt 20000000) { throw "Installer payload unexpectedly small: $($info.Length)" }
+if ($actualProduct -ne $product) { throw "Installer product metadata mismatch: '$actualProduct', expected '$product'" }
 $hash=(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
 "$hash  $filename.exe" | Set-Content -LiteralPath (Join-Path $output 'SHA256SUMS.txt') -Encoding ascii
 Write-Host "Verified offline Setup: $Edition $Rid; $filename.exe; $($info.Length) bytes; SHA256 $hash"

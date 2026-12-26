@@ -73,4 +73,22 @@
     <MakeDir Directories="$(PublishDir)Assets/Brand" />
     <Copy SourceFiles="$(MSBuildProjectDirectory)/Assets/Brand/NEBULA.ico;$(MSBuildProjectDirectory)/Assets/Brand/NEBULA.png" DestinationFolder="$(PublishDir)Assets/Brand" SkipUnchangedFiles="true" />
   </Target>
+  <!-- WinAppSDK's unpackaged MRT path generates the app PRI but does not
+       include it in dotnet publish. Preserve the exact build index under both
+       the legacy assembly name and the default name expected by 1.8 MRT. -->
+  <Target Name="PublishRockyResourceIndex" AfterTargets="Publish">
+    <PropertyGroup>
+      <RockyPri Condition="Exists('$(ProjectPriFullPath)')">$(ProjectPriFullPath)</RockyPri>
+      <RockyPri Condition="'$(RockyPri)' == '' and Exists('$(TargetDir)$(AssemblyName).pri')">$(TargetDir)$(AssemblyName).pri</RockyPri>
+      <RockyPri Condition="'$(RockyPri)' == '' and Exists('$(TargetDir)resources.pri')">$(TargetDir)resources.pri</RockyPri>
+    </PropertyGroup>
+    <Error Condition="'$(RockyPri)' == ''" Text="RMC application resource index missing from build output." />
+    <Copy SourceFiles="$(RockyPri)" DestinationFiles="$(PublishDir)resources.pri" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(RockyPri)" DestinationFiles="$(PublishDir)$(AssemblyName).pri" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <RockyCompiledXaml Include="$(TargetDir)**/*.xbf" Exclude="$(TargetDir)publish/**" />
+    </ItemGroup>
+    <Copy Condition="'@(RockyCompiledXaml)' != ''" SourceFiles="@(RockyCompiledXaml)" DestinationFiles="@(RockyCompiledXaml->'$(PublishDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Published application PRI: $(RockyPri) as resources.pri and $(AssemblyName).pri" />
+  </Target>
 </Project>

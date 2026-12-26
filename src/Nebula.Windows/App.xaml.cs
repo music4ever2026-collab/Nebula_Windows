@@ -8,6 +8,13 @@ public partial class App : Application
     private PublicBackupStartupScope? _backupScope;
     private PublicDiagnosticService? _diagnostics;
     internal static string EffectiveLanguage {get;private set;}="de-DE";
+    internal static string StartupStage {get;set;}="App.Initialize";
+    internal static Microsoft.Windows.ApplicationModel.Resources.ResourceLoader OpenResources()
+    {
+        var path=Path.Combine(AppContext.BaseDirectory,"resources.pri");
+        if(!File.Exists(path))path=Path.Combine(AppContext.BaseDirectory,typeof(App).Assembly.GetName().Name+".pri");
+        return new Microsoft.Windows.ApplicationModel.Resources.ResourceLoader(path);
+    }
     public App()
     {
         try { InitializeApplication(); }
@@ -39,8 +46,9 @@ public partial class App : Application
     }
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        StartupStage="App.LaunchWindow";
         try { LaunchWindow(); }
-        catch(Exception ex) { WriteStartupFailure("App.LaunchWindow",ex); throw; }
+        catch(Exception ex) { WriteStartupFailure(StartupStage,ex); throw; }
     }
 
     // Only a startup stage, exception type and HRESULT; no user content,
@@ -57,8 +65,13 @@ public partial class App : Application
 #endif
             );
             Directory.CreateDirectory(directory);
+            var frames=new System.Diagnostics.StackTrace(error,false).GetFrames()
+                .Take(8).Select(f=>f.GetMethod()).Where(m=>m!=null)
+                .Select(m=>$"{m!.DeclaringType?.FullName}.{m.Name}");
             File.WriteAllText(Path.Combine(directory,"startup-error.txt"),
-                $"{DateTimeOffset.UtcNow:O}\n{stage}\n{error.GetType().FullName}\nHRESULT=0x{error.HResult:X8}\n");
+                $"{DateTimeOffset.UtcNow:O}\n{stage}\n{error.GetType().FullName}\nHRESULT=0x{error.HResult:X8}\n"+
+                $"App PRI present={File.Exists(Path.Combine(AppContext.BaseDirectory,"resources.pri"))}\n"+
+                string.Join("\n",frames)+"\n");
         }
         catch(Exception){}
     }
@@ -79,7 +92,8 @@ public partial class App : Application
         }
         if(restore==PublicRestoreResult.RecoveryRequired)
         {
-            var resources=new Microsoft.Windows.ApplicationModel.Resources.ResourceLoader();
+            StartupStage="App.RecoveryResources";
+            var resources=OpenResources();
             var window=new Window{Title=resources.GetString("PageDefault")};
             var panel=new Microsoft.UI.Xaml.Controls.StackPanel {Spacing=12,Padding=new Thickness(24),FlowDirection=LanguagePreferenceStore.IsRtl(EffectiveLanguage)?FlowDirection.RightToLeft:FlowDirection.LeftToRight};
             panel.Children.Add(new Microsoft.UI.Xaml.Controls.TextBlock{FontSize=22,Text=resources.GetString("BackupRecoveryRequired"),TextWrapping=TextWrapping.Wrap});
@@ -98,12 +112,15 @@ public partial class App : Application
                     _diagnostics.Record(DiagnosticModule.Backup,DiagnosticCode.Failed);
             }
             catch(Exception){_diagnostics=null;}
+            StartupStage="App.MainWindow";
             var main=new MainWindow();
+            StartupStage="App.InitializePublicBackup";
             main.InitializePublicBackup(restore,_backupScope!=null);
             main.InitializeDiagnostics(_diagnostics);
             _window=main;
         }
         _window.Closed+=(_,_)=>{_diagnostics?.Emergency(DiagnosticModule.App,DiagnosticCode.Closed);_diagnostics?.Dispose();_diagnostics=null;_backupScope?.Dispose();_backupScope=null;_window=null;};
+        StartupStage="App.Activate";
         AppBrand.TryApply(_window);
         _window.Activate();
     }
