@@ -24,6 +24,9 @@ public sealed partial class MainWindow
         MusicFilterGrid.SizeChanged+=(_,_)=>AdaptMusicFilters();
         MusicStandardScroll.SizeChanged+=(_,_)=>AdaptMusicLayout();
         LiveVideoControls.SizeChanged+=(_,_)=>AdaptLiveControls();
+        LiveMediaScroll.SizeChanged+=(_,_)=>AdaptVideoLayout(true);
+        DivxMediaScroll.SizeChanged+=(_,_)=>AdaptVideoLayout(false);
+        CommanderPaneScroll.SizeChanged+=(_,_)=>AdaptCommanderLayout();
     }
 
     // Focused video/browser and the dedicated Commander own their margins.
@@ -106,6 +109,51 @@ public sealed partial class MainWindow
             RadioRowOne.Height=Pixels(300);RadioRowTwo.Height=Star();RadioRowThree.Height=Star();
             Place(RadioNowPane,0,0);Place(RadioSearchPane,1,0);Place(RadioResultsPane,2,0);
         }
+    }
+
+    private void AdaptVideoLayout(bool live)
+    {
+        var scroll=live?LiveMediaScroll:DivxMediaScroll;
+        double width=scroll.ActualWidth,height=scroll.ActualHeight;
+        if(!double.IsFinite(width)||width<=0||!double.IsFinite(height)||height<=0)return;
+        bool focused=live?_windowPresentation.Live:_windowPresentation.Video||_windowPresentation.Compact;
+        bool split=TabletLayoutPolicy.SplitVideo(width);
+        var layout=live?LiveMediaLayout:DivxMediaLayout;
+        var listColumn=live?LiveListColumn:DivxListColumn;
+        var playerColumn=live?LivePlayerColumn:DivxPlayerColumn;
+        var firstRow=live?LiveFirstRow:DivxFirstRow;
+        var secondRow=live?LiveSecondRow:DivxSecondRow;
+        var list=live?LiveListPane:DivxListPane;
+        var player=live?LiveVideoPane:DivxVideoPane;
+        double wanted=TabletLayoutPolicy.MediaLayoutHeight(height,split,focused);
+        if(Math.Abs(layout.Height-wanted)>.5)layout.Height=wanted;
+        scroll.VerticalScrollMode=focused?ScrollMode.Disabled:ScrollMode.Enabled;
+        scroll.VerticalScrollBarVisibility=focused?ScrollBarVisibility.Disabled:ScrollBarVisibility.Auto;
+        listColumn.MinWidth=focused||!split?0:live?185:180;
+        listColumn.Width=focused?Pixels(0):split?Star(2):Star();
+        playerColumn.Width=focused||split?Star(focused?1:5):Pixels(0);
+        firstRow.Height=focused||split?Star():Pixels(440);
+        secondRow.Height=focused||split?Pixels(0):Star();
+        layout.ColumnSpacing=focused||!split?0:live?16:12;
+        layout.RowSpacing=focused||split?0:8;
+        Place(player,0,focused||split?1:0);
+        Place(list,focused||split?0:1,0);
+        if(focused)scroll.ChangeView(null,0,null,true);
+    }
+
+    private void AdaptCommanderLayout()
+    {
+        double width=CommanderPaneScroll.ActualWidth,height=CommanderPaneScroll.ActualHeight;
+        if(!double.IsFinite(width)||width<=0||!double.IsFinite(height)||height<=0)return;
+        bool split=TabletLayoutPolicy.SplitCommander(width);
+        double wanted=TabletLayoutPolicy.CommanderLayoutHeight(height,split);
+        if(Math.Abs(CommanderPaneLayout.Height-wanted)>.5)CommanderPaneLayout.Height=wanted;
+        CommanderRightColumn.Width=split?Star():Pixels(0);
+        CommanderFirstRow.Height=Star();
+        CommanderSecondRow.Height=split?Pixels(0):Star();
+        CommanderPaneLayout.ColumnSpacing=split?8:0;
+        CommanderPaneLayout.RowSpacing=split?0:8;
+        Place(CommanderRightHost,split?0:1,split?1:0);
     }
 
     private void AdaptLiveControls()

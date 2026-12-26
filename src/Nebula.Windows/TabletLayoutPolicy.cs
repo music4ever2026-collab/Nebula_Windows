@@ -17,6 +17,17 @@ internal static class TabletLayoutPolicy
         double height=double.IsFinite(viewportHeight)&&viewportHeight>0?viewportHeight:480;
         return split?Math.Clamp(height-180,200,620):Math.Clamp(height*.55,200,420);
     }
+    internal static bool SplitVideo(double width)=>double.IsFinite(width)&&width>=720;
+    internal static bool SplitCommander(double width)=>double.IsFinite(width)&&width>=580;
+    // Keep nested lists finite, with enough room for headings, filters and
+    // controls. In focused mode only the actual viewport is used.
+    internal static double MediaLayoutHeight(double height,bool split,bool focused)
+    {
+        double viewport=double.IsFinite(height)&&height>0?height:480;
+        return focused?viewport:Math.Max(viewport,split?620:1080);
+    }
+    internal static double CommanderLayoutHeight(double height,bool split)
+        =>Math.Max(double.IsFinite(height)&&height>0?height:0,split?440:888);
     internal static bool CompactLiveControls(double width)=>width<440;
     internal static bool StackHomeActions(double width)=>width<440;
     internal static int HomeRows(int items,int columns)=>items<=0?1:1+(items-1)/Math.Max(1,columns);

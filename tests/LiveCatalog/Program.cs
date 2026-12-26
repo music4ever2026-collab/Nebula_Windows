@@ -1643,6 +1643,10 @@ Check(TabletLayoutPolicy.RadioHeight(3,200)==360&&TabletLayoutPolicy.RadioHeight
 Check(TabletLayoutPolicy.RadioHeight(2,450)==620&&TabletLayoutPolicy.RadioHeight(1,450)==1020,"tablet stacked panes have finite scrollable height");
 Check(TabletLayoutPolicy.RadioHeight(2,double.NaN)==620&&TabletLayoutPolicy.RadioHeight(1,double.PositiveInfinity)==1020,"tablet radio avoids infinite layout height");
 Check(TabletLayoutPolicy.CompactMusicFilters(559)&&!TabletLayoutPolicy.CompactMusicFilters(560)&&TabletLayoutPolicy.StackHomeActions(439),"tablet music search and home action wrapping");
+Check(TabletLayoutPolicy.SplitVideo(720)&&!TabletLayoutPolicy.SplitVideo(719)&&!TabletLayoutPolicy.SplitVideo(double.NaN),"tablet video uses stacked layout below desktop breakpoint");
+Check(TabletLayoutPolicy.MediaLayoutHeight(350,true,false)==620&&TabletLayoutPolicy.MediaLayoutHeight(350,false,false)==1080&&TabletLayoutPolicy.MediaLayoutHeight(900,true,false)==900,"tablet video list and controls remain reachable with finite outer scroll");
+Check(TabletLayoutPolicy.MediaLayoutHeight(350,false,true)==350&&TabletLayoutPolicy.MediaLayoutHeight(1080,true,true)==1080,"focused video uses exact viewport without tablet margins");
+Check(TabletLayoutPolicy.SplitCommander(580)&&!TabletLayoutPolicy.SplitCommander(579)&&TabletLayoutPolicy.CommanderLayoutHeight(250,true)==440&&TabletLayoutPolicy.CommanderLayoutHeight(250,false)==888,"commander retains equal finite panes on wide and narrow tablet");
 Check(TabletLayoutPolicy.CompactLiveControls(439)&&!TabletLayoutPolicy.CompactLiveControls(440),"tablet live TV source label is kept on its own row in narrow pane");
 Check(TabletLayoutPolicy.ShellPadding(1280)==24&&TabletLayoutPolicy.ShellPadding(1000)==16&&TabletLayoutPolicy.ShellPadding(600)==10&&TabletLayoutPolicy.ShellGap(600)==8,"tablet shell uses smaller margins without smaller fonts");
 Check(TabletLayoutPolicy.HomeRows(9,3)==3&&TabletLayoutPolicy.HomeRows(9,2)==5&&TabletLayoutPolicy.HomeRows(9,1)==9,"media-center home keeps all nine destinations by adding scroll rows");
@@ -1832,8 +1836,16 @@ Check(settingsDocument.Descendants().Count(n=>(string?)n.Attribute(xamlNamespace
 var movieUiSource=File.ReadAllText(Path.Combine(resourceProjectDir,"MainWindow.MovieShelf.cs"));
 var movieDivxSource=File.ReadAllText(Path.Combine(resourceProjectDir,"MainWindow.Divx.cs"));
 var divxUi=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="DivxContent");
+foreach(var (scrollName,listName,playerName) in new[]{("LiveMediaScroll","LiveStations","LiveVideoHost"),("DivxMediaScroll","DivxFiles","DivxMediaHost"),("CommanderPaneScroll","CommanderLeftHost","CommanderRightHost")})
+{
+    var scroll=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")==scrollName);
+    Check(scroll.Name.LocalName=="ScrollViewer"&&(string?)scroll.Attribute("VerticalScrollBarVisibility")=="Auto"&&
+        scroll.Descendants().Any(n=>(string?)n.Attribute(xamlNamespace+"Name")==listName)&&
+        scroll.Descendants().Any(n=>(string?)n.Attribute(xamlNamespace+"Name")==playerName)&&
+        scroll.Elements().Single().Attribute("Height")!=null,"tablet finite scroll host contains both named panes: "+scrollName);
+}
 Check(divxUi.Descendants().Count(n=>(string?)n.Attribute("Click")=="MovieShelf_Click")==2&&
-    movieUiSource.Contains("Grid.SetColumnSpan(pane,2)")&&movieUiSource.Contains("SetDivxFullScreen(true)"),"movie library opens from DivX and player using existing full-screen presentation");
+    movieUiSource.Contains("DivxContent.Children.Add(pane)")&&movieUiSource.Contains("DivxMediaScroll.Visibility=DivxListPane.Visibility=DivxVideoPane.Visibility=Visibility.Collapsed")&&movieUiSource.Contains("SetDivxFullScreen(true)"),"movie library opens from DivX and player using existing full-screen presentation");
 Check(movieUiSource.Contains("MoviePageSize=24")&&movieUiSource.Contains("Take(MoviePageSize)")&&
     movieUiSource.Contains("if(!_movieRenderRunning)")&&movieUiSource.Contains("DecodePixelHeight")&&movieUiSource.Contains("_movieCovers?.Cancel()"),"movie shelf page caps cover decoding and cancels stale page");
 Check(movieUiSource.Contains("await PlayDivxAsync(movie,true)")&&movieDivxSource.Contains("WatchMovie(current,position,duration,forceMovie)")&&

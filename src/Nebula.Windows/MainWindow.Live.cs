@@ -153,6 +153,8 @@ public sealed partial class MainWindow
         UpdateLiveLogo();
         LiveSources.ItemsSource = _liveStation.Sources.Select((s, i) => $"{i + 1} · {s.Provider}").ToList();
         LiveSources.SelectedIndex = 0;
+        if(!TabletLayoutPolicy.SplitVideo(LiveMediaScroll.ActualWidth))
+            LiveMediaScroll.ChangeView(null,0,null,true);
         ShowGuide();
     }
 
@@ -206,9 +208,7 @@ public sealed partial class MainWindow
         AppNavigation.IsPaneVisible=!enabled;
         var show=enabled?Visibility.Collapsed:Visibility.Visible;
         PageTitle.Visibility=FooterLabel.Visibility=LiveListPane.Visibility=LiveTitleRow.Visibility=LiveVideoControls.Visibility=LiveShows.Visibility=show;
-        LiveListColumn.MinWidth=enabled?0:185;
-        LiveListColumn.Width=enabled?new GridLength(0):new GridLength(2,GridUnitType.Star);
-        LiveContent.ColumnSpacing=enabled?0:16;
+        AdaptVideoLayout(true);
         LiveVideoPane.RowSpacing=enabled?0:10;
         LiveGuideRow.Height=enabled?new GridLength(0):new GridLength(2,GridUnitType.Star);
         if(enabled){PageLayout.Padding=new Thickness(0);PageLayout.RowSpacing=0;}

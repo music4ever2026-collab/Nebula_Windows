@@ -58,8 +58,11 @@
 <Border x:Name="RadioResultsPane" Grid.Column="2" Padding="14" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><Grid RowSpacing="8"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions><TextBlock x:Uid="RadioResultsTitle" FontWeight="SemiBold"/><ListView x:Name="RadioResultsList" Grid.Row="1" SelectionMode="None"><ListView.ItemTemplate><DataTemplate><Grid Padding="4" RowSpacing="3"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><Button Content="{Binding Name}" Tag="{Binding}" Click="RadioPlayButton_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"/><StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="6"><TextBlock Text="{Binding Country}" FontSize="11" Opacity="0.65"/><TextBlock Text="{Binding Bitrate}" FontSize="11" Opacity="0.65"/><Button Content="♡" Tag="{Binding}" Click="RadioAddFavoriteButton_Click" Padding="6,0"/></StackPanel></Grid></DataTemplate></ListView.ItemTemplate></ListView></Grid></Border>
 </Grid></ScrollViewer><TextBlock x:Name="RadioErrorText" Grid.Row="2" Foreground="{ThemeResource SystemFillColorCriticalBrush}" TextWrapping="Wrap"/>
 </Grid><Grid x:Name="RadioCockpitHost" Visibility="Collapsed"/></Grid>
-<Grid x:Name="LiveContent" Grid.Row="1" Visibility="Collapsed" ColumnSpacing="16">
-  <Grid.ColumnDefinitions><ColumnDefinition x:Name="LiveListColumn" Width="2*" MinWidth="185"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
+<Grid x:Name="LiveContent" Grid.Row="1" Visibility="Collapsed">
+  <ScrollViewer x:Name="LiveMediaScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+  <Grid x:Name="LiveMediaLayout" Height="600" ColumnSpacing="16">
+  <Grid.ColumnDefinitions><ColumnDefinition x:Name="LiveListColumn" Width="2*" MinWidth="185"/><ColumnDefinition x:Name="LivePlayerColumn" Width="5*"/></Grid.ColumnDefinitions>
+  <Grid.RowDefinitions><RowDefinition x:Name="LiveFirstRow" Height="*"/><RowDefinition x:Name="LiveSecondRow" Height="0"/></Grid.RowDefinitions>
   <Grid x:Name="LiveListPane" RowSpacing="10">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <StackPanel Spacing="6">
@@ -111,7 +114,9 @@
     </Grid>
     <ListView x:Name="LiveShows" Grid.Row="3" SelectionMode="None"/>
   </Grid>
-  <Grid x:Name="GuidePanel" Grid.ColumnSpan="2" Visibility="Collapsed" RowSpacing="10" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+  </Grid>
+  </ScrollViewer>
+  <Grid x:Name="GuidePanel" Visibility="Collapsed" RowSpacing="10" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
     <Grid ColumnSpacing="10">
       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -119,13 +124,15 @@
       <TextBox Grid.Column="1" x:Name="GuideSearch" x:Uid="RadioSearchBox" TextChanged="GuideSearch_Changed"/>
       <Button Grid.Column="2" x:Name="GuideRefresh" Click="GuideRefresh_Click"><FontIcon Glyph="&#xE72C;"/></Button>
     </Grid>
-    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+    <ScrollViewer Grid.Row="1" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+    <StackPanel Orientation="Horizontal" Spacing="8">
       <Button x:Name="GuidePrevious" Click="GuidePrevious_Click"><FontIcon Glyph="&#xE70E;"/></Button>
       <TextBlock x:Name="GuideCount" FlowDirection="LeftToRight" VerticalAlignment="Center"/>
       <Button x:Name="GuideNext" Click="GuideNext_Click"><FontIcon Glyph="&#xE70D;"/></Button>
       <Button x:Name="GuideChoose" x:Uid="GuideChoose" Click="GuideChoose_Click" IsEnabled="False"/>
       <TextBlock x:Name="GuideStatus" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
     </StackPanel>
+    </ScrollViewer>
     <ScrollViewer Grid.Row="2" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
       <StackPanel x:Name="GuideRows" Spacing="4" HorizontalAlignment="Left"/>
     </ScrollViewer>
@@ -227,8 +234,11 @@
 </Grid>
 <Grid x:Name="MusicCockpitHost" Visibility="Collapsed"/>
 </Grid>
-<Grid Grid.Row="1" x:Name="DivxContent" Visibility="Collapsed" ColumnSpacing="12">
-  <Grid.ColumnDefinitions><ColumnDefinition x:Name="DivxListColumn" Width="2*" MinWidth="180"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
+<Grid Grid.Row="1" x:Name="DivxContent" Visibility="Collapsed">
+  <ScrollViewer x:Name="DivxMediaScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+  <Grid x:Name="DivxMediaLayout" Height="600" ColumnSpacing="12">
+  <Grid.ColumnDefinitions><ColumnDefinition x:Name="DivxListColumn" Width="2*" MinWidth="180"/><ColumnDefinition x:Name="DivxPlayerColumn" Width="5*"/></Grid.ColumnDefinitions>
+  <Grid.RowDefinitions><RowDefinition x:Name="DivxFirstRow" Height="*"/><RowDefinition x:Name="DivxSecondRow" Height="0"/></Grid.RowDefinitions>
   <Grid x:Name="DivxListPane" RowSpacing="8">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <StackPanel x:Name="DivxListActions" Spacing="6">
@@ -277,6 +287,8 @@
     </Grid>
     <TextBlock Grid.Row="3" x:Name="DivxStatus" TextWrapping="Wrap"/>
   </Grid>
+  </Grid>
+  </ScrollViewer>
 </Grid>
 <Grid Grid.Row="1" x:Name="CommanderContent" Visibility="Collapsed" RequestedTheme="Dark" RowSpacing="6" Background="#000000">
   <Grid.Resources>
@@ -292,11 +304,14 @@
     </DataTemplate>
   </Grid.Resources>
   <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-  <Grid ColumnSpacing="8">
-    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <ScrollViewer x:Name="CommanderPaneScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+  <Grid x:Name="CommanderPaneLayout" Height="500" ColumnSpacing="8">
+    <Grid.ColumnDefinitions><ColumnDefinition x:Name="CommanderLeftColumn" Width="*"/><ColumnDefinition x:Name="CommanderRightColumn" Width="*"/></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition x:Name="CommanderFirstRow" Height="*"/><RowDefinition x:Name="CommanderSecondRow" Height="0"/></Grid.RowDefinitions>
     <Grid x:Name="CommanderLeftHost"/>
     <Grid Grid.Column="1" x:Name="CommanderRightHost"/>
   </Grid>
+  </ScrollViewer>
   <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
     <StackPanel x:Name="CommanderActionBar" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
       <Button x:Name="CommanderHelpAction" x:Uid="CommanderHelpAction" Click="CommanderHelpAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F1"/></Button.KeyboardAccelerators></Button>

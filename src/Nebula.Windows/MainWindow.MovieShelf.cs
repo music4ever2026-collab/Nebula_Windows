@@ -45,8 +45,8 @@ public sealed partial class MainWindow
         pane.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         pane.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1,GridUnitType.Star)});
         pane.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
-        _movieFeedback="";_moviePanel=pane;Grid.SetColumnSpan(pane,2);DivxContent.Children.Add(pane);
-        DivxListPane.Visibility=DivxVideoPane.Visibility=Visibility.Collapsed;
+        _movieFeedback="";_moviePanel=pane;DivxContent.Children.Add(pane);
+        DivxMediaScroll.Visibility=DivxListPane.Visibility=DivxVideoPane.Visibility=Visibility.Collapsed;
         var title=new Grid{ColumnSpacing=12};
         title.ColumnDefinitions.Add(new ColumnDefinition{Width=GridLength.Auto});
         title.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star)});
@@ -108,7 +108,7 @@ public sealed partial class MainWindow
         _movieGrid=null;_movieStatus=null;_movieShelfChoice=null;_movieSort=null;_movieSearch=null;_movieTools=null;_moviePrevious=_movieNext=null;
         if(!_videoClosing)
         {
-            DivxVideoPane.Visibility=Visibility.Visible;
+            DivxMediaScroll.Visibility=DivxVideoPane.Visibility=Visibility.Visible;
             if(restore&&_videoFullScreen)SetDivxFullScreen(false);
             DivxListPane.Visibility=_videoFullScreen?Visibility.Collapsed:Visibility.Visible;
         }

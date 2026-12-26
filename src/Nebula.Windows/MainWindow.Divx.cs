@@ -377,9 +377,7 @@ public sealed partial class MainWindow : Window
         DivxListPane.Visibility=focused||_moviePanel!=null?Visibility.Collapsed:Visibility.Visible;
         if(focused){PageLayout.Padding=new Thickness(0);PageLayout.RowSpacing=0;}
         else ApplyStandardShellSpacing();
-        DivxContent.ColumnSpacing=focused?0:12;
-        DivxListColumn.MinWidth=focused?0:180;
-        DivxListColumn.Width=focused?new GridLength(0):new GridLength(2,GridUnitType.Star);
+        AdaptVideoLayout(false);
         DivxFullScreenButton.Content=_resources.GetString(focused?"DivxExitFullScreen":"DivxFullScreen");
         // The global touch button above the video remains visible and exits compact mode.
         DivxToolRow.Visibility=DivxNow.Visibility=DivxStatus.Visibility=focused?Visibility.Collapsed:Visibility.Visible;
