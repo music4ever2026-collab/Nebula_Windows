@@ -24,7 +24,7 @@ Version 1.2.0; native Windows-App ohne MSIX. Die automatische Build-Matrix erzeu
 | Standard ARM64 | `rocky-media-center-win-arm64` | `Nebula.Windows.exe` |
 | Personal x64 | `rocky-media-center-personal-win-x64` | `Nebula.Windows.Personal.exe` |
 
-Die vollständigen ZIP-Artefakte unter [Actions](https://github.com/music4ever2026-collab/Nebula_Windows/actions) herunterladen, in einen Ordner entpacken und die passende EXE daraus starten. Nicht nur die EXE einzeln herauskopieren. Für Personal ist ausschließlich der x64-Build vorgesehen.
+Die vollständigen ZIP-Artefakte unter [Actions](https://github.com/music4ever2026-collab/Nebula_Windows/actions) herunterladen, in einen neuen Ordner entpacken und die passende EXE daraus starten. Die ZIPs enthalten .NET 10 und Windows App SDK app-lokal; keine separate Installation dieser Laufzeiten ist vorgesehen. Browser und einzelne Medienfunktionen können weiterhin systemseitige Komponenten (WebView2, Codecs) benötigen. Nicht nur die EXE einzeln herauskopieren. Für Personal ist ausschließlich der x64-Build vorgesehen.
 
 **Kompatibilität:** Die bestehenden internen Assembly-/EXE-Namen, Manifest-Identität, Datenpfade `%LOCALAPPDATA%/NEBULA/Windows` und `%LOCALAPPDATA%/NEBULA/PersonalWindows` sowie Sicherungsformate und Einstellungen bleiben absichtlich unverändert. Neue sichtbare Produktnamen und Dateiversionsinformationen sind davon getrennt. Bestehende Originalgrafiken/Icons und Viking-Video bleiben unverändert; die Auswahl verwendet weiterhin die alten stabilen Skin-Schlüssel. Kein Windows-TSL1-System. Reale Geräteabnahme sowie Laufzeit-, Speicher-, Codec- und Update-Tests am PC/Tablet folgen gemeinsam; CI ersetzt sie nicht.
 
@@ -45,3 +45,12 @@ Entwickelt gemeinsam von Andre Schlüter und Robo-Rocky. 🤝
 - [x] Ziel durch System-Dateidialog wählen; Hinweis auf möglicherweise enthaltene Zugangsdaten. Kein erneuter Netzwerkabruf; kein automatischer Upload; private Playlist-Verwaltung bleibt getrennt.
 - [x] Begrenzte, dateibasierte Ausgabe und synthetische Export-/Import-Tests ergänzt.
 - [ ] Automatische CI und echter Export-/Reimport-Test am Gerät prüfen. Es können nur bereits gespeicherte Stream-Adressen exportiert werden, nicht verloren gegangene ursprüngliche Listen-URLs oder nicht gespeicherte Zusatzheader. Abgelaufene Links werden durch Export nicht erneuert.
+
+
+### Erststart / portable Windows-Veröffentlichung (26.12.2026)
+- [x] #124 war auf CI-Ebene grün. Erster realer Start bei Andre fehlgeschlagen, zunächst .NET-Installationsaufforderung (erledigt), danach kurzer Defender-Hinweis und kein Fenster. Genaue zweite Ursache noch offen; Defender bleibt aktiv.
+- [x] Festgestellte Paketierungslücke: bisher frameworkabhängige Build-Ausgabe statt vollständiger .NET-/Windows-App-SDK-Laufzeiten. Alle vier Editionen jetzt als unverpackter, nicht getrimmter Self-contained-Publish-Ordner; vollständiges ZIP neu entpacken. Keine Paket-/Assembly- oder Datenpfadänderung.
+- [x] Verifikation der tatsächlichen veröffentlichten Laufzeitdateien, .NET-Runtimekonfiguration, nativen PE-Architektur und vorhandenen PRI-Ressourcen in bestehende automatische CI integriert. Bestehende Funktions-, Grafik- und Editionsprüfungen bleiben.
+- [x] Minimales lokales Startfehlerprotokoll in `%LOCALAPPDATA%/NEBULA/Windows/startup-error.txt` bzw. `PersonalWindows/startup-error.txt` für verwaltete Ausnahmen während App-Initialisierung oder Fenstereinrichtung. Nur Zeit, Phase, Ausnahmetyp, HRESULT; kein Nutzerinhalt.
+- [ ] Automatische CI und echter Start auf Windows-PC/Tablet prüfen. WebView2 Runtime für Browser und unterstützte Windows-Media-Codecs bleiben mögliche funktionsabhängige Systemvoraussetzungen; CI-Dateiprüfung ersetzt keinen Gerätetest.
+Quelle: [Microsoft – Self-contained Windows App SDK](https://learn.microsoft.com/en-gb/windows/apps/package-and-deploy/self-contained-deploy/deploy-self-contained-apps).

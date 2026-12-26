@@ -10,6 +10,12 @@ public partial class App : Application
     internal static string EffectiveLanguage {get;private set;}="de-DE";
     public App()
     {
+        try { InitializeApplication(); }
+        catch(Exception ex) { WriteStartupFailure("App.Initialize",ex); throw; }
+    }
+
+    private void InitializeApplication()
+    {
         string selected=LanguagePreferenceStore.Load()??LanguagePreferenceStore.GetSystemLanguage();
         try{ApplicationLanguages.PrimaryLanguageOverride=selected;EffectiveLanguage=selected;}
         catch(Exception ex) when(ex is ArgumentException or InvalidOperationException or System.Runtime.InteropServices.COMException)
@@ -32,6 +38,32 @@ public partial class App : Application
         UnhandledException+=(_,_)=>_diagnostics?.Emergency(DiagnosticModule.App,DiagnosticCode.Unhandled);
     }
     protected override void OnLaunched(LaunchActivatedEventArgs args)
+    {
+        try { LaunchWindow(); }
+        catch(Exception ex) { WriteStartupFailure("App.LaunchWindow",ex); throw; }
+    }
+
+    // Only a startup stage, exception type and HRESULT; no user content,
+    // paths, URLs, credentials or message/stack text. Never swallow a crash.
+    private static void WriteStartupFailure(string stage,Exception error)
+    {
+        try
+        {
+            var directory=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"NEBULA",
+#if NEBULA_PERSONAL
+                "PersonalWindows"
+#else
+                "Windows"
+#endif
+            );
+            Directory.CreateDirectory(directory);
+            File.WriteAllText(Path.Combine(directory,"startup-error.txt"),
+                $"{DateTimeOffset.UtcNow:O}\n{stage}\n{error.GetType().FullName}\nHRESULT=0x{error.HResult:X8}\n");
+        }
+        catch(Exception){}
+    }
+
+    private void LaunchWindow()
     {
         if(_window!=null){_window.Activate();return;}
         var restore=PublicRestoreResult.None;

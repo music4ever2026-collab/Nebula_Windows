@@ -80,17 +80,20 @@ jobs:
       - name: Restore
         run: dotnet restore src/Nebula.Windows/Nebula.Windows.csproj -p:Platform=${{ matrix.platform }} -r ${{ matrix.rid }}
 
-      - name: Build
-        run: dotnet build src/Nebula.Windows/Nebula.Windows.csproj --configuration Release --no-restore -p:Platform=${{ matrix.platform }} -r ${{ matrix.rid }}
+      - name: Publish self-contained folder
+        run: dotnet publish src/Nebula.Windows/Nebula.Windows.csproj --configuration Release --no-restore -p:Platform=${{ matrix.platform }} -r ${{ matrix.rid }} --self-contained true
+      - name: Verify app-local runtimes
+        shell: pwsh
+        run: ./build/VerifyRuntime.ps1 -Edition Public -Rid '${{ matrix.rid }}' -Directory 'src/Nebula.Windows/bin/${{ matrix.platform }}/Release/net10.0-windows10.0.19041.0/${{ matrix.rid }}/publish'
 
       - name: Verify standard assembly excludes Personal
         shell: pwsh
-        run: ./build/VerifyEdition.ps1 -Edition Public -Directory 'src/Nebula.Windows/bin/${{ matrix.platform }}/Release/net10.0-windows10.0.19041.0/${{ matrix.rid }}'
+        run: ./build/VerifyEdition.ps1 -Edition Public -Directory 'src/Nebula.Windows/bin/${{ matrix.platform }}/Release/net10.0-windows10.0.19041.0/${{ matrix.rid }}/publish'
 
       - name: Verify offline artwork in output
         shell: pwsh
         run: |
-          $output = 'src/Nebula.Windows/bin/${{ matrix.platform }}/Release/net10.0-windows10.0.19041.0/${{ matrix.rid }}/Assets/RadioSkins'
+          $output = 'src/Nebula.Windows/bin/${{ matrix.platform }}/Release/net10.0-windows10.0.19041.0/${{ matrix.rid }}/publish/Assets/RadioSkins'
           ./build/RadioAssets.ps1 -Mode Verify -Directory $output
           Write-Host "Packaged and verified: all manifest public artwork"
           $brand = Join-Path (Split-Path $output -Parent) Brand
@@ -108,7 +111,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: rocky-media-center-${{ matrix.rid }}
-          path: src/Nebula.Windows/bin/${{ matrix.platform }}/Release/net10.0-windows10.0.19041.0/${{ matrix.rid }}/
+          path: src/Nebula.Windows/bin/${{ matrix.platform }}/Release/net10.0-windows10.0.19041.0/${{ matrix.rid }}/publish/
           if-no-files-found: error
           retention-days: 14
 
@@ -141,13 +144,16 @@ jobs:
       - name: Restore separate Personal x64
         run: dotnet restore src/Nebula.Windows/Nebula.Windows.csproj -p:NebulaEdition=Personal -p:Platform=x64 -r win-x64
 
-      - name: Build separate Personal x64
-        run: dotnet build src/Nebula.Windows/Nebula.Windows.csproj --configuration Release --no-restore -p:NebulaEdition=Personal -p:Platform=x64 -r win-x64
+      - name: Publish separate self-contained Personal x64
+        run: dotnet publish src/Nebula.Windows/Nebula.Windows.csproj --configuration Release --no-restore -p:NebulaEdition=Personal -p:Platform=x64 -r win-x64 --self-contained true
+      - name: Verify Personal app-local runtimes
+        shell: pwsh
+        run: ./build/VerifyRuntime.ps1 -Edition Personal -Rid win-x64 -Directory 'src/Nebula.Windows/bin-personal/x64/Release/net10.0-windows10.0.19041.0/win-x64/publish'
 
       - name: Verify separate Personal assembly and artwork
         shell: pwsh
         run: |
-          $root = 'src/Nebula.Windows/bin-personal/x64/Release/net10.0-windows10.0.19041.0/win-x64'
+          $root = 'src/Nebula.Windows/bin-personal/x64/Release/net10.0-windows10.0.19041.0/win-x64/publish'
           ./build/VerifyEdition.ps1 -Edition Personal -Directory $root
           ./build/RadioAssets.ps1 -Mode Verify -Directory (Join-Path $root 'Assets/RadioSkins')
           $brand = Join-Path $root 'Assets/Brand'
@@ -164,6 +170,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: rocky-media-center-personal-win-x64
-          path: src/Nebula.Windows/bin-personal/x64/Release/net10.0-windows10.0.19041.0/win-x64/
+          path: src/Nebula.Windows/bin-personal/x64/Release/net10.0-windows10.0.19041.0/win-x64/publish/
           if-no-files-found: error
           retention-days: 14

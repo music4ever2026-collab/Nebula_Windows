@@ -883,3 +883,12 @@ Run #41 auf f8c0c23 brach in allen drei Jobs im XamlCompiler ab (MSB3073 ohne De
 - [x] Ziel durch System-Dateidialog wählen; Hinweis auf möglicherweise enthaltene Zugangsdaten. Kein erneuter Netzwerkabruf; kein automatischer Upload; private Playlist-Verwaltung bleibt getrennt.
 - [x] Begrenzte, dateibasierte Ausgabe und synthetische Export-/Import-Tests ergänzt.
 - [ ] Automatische CI und echter Export-/Reimport-Test am Gerät prüfen. Es können nur bereits gespeicherte Stream-Adressen exportiert werden, nicht verloren gegangene ursprüngliche Listen-URLs oder nicht gespeicherte Zusatzheader. Abgelaufene Links werden durch Export nicht erneuert.
+
+
+### Erststart / portable Windows-Veröffentlichung (26.12.2026)
+- [x] #124 war auf CI-Ebene grün. Erster realer Start bei Andre fehlgeschlagen, zunächst .NET-Installationsaufforderung (erledigt), danach kurzer Defender-Hinweis und kein Fenster. Genaue zweite Ursache noch offen; Defender bleibt aktiv.
+- [x] Festgestellte Paketierungslücke: bisher frameworkabhängige Build-Ausgabe statt vollständiger .NET-/Windows-App-SDK-Laufzeiten. Alle vier Editionen jetzt als unverpackter, nicht getrimmter Self-contained-Publish-Ordner; vollständiges ZIP neu entpacken. Keine Paket-/Assembly- oder Datenpfadänderung.
+- [x] Verifikation der tatsächlichen veröffentlichten Laufzeitdateien, .NET-Runtimekonfiguration, nativen PE-Architektur und vorhandenen PRI-Ressourcen in bestehende automatische CI integriert. Bestehende Funktions-, Grafik- und Editionsprüfungen bleiben.
+- [x] Minimales lokales Startfehlerprotokoll in `%LOCALAPPDATA%/NEBULA/Windows/startup-error.txt` bzw. `PersonalWindows/startup-error.txt` für verwaltete Ausnahmen während App-Initialisierung oder Fenstereinrichtung. Nur Zeit, Phase, Ausnahmetyp, HRESULT; kein Nutzerinhalt.
+- [ ] Automatische CI und echter Start auf Windows-PC/Tablet prüfen. WebView2 Runtime für Browser und unterstützte Windows-Media-Codecs bleiben mögliche funktionsabhängige Systemvoraussetzungen; CI-Dateiprüfung ersetzt keinen Gerätetest.
+Quelle: [Microsoft – Self-contained Windows App SDK](https://learn.microsoft.com/en-gb/windows/apps/package-and-deploy/self-contained-deploy/deploy-self-contained-apps).

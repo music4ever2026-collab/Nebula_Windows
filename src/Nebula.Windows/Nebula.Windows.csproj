@@ -15,6 +15,12 @@
     <UseWinUI>true</UseWinUI>
     <EnableMsixTooling>false</EnableMsixTooling>
     <WindowsPackageType>None</WindowsPackageType>
+    <!-- Publish a portable folder on clean Windows PCs: both runtimes app-local.
+         Avoid trimming/single-file extraction for WinUI and native resources. -->
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishSingleFile>false</PublishSingleFile>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -44,23 +50,27 @@
     <!-- Branding is addressed by an absolute disk path, not by PRI. -->
     <None Remove="Assets/Brand/**" />
     <Content Remove="Assets/Brand/**" />
-    <Content Include="Assets/RadioSkins/*.png" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="Assets/RadioSkins/*.mp4" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets/RadioSkins/*.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets/RadioSkins/*.mp4" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.250907003" />
     <PackageReference Include="SharpZipLib" Version="[1.4.2]" />
     <PackageReference Include="SharpCompress" Version="[0.50.12]" />
     <PackageReference Include="NAudio.Wasapi" Version="[3.4.0]" />
     <PackageReference Include="NAudio.Core" Version="[3.4.0]" />
-    <Content Include="../../THIRD_PARTY_NOTICES/NAudio-LICENSE.txt" Link="THIRD_PARTY_NOTICES/NAudio-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../THIRD_PARTY_NOTICES/NAudio-LICENSE.txt" Link="THIRD_PARTY_NOTICES/NAudio-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <PackageReference Include="HtmlAgilityPack" Version="[1.13.2]" />
-    <Content Include="../../THIRD_PARTY_NOTICES/HtmlAgilityPack-LICENSE.txt" Link="THIRD_PARTY_NOTICES/HtmlAgilityPack-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="../../THIRD_PARTY_NOTICES/SharpCompress-LICENSE.txt" Link="THIRD_PARTY_NOTICES/SharpCompress-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="../../THIRD_PARTY_NOTICES/SharpZipLib-LICENSE.txt" Link="THIRD_PARTY_NOTICES/SharpZipLib-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../THIRD_PARTY_NOTICES/HtmlAgilityPack-LICENSE.txt" Link="THIRD_PARTY_NOTICES/HtmlAgilityPack-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../THIRD_PARTY_NOTICES/SharpCompress-LICENSE.txt" Link="THIRD_PARTY_NOTICES/SharpCompress-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../THIRD_PARTY_NOTICES/SharpZipLib-LICENSE.txt" Link="THIRD_PARTY_NOTICES/SharpZipLib-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <!-- Keep the identical standalone artwork next to the executable, without
        duplicate WinUI PRI Content entries. ApplicationIcon remains embedded. -->
   <Target Name="CopyNebulaBrandArtwork" AfterTargets="Build">
     <MakeDir Directories="$(TargetDir)Assets/Brand" />
     <Copy SourceFiles="$(MSBuildProjectDirectory)/Assets/Brand/NEBULA.ico;$(MSBuildProjectDirectory)/Assets/Brand/NEBULA.png" DestinationFolder="$(TargetDir)Assets/Brand" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="PublishNebulaBrandArtwork" AfterTargets="Publish">
+    <MakeDir Directories="$(PublishDir)Assets/Brand" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)/Assets/Brand/NEBULA.ico;$(MSBuildProjectDirectory)/Assets/Brand/NEBULA.png" DestinationFolder="$(PublishDir)Assets/Brand" SkipUnchangedFiles="true" />
   </Target>
 </Project>
