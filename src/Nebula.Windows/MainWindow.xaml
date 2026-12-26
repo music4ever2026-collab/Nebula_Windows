@@ -520,6 +520,18 @@
     </Expander>
     <Button x:Uid="SettingsSleepButton" Click="SettingsSleep_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" MinHeight="48"/>
     <TextBlock x:Uid="SettingsAppGroup" FontSize="22" FontWeight="SemiBold" Margin="4,14,0,4"/>
+    <Expander x:Name="SettingsWeatherExpander" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False">
+      <Expander.Header><TextBlock x:Uid="WeatherHeading" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/></Expander.Header>
+      <StackPanel Spacing="8" Padding="8">
+        <CheckBox x:Name="WeatherEnabled" x:Uid="WeatherEnable" Click="WeatherEnabled_Click" MinHeight="44"/>
+        <TextBlock x:Name="WeatherPlaceLabel" FontSize="16" TextWrapping="Wrap"/>
+        <Button x:Uid="WeatherChoosePlace" Click="WeatherPlace_Click" MinHeight="44" HorizontalAlignment="Stretch"/>
+        <ComboBox x:Name="WeatherInterval" x:Uid="WeatherRefresh" HorizontalAlignment="Stretch" MinHeight="44" SelectionChanged="WeatherInterval_Changed"/>
+        <TextBlock x:Uid="WeatherPrivacyHint" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+        <StackPanel Orientation="Horizontal" Spacing="6"><HyperlinkButton Content="Open-Meteo" NavigateUri="https://open-meteo.com/" Padding="4"/><HyperlinkButton Content="GeoNames" NavigateUri="https://www.geonames.org/" Padding="4"/></StackPanel>
+        <TextBlock x:Name="WeatherSettingsStatus" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Expander>
         <Expander x:Name="SettingsLanguageExpander" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False" >
       <Expander.Header><TextBlock x:Uid="SettingsLanguage" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/></Expander.Header>
       <StackPanel Spacing="10" Padding="8"><ComboBox x:Name="LanguageSelector" MinWidth="260" SelectedValuePath="Tag" SelectionChanged="LanguageSelector_SelectionChanged"><ComboBoxItem x:Uid="LanguageGerman" Tag="de-DE"/><ComboBoxItem x:Uid="LanguageEnglish" Tag="en-US"/><ComboBoxItem x:Uid="LanguageArabic" Tag="ar"/><ComboBoxItem x:Uid="LanguageFrench" Tag="fr"/><ComboBoxItem x:Uid="LanguageTurkish" Tag="tr"/><ComboBoxItem x:Uid="LanguageAmharic" Tag="am"/><ComboBoxItem x:Uid="LanguageRussian" Tag="ru"/><ComboBoxItem x:Uid="LanguageChechen" Tag="ce"/><ComboBoxItem x:Uid="LanguagePersian" Tag="fa"/><ComboBoxItem x:Uid="LanguageLatvian" Tag="lv"/></ComboBox><TextBlock x:Uid="SettingsLanguageHint" TextWrapping="Wrap" Opacity="0.75"/><TextBlock x:Uid="SettingsLanguageRestartHint" TextWrapping="Wrap" Opacity="0.75"/><TextBlock x:Name="LanguageSettingsStatus" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}"/></StackPanel>
@@ -589,8 +601,14 @@
 </ScrollViewer>
 </Grid></NavigationView>
 <Grid x:Name="WindowFullscreenBar" Grid.Row="0" ColumnSpacing="8" Padding="12,4" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
-  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
   <StackPanel VerticalAlignment="Center" Spacing="3"><TextBlock x:Name="WindowHeaderBrand" Text="Rocky Media Center" Foreground="{ThemeResource NebulaAccentBrush}" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="WindowPresentationError" VerticalAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed"/></StackPanel>
   <Button x:Name="WindowFullscreenButton" Grid.Column="1" MinHeight="44" Padding="10,4" HorizontalAlignment="Right" Click="WindowFullscreen_Click"/>
+  <StackPanel x:Name="WeatherHeader" Grid.Column="2" Visibility="Collapsed" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" FlowDirection="LeftToRight">
+    <HyperlinkButton x:Name="WeatherSourceLink" NavigateUri="https://open-meteo.com/" Padding="2,0" Visibility="Collapsed" VerticalAlignment="Center">
+      <StackPanel Spacing="0"><StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center"><TextBlock x:Name="WeatherIcon" FontSize="20" VerticalAlignment="Center"/><TextBlock x:Name="WeatherTemperature" FontSize="17" VerticalAlignment="Center"/></StackPanel><TextBlock Text="Open-Meteo" FontSize="10" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/></StackPanel>
+    </HyperlinkButton>
+    <TextBlock x:Name="WeatherClock" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{ThemeResource NebulaAccentBrush}"/>
+  </StackPanel>
 </Grid>
 </Grid></Window>

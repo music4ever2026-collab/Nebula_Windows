@@ -70,6 +70,8 @@ public sealed partial class MainWindow : Window
         App.StartupStage="MainWindow.InitializePersonalEdition";
         InitializePersonalEdition();
 #endif
+        App.StartupStage="MainWindow.WeatherStatus";
+        InitializeWeatherStatus();
         App.StartupStage="MainWindow.Home";
         RadioPlaybackStatus.Text = _resources.GetString("RadioPlaybackReady");
         AppNavigation.SelectedItem = AppNavigation.MenuItems[0];
@@ -134,6 +136,7 @@ public sealed partial class MainWindow : Window
         UpdatePersonalPage(page);
 #endif
         ApplyStandardShellSpacing();
+        UpdateWeatherHeader();
     }
 
     private async void RadioSearchButton_Click(object sender, RoutedEventArgs e) => await SearchRadioStations();

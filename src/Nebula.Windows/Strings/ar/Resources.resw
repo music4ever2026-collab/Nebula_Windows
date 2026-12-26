@@ -563,4 +563,16 @@
   <data name="MusicPlaySelection.Content" xml:space="preserve"><value>تشغيل التحديد</value></data>
   <data name="MusicPrevious" xml:space="preserve"><value>المقطع السابق</value></data>
   <data name="MusicNext" xml:space="preserve"><value>المقطع التالي</value></data>
+  <data name="WeatherHeading.Text" xml:space="preserve"><value>الطقس والساعة</value></data>
+  <data name="WeatherEnable.Content" xml:space="preserve"><value>إظهار الطقس في القوائم</value></data>
+  <data name="WeatherChoosePlace.Content" xml:space="preserve"><value>اختيار الموقع</value></data>
+  <data name="WeatherRefresh.Header" xml:space="preserve"><value>فترة التحديث</value></data>
+  <data name="WeatherPrivacyHint.Text" xml:space="preserve"><value>خدمة Open-Meteo مجانية للاستخدام غير التجاري. يُرسل فقط بحثك وإحداثيات المدينة المختارة؛ دون GPS.</value></data>
+  <data name="WeatherNoPlace" xml:space="preserve"><value>لم يتم اختيار موقع</value></data>
+  <data name="WeatherSaveError" xml:space="preserve"><value>تعذر حفظ إعدادات الطقس.</value></data>
+  <data name="WeatherUnavailable" xml:space="preserve"><value>بيانات الطقس أو البحث عن الموقع غير متاحة حاليًا.</value></data>
+  <data name="WeatherMinutes" xml:space="preserve"><value>{0} دقيقة</value></data>
+  <data name="WeatherSearchPlace" xml:space="preserve"><value>مدينة أو مكان</value></data>
+  <data name="WeatherSearch" xml:space="preserve"><value>بحث</value></data>
+  <data name="WeatherNoResults" xml:space="preserve"><value>لم يتم العثور على مواقع مطابقة.</value></data>
 </root>

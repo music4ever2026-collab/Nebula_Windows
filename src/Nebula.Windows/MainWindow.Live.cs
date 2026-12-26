@@ -170,6 +170,7 @@ public sealed partial class MainWindow
             LiveStatus.Text = "";
             var session=new LivePlaybackSession(new Uri(_liveStation.Sources[index].Url));
             _livePlayback.Own(session);
+            UpdateWeatherHeader();
             // Create the view and native player only for an explicitly selected source.
             session.View=new MediaPlayerElement {AreTransportControlsEnabled=true,AutoPlay=false,Stretch=Microsoft.UI.Xaml.Media.Stretch.Uniform};
             session.View.SetMediaPlayer(session.Player);
@@ -238,6 +239,7 @@ public sealed partial class MainWindow
         finally
         {
             try{LiveVideoHost.Children.Clear();}catch(Exception){}
+            UpdateWeatherHeader();
         }
     }
 

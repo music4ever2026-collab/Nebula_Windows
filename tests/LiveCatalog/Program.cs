@@ -1837,11 +1837,40 @@ Check(movieUiSource.Contains("MoviePageSize=24")&&movieUiSource.Contains("Take(M
 Check(movieUiSource.Contains("await PlayDivxAsync(movie,true)")&&movieDivxSource.Contains("WatchMovie(current,position,duration,forceMovie)")&&
     movieDivxSource.Contains("WatchMovie(actual,0,")&&movieDivxSource.Contains("movieSelection&&(actual.Bytes!=video.Bytes"),"movie shelf reuses DivX with identity check and actual playback checkpoint");
 var literalResourceKeys=PublicProjectFiles("*.cs").SelectMany(file=>System.Text.RegularExpressions.Regex.Matches(
-    File.ReadAllText(file),"""\b(?:GetString|T|t|CockpitT|MT)\("([A-Za-z0-9._]+)"\)""").Cast<System.Text.RegularExpressions.Match>().Select(m=>m.Groups[1].Value)).ToHashSet(StringComparer.Ordinal);
+    File.ReadAllText(file),"""\b(?:GetString|T|t|CockpitT|MT)\("([A-Za-z0-9._/]+)"\)""").Cast<System.Text.RegularExpressions.Match>().Select(m=>m.Groups[1].Value.Replace('/','.'))).ToHashSet(StringComparer.Ordinal);
 var movieResourceKeys=System.Text.RegularExpressions.Regex.Matches(movieUiSource,"""\b(?:Command|Item)\("([A-Za-z0-9._]+)",[^\n]*""").Cast<System.Text.RegularExpressions.Match>().Select(m=>m.Groups[1].Value);
 var dynamicResourceKeys=new[]{"MusicTracks","MusicArtists","MusicAlbums","MusicFolders","MusicFavorites","WebKindStream","WebKindVideo","WebKindAudio",
     "GroupGerman","GroupEnglish","GroupFrench","GroupSpanish","GroupItalian","GroupDutch","GroupPolish","GroupTurkish","GroupRussian","GroupPortuguese","GroupArabic","GroupOther"};
 Check(literalResourceKeys.Count>=263&&literalResourceKeys.Concat(dynamicResourceKeys).Concat(movieResourceKeys).All(englishKeys.Contains),"actual literal UI and dynamic group/media resource keys resolve");
+
+// Offline weather fixtures only; no real user location or network API request.
+Check(WeatherHeaderPolicy.Visible(false,false,false,false,false,false)&&!WeatherHeaderPolicy.Visible(true,false,false,false,false,false)&&!WeatherHeaderPolicy.Visible(false,false,true,false,false,false)&&!WeatherHeaderPolicy.Visible(false,false,false,true,false,false)&&!WeatherHeaderPolicy.Visible(false,false,false,false,true,false)&&!WeatherHeaderPolicy.Visible(false,false,false,false,false,true),"weather header only in app menus and never focused media/private");
+var weatherNow=new DateTimeOffset(2026,12,26,9,0,0,TimeSpan.Zero);
+var weatherPlace=new WeatherPlace("Test City","Test Region","Test Country",51.123456,7.987654);
+Check(!WeatherPreferences.Default.Enabled&&WeatherPreferences.Default.RefreshMinutes==30&&new WeatherPreferences(true,99,weatherPlace).Normalize().RefreshMinutes==30,"weather default is opt-in and interval validated");
+Check(new WeatherPreferences(true,15,weatherPlace with{Latitude=double.NaN}).Normalize().Place==null&&WeatherPreferences.Intervals.SequenceEqual(new[]{15,30,60}),"weather invalid coordinates rejected; three intervals");
+var forecastUri=WeatherApi.ForecastUri(weatherPlace);
+Check(forecastUri.Scheme=="https"&&forecastUri.Host=="api.open-meteo.com"&&forecastUri.Query.Contains("latitude=51.1235")&&forecastUri.Query.Contains("current=temperature_2m,weather_code,is_day")&&!forecastUri.Query.Contains("Test"),"weather request contains only rounded coordinates, current variables, no place name");
+var searchUri=WeatherApi.SearchUri("City & Country","de-DE");
+Check(searchUri.Host=="geocoding-api.open-meteo.com"&&searchUri.Query.Contains("name=City%20%26%20Country")&&searchUri.Query.Contains("language=de"),"weather selected query escaped and language applied");
+byte[] weatherJson=System.Text.Encoding.UTF8.GetBytes(System.Text.Json.JsonSerializer.Serialize(new{current=new{temperature_2m=4.2,weather_code=61,is_day=1,time=weatherNow.ToUnixTimeSeconds()}}));
+var measuredWeather=WeatherApi.ParseForecast(weatherJson,weatherNow);
+Check(measuredWeather.Kind==WeatherKind.Rain&&measuredWeather.Icon=="🌧"&&measuredWeather.Temperature(System.Globalization.CultureInfo.InvariantCulture)=="4 °C","weather parses actual rain code and rounded Celsius");
+Check((measuredWeather with{Code=0,Day=false}).Icon=="☾"&&(measuredWeather with{Code=75}).Kind==WeatherKind.Snow&&(measuredWeather with{Code=95}).Kind==WeatherKind.Thunder&&(measuredWeather with{Code=45}).Kind==WeatherKind.Fog,"weather condition icons include night snow thunder and fog");
+Check(measuredWeather.Fresh(weatherNow.AddMinutes(29),30)&&!measuredWeather.Fresh(weatherNow.AddMinutes(46),30)&&WeatherApi.Due(weatherNow.AddMinutes(30),weatherNow,30)&&!WeatherApi.Due(weatherNow.AddMinutes(29),weatherNow,30),"weather freshness and interval throttle");
+try{WeatherApi.ParseForecast(weatherJson,weatherNow.AddHours(3));throw new Exception("Stale weather accepted");}
+catch(InvalidDataException){Check(true,"weather stale API observation rejected");}
+var places=WeatherApi.ParsePlaces(System.Text.Encoding.UTF8.GetBytes("{\"results\":[{\"name\":\"A\",\"latitude\":12.5,\"longitude\":4.3,\"admin1\":\"R\",\"country\":\"C\"},{\"name\":\"A\",\"latitude\":12.5,\"longitude\":4.3,\"admin1\":\"R\",\"country\":\"C\"},{\"name\":\"Invalid\",\"latitude\":120,\"longitude\":4}]}"));
+Check(places.Count==1&&places[0].Label=="A · R · C","weather geocoding validates and deduplicates results");
+var weatherDir=Directory.CreateTempSubdirectory("rmc-weather-");
+try
+{
+    var weatherFile=Path.Combine(weatherDir.FullName,"weather.json");
+    Check(WeatherPreferenceStore.Read(weatherFile)==WeatherPreferences.Default,"weather missing preference stays opt-in");
+    var savedWeather=new WeatherPreferences(true,60,weatherPlace);WeatherPreferenceStore.Save(weatherFile,savedWeather);
+    Check(WeatherPreferenceStore.Read(weatherFile)==savedWeather,"weather configured location and interval persist locally");
+}
+finally{weatherDir.Delete(true);}
 
 sealed class RadioFixtureNonSeekStream(byte[] data):MemoryStream(data)
 {
@@ -1871,3 +1900,4 @@ sealed class EqFixtureWave : NAudio.Wave.IWaveProvider
     }
     public int Read(byte[] buffer,int offset,int count)=>Read(buffer.AsSpan(offset,count));
 }
+

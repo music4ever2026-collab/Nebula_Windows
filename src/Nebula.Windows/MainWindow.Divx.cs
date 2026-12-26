@@ -171,6 +171,7 @@ public sealed partial class MainWindow : Window
             if(_web!=null)CloseWeb();
             var player=new MediaPlayer{Volume=VideoTransportMath.Volume(_videoVolume),AutoPlay=false};
             _videoPlayer=player;_videoCurrent=actual;_videoOpened=false;_moviePlayback=movieSelection;
+            UpdateWeatherHeader();
             // Native controls are constructed only when a local video is opened.
             // Use existing explicit desktop fullscreen controls, not UWP full-window.
             AttachNativeView(DivxMediaHost,ref _divxMediaView,player,()=>new MediaTransportControls
@@ -413,6 +414,7 @@ public sealed partial class MainWindow : Window
         SaveVideoResume(true);
         var player=_videoPlayer;var source=_videoSource;
         _videoPlayer=null;_videoSource=null;_videoCurrent=null;_videoOpened=false;_moviePlayback=false;_videoFailedFile=null;
+        UpdateWeatherHeader();
         if(player!=null)
         {
             try{_videoVolume=VideoTransportMath.Volume(player.Volume);}catch(Exception){}

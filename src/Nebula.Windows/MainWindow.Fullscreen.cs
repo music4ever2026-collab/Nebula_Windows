@@ -52,6 +52,7 @@ public sealed partial class MainWindow : Window
         WindowFullscreenButton.Content=label;
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(WindowFullscreenButton,label);
         ToolTipService.SetToolTip(WindowFullscreenButton,label);
+        UpdateWeatherHeader();
     }
     private bool ApplyWindowPresentation()
     {

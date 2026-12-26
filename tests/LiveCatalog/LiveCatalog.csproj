@@ -18,6 +18,7 @@
     <Compile Include="../../src/Nebula.Windows/BrowserOriginalSource.cs" Link="BrowserOriginalSource.cs" />
     <Compile Include="../../src/Nebula.Windows/DeferredSetup.cs" Link="DeferredSetup.cs" />
     <Compile Include="../../src/Nebula.Windows/BoundedPreferences.cs" Link="BoundedPreferences.cs" />
+    <Compile Include="../../src/Nebula.Windows/WeatherStatus.cs" Link="WeatherStatus.cs" />
     <Compile Include="../../src/Nebula.Windows/PublicBackupStore.cs" Link="PublicBackupStore.cs" />
     <Compile Include="../../src/Nebula.Windows/PublicBackupStartupScope.cs" Link="PublicBackupStartupScope.cs" />
     <Compile Include="../../src/Nebula.Windows/PublicDiagnosticLog.cs" Link="PublicDiagnosticLog.cs" />

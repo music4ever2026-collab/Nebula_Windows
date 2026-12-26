@@ -563,4 +563,16 @@
   <data name="MusicPlaySelection.Content" xml:space="preserve"><value>Auswahl abspielen</value></data>
   <data name="MusicPrevious" xml:space="preserve"><value>Vorheriger Titel</value></data>
   <data name="MusicNext" xml:space="preserve"><value>Nächster Titel</value></data>
+  <data name="WeatherHeading.Text" xml:space="preserve"><value>Wetter &amp; Uhrzeit</value></data>
+  <data name="WeatherEnable.Content" xml:space="preserve"><value>Wetter im Menü anzeigen</value></data>
+  <data name="WeatherChoosePlace.Content" xml:space="preserve"><value>Ort auswählen</value></data>
+  <data name="WeatherRefresh.Header" xml:space="preserve"><value>Aktualisierungsintervall</value></data>
+  <data name="WeatherPrivacyHint.Text" xml:space="preserve"><value>Kostenloser Open-Meteo-Dienst für nicht kommerzielle Nutzung. Nur deine Ortssuche und die gewählten Stadtkoordinaten werden gesendet; kein GPS.</value></data>
+  <data name="WeatherNoPlace" xml:space="preserve"><value>Kein Ort gewählt</value></data>
+  <data name="WeatherSaveError" xml:space="preserve"><value>Wettereinstellungen konnten nicht gespeichert werden.</value></data>
+  <data name="WeatherUnavailable" xml:space="preserve"><value>Wetterdaten oder Ortssuche derzeit nicht verfügbar.</value></data>
+  <data name="WeatherMinutes" xml:space="preserve"><value>{0} Minuten</value></data>
+  <data name="WeatherSearchPlace" xml:space="preserve"><value>Stadt oder Ort</value></data>
+  <data name="WeatherSearch" xml:space="preserve"><value>Suchen</value></data>
+  <data name="WeatherNoResults" xml:space="preserve"><value>Keine passenden Orte gefunden.</value></data>
 </root>
