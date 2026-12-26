@@ -575,4 +575,5 @@
   <data name="WeatherSearchPlace" xml:space="preserve"><value>Ville ou lieu</value></data>
   <data name="WeatherSearch" xml:space="preserve"><value>Rechercher</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>Aucun lieu correspondant.</value></data>
+  <data name="CommanderTargetHint" xml:space="preserve"><value>Ouvrez un autre dossier de destination dans le second volet pour copier ou déplacer.</value></data>
 </root>

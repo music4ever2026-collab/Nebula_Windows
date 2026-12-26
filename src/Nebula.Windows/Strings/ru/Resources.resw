@@ -575,4 +575,5 @@
   <data name="WeatherSearchPlace" xml:space="preserve"><value>Город или место</value></data>
   <data name="WeatherSearch" xml:space="preserve"><value>Поиск</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>Подходящих мест не найдено.</value></data>
+  <data name="CommanderTargetHint" xml:space="preserve"><value>Для копирования или перемещения откройте другую папку назначения во второй панели.</value></data>
 </root>

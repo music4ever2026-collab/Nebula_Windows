@@ -575,4 +575,5 @@
   <data name="WeatherSearchPlace" xml:space="preserve"><value>Pilsēta vai vieta</value></data>
   <data name="WeatherSearch" xml:space="preserve"><value>Meklēt</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>Nav atrasta atbilstoša vieta.</value></data>
+  <data name="CommanderTargetHint" xml:space="preserve"><value>Lai kopētu vai pārvietotu, otrā rūtī atveriet citu mērķa mapi.</value></data>
 </root>

@@ -18,6 +18,9 @@ public sealed partial class MainWindow
         CommanderRenameAction.IsEnabled=hasSource&&selected.Length==1&&MutableSelection(selected);
         CommanderCopyAction.IsEnabled=hasSource&&hasTarget&&MutableSelection(selected);
         CommanderMoveAction.IsEnabled=CommanderCopyAction.IsEnabled;
+        bool needTarget=hasSource&&MutableSelection(selected)&&!hasTarget;
+        CommanderTransferHint.Text=needTarget?_resources.GetString("CommanderTargetHint"):string.Empty;
+        CommanderTransferHint.Visibility=needTarget?Visibility.Visible:Visibility.Collapsed;
         CommanderRecycleAction.IsEnabled=hasSource&&MutableSelection(selected);
         CommanderNewFolderAction.IsEnabled=hasSource;
         // ZIP creation/extraction may safely target the same directory if the chosen name is new.

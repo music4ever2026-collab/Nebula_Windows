@@ -575,4 +575,5 @@
   <data name="WeatherSearchPlace" xml:space="preserve"><value>Şehir veya yer</value></data>
   <data name="WeatherSearch" xml:space="preserve"><value>Ara</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>Eşleşen konum bulunamadı.</value></data>
+  <data name="CommanderTargetHint" xml:space="preserve"><value>Kopyalamak veya taşımak için diğer bölmede farklı bir hedef klasör açın.</value></data>
 </root>

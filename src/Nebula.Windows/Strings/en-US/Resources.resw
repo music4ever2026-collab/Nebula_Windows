@@ -575,4 +575,5 @@
   <data name="WeatherSearchPlace" xml:space="preserve"><value>City or town</value></data>
   <data name="WeatherSearch" xml:space="preserve"><value>Search</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>No matching locations found.</value></data>
+  <data name="CommanderTargetHint" xml:space="preserve"><value>Open a different destination folder in the other pane to copy or move.</value></data>
 </root>

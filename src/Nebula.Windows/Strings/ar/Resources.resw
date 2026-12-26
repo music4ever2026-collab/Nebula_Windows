@@ -575,4 +575,5 @@
   <data name="WeatherSearchPlace" xml:space="preserve"><value>مدينة أو مكان</value></data>
   <data name="WeatherSearch" xml:space="preserve"><value>بحث</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>لم يتم العثور على مواقع مطابقة.</value></data>
+  <data name="CommanderTargetHint" xml:space="preserve"><value>افتح مجلد وجهة مختلفًا في اللوحة الأخرى للنسخ أو النقل.</value></data>
 </root>

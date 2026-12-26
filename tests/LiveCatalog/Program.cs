@@ -1835,6 +1835,11 @@ try
 }
 finally{movieFixture.Delete(true);}
 
+Check(new CommanderEntry("folder","Folder",true,false,0,DateTime.MinValue).CanOpenFolder&&
+    new CommanderEntry("parent","..",true,false,0,DateTime.MinValue,true).CanOpenFolder&&
+    !new CommanderEntry("link","Link",true,true,0,DateTime.MinValue).CanOpenFolder&&
+    !new CommanderEntry("file","File",false,false,0,DateTime.MinValue).CanOpenFolder,
+    "commander inline open is available for folders and parent, never files or links");
 var settingsDocument=System.Xml.Linq.XDocument.Load(Path.Combine(resourceProjectDir,"MainWindow.xaml"));
 var settingsRoot=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="SettingsContent");
 var settingsExpanders=settingsRoot.Descendants().Where(n=>n.Name.LocalName=="Expander").ToArray();

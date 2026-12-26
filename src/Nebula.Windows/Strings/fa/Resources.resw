@@ -575,4 +575,5 @@
   <data name="WeatherSearchPlace" xml:space="preserve"><value>شهر یا مکان</value></data>
   <data name="WeatherSearch" xml:space="preserve"><value>جستجو</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>مکان منطبقی پیدا نشد.</value></data>
+  <data name="CommanderTargetHint" xml:space="preserve"><value>برای کپی یا جابه‌جایی، در پنجرهٔ دیگر پوشهٔ مقصد متفاوتی باز کنید.</value></data>
 </root>

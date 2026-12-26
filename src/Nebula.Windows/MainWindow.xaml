@@ -303,16 +303,18 @@
   <Grid.Resources>
     <DataTemplate x:Key="CommanderEntryTemplate">
       <Grid ColumnSpacing="8" Padding="4">
-        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
         <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="{Binding Glyph}" Foreground="#00A8FF" FontSize="20"/>
         <StackPanel Grid.Column="1" Spacing="2">
           <TextBlock Text="{Binding Name}" FontSize="16" TextWrapping="Wrap" Foreground="White"/>
           <TextBlock Text="{Binding Details}" FontSize="12" TextWrapping="Wrap" Foreground="#9AA9B8"/>
         </StackPanel>
+        <Button Grid.Column="2" Content="›" Tag="{Binding}" IsEnabled="{Binding CanOpenFolder}" MinHeight="44" MinWidth="44"
+            AutomationProperties.Name="{Binding Name}" ToolTipService.ToolTip="{Binding Name}" Click="CommanderFolderRowOpen_Click"/>
       </Grid>
     </DataTemplate>
   </Grid.Resources>
-  <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <ScrollViewer x:Name="CommanderPaneScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
   <Grid x:Name="CommanderPaneLayout" Height="500" ColumnSpacing="8">
     <Grid.ColumnDefinitions><ColumnDefinition x:Name="CommanderLeftColumn" Width="*"/><ColumnDefinition x:Name="CommanderRightColumn" Width="*"/></Grid.ColumnDefinitions>
@@ -337,7 +339,8 @@
       <Button x:Name="CommanderExitAction" x:Uid="CommanderExitAction" Click="CommanderExitAction_Click"><Button.KeyboardAccelerators><KeyboardAccelerator Key="F10"/></Button.KeyboardAccelerators></Button>
     </StackPanel>
   </ScrollViewer>
-  <TextBlock Grid.Row="2" x:Name="CommanderOperationStatus" TextWrapping="Wrap" Foreground="#9AA9B8"/>
+  <TextBlock Grid.Row="2" x:Name="CommanderTransferHint" TextWrapping="Wrap" Foreground="#69C9FF" Visibility="Collapsed"/>
+  <TextBlock Grid.Row="3" x:Name="CommanderOperationStatus" TextWrapping="Wrap" Foreground="#9AA9B8"/>
 </Grid>
 <Grid Grid.Row="1" x:Name="BrowserContent" Visibility="Collapsed" RowSpacing="6">
   <Grid.RowDefinitions>

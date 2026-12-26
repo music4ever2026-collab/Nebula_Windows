@@ -101,6 +101,25 @@ public sealed partial class MainWindow
         p.Sort.SelectionChanged+=(_,_)=>{ActivateCommander(p);RenderCommander(p);};
         p.Direction.Click+=(_,_)=>{ActivateCommander(p);p.Descending=!p.Descending;p.Direction.Content=p.Descending?"↓":"↑";RenderCommander(p);};
         p.Files.ItemTemplate=(DataTemplate)CommanderContent.Resources["CommanderEntryTemplate"];
+        var itemStyle=new Style(typeof(ListViewItem));
+        itemStyle.Setters.Add(new Setter(Control.HorizontalContentAlignmentProperty,HorizontalAlignment.Stretch));
+        p.Files.ItemContainerStyle=itemStyle;
+        p.Files.AddHandler(UIElement.DoubleTappedEvent,new Microsoft.UI.Xaml.Input.DoubleTappedEventHandler(async(_,e)=>
+        {
+            // Resolve the clicked row itself, not a stale or multiple selection.
+            // The multi-select checkbox area remains selection-only.
+            for(var node=e.OriginalSource as DependencyObject;node!=null&&!ReferenceEquals(node,p.Files);node=VisualTreeHelper.GetParent(node))
+            {
+                if(node is Button or CheckBox)return;
+                if(node is ListViewItem container&&container.Content is CommanderEntry clicked)
+                {
+                    var point=e.GetPosition(container);
+                    bool selector=container.FlowDirection==FlowDirection.RightToLeft?point.X>container.ActualWidth-44:point.X<44;
+                    if(selector||clicked.IsLink)return;
+                    e.Handled=true;await OpenCommanderEntry(p,clicked);return;
+                }
+            }
+        }),true);
         p.Files.SelectionChanged+=(_,e)=>
         {
             if(_commanderSelectionChanging)return;
@@ -263,9 +282,23 @@ public sealed partial class MainWindow
         catch(Exception){if(_commanderPage&&!_commanderClosing)p.Status.Text=_resources.GetString("CommanderReadError");}
         finally{_commanderDialog=false;if(!_commanderClosing)UpdateAllCommanderButtons();}
     }
-    private async Task OpenCommanderEntry(CommanderPane p)
+    private async void CommanderFolderRowOpen_Click(object sender,RoutedEventArgs args)
     {
-        if(!_commanderPage||_commanderDialog||p.Load!=null||p.Files.SelectedItems.Count!=1||p.Files.SelectedItems[0] is not CommanderEntry entry)return;
+        if(sender is not Button{Tag:CommanderEntry{CanOpenFolder:true} entry} button)return;
+        for(var node=VisualTreeHelper.GetParent(button);node!=null;node=VisualTreeHelper.GetParent(node))
+            if(node is ListView view)
+            {
+                var pane=_commander.FirstOrDefault(x=>ReferenceEquals(x.Files,view));
+                if(pane!=null)await OpenCommanderEntry(pane,entry);
+                return;
+            }
+    }
+    private Task OpenCommanderEntry(CommanderPane p)
+        =>p.Files.SelectedItems.Count==1&&p.Files.SelectedItems[0] is CommanderEntry entry
+            ?OpenCommanderEntry(p,entry):Task.CompletedTask;
+    private async Task OpenCommanderEntry(CommanderPane p,CommanderEntry entry)
+    {
+        if(!_commanderPage||_commanderClosing||_commanderDialog||p.Load!=null||!p.Files.Items.Contains(entry))return;
         ActivateCommander(p);
         if(entry.IsLink)return;
         if(entry.IsFolder){await LoadCommanderAsync(p,entry.FullPath);return;}

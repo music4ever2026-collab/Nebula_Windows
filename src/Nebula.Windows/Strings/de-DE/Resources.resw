@@ -575,4 +575,5 @@
   <data name="WeatherSearchPlace" xml:space="preserve"><value>Stadt oder Ort</value></data>
   <data name="WeatherSearch" xml:space="preserve"><value>Suchen</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>Keine passenden Orte gefunden.</value></data>
+  <data name="CommanderTargetHint" xml:space="preserve"><value>Zum Kopieren oder Verschieben im anderen Fenster einen anderen Zielordner öffnen.</value></data>
 </root>

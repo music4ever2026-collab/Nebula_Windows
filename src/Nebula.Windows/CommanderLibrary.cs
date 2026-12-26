@@ -6,6 +6,7 @@ namespace Nebula.Windows;
 public enum CommanderSort { Name, Size, Date, Type }
 public sealed record CommanderEntry(string FullPath,string Name,bool IsFolder,bool IsLink,long Bytes,DateTime ModifiedUtc,bool IsParent=false)
 {
+    public bool CanOpenFolder=>IsFolder&&!IsLink;
     public string Glyph=>IsParent?"\uE72B":IsLink?"\uE71B":IsFolder?"\uE8B7":"\uE8A5";
     public string Details=>IsParent?"":string.Join(" · ",new[]{IsFolder||IsLink?"":Bytes.ToString("N0",CultureInfo.CurrentCulture)+" B",ModifiedUtc==DateTime.MinValue?"":ModifiedUtc.ToLocalTime().ToString("g",CultureInfo.CurrentCulture)}.Where(s=>s.Length>0));
 }

@@ -575,4 +575,5 @@
   <data name="WeatherSearchPlace" xml:space="preserve"><value>ГӀала я меттиг</value></data>
   <data name="WeatherSearch" xml:space="preserve"><value>Лахар</value></data>
   <data name="WeatherNoResults" xml:space="preserve"><value>ЙогӀу меттиг ца карийра.</value></data>
+  <data name="CommanderTargetHint" xml:space="preserve"><value>Язйан я дӀакхачо вукху корахь кхин целеви папка елла.</value></data>
 </root>
