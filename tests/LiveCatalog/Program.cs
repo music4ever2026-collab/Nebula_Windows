@@ -1822,7 +1822,9 @@ finally{movieFixture.Delete(true);}
 var settingsDocument=System.Xml.Linq.XDocument.Load(Path.Combine(resourceProjectDir,"MainWindow.xaml"));
 var settingsRoot=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="SettingsContent");
 var settingsExpanders=settingsRoot.Descendants().Where(n=>n.Name.LocalName=="Expander").ToArray();
-Check(settingsExpanders.Length==5&&settingsExpanders.All(n=>(string?)n.Attribute("IsExpanded")=="False"),"settings groups are compact by default while retaining expandable content");
+var expectedSettingsGroups=new[]{"SettingsPlaylistExpander","SettingsAlarmExpander","SettingsWeatherExpander","SettingsLanguageExpander","SettingsDiagnosticExpander","SettingsBackupExpander"};
+Check(settingsExpanders.Select(n=>(string?)n.Attribute(xamlNamespace+"Name")).SequenceEqual(expectedSettingsGroups)&&
+    settingsExpanders.All(n=>(string?)n.Attribute("IsExpanded")=="False"),"all six settings groups including weather are compact by default while retaining expandable content");
 Check(settingsDocument.Descendants().Count(n=>(string?)n.Attribute(xamlNamespace+"Name")=="PlaylistEditorPanel")==1&&
     settingsDocument.Descendants().Count(n=>(string?)n.Attribute(xamlNamespace+"Name")=="PlaylistControls")==1&&
     settingsRoot.Descendants().Count(n=>(string?)n.Attribute(xamlNamespace+"Name")=="SettingsPlaylistHost")==1,
