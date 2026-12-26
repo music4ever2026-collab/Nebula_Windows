@@ -30,3 +30,24 @@ internal sealed class MiniPlayerTimers
     }
     public void Clear()=>deadlines.Clear();
 }
+
+
+internal readonly record struct MiniWindowSize(int Width,int Height);
+internal static class MiniPlayerLayout
+{
+    internal const int Segments=10;
+    internal static MiniWindowSize Size(MiniPlayback mode,double scale,int workWidth=0,int workHeight=0)
+    {
+        scale=double.IsFinite(scale)&&scale>0?Math.Clamp(scale,.5,4):1;
+        int width=(int)Math.Round((mode==MiniPlayback.Music?490:470)*scale);
+        int height=(int)Math.Round((mode==MiniPlayback.Music?340:255)*scale);
+        return new(workWidth>0?Math.Min(width,workWidth):width,workHeight>0?Math.Min(height,workHeight):height);
+    }
+    // A compact dBFS-style meter for existing measured PCM only.
+    internal static int LevelSegments(double? rms)
+    {
+        if(rms is not {} value||!double.IsFinite(value)||value<=0)return 0;
+        double level=Math.Clamp((20*Math.Log10(Math.Min(value,1))+48)/48,0,1);
+        return (int)Math.Ceiling(level*Segments);
+    }
+}

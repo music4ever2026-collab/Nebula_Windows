@@ -1285,6 +1285,10 @@ byte[] bigLogo=new byte[RadioLogoPolicy.MaxBytes+1];logoHeader.CopyTo(bigLogo,0)
 Check(await RadioLogoClient.ReadRasterAsync(new MemoryStream(bigLogo),CancellationToken.None)==null,"radio logo streaming hard size cap");
 
 
+Check(MiniPlayerLayout.Size(MiniPlayback.Music,1)==new MiniWindowSize(490,340)&&MiniPlayerLayout.Size(MiniPlayback.Radio,1)==new MiniWindowSize(470,255),"music mini has room for separated controls; radio size retained");
+Check(MiniPlayerLayout.Size(MiniPlayback.Music,1.5,600,400)==new MiniWindowSize(600,400)&&MiniPlayerLayout.Size(MiniPlayback.Music,double.NaN)==new MiniWindowSize(490,340),"mini default dimensions respect DPI and display work area");
+Check(MiniPlayerLayout.LevelSegments(null)==0&&MiniPlayerLayout.LevelSegments(0)==0&&MiniPlayerLayout.LevelSegments(double.NaN)==0&&MiniPlayerLayout.LevelSegments(.001)==0,"mini meter is neutral without measured signal");
+Check(MiniPlayerLayout.LevelSegments(1)==10&&MiniPlayerLayout.LevelSegments(.1)==6&&MiniPlayerLayout.LevelSegments(.01)==2,"mini meter uses measured dBFS levels only");
 var miniTimers=new MiniPlayerTimers();
 var miniNow=new DateTimeOffset(2026,12,25,12,0,0,TimeSpan.Zero);
 Check(!miniTimers.Any&&miniTimers.Remaining(MiniPlayback.Radio,miniNow)==TimeSpan.Zero,"mini timers start inactive");

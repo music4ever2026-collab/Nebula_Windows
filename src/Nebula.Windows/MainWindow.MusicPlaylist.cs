@@ -21,7 +21,7 @@ public sealed partial class MainWindow
             var status=new TextBlock{TextWrapping=TextWrapping.Wrap};
             var form=new StackPanel{Spacing=8};form.Children.Add(name);form.Children.Add(status);
             var nameDialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,
-                Title=T("MusicPlaylistCreate.Content"),PrimaryButtonText=T("MusicPlaylistNext"),
+                Title=T("MusicPlaylistCreate/Content"),PrimaryButtonText=T("MusicPlaylistNext"),
                 CloseButtonText=T("RadioDialogCancel"),IsPrimaryButtonEnabled=false,
                 Content=new ScrollViewer{Content=form,MaxHeight=Math.Clamp(MusicDialogAvailableHeight-140,100,360),
                     VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollMode=ScrollMode.Disabled}};
