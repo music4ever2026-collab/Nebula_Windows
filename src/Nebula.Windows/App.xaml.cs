@@ -50,12 +50,15 @@ public partial class App : Application
         StartupStage="App.InitializeComponent";
         InitializeComponent();
         StartupTrace.Step("App.InitializeComponent returned");
-        StartupTrace.Step("Application merged dictionaries="+Resources.MergedDictionaries.Count);
+        // Diagnostics must not force lazy native resource access before the
+        // WinUI application has finished activating.
+        StartupStage="App.RegisterUnhandledException";
         UnhandledException+=(_,args)=>
         {
             _diagnostics?.Emergency(DiagnosticModule.App,DiagnosticCode.Unhandled);
             if(StartupTrace.IsInStartup)WriteStartupFailure(StartupStage,args.Exception);
         };
+        StartupTrace.Step("App.Initialize returned");
     }
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
