@@ -43,6 +43,7 @@ public sealed partial class MainWindow : Window
         focused|=_personalExpanded;
 #endif
         // The global return control overlays content instead of reserving a grey row.
+        WindowHeaderBrand.Visibility=focused?Visibility.Collapsed:Visibility.Visible;
         Grid.SetRow(WindowFullscreenBar,focused?2:0);
         WindowFullscreenBar.HorizontalAlignment=focused?HorizontalAlignment.Right:HorizontalAlignment.Stretch;
         WindowFullscreenBar.VerticalAlignment=focused?VerticalAlignment.Top:VerticalAlignment.Stretch;

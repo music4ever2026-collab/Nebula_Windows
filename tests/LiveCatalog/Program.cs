@@ -1599,7 +1599,10 @@ Check(TabletLayoutPolicy.RadioHeight(2,450)==620&&TabletLayoutPolicy.RadioHeight
 Check(TabletLayoutPolicy.RadioHeight(2,double.NaN)==620&&TabletLayoutPolicy.RadioHeight(1,double.PositiveInfinity)==1020,"tablet radio avoids infinite layout height");
 Check(TabletLayoutPolicy.CompactMusicFilters(559)&&!TabletLayoutPolicy.CompactMusicFilters(560)&&TabletLayoutPolicy.StackHomeActions(439),"tablet music search and home action wrapping");
 Check(TabletLayoutPolicy.CompactLiveControls(439)&&!TabletLayoutPolicy.CompactLiveControls(440),"tablet live TV source label is kept on its own row in narrow pane");
-Check(TabletLayoutPolicy.ShellPadding(1280)==32&&TabletLayoutPolicy.ShellPadding(1000)==16&&TabletLayoutPolicy.ShellPadding(600)==10&&TabletLayoutPolicy.ShellGap(600)==8,"tablet shell uses smaller margins without smaller fonts");
+Check(TabletLayoutPolicy.ShellPadding(1280)==24&&TabletLayoutPolicy.ShellPadding(1000)==16&&TabletLayoutPolicy.ShellPadding(600)==10&&TabletLayoutPolicy.ShellGap(600)==8,"tablet shell uses smaller margins without smaller fonts");
+Check(TabletLayoutPolicy.HomeRows(9,3)==3&&TabletLayoutPolicy.HomeRows(9,2)==5&&TabletLayoutPolicy.HomeRows(9,1)==9,"media-center home keeps all nine destinations by adding scroll rows");
+Check(TabletLayoutPolicy.CompactHeight(500)&&!TabletLayoutPolicy.CompactHeight(700)&&TabletLayoutPolicy.ShellPadding(1280,500)==8&&TabletLayoutPolicy.ShellGap(1280,500)==6,"short landscape tablet makes room for content");
+Check(!TabletLayoutPolicy.CompactHeight(double.NaN)&&TabletLayoutPolicy.HomeRows(0,0)==1,"initial unmeasured layout uses safe defaults");
 
 var sourceSnapshot=BrowserSourceSnapshot.DecodeDom(System.Text.Json.JsonSerializer.Serialize(new{Text="<html>ä &amp; مرحبا</html>",Truncated=false}));
 Check(sourceSnapshot.Text=="<html>ä &amp; مرحبا</html>"&&!sourceSnapshot.Truncated&&!sourceSnapshot.Original,"DOM source retains literal markup and Unicode, not original network HTML");

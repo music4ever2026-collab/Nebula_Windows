@@ -11,33 +11,40 @@
     <Button Grid.Column="1" x:Uid="AlarmStop" Click="AlarmStop_Click" MinHeight="44" FontSize="20" VerticalAlignment="Center"/>
   </Grid>
 </Border>
-<NavigationView Grid.Row="2" x:Name="AppNavigation" PaneDisplayMode="Auto" CompactModeThresholdWidth="720" ExpandedModeThresholdWidth="1280" IsBackButtonVisible="Collapsed" IsSettingsVisible="False" SelectionChanged="AppNavigation_SelectionChanged">
+<NavigationView Grid.Row="2" x:Name="AppNavigation" PaneDisplayMode="Auto" CompactModeThresholdWidth="640" ExpandedModeThresholdWidth="1040" OpenPaneLength="240" CompactPaneLength="56" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" IsBackButtonVisible="Collapsed" IsSettingsVisible="False" SelectionChanged="AppNavigation_SelectionChanged">
 <NavigationView.MenuItems>
-<NavigationViewItem x:Uid="NavHome" Tag="home"><NavigationViewItem.Icon><SymbolIcon Symbol="Home"/></NavigationViewItem.Icon></NavigationViewItem>
-<NavigationViewItem x:Uid="NavLive" Tag="live"><NavigationViewItem.Icon><SymbolIcon Symbol="Video"/></NavigationViewItem.Icon></NavigationViewItem>
-<NavigationViewItem x:Uid="NavRadio" Tag="radio"><NavigationViewItem.Icon><SymbolIcon Symbol="Audio"/></NavigationViewItem.Icon></NavigationViewItem>
-<NavigationViewItem x:Uid="NavMusic" Tag="music"><NavigationViewItem.Icon><SymbolIcon Symbol="MusicInfo"/></NavigationViewItem.Icon></NavigationViewItem>
-<NavigationViewItem x:Uid="NavDivx" Tag="divx"><NavigationViewItem.Icon><SymbolIcon Symbol="Video"/></NavigationViewItem.Icon></NavigationViewItem>
-<NavigationViewItem x:Uid="NavCommander" Tag="commander"><NavigationViewItem.Icon><SymbolIcon Symbol="Folder"/></NavigationViewItem.Icon></NavigationViewItem>
-<NavigationViewItem x:Uid="NavDiscovery" Tag="discovery"><NavigationViewItem.Icon><SymbolIcon Symbol="Find"/></NavigationViewItem.Icon></NavigationViewItem>
-<NavigationViewItem x:Uid="NavEbook" Tag="ebook"><NavigationViewItem.Icon><SymbolIcon Symbol="Library"/></NavigationViewItem.Icon></NavigationViewItem>
-<NavigationViewItem x:Uid="NavBrowser" Tag="browser"><NavigationViewItem.Icon><SymbolIcon Symbol="Globe"/></NavigationViewItem.Icon></NavigationViewItem>
-<NavigationViewItem x:Uid="NavSettings" Tag="settings"><NavigationViewItem.Icon><SymbolIcon Symbol="Setting"/></NavigationViewItem.Icon></NavigationViewItem>
+<NavigationViewItem x:Uid="NavHome" Tag="home" MinHeight="48" FontSize="18"><NavigationViewItem.Icon><SymbolIcon Symbol="Home"/></NavigationViewItem.Icon></NavigationViewItem>
+<NavigationViewItem x:Uid="NavLive" Tag="live" MinHeight="48" FontSize="18"><NavigationViewItem.Icon><SymbolIcon Symbol="Video"/></NavigationViewItem.Icon></NavigationViewItem>
+<NavigationViewItem x:Uid="NavRadio" Tag="radio" MinHeight="48" FontSize="18"><NavigationViewItem.Icon><SymbolIcon Symbol="Audio"/></NavigationViewItem.Icon></NavigationViewItem>
+<NavigationViewItem x:Uid="NavMusic" Tag="music" MinHeight="48" FontSize="18"><NavigationViewItem.Icon><SymbolIcon Symbol="MusicInfo"/></NavigationViewItem.Icon></NavigationViewItem>
+<NavigationViewItem x:Uid="NavDivx" Tag="divx" MinHeight="48" FontSize="18"><NavigationViewItem.Icon><SymbolIcon Symbol="Video"/></NavigationViewItem.Icon></NavigationViewItem>
+<NavigationViewItem x:Uid="NavCommander" Tag="commander" MinHeight="48" FontSize="18"><NavigationViewItem.Icon><SymbolIcon Symbol="Folder"/></NavigationViewItem.Icon></NavigationViewItem>
+<NavigationViewItem x:Uid="NavDiscovery" Tag="discovery" MinHeight="48" FontSize="18"><NavigationViewItem.Icon><SymbolIcon Symbol="Find"/></NavigationViewItem.Icon></NavigationViewItem>
+<NavigationViewItem x:Uid="NavEbook" Tag="ebook" MinHeight="48" FontSize="18"><NavigationViewItem.Icon><SymbolIcon Symbol="Library"/></NavigationViewItem.Icon></NavigationViewItem>
+<NavigationViewItem x:Uid="NavBrowser" Tag="browser" MinHeight="48" FontSize="18"><NavigationViewItem.Icon><SymbolIcon Symbol="Globe"/></NavigationViewItem.Icon></NavigationViewItem>
+<NavigationViewItem x:Uid="NavSettings" Tag="settings" MinHeight="48" FontSize="18"><NavigationViewItem.Icon><SymbolIcon Symbol="Setting"/></NavigationViewItem.Icon></NavigationViewItem>
 </NavigationView.MenuItems>
 <Grid x:Name="PageLayout" Padding="32" RowSpacing="20">
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-<TextBlock x:Name="PageTitle" FontSize="13" FontWeight="SemiBold" Opacity="0.65"/>
+<TextBlock x:Name="PageTitle" FontSize="22" FontWeight="SemiBold" Foreground="{ThemeResource NebulaAccentBrush}" TextTrimming="CharacterEllipsis"/>
 <ScrollViewer x:Name="HomeContent" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
-<Grid x:Name="HomeInner" RowSpacing="16">
+<Grid x:Name="HomeInner" RowSpacing="14">
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-<StackPanel Spacing="6"><TextBlock x:Uid="WelcomeTitle" FontSize="30" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock x:Uid="WelcomeSubtitle" FontSize="15" Opacity="0.72" TextWrapping="Wrap"/><Button x:Uid="DiscoveryHome" Click="DiscoveryHome_Click"/><StackPanel x:Name="HomeMiniActions" Orientation="Horizontal" Spacing="8"><Button x:Uid="MiniRadioOpen" Click="MiniRadio_Click"/><Button x:Uid="MiniMusicOpen" Click="MiniMusic_Click"/></StackPanel></StackPanel>
-<Grid x:Name="HomeCards" Grid.Row="1" ColumnSpacing="14" RowSpacing="10">
+<StackPanel Spacing="6"><TextBlock x:Uid="WelcomeTitle" FontSize="32" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock x:Uid="WelcomeSubtitle" FontSize="16" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/></StackPanel>
+<Grid x:Name="HomeCards" Grid.Row="1" ColumnSpacing="10" RowSpacing="10">
 <Grid.ColumnDefinitions><ColumnDefinition x:Name="HomeColumnOne" Width="*"/><ColumnDefinition x:Name="HomeColumnTwo" Width="*"/><ColumnDefinition x:Name="HomeColumnThree" Width="*"/></Grid.ColumnDefinitions>
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-<Border x:Name="HomeLiveCard" Grid.Column="0" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="8"><SymbolIcon Symbol="Play"/><TextBlock x:Uid="CardLiveTitle" TextWrapping="Wrap" FontSize="18" FontWeight="SemiBold"/><TextBlock x:Uid="CardLiveBody" Opacity="0.7" TextWrapping="Wrap"/></StackPanel></Border>
-<Border x:Name="HomeRadioCard" Grid.Column="1" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="8"><SymbolIcon Symbol="Audio"/><TextBlock x:Uid="CardRadioTitle" TextWrapping="Wrap" FontSize="18" FontWeight="SemiBold"/><TextBlock x:Uid="CardRadioBody" Opacity="0.7" TextWrapping="Wrap"/></StackPanel></Border>
-<Border x:Name="HomeBrowserCard" Grid.Column="2" Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="8"><SymbolIcon Symbol="Globe"/><TextBlock x:Uid="CardBrowserTitle" TextWrapping="Wrap" FontSize="18" FontWeight="SemiBold"/><TextBlock x:Uid="CardBrowserBody" Opacity="0.7" TextWrapping="Wrap"/></StackPanel></Border></Grid>
-<Border Grid.Row="2" Padding="22" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"><StackPanel Spacing="10" VerticalAlignment="Center"><TextBlock x:Uid="FoundationTitle" TextWrapping="Wrap" FontSize="22" FontWeight="SemiBold"/><TextBlock x:Uid="FoundationBody" TextWrapping="Wrap" MaxWidth="720" Opacity="0.78"/></StackPanel></Border>
+<Button x:Name="HomeLiveCard" Grid.Row="0" Grid.Column="0" Tag="live" Click="HomeTile_Click" MinHeight="116" Padding="16" CornerRadius="10" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"><StackPanel Spacing="10" VerticalAlignment="Center"><Viewbox Width="34" Height="34" HorizontalAlignment="Left"><SymbolIcon Symbol="Video"/></Viewbox><TextBlock x:Name="HomeLiveLabel" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></Button>
+<Button x:Name="HomeRadioCard" Grid.Row="0" Grid.Column="1" Tag="radio" Click="HomeTile_Click" MinHeight="116" Padding="16" CornerRadius="10" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"><StackPanel Spacing="10" VerticalAlignment="Center"><Viewbox Width="34" Height="34" HorizontalAlignment="Left"><SymbolIcon Symbol="Audio"/></Viewbox><TextBlock x:Name="HomeRadioLabel" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></Button>
+<Button x:Name="HomeMusicCard" Grid.Row="0" Grid.Column="2" Tag="music" Click="HomeTile_Click" MinHeight="116" Padding="16" CornerRadius="10" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"><StackPanel Spacing="10" VerticalAlignment="Center"><Viewbox Width="34" Height="34" HorizontalAlignment="Left"><SymbolIcon Symbol="MusicInfo"/></Viewbox><TextBlock x:Name="HomeMusicLabel" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></Button>
+<Button x:Name="HomeDivxCard" Grid.Row="1" Grid.Column="0" Tag="divx" Click="HomeTile_Click" MinHeight="116" Padding="16" CornerRadius="10" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"><StackPanel Spacing="10" VerticalAlignment="Center"><Viewbox Width="34" Height="34" HorizontalAlignment="Left"><SymbolIcon Symbol="Video"/></Viewbox><TextBlock x:Name="HomeDivxLabel" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></Button>
+<Button x:Name="HomeCommanderCard" Grid.Row="1" Grid.Column="1" Tag="commander" Click="HomeTile_Click" MinHeight="116" Padding="16" CornerRadius="10" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"><StackPanel Spacing="10" VerticalAlignment="Center"><Viewbox Width="34" Height="34" HorizontalAlignment="Left"><SymbolIcon Symbol="Folder"/></Viewbox><TextBlock x:Name="HomeCommanderLabel" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></Button>
+<Button x:Name="HomeDiscoveryCard" Grid.Row="1" Grid.Column="2" Tag="discovery" Click="HomeTile_Click" MinHeight="116" Padding="16" CornerRadius="10" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"><StackPanel Spacing="10" VerticalAlignment="Center"><Viewbox Width="34" Height="34" HorizontalAlignment="Left"><SymbolIcon Symbol="Find"/></Viewbox><TextBlock x:Name="HomeDiscoveryLabel" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></Button>
+<Button x:Name="HomeEbookCard" Grid.Row="2" Grid.Column="0" Tag="ebook" Click="HomeTile_Click" MinHeight="116" Padding="16" CornerRadius="10" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"><StackPanel Spacing="10" VerticalAlignment="Center"><Viewbox Width="34" Height="34" HorizontalAlignment="Left"><SymbolIcon Symbol="Library"/></Viewbox><TextBlock x:Name="HomeEbookLabel" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></Button>
+<Button x:Name="HomeBrowserCard" Grid.Row="2" Grid.Column="1" Tag="browser" Click="HomeTile_Click" MinHeight="116" Padding="16" CornerRadius="10" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"><StackPanel Spacing="10" VerticalAlignment="Center"><Viewbox Width="34" Height="34" HorizontalAlignment="Left"><SymbolIcon Symbol="Globe"/></Viewbox><TextBlock x:Name="HomeBrowserLabel" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></Button>
+<Button x:Name="HomeSettingsCard" Grid.Row="2" Grid.Column="2" Tag="settings" Click="HomeTile_Click" MinHeight="116" Padding="16" CornerRadius="10" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"><StackPanel Spacing="10" VerticalAlignment="Center"><Viewbox Width="34" Height="34" HorizontalAlignment="Left"><SymbolIcon Symbol="Setting"/></Viewbox><TextBlock x:Name="HomeSettingsLabel" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></Button>
+</Grid>
+<ScrollViewer Grid.Row="2" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled"><StackPanel x:Name="HomeMiniActions" Orientation="Horizontal" Spacing="8"><Button x:Uid="MiniRadioOpen" Click="MiniRadio_Click" MinHeight="44"/><Button x:Uid="MiniMusicOpen" Click="MiniMusic_Click" MinHeight="44"/></StackPanel></ScrollViewer>
 </Grid></ScrollViewer>
 <Grid x:Name="RadioContent" Grid.Row="1" Visibility="Collapsed"><Grid x:Name="RadioStandardContent" RowSpacing="14">
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
@@ -444,7 +451,7 @@
     </Grid>
   </Grid>
 </Grid>
-<ScrollViewer x:Name="SettingsContent" Grid.Row="1" Visibility="Collapsed">
+<ScrollViewer x:Name="SettingsContent" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
   <StackPanel Spacing="10" MaxWidth="760" HorizontalAlignment="Stretch">
     <TextBlock x:Uid="SettingsMediaGroup" FontSize="22" FontWeight="SemiBold" Margin="4,0,0,4"/>
     <Button x:Uid="SettingsBooksButton" Click="SettingsBooks_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" MinHeight="48"/>
@@ -546,9 +553,9 @@
   </StackPanel>
 </ScrollViewer>
 </Grid></NavigationView>
-<Grid x:Name="WindowFullscreenBar" Grid.Row="0" ColumnSpacing="8" Padding="6,3" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+<Grid x:Name="WindowFullscreenBar" Grid.Row="0" ColumnSpacing="8" Padding="12,4" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-  <TextBlock x:Name="WindowPresentationError" VerticalAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed"/>
-  <Button x:Name="WindowFullscreenButton" Grid.Column="1" MinHeight="40" Padding="10,4" HorizontalAlignment="Right" Click="WindowFullscreen_Click"/>
+  <StackPanel VerticalAlignment="Center" Spacing="3"><TextBlock x:Name="WindowHeaderBrand" Text="Rocky Media Center" Foreground="{ThemeResource NebulaAccentBrush}" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="WindowPresentationError" VerticalAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed"/></StackPanel>
+  <Button x:Name="WindowFullscreenButton" Grid.Column="1" MinHeight="44" Padding="10,4" HorizontalAlignment="Right" Click="WindowFullscreen_Click"/>
 </Grid>
 </Grid></Window>

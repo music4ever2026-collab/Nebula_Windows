@@ -6,10 +6,18 @@ namespace Nebula.Windows;
 public sealed partial class MainWindow
 {
     private int _homeColumns,_radioColumns;
+    private Button[] _homeTiles=[];
     private bool? _musicCompactFilters,_liveCompactControls;
 
     private void InitializeTabletLayout()
     {
+        var tiles=new (Button Tile,TextBlock Label,string Resource)[]{(HomeLiveCard,HomeLiveLabel,"PageLive"),(HomeRadioCard,HomeRadioLabel,"PageRadio"),(HomeMusicCard,HomeMusicLabel,"PageMusic"),(HomeDivxCard,HomeDivxLabel,"PageDivx"),(HomeCommanderCard,HomeCommanderLabel,"PageCommander"),(HomeDiscoveryCard,HomeDiscoveryLabel,"PageDiscovery"),(HomeEbookCard,HomeEbookLabel,"PageEbook"),(HomeBrowserCard,HomeBrowserLabel,"PageBrowser"),(HomeSettingsCard,HomeSettingsLabel,"PageSettings")};
+        _homeTiles=tiles.Select(x=>x.Tile).ToArray();
+        foreach(var tile in tiles)
+        {
+            tile.Label.Text=_resources.GetString(tile.Resource);
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(tile.Tile,tile.Label.Text);
+        }
         RootLayout.SizeChanged+=(_,_)=>ApplyStandardShellSpacing();
         HomeCards.SizeChanged+=(_,_)=>AdaptHomeCards();
         RadioPanelScroll.SizeChanged+=(_,_)=>AdaptRadioPanels();
@@ -24,8 +32,10 @@ public sealed partial class MainWindow
         if(!AppNavigation.IsPaneVisible||_commanderPage||_windowPresentation.FocusedMedia||_windowPresentation.Compact)return;
         double width=RootLayout.ActualWidth;
         if(!double.IsFinite(width)||width<=0)return;
-        PageLayout.Padding=new Thickness(TabletLayoutPolicy.ShellPadding(width));
-        PageLayout.RowSpacing=TabletLayoutPolicy.ShellGap(width);
+        double height=RootLayout.ActualHeight;
+        PageLayout.Padding=new Thickness(TabletLayoutPolicy.ShellPadding(width,height));
+        PageLayout.RowSpacing=TabletLayoutPolicy.ShellGap(width,height);
+        PageTitle.FontSize=TabletLayoutPolicy.CompactHeight(height)?18:22;
     }
 
     private static void Place(FrameworkElement element,int row,int column,int span=1)
@@ -45,18 +55,18 @@ public sealed partial class MainWindow
         _homeColumns=columns;
         HomeColumnOne.Width=Star();HomeColumnTwo.Width=columns>=2?Star():Pixels(0);
         HomeColumnThree.Width=columns==3?Star():Pixels(0);
-        if(columns==3)
-        {
-            Place(HomeLiveCard,0,0);Place(HomeRadioCard,0,1);Place(HomeBrowserCard,0,2);
-        }
-        else if(columns==2)
-        {
-            Place(HomeLiveCard,0,0);Place(HomeRadioCard,0,1);Place(HomeBrowserCard,1,0,2);
-        }
-        else
-        {
-            Place(HomeLiveCard,0,0);Place(HomeRadioCard,1,0);Place(HomeBrowserCard,2,0);
-        }
+        int rows=TabletLayoutPolicy.HomeRows(_homeTiles.Length,columns);
+        while(HomeCards.RowDefinitions.Count<rows)HomeCards.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
+        while(HomeCards.RowDefinitions.Count>rows)HomeCards.RowDefinitions.RemoveAt(HomeCards.RowDefinitions.Count-1);
+        for(int i=0;i<_homeTiles.Length;i++)
+            Place(_homeTiles[i],i/columns,i%columns);
+    }
+
+    private void HomeTile_Click(object sender,RoutedEventArgs args)
+    {
+        if(sender is not Button button||button.Tag is not string page)return;
+        var item=AppNavigation.MenuItems.OfType<NavigationViewItem>().FirstOrDefault(x=>x.Tag as string==page);
+        if(item!=null)AppNavigation.SelectedItem=item;
     }
 
     private void AdaptRadioPanels()

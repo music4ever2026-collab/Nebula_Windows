@@ -13,6 +13,8 @@ internal static class TabletLayoutPolicy
     internal static bool CompactMusicFilters(double width)=>width<560;
     internal static bool CompactLiveControls(double width)=>width<440;
     internal static bool StackHomeActions(double width)=>width<440;
-    internal static double ShellPadding(double width)=>width>=1280?32:width>=760?16:10;
-    internal static double ShellGap(double width)=>width>=1280?20:width>=760?12:8;
+    internal static int HomeRows(int items,int columns)=>items<=0?1:1+(items-1)/Math.Max(1,columns);
+    internal static bool CompactHeight(double height)=>double.IsFinite(height)&&height>0&&height<560;
+    internal static double ShellPadding(double width,double height=double.PositiveInfinity)=>CompactHeight(height)?8:width>=1280?24:width>=760?16:10;
+    internal static double ShellGap(double width,double height=double.PositiveInfinity)=>CompactHeight(height)?6:width>=1280?16:width>=760?12:8;
 }
