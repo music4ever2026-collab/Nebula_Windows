@@ -97,13 +97,13 @@ jobs:
           ./build/RadioAssets.ps1 -Mode Verify -Directory $output
           Write-Host "Packaged and verified: all manifest public artwork"
           $brand = Join-Path (Split-Path $output -Parent) Brand
-          $expected = @{"NEBULA.ico"="8ef53f4bc42eeaaafb13df282aa4ba2659012dd7";"NEBULA.png"="73cd63e92785445f3c99d3d4363e72e006fab6fe"}
+          $expected = @{"NEBULA.ico"="cd706c653f0e0b726be7c7813385c63bcb5151d5";"NEBULA.png"="a85464f3c586bcb369a258f8ae4ad4a42a006748"}
           foreach ($name in $expected.Keys) {
             $path = Join-Path $brand $name
             if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing brand asset: $name" }
             $actual = git hash-object -- $path
             if ($LASTEXITCODE -ne 0 -or $actual -ne $expected[$name]) { throw "Brand asset mismatch: $name" }
-            Write-Host "Verified NEBULA brand asset: $name / $actual"
+            Write-Host "Verified RMC brand asset: $name / $actual"
           }
 
       - name: Upload build output
@@ -168,13 +168,13 @@ jobs:
           ./build/VerifyEdition.ps1 -Edition Personal -Directory $root
           ./build/RadioAssets.ps1 -Mode Verify -Directory (Join-Path $root 'Assets/RadioSkins')
           $brand = Join-Path $root 'Assets/Brand'
-          $expected = @{"NEBULA.ico"="8ef53f4bc42eeaaafb13df282aa4ba2659012dd7";"NEBULA.png"="73cd63e92785445f3c99d3d4363e72e006fab6fe"}
+          $expected = @{"NEBULA.ico"="cd706c653f0e0b726be7c7813385c63bcb5151d5";"NEBULA.png"="a85464f3c586bcb369a258f8ae4ad4a42a006748"}
           foreach ($name in $expected.Keys) {
             $path = Join-Path $brand $name
             if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing brand asset: $name" }
             $actual = git hash-object -- $path
             if ($LASTEXITCODE -ne 0 -or $actual -ne $expected[$name]) { throw "Brand asset mismatch: $name" }
-            Write-Host "Verified NEBULA brand asset: $name / $actual"
+            Write-Host "Verified RMC brand asset: $name / $actual"
           }
       - name: Upload separate Personal development build
         if: success()
