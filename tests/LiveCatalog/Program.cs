@@ -1297,8 +1297,10 @@ byte[] bigLogo=new byte[RadioLogoPolicy.MaxBytes+1];logoHeader.CopyTo(bigLogo,0)
 Check(await RadioLogoClient.ReadRasterAsync(new MemoryStream(bigLogo),CancellationToken.None)==null,"radio logo streaming hard size cap");
 
 
-Check(MiniPlayerLayout.Size(MiniPlayback.Music,1)==new MiniWindowSize(490,340)&&MiniPlayerLayout.Size(MiniPlayback.Radio,1)==new MiniWindowSize(470,255),"music mini has room for separated controls; radio size retained");
-Check(MiniPlayerLayout.Size(MiniPlayback.Music,1.5,600,400)==new MiniWindowSize(600,400)&&MiniPlayerLayout.Size(MiniPlayback.Music,double.NaN)==new MiniWindowSize(490,340),"mini default dimensions respect DPI and display work area");
+Check(MiniPlayerLayout.Size(MiniPlayback.Music,1)==new MiniWindowSize(490,390)&&MiniPlayerLayout.Size(MiniPlayback.Radio,1)==new MiniWindowSize(490,320),"both retro minis have room for shared volume and music seek");
+Check(MiniPlayerLayout.Size(MiniPlayback.Music,1.5,600,400)==new MiniWindowSize(600,400)&&MiniPlayerLayout.Size(MiniPlayback.Music,double.NaN)==new MiniWindowSize(490,390),"mini default dimensions respect DPI and display work area");
+Check(MiniPlayerLayout.SeekMilliseconds(22.5,120000)==22500&&MiniPlayerLayout.SeekMilliseconds(200,120000)==120000&&MiniPlayerLayout.SeekMilliseconds(-1,120000)==0&&MiniPlayerLayout.SeekMilliseconds(double.NaN,120000)==0,"mini seek converts and clamps actual track time");
+Check(MiniPlayerLayout.NeedsMeter(true,true)&&!MiniPlayerLayout.NeedsMeter(false,true)&&!MiniPlayerLayout.NeedsMeter(true,false),"mini meter runs only while visible and playing");
 Check(MiniPlayerLayout.LevelSegments(null)==0&&MiniPlayerLayout.LevelSegments(0)==0&&MiniPlayerLayout.LevelSegments(double.NaN)==0&&MiniPlayerLayout.LevelSegments(.001)==0,"mini meter is neutral without measured signal");
 Check(MiniPlayerLayout.LevelSegments(1)==10&&MiniPlayerLayout.LevelSegments(.1)==6&&MiniPlayerLayout.LevelSegments(.01)==2,"mini meter uses measured dBFS levels only");
 var miniTimers=new MiniPlayerTimers();
@@ -1651,9 +1653,9 @@ finally{liveFeedDir.Delete(true);}
 Check(TabletLayoutPolicy.HomeColumns(1200)==3&&TabletLayoutPolicy.HomeColumns(820)==3,"tablet home uses three cards on wide content");
 Check(TabletLayoutPolicy.HomeColumns(819)==2&&TabletLayoutPolicy.HomeColumns(560)==2&&TabletLayoutPolicy.HomeColumns(559)==1,"tablet home card breakpoints");
 Check(TabletLayoutPolicy.RadioColumns(940)==3&&TabletLayoutPolicy.RadioColumns(939)==2&&TabletLayoutPolicy.RadioColumns(560)==2&&TabletLayoutPolicy.RadioColumns(559)==1,"tablet radio pane breakpoints use content width");
-Check(TabletLayoutPolicy.RadioHeight(3,200)==360&&TabletLayoutPolicy.RadioHeight(3,700)==700,"tablet radio wide pane minimum and full available height");
-Check(TabletLayoutPolicy.RadioHeight(2,450)==620&&TabletLayoutPolicy.RadioHeight(1,450)==1020,"tablet stacked panes have finite scrollable height");
-Check(TabletLayoutPolicy.RadioHeight(2,double.NaN)==620&&TabletLayoutPolicy.RadioHeight(1,double.PositiveInfinity)==1020,"tablet radio avoids infinite layout height");
+Check(TabletLayoutPolicy.RadioHeight(3,200)==430&&TabletLayoutPolicy.RadioHeight(3,700)==700,"tablet radio wide pane minimum and full available height");
+Check(TabletLayoutPolicy.RadioHeight(2,450)==700&&TabletLayoutPolicy.RadioHeight(1,450)==1110,"tablet stacked panes have finite scrollable height");
+Check(TabletLayoutPolicy.RadioHeight(2,double.NaN)==700&&TabletLayoutPolicy.RadioHeight(1,double.PositiveInfinity)==1110,"tablet radio avoids infinite layout height");
 Check(TabletLayoutPolicy.CompactMusicFilters(559)&&!TabletLayoutPolicy.CompactMusicFilters(560)&&TabletLayoutPolicy.StackHomeActions(439),"tablet music search and home action wrapping");
 Check(TabletLayoutPolicy.SplitVideo(720)&&!TabletLayoutPolicy.SplitVideo(719)&&!TabletLayoutPolicy.SplitVideo(double.NaN),"tablet video uses stacked layout below desktop breakpoint");
 Check(TabletLayoutPolicy.MediaLayoutHeight(350,true,false)==620&&TabletLayoutPolicy.MediaLayoutHeight(350,false,false)==1080&&TabletLayoutPolicy.MediaLayoutHeight(900,true,false)==900,"tablet video list and controls remain reachable with finite outer scroll");

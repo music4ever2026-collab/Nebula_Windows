@@ -12,10 +12,21 @@ public sealed partial class MainWindow
     private CancellationTokenSource? _radioOpenCancel;
     private Task _radioTransition=Task.CompletedTask;
     private bool _radioClosing,_radioStarting,_nativeRadioOpening,_radioSpectrumFallback,_radioPlaybackFailed;
-    private bool _radioSkinAnalysisRequested;
+    private bool _radioSkinAnalysisRequested,_radioMiniAnalysisRequested;
+    private bool RadioWantsAnalysis=>_radioSkinAnalysisRequested||_radioMiniAnalysisRequested;
+    private double RadioVolumeFraction=>Math.Clamp(RadioVolume.Value/100,0,1);
 
     private void InitializeRadioRoute()
     {
+        RadioVolume.ValueChanged+=(_,_) =>
+        {
+            if(_radioClosing)return;
+            try{if(_radioPlayer is {} player&&Math.Abs(player.Volume-RadioVolumeFraction)>.001)player.Volume=RadioVolumeFraction;
+                _radioGraph?.SetVolume(RadioVolumeFraction);}
+            catch(Exception){}
+            SyncCockpitRadioVolume();
+            RefreshMiniWindows();
+        };
         Closed+=(_,_)=>
         {
             _radioClosing=true;StopRadio();
@@ -100,6 +111,7 @@ public sealed partial class MainWindow
             {
                 candidate=await RadioGraphPlayback.OpenAsync(uri,cancel.Token);
                 if(!RadioRequestCurrent(request,station)||cancel.IsCancellationRequested)return;
+                candidate.SetVolume(RadioVolumeFraction);
                 candidate.Failed+=OnRadioGraphFailed;
                 _radioGraph=candidate;candidate=null;
                 _radioGraph.Play();LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Ready);
@@ -137,13 +149,18 @@ public sealed partial class MainWindow
     {
         if(_radioClosing)return;
         ReleaseNativeRadio();
-        var player=new MediaPlayer{AutoPlay=false};_radioPlayer=player;_nativeRadioOpening=true;
+        var player=new MediaPlayer{AutoPlay=false,Volume=RadioVolumeFraction};_radioPlayer=player;_nativeRadioOpening=true;
         var source=MediaSource.CreateFromUri(uri);_radioNativeSource=source;
         AttachNativeView(RadioMediaHost,ref _radioMediaView,player);
         player.MediaOpened+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
         {
             if(_radioClosing||!ReferenceEquals(player,_radioPlayer))return;
             _nativeRadioOpening=false;LogDiagnostic(DiagnosticModule.Radio,DiagnosticCode.Ready);UpdateRadioRouteUi();
+        });
+        player.VolumeChanged+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
+        {
+            if(!_radioClosing&&ReferenceEquals(player,_radioPlayer)&&Math.Abs(RadioVolume.Value-player.Volume*100)>.1)
+                RadioVolume.Value=Math.Clamp(player.Volume*100,0,100);
         });
         player.MediaFailed+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
         {
@@ -214,7 +231,7 @@ public sealed partial class MainWindow
         if(_radioClosing||_currentStation==null||_cockpitMode!="radio"||_cockpitSkin==null||
             !RadioSkinCatalog.UsesSpectrum(_cockpitSkin.Skin))return;
         _radioSkinAnalysisRequested=!_radioIntent.Current.Graph;
-        RequestRadioRoute(_radioSkinAnalysisRequested,_radioIntent.Current.Play);
+        RequestRadioRoute(RadioWantsAnalysis,_radioIntent.Current.Play);
     }
 
     private void SetRadioSkinAnalysis(bool enabled)
@@ -228,12 +245,21 @@ public sealed partial class MainWindow
             RequestRadioRoute(true,_radioIntent.Current.Play);
     }
 
+    private void SetRadioMiniAnalysis(bool enabled)
+    {
+        if(_radioMiniAnalysisRequested==enabled)return;
+        bool before=RadioWantsAnalysis;_radioMiniAnalysisRequested=enabled;
+        if(_radioClosing||_cockpitClosing||before==RadioWantsAnalysis||_currentStation==null)return;
+        if(RadioWantsAnalysis!=_radioIntent.Current.Graph)
+            RequestRadioRoute(RadioWantsAnalysis,_radioIntent.Current.Play);
+    }
+
     private void LeaveRadioSpectrum()
     {
         _radioSkinAnalysisRequested=false;
-        if(!_radioIntent.Current.Graph)return;
-        // The graph is a cockpit-only route; preserve the chosen station and
-        // explicit play/pause intent, switching back only after graph teardown.
+        if(RadioWantsAnalysis||!_radioIntent.Current.Graph)return;
+        // Preserve the station and play/pause intent; only release the graph
+        // when neither compact nor cockpit meter requires it.
         RequestRadioRoute(false,_radioIntent.Current.Play&&!_radioClosing&&!_cockpitClosing);
     }
 }

@@ -9,13 +9,15 @@ public sealed partial class MainWindow
 {
     private EqPlaybackSettings _musicEqSettings=EqPlaybackSettings.Default();
     private EqLocalPlayback? _musicEqPlayer;
-    private bool _musicSkinAnalysisRequested;
-    private bool MusicWantsPcm=>_musicEqSettings.WantsPcm(_musicSkinAnalysisRequested);
-    private void SetMusicSkinAnalysis(bool enabled)
+    private bool _musicSkinAnalysisRequested,_musicMiniAnalysisRequested;
+    private bool MusicWantsPcm=>_musicEqSettings.WantsPcm(_musicSkinAnalysisRequested||_musicMiniAnalysisRequested);
+    private void SetMusicSkinAnalysis(bool enabled)=>SetMusicAnalysis(ref _musicSkinAnalysisRequested,enabled);
+    private void SetMusicMiniAnalysis(bool enabled)=>SetMusicAnalysis(ref _musicMiniAnalysisRequested,enabled);
+    private void SetMusicAnalysis(ref bool requested,bool enabled)
     {
-        if(_musicSkinAnalysisRequested==enabled)return;
+        if(requested==enabled)return;
         bool before=MusicWantsPcm;
-        _musicSkinAnalysisRequested=enabled;
+        requested=enabled;
         if(_musicClosing||_cockpitClosing||before==MusicWantsPcm)return;
         if(!MusicWantsPcm&&_musicEqPlayer==null)
         {
@@ -154,7 +156,13 @@ public sealed partial class MainWindow
         if(!_musicEqSeekDirty)return;
         var state=ReadMusicTransport();
         if(!state.CanSeek){_musicEqSeekDirty=false;RefreshMusicEqTransport();return;}
-        long pos=MusicProgress.ClampPosition((long)(MusicEqSeek.Value*1000),state.Duration);
+        SeekMusicTo((long)(MusicEqSeek.Value*1000));
+    }
+    private void SeekMusicTo(long target)
+    {
+        var state=ReadMusicTransport();
+        if(!state.CanSeek)return;
+        long pos=MusicProgress.ClampPosition(target,state.Duration);
         bool play=MusicPlaybackIntent();
         _musicEqSeekDirty=false;
         if(_musicEqPlayer!=null){PrepareMusicCurrent(play,pos,prepareEqPaused:true);return;}

@@ -94,6 +94,12 @@ internal sealed class RadioGraphPlayback : IDisposable
         Interlocked.Exchange(ref playing,0);graph.Stop();Volatile.Read(ref analysis).Invalidate();
     }
 
+    public void SetVolume(double volume)
+    {
+        ObjectDisposedException.ThrowIf(Volatile.Read(ref disposed)!=0,this);
+        input.OutgoingGain=double.IsFinite(volume)?Math.Clamp(volume,0,1):1;
+    }
+
     public void EnableAnalysis(bool enabled)
     {
         if(enabled)

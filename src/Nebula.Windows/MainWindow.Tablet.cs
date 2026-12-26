@@ -99,14 +99,14 @@ public sealed partial class MainWindow
         {
             RadioPanels.RowSpacing=8;RadioPanels.ColumnSpacing=10;
             RadioColumnOne.Width=Star();RadioColumnTwo.Width=Star();RadioColumnThree.Width=Pixels(0);
-            RadioRowOne.Height=Pixels(235);RadioRowTwo.Height=Star();RadioRowThree.Height=Pixels(0);
+            RadioRowOne.Height=Pixels(315);RadioRowTwo.Height=Star();RadioRowThree.Height=Pixels(0);
             Place(RadioNowPane,0,0,2);Place(RadioSearchPane,1,0);Place(RadioResultsPane,1,1);
         }
         else
         {
             RadioPanels.RowSpacing=10;RadioPanels.ColumnSpacing=0;
             RadioColumnOne.Width=Star();RadioColumnTwo.Width=Pixels(0);RadioColumnThree.Width=Pixels(0);
-            RadioRowOne.Height=Pixels(300);RadioRowTwo.Height=Star();RadioRowThree.Height=Star();
+            RadioRowOne.Height=Pixels(390);RadioRowTwo.Height=Star();RadioRowThree.Height=Star();
             Place(RadioNowPane,0,0);Place(RadioSearchPane,1,0);Place(RadioResultsPane,2,0);
         }
     }

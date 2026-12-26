@@ -19,6 +19,7 @@ public sealed partial class MainWindow
     private ComboBox? _cockpitSelect;
     private TextBlock? _cockpitTime,_cockpitTitle,_cockpitInfo,_cockpitSignal;
     private Button? _cockpitPlay,_cockpitStop,_cockpitRadioSpectrum;
+    private Slider? _cockpitRadioVolume;
     private Grid? _cockpitPanel;
     private StackPanel? _cockpitMeta,_cockpitActions;
     private ScrollViewer? _cockpitActionScroll;
@@ -79,7 +80,13 @@ public sealed partial class MainWindow
         actions.Children.Add(_cockpitSelect);
         Add(CockpitT("SleepName"),(sender,_)=>{if(sender is FrameworkElement anchor)SleepButton.Flyout?.ShowAt(anchor);});
         Add(CockpitT("CockpitAlarm"),(_,_)=>OpenCockpitAlarm());
-        if(mode=="radio")_cockpitRadioSpectrum=Add(CockpitT("RadioSpectrumEnable"),(_,_)=>ToggleRadioSpectrum());
+        if(mode=="radio")
+        {
+            _cockpitRadioSpectrum=Add(CockpitT("RadioSpectrumEnable"),(_,_)=>ToggleRadioSpectrum());
+            _cockpitRadioVolume=new Slider{Header=CockpitT("MusicAppVolume/Header"),Width=150,MinHeight=44,Minimum=0,Maximum=100,Value=RadioVolume.Value};
+            _cockpitRadioVolume.ValueChanged+=(_,args)=>{if(Math.Abs(RadioVolume.Value-args.NewValue)>.1)RadioVolume.Value=args.NewValue;};
+            actions.Children.Add(_cockpitRadioVolume);
+        }
         if(mode=="music")
         {
             Add("◀◀",(_,args)=>{MusicPrevious_Click(this,args);RefreshCockpit();});
@@ -125,6 +132,11 @@ public sealed partial class MainWindow
         RefreshCockpit();
     }
 
+    private void SyncCockpitRadioVolume()
+    {
+        if(_cockpitRadioVolume is {} slider&&Math.Abs(slider.Value-RadioVolume.Value)>.1)slider.Value=RadioVolume.Value;
+    }
+
     private string CockpitTrackTitle()=>_cockpitMode=="radio"?(_currentStation?.Name??CockpitT("CockpitSelectStation")):
         (_queue.Current?.Title??CockpitT("CockpitSelectTrack"));
     private string CockpitTrackDetails()=>_cockpitMode=="radio"?RadioCurrentDetails.Text:
@@ -156,7 +168,7 @@ public sealed partial class MainWindow
         if(_cockpitRadioSpectrum!=null)
         {
             _cockpitRadioSpectrum.Visibility=wantsSpectrum?Visibility.Visible:Visibility.Collapsed;
-            _cockpitRadioSpectrum.IsEnabled=selected;
+            _cockpitRadioSpectrum.IsEnabled=selected&&!RadioMiniVisible;
             _cockpitRadioSpectrum.Content=CockpitT(_radioIntent.Current.Graph?"RadioSpectrumDisable":"RadioSpectrumEnable");
         }
         var music=wantsSpectrum&&playing&&_cockpitMode=="music"?_musicEqPlayer:null;
@@ -166,8 +178,8 @@ public sealed partial class MainWindow
             DisableCockpitAnalyzer();
             try
             {
-                if(music!=null){music.EnableSpectrum(true);_cockpitAnalyzedPlayer=music;_cockpitSpectrumTimer.Start();}
-                else if(radio!=null){radio.EnableAnalysis(true);_cockpitAnalyzedRadio=radio;_cockpitSpectrumTimer.Start();}
+                if(music!=null){if(!ReferenceEquals(music,_miniAnalyzedPlayer))music.EnableSpectrum(true);_cockpitAnalyzedPlayer=music;_cockpitSpectrumTimer.Start();}
+                else if(radio!=null){if(!ReferenceEquals(radio,_miniAnalyzedRadio))radio.EnableAnalysis(true);_cockpitAnalyzedRadio=radio;_cockpitSpectrumTimer.Start();}
             }
             catch(Exception){}
         }
@@ -206,9 +218,9 @@ public sealed partial class MainWindow
     {
         _cockpitSpectrumTimer.Stop();
         var eq=_cockpitAnalyzedPlayer;_cockpitAnalyzedPlayer=null;
-        if(eq!=null)try{eq.EnableSpectrum(false);}catch(Exception){}
+        if(eq!=null&&!ReferenceEquals(eq,_miniAnalyzedPlayer))try{eq.EnableSpectrum(false);}catch(Exception){}
         var radio=_cockpitAnalyzedRadio;_cockpitAnalyzedRadio=null;
-        if(radio!=null)try{radio.EnableAnalysis(false);}catch(Exception){}
+        if(radio!=null&&!ReferenceEquals(radio,_miniAnalyzedRadio))try{radio.EnableAnalysis(false);}catch(Exception){}
         Array.Clear(_cockpitBands);Array.Clear(_cockpitWave);_cockpitSkin?.Signal(ReadOnlySpan<float>.Empty,false,0);
     }
 
@@ -268,7 +280,7 @@ public sealed partial class MainWindow
         if(_cockpitMode=="music")SetMusicSkinAnalysis(false);
         if(_cockpitSelect!=null)_cockpitSelect.SelectionChanged-=CockpitSelectionChanged;
         _cockpitSelect=null;_cockpitPanel=null;_cockpitMeta=_cockpitActions=null;_cockpitActionScroll=null;_cockpitSkin?.Dispose();_cockpitSkin=null;
-        _cockpitTime=_cockpitTitle=_cockpitInfo=_cockpitSignal=null;_cockpitPlay=_cockpitStop=_cockpitRadioSpectrum=null;_cockpitMode=null;
+        _cockpitTime=_cockpitTitle=_cockpitInfo=_cockpitSignal=null;_cockpitPlay=_cockpitStop=_cockpitRadioSpectrum=null;_cockpitRadioVolume=null;_cockpitMode=null;
         if(RadioCockpitHost!=null){RadioCockpitHost.Children.Clear();RadioCockpitHost.Visibility=Visibility.Collapsed;RadioStandardContent.Visibility=Visibility.Visible;}
         if(MusicCockpitHost!=null){MusicCockpitHost.Children.Clear();MusicCockpitHost.Visibility=Visibility.Collapsed;MusicStandardContent.Visibility=Visibility.Visible;}
         if(!_cockpitClosing&&!_musicClosing&&_musicPage)RefreshMusicEqControls();

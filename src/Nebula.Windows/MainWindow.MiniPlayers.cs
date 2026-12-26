@@ -8,6 +8,9 @@ public sealed partial class MainWindow
     private MiniPlayerWindow? _radioMini,_musicMini;
     private readonly MiniPlayerTimers _miniTimers=new();
     private readonly DispatcherTimer _miniTicker=new(){Interval=TimeSpan.FromSeconds(1)};
+    private readonly DispatcherTimer _miniMeterTicker=new(){Interval=TimeSpan.FromMilliseconds(100)};
+    private EqLocalPlayback? _miniAnalyzedPlayer;
+    private RadioGraphPlayback? _miniAnalyzedRadio;
     private bool _miniClosing,_miniRefreshing;
     private int _miniRadioVersion,_miniRadioShownVersion=-1;
     private List<MusicList>? _miniShownLists;
@@ -18,8 +21,9 @@ public sealed partial class MainWindow
     private void InitializeMiniPlayers()
     {
         _miniTicker.Tick+=(_,_)=>RefreshMiniWindows();
+        _miniMeterTicker.Tick+=(_,_)=>ReadMiniMeters();
         _radioFavorites.CollectionChanged+=(_,_)=>{_miniRadioVersion++;RefreshMiniWindows();};
-        Closed+=(_,_)=>{_miniClosing=true;_miniTicker.Stop();_miniTimers.Clear();try{_radioMini?.Dispose();}catch(Exception){}try{_musicMini?.Dispose();}catch(Exception){}_radioMini=null;_musicMini=null;};
+        Closed+=(_,_)=>{_miniClosing=true;_miniTicker.Stop();_miniMeterTicker.Stop();ClearMiniAnalyzers();_miniTimers.Clear();try{_radioMini?.Dispose();}catch(Exception){}try{_musicMini?.Dispose();}catch(Exception){}_radioMini=null;_musicMini=null;};
     }
 
     private void MiniRadio_Click(object sender,RoutedEventArgs e)=>OpenMini(MiniPlayback.Radio);
@@ -59,7 +63,17 @@ public sealed partial class MainWindow
             else PlayMiniPlaylist(key);
             RefreshMiniWindows();
         };
-        if(mode==MiniPlayback.Music)widget.VolumeChanged+=value=>{if(!_miniClosing&&double.IsFinite(value))MusicVolume.Value=Math.Clamp(value,0,100);};
+        widget.VolumeChanged+=value=>
+        {
+            if(_miniClosing||!double.IsFinite(value))return;
+            if(mode==MiniPlayback.Music)MusicVolume.Value=Math.Clamp(value,0,100);
+            else RadioVolume.Value=Math.Clamp(value,0,100);
+        };
+        if(mode==MiniPlayback.Music)widget.SeekRequested+=(generation,target)=>
+        {
+            if(_miniClosing||_musicClosing||generation!=_musicGeneration||_queue.Current==null)return;
+            SeekMusicTo(target);RefreshMiniWindows();
+        };
         widget.SetTimer+=minutes=>{if(_miniClosing)return;_miniTimers.Start(mode,minutes,DateTimeOffset.Now);RefreshMiniWindows();};
         widget.CancelTimer+=()=>{_miniTimers.Cancel(mode);RefreshMiniWindows();};
         widget.ExtendTimer+=minutes=>{_miniTimers.Extend(mode,minutes,DateTimeOffset.Now);RefreshMiniWindows();};
@@ -93,20 +107,74 @@ public sealed partial class MainWindow
         MusicTransportToggle_Click(this,null!);
     }
 
-    private (double? Level,bool Bass) MiniMusicSignal()
+    private void SetMiniAnalyzedPlayer(EqLocalPlayback? desired)
     {
-        // Reuse only already decoded PCM. Never enable the spectrum route
-        // or a new timer/decoder solely for the compact meter.
-        if(_musicEqPlayer is not {} eq)return(null,false);
+        if(ReferenceEquals(desired,_miniAnalyzedPlayer))return;
+        var prior=_miniAnalyzedPlayer;_miniAnalyzedPlayer=null;
+        if(prior!=null&&!ReferenceEquals(prior,_cockpitAnalyzedPlayer))try{prior.EnableSpectrum(false);}catch(Exception){}
+        if(desired!=null)
+        {
+            try{if(!ReferenceEquals(desired,_cockpitAnalyzedPlayer))desired.EnableSpectrum(true);_miniAnalyzedPlayer=desired;}
+            catch(Exception){}
+        }
+    }
+
+    private void SetMiniAnalyzedRadio(RadioGraphPlayback? desired)
+    {
+        if(ReferenceEquals(desired,_miniAnalyzedRadio))return;
+        var prior=_miniAnalyzedRadio;_miniAnalyzedRadio=null;
+        if(prior!=null&&!ReferenceEquals(prior,_cockpitAnalyzedRadio))try{prior.EnableAnalysis(false);}catch(Exception){}
+        if(desired!=null)
+        {
+            try{if(!ReferenceEquals(desired,_cockpitAnalyzedRadio))desired.EnableAnalysis(true);_miniAnalyzedRadio=desired;}
+            catch(Exception){}
+        }
+    }
+
+    private void ClearMiniAnalyzers()
+    {
+        SetMiniAnalyzedPlayer(null);SetMiniAnalyzedRadio(null);
+    }
+
+    private void SyncMiniAnalyzers()
+    {
+        SetMiniAnalyzedPlayer(MiniPlayerLayout.NeedsMeter(MusicMiniVisible,MiniMusicPlaying())?_musicEqPlayer:null);
+        SetMiniAnalyzedRadio(MiniPlayerLayout.NeedsMeter(RadioMiniVisible,RadioActuallyPlaying())?_radioGraph:null);
+        if(_miniAnalyzedPlayer!=null||_miniAnalyzedRadio!=null)
+        {if(!_miniMeterTicker.IsEnabled)_miniMeterTicker.Start();}
+        else _miniMeterTicker.Stop();
+    }
+
+    private double? MiniMusicSignal()
+    {
+        if(_miniAnalyzedPlayer is not {} eq||!ReferenceEquals(eq,_musicEqPlayer)||!eq.IsPlaying)return null;
         try
         {
-            if(!eq.IsPlaying)return(null,false);
             if(eq.TryCopyRetro(_miniWave,out float first,out float second,out int channels)&&channels>0)
-                return(Math.Max(first,channels>1?second:0),false);
-            float bass=eq.BassRms;
-            return(float.IsFinite(bass)?(double?)Math.Clamp(bass,0,1):null,true);
+                return Math.Max(first,channels>1?second:0);
         }
-        catch(Exception){return(null,false);}
+        catch(Exception){}
+        return null;
+    }
+
+    private double? MiniRadioSignal()
+    {
+        if(_miniAnalyzedRadio is not {} graph||!ReferenceEquals(graph,_radioGraph)||!graph.IsPlaying)return null;
+        try
+        {
+            if(graph.TryCopyRetro(_miniWave,out float first,out float second,out int channels)&&channels>0)
+                return Math.Max(first,channels>1?second:0);
+        }
+        catch(Exception){}
+        return null;
+    }
+
+    private void ReadMiniMeters()
+    {
+        if(_miniClosing){_miniMeterTicker.Stop();return;}
+        SyncMiniAnalyzers();
+        if(MusicMiniVisible)_musicMini?.RenderMeter(MiniMusicSignal());
+        if(RadioMiniVisible)_radioMini?.RenderMeter(MiniRadioSignal());
     }
 
     private void RefreshMiniWindows()
@@ -115,9 +183,15 @@ public sealed partial class MainWindow
         _miniRefreshing=true;
         try
         {
+            // The mini requests the same neutral PCM route as a measured skin.
+            // A minimized/closed mini releases its route request; the cockpit
+            // and user EQ can retain theirs independently.
+            SetMusicMiniAnalysis(MusicMiniVisible);
+            SetRadioMiniAnalysis(RadioMiniVisible);
             var now=DateTimeOffset.Now;
             if(_miniTimers.TakeExpired(MiniPlayback.Radio,now))StopRadio();
             if(_miniTimers.TakeExpired(MiniPlayback.Music,now))StopMusic();
+            SyncMiniAnalyzers();
             if(_radioMini is {} radio&&radio.Visible)
             {
                 if(_miniRadioShownVersion!=_miniRadioVersion)
@@ -126,7 +200,7 @@ public sealed partial class MainWindow
                 }
                 SyncRadioLogo();
                 radio.Render(_currentStation?.Name??_resources.GetString("CockpitSelectStation"),RadioCurrentDetails.Text,
-                    RadioPlaybackStatus.Text,_currentStation!=null,true,_radioIntent.Current.Play,0,0,_radioLogo,_miniTimers.Remaining(MiniPlayback.Radio,now));
+                    RadioPlaybackStatus.Text,_currentStation!=null,true,_radioIntent.Current.Play,0,0,_radioLogo,_miniTimers.Remaining(MiniPlayback.Radio,now),RadioVolume.Value,MiniRadioSignal());
             }
             else SyncRadioLogo();
             if(_musicMini is {} music&&music.Visible)
@@ -138,10 +212,10 @@ public sealed partial class MainWindow
                 bool actual=MiniMusicPlaying(),intent=MusicPlaybackIntent(),available=current!=null&&!_musicLoading;
                 string status=_musicLoading||intent&&!actual?_resources.GetString("LiveLoading"):
                     actual?_resources.GetString("RadioPlaybackPlaying"):_resources.GetString("RadioPlaybackPaused");
-                var (signal,bass)=MiniMusicSignal();
+                var signal=MiniMusicSignal();
                 music.Render(current?.Title??_resources.GetString("CockpitSelectTrack"),
                     current==null?"":string.Join(" · ",new[]{current.Artist,current.Album}.Where(t=>t.Length>0)),
-                    status,available,true,intent,state.Position,state.Duration,MusicCoverImage.Source,_miniTimers.Remaining(MiniPlayback.Music,now),MusicVolume.Value,signal,bass);
+                    status,available,true,intent,state.Position,state.Duration,MusicCoverImage.Source,_miniTimers.Remaining(MiniPlayback.Music,now),MusicVolume.Value,signal,false,state.CanSeek,_musicGeneration);
             }
             else if(!_musicPage&&_musicCoverFile!=null)ClearMusicCover();
             if(RadioMiniVisible||MusicMiniVisible||_miniTimers.Any){if(!_miniTicker.IsEnabled)_miniTicker.Start();}

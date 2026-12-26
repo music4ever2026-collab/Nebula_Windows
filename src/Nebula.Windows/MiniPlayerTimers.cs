@@ -39,10 +39,16 @@ internal static class MiniPlayerLayout
     internal static MiniWindowSize Size(MiniPlayback mode,double scale,int workWidth=0,int workHeight=0)
     {
         scale=double.IsFinite(scale)&&scale>0?Math.Clamp(scale,.5,4):1;
-        int width=(int)Math.Round((mode==MiniPlayback.Music?490:470)*scale);
-        int height=(int)Math.Round((mode==MiniPlayback.Music?340:255)*scale);
+        int width=(int)Math.Round(490*scale);
+        int height=(int)Math.Round((mode==MiniPlayback.Music?390:320)*scale);
         return new(workWidth>0?Math.Min(width,workWidth):width,workHeight>0?Math.Min(height,workHeight):height);
     }
+    internal static long SeekMilliseconds(double seconds,long duration)
+    {
+        if(!double.IsFinite(seconds)||duration<=0)return 0;
+        return (long)Math.Round(Math.Clamp(seconds,0,duration/1000d)*1000);
+    }
+    internal static bool NeedsMeter(bool visible,bool playing)=>visible&&playing;
     // A compact dBFS-style meter for existing measured PCM only.
     internal static int LevelSegments(double? rms)
     {

@@ -225,7 +225,7 @@ public sealed partial class MainWindow : Window
         RadioCurrentName.Text=station.Name;
         RadioCurrentDetails.Text=string.Join(" • ",new[]{station.Country,station.Bitrate}.Where(v=>!string.IsNullOrWhiteSpace(v)));
         RadioErrorText.Text=string.Empty;
-        RequestRadioRoute(_radioSkinAnalysisRequested&&_cockpitMode=="radio",true);
+        RequestRadioRoute(RadioWantsAnalysis,true);
     }
 
     private void RadioPlayPauseButton_Click(object sender,RoutedEventArgs e)=>ToggleRadioPlayback();
