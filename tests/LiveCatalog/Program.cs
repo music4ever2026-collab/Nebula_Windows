@@ -1672,6 +1672,15 @@ Check(TabletLayoutPolicy.SplitVideo(720)&&!TabletLayoutPolicy.SplitVideo(719)&&!
 Check(TabletLayoutPolicy.MediaLayoutHeight(350,true,false)==620&&TabletLayoutPolicy.MediaLayoutHeight(350,false,false)==1080&&TabletLayoutPolicy.MediaLayoutHeight(900,true,false)==900,"tablet video list and controls remain reachable with finite outer scroll");
 Check(TabletLayoutPolicy.MediaLayoutHeight(350,false,true)==350&&TabletLayoutPolicy.MediaLayoutHeight(1080,true,true)==1080,"focused video uses exact viewport without tablet margins");
 Check(TabletLayoutPolicy.SplitCommander(580)&&!TabletLayoutPolicy.SplitCommander(579)&&TabletLayoutPolicy.CommanderLayoutHeight(250,true)==500&&TabletLayoutPolicy.CommanderLayoutHeight(250,false)==1008,"commander retains equal finite panes on wide and narrow tablet");
+Check(TabletLayoutPolicy.CompactBrowserHeader(639)&&!TabletLayoutPolicy.CompactBrowserHeader(640)&&
+    TabletLayoutPolicy.CompactDiscoveryHeader(579)&&!TabletLayoutPolicy.CompactDiscoveryHeader(580)&&
+    TabletLayoutPolicy.CompactReaderHeader(539)&&!TabletLayoutPolicy.CompactReaderHeader(540),"browser, discovery and ebook keep actions reachable by stacking narrow headers");
+Check(TabletLayoutPolicy.HeaderHeight(120)==64&&TabletLayoutPolicy.HeaderHeight(1000)==240&&
+    Math.Abs(TabletLayoutPolicy.HeaderHeight(400)-168)<.001&&TabletLayoutPolicy.HeaderHeight(double.NaN)==240,
+    "scrollable headers retain finite content viewport on short displays");
+Check(TabletLayoutPolicy.DialogHeight(160)==100&&TabletLayoutPolicy.DialogHeight(1000)==420&&
+    Math.Abs(TabletLayoutPolicy.DialogHeight(400)-220)<.001&&TabletLayoutPolicy.DialogHeight(double.PositiveInfinity)==280,
+    "long dialog scroll region uses bounded available height and initial fallback");
 Check(TabletLayoutPolicy.CompactLiveControls(439)&&!TabletLayoutPolicy.CompactLiveControls(440),"tablet live TV source label is kept on its own row in narrow pane");
 Check(TabletLayoutPolicy.ShellPadding(1280)==24&&TabletLayoutPolicy.ShellPadding(1000)==16&&TabletLayoutPolicy.ShellPadding(600)==10&&TabletLayoutPolicy.ShellGap(600)==8,"tablet shell uses smaller margins without smaller fonts");
 Check(TabletLayoutPolicy.HomeRows(9,3)==3&&TabletLayoutPolicy.HomeRows(9,2)==5&&TabletLayoutPolicy.HomeRows(9,1)==9,"media-center home keeps all nine destinations by adding scroll rows");
@@ -1896,6 +1905,14 @@ var personalPreviewCode=File.ReadAllText(Path.Combine(resourceProjectDir,"Person
 Check(personalPreviewCode.Contains("fixedActions.Children.Add(_personalExpand!)")&&personalPreviewCode.Contains("lockViewer.Click+=(_,_)=>LockPersonalView()")&&
     personalViewerCode.Contains("!_personalAudioGate.Allowed")&&personalViewerCode.Contains("step<=PersonalAudioGate.Required")&&
     personalPreviewCode.Contains("AreTransportControlsEnabled=false"),"private viewer keeps fixed exit and lock without bypassing audio consent");
+foreach(var (headerName,bodyName) in new[]{("BrowserHeaderScroll","WebHost"),("DiscoveryHeaderScroll","DiscoveryResults"),("CatalogHeaderScroll","CatalogBooks")})
+{
+    var header=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")==headerName);
+    var body=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")==bodyName);
+    Check(header.Name.LocalName=="ScrollViewer"&&(string?)header.Attribute("VerticalScrollBarVisibility")=="Auto"&&
+       (double?)header.Attribute("MaxHeight")==240&&header.Parent==body.Parent&&!header.Descendants().Contains(body),
+       "bounded "+headerName+" scrolls controls without wrapping its media or virtualized list");
+}
 var musicManage=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="MusicLibraryExpander");
 var musicTrackList=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="MusicTracks");
 Check((int?)musicManage.Attribute("Grid.Row")==2&&(int?)musicTrackList.Attribute("Grid.Row")==3,"music management is visible above the track list");

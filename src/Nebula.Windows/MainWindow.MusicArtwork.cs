@@ -114,7 +114,7 @@ public sealed partial class MainWindow : Window
                 $"{_resources.GetString("MusicImportSkipped")} {plan.Skipped}\n"+
                 $"{_resources.GetString("MusicImportReplaced")} {plan.Replaced}\n\n"+
                 _resources.GetString("MusicImportConfirm")};
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("MusicImportTitle"),Content=details,
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("MusicImportTitle"),Content=BoundedDialogContent(details),
                 PrimaryButtonText=_resources.GetString("MusicImportApply"),CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close};
             if(await dialog.ShowAsync()==ContentDialogResult.Primary&&_musicPage&&!_musicClosing&&await CommitMusicAsync(_music with{Lists=plan.Lists},0))
                 MusicMessage.Text=$"{_resources.GetString("MusicImportMatched")} {plan.Matched} · {_resources.GetString("MusicImportMissing")} {plan.Missing}";

@@ -97,7 +97,7 @@ public sealed partial class MainWindow
         var dialog=new ContentDialog
         {
             XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("BackupDialogTitle"),
-            Content=new ScrollViewer{MaxHeight=380,Content=body},PrimaryButtonText=_resources.GetString("BackupQueueAction"),
+            Content=new ScrollViewer{MaxHeight=Math.Min(380,TabletLayoutPolicy.DialogHeight(RootLayout.ActualHeight)),Content=body},PrimaryButtonText=_resources.GetString("BackupQueueAction"),
             CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close
         };
         if(await dialog.ShowAsync()!=ContentDialogResult.Primary||_liveClosing)

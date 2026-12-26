@@ -168,7 +168,7 @@ public sealed partial class MainWindow
     {
         if(!PersonalCurrent(revision)||cancel.IsCancellationRequested)return false;
         var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=PT(title),
-            Content=content,PrimaryButtonText=PT(title),CloseButtonText=PT(PersonalLabel.Cancel),DefaultButton=ContentDialogButton.Close};
+            Content=content is UIElement element?BoundedDialogContent(element):content,PrimaryButtonText=PT(title),CloseButtonText=PT(PersonalLabel.Cancel),DefaultButton=ContentDialogButton.Close};
         _personalActionDialog=dialog;
         try{return await dialog.ShowAsync()==ContentDialogResult.Primary&&PersonalCurrent(revision)&&!cancel.IsCancellationRequested;}
         finally{if(ReferenceEquals(_personalActionDialog,dialog))_personalActionDialog=null;}

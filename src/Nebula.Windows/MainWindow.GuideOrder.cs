@@ -29,7 +29,7 @@ public sealed partial class MainWindow
         var dialog = new ContentDialog
         {
             XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Title = _resources.GetString("GuideOrderTitle"),
-            Content = new ScrollViewer { Content = panel, MaxHeight = 475 },
+            Content = new ScrollViewer { Content = panel, MaxHeight=Math.Min(475,TabletLayoutPolicy.DialogHeight(RootLayout.ActualHeight)) },
             PrimaryButtonText = _resources.GetString("GuideSave"),
             CloseButtonText = _resources.GetString("RadioDialogCancel")
         };

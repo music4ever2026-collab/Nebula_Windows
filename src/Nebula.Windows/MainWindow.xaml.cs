@@ -200,7 +200,7 @@ public sealed partial class MainWindow : Window
         var urlBox = new TextBox { PlaceholderText = _resources.GetString("RadioCustomUrlPlaceholder"), MinWidth = 320,FlowDirection=FlowDirection.LeftToRight };
         var panel = new StackPanel { Spacing = 10 };
         panel.Children.Add(nameBox); panel.Children.Add(urlBox);
-        var dialog = new ContentDialog { XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Title = _resources.GetString("RadioCustomDialogTitle"), Content = panel, PrimaryButtonText = _resources.GetString("RadioDialogAdd"), CloseButtonText = _resources.GetString("RadioDialogCancel"), DefaultButton = ContentDialogButton.Primary };
+        var dialog = new ContentDialog { XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Title = _resources.GetString("RadioCustomDialogTitle"), Content = BoundedDialogContent(panel), PrimaryButtonText = _resources.GetString("RadioDialogAdd"), CloseButtonText = _resources.GetString("RadioDialogCancel"), DefaultButton = ContentDialogButton.Primary };
         if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
         if (!Uri.TryCreate(urlBox.Text?.Trim(), UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https"))
         { RadioErrorText.Text = _resources.GetString("RadioCustomInvalid"); return; }

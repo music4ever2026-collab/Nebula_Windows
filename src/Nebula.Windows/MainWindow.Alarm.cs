@@ -108,7 +108,7 @@ public sealed partial class MainWindow : Window
             if(stations.Count==0)panel.Children.Add(new TextBlock{Text=_resources.GetString("AlarmNoFavorites"),TextWrapping=TextWrapping.Wrap});
             panel.Children.Add(new TextBlock{Text=_resources.GetString("AlarmFallback")});panel.Children.Add(toneLabel);panel.Children.Add(toneButtons);
             var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString(old==null?"AlarmNewTitle":"AlarmEditTitle"),
-                Content=new ScrollViewer{MaxHeight=520,Content=panel},PrimaryButtonText=_resources.GetString("AlarmSave"),CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close,
+                Content=new ScrollViewer{MaxHeight=Math.Min(520,TabletLayoutPolicy.DialogHeight(RootLayout.ActualHeight)),Content=panel},PrimaryButtonText=_resources.GetString("AlarmSave"),CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close,
                 IsPrimaryButtonEnabled=station.SelectedItem!=null};
             station.SelectionChanged+=(_,_)=>dialog.IsPrimaryButtonEnabled=station.SelectedItem!=null;
             bool picking=false;

@@ -89,7 +89,7 @@ public sealed partial class MainWindow
             var name=new TextBox{Header=_resources.GetString("ListName"),Text=current.Name,MaxLength=100};
             var panel=new StackPanel{Spacing=8};panel.Children.Add(name);panel.Children.Add(new TextBlock{Text=_resources.GetString("RenameListHint"),TextWrapping=TextWrapping.Wrap});
             var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,
-                Title=_resources.GetString("RenameList"),Content=panel,PrimaryButtonText=_resources.GetString("RenameList"),
+                Title=_resources.GetString("RenameList"),Content=BoundedDialogContent(panel),PrimaryButtonText=_resources.GetString("RenameList"),
                 CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close,
                 IsPrimaryButtonEnabled=_library.CanRename(current.Id,name.Text)};
             name.TextChanged+=(_,_)=>dialog.IsPrimaryButtonEnabled=_library.CanRename(current.Id,name.Text);
@@ -208,7 +208,7 @@ public sealed partial class MainWindow
             var dialog = new ContentDialog
             {
                 XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Title = _resources.GetString("ImportList"),
-                Content = panel, PrimaryButtonText = _resources.GetString("RadioDialogAdd"),
+                Content = BoundedDialogContent(panel), PrimaryButtonText = _resources.GetString("RadioDialogAdd"),
                 CloseButtonText = _resources.GetString("RadioDialogCancel")
             };
             if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;

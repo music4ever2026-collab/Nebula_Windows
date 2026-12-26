@@ -45,7 +45,7 @@ public sealed partial class MainWindow
             }
             AddSection("WebKindVideo",video);
             AddSection("WebKindAudio",audio);
-            body.Children.Add(new ScrollViewer{MaxHeight=320,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=entries});
+            body.Children.Add(new ScrollViewer{MaxHeight=Math.Min(320,TabletLayoutPolicy.DialogHeight(RootLayout.ActualHeight)),VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=entries});
             var dialog=new ContentDialog
             {
                 XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("DeviceCodecTitle"),

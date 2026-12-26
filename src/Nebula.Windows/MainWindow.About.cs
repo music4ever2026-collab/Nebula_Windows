@@ -47,7 +47,7 @@ public sealed partial class MainWindow
             var dialog=new ContentDialog
             {
                 XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("AboutTitle"),
-                Content=new ScrollViewer{MaxHeight=460,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=panel},
+                Content=new ScrollViewer{MaxHeight=Math.Min(460,TabletLayoutPolicy.DialogHeight(RootLayout.ActualHeight)),VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=panel},
                 CloseButtonText=_resources.GetString("GuideClose")
             };
             await dialog.ShowAsync();

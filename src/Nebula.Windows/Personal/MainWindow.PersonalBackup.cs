@@ -17,7 +17,7 @@ public sealed partial class MainWindow
         form.Children.Add(PersonalTextBlock(creating?PersonalLabel.BackupPasswordHint:PersonalLabel.BackupRestoreHint));
         if(!PersonalCurrent(revision)||cancel.IsCancellationRequested)return null;
         var label=creating?PersonalLabel.BackupCreate:PersonalLabel.BackupRestore;
-        var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=PT(label),Content=form,
+        var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=PT(label),Content=BoundedDialogContent(form),
             PrimaryButtonText=PT(label),CloseButtonText=PT(PersonalLabel.Cancel),DefaultButton=ContentDialogButton.Close,IsPrimaryButtonEnabled=false};
         bool valid()=>PersonalBackupArchive.ValidPassword(input.Password,creating)&&(!creating||input.Password==repeat.Password);
         input.PasswordChanged+=(_,_)=>dialog.IsPrimaryButtonEnabled=valid();

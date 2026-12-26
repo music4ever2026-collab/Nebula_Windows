@@ -161,7 +161,7 @@ public sealed partial class MainWindow : Window
                 SelectedIndex=current.Theme=="Light"?0:current.Theme=="Dark"?1:2,HorizontalAlignment=HorizontalAlignment.Stretch};
             var panel=new StackPanel{Spacing=8,MinWidth=230};
             panel.Children.Add(size);panel.Children.Add(family);panel.Children.Add(spacing);panel.Children.Add(margin);panel.Children.Add(theme);
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("EpubSettingsTitle"),Content=panel,
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("EpubSettingsTitle"),Content=BoundedDialogContent(panel),
                 PrimaryButtonText=_resources.GetString("EpubApply"),CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Primary};
             if(await dialog.ShowAsync()!=ContentDialogResult.Primary||!BookCurrent(generation))return;
             _epubSettings=new EpubSettings(size.Value,family.SelectedIndex==1?"Sans":family.SelectedIndex==2?"Monospace":"Serif",

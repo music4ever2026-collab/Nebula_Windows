@@ -71,7 +71,7 @@ public sealed partial class MainWindow
         AppNavigation.IsPaneOpen = !enabled && _paneWasOpen;
         AppNavigation.IsPaneVisible = !enabled;
         PageTitle.Visibility = FooterLabel.Visibility = AddressRow.Visibility =
-            BrowserTools.Visibility = enabled ? Visibility.Collapsed : Visibility.Visible;
+            BrowserHeaderScroll.Visibility = BrowserTools.Visibility = enabled ? Visibility.Collapsed : Visibility.Visible;
         if(enabled){PageLayout.Padding=new Thickness(0);PageLayout.RowSpacing=0;}
         else ApplyStandardShellSpacing();
         BrowserContent.RowSpacing = enabled ? 0 : 6;
@@ -107,7 +107,7 @@ public sealed partial class MainWindow
             {
                 XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Title = _resources.GetString("WebMediaTitle"),
                 CloseButtonText = _resources.GetString("GuideClose"),
-                Content = new ScrollViewer { MaxHeight = 420, Content = content }
+                Content = new ScrollViewer { MaxHeight=Math.Min(420,TabletLayoutPolicy.DialogHeight(RootLayout.ActualHeight)), Content = content }
             };
             PageMedia? chosen = null;
             foreach (var item in media)

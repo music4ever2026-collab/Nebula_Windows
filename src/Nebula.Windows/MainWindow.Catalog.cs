@@ -102,7 +102,7 @@ public sealed partial class MainWindow : Window
             panel.Children.Add(new HyperlinkButton{Content=_resources.GetString("CatalogOriginal"),NavigateUri=entry.Thread});
             var check=new CheckBox{Content=new TextBlock{Text=_resources.GetString("CatalogRightsConfirm"),TextWrapping=TextWrapping.Wrap}};
             panel.Children.Add(check);
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=entry.Title,Content=panel,
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=entry.Title,Content=BoundedDialogContent(panel),
                 PrimaryButtonText=_resources.GetString("CatalogDownloadLabel"),CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close,IsPrimaryButtonEnabled=false};
             check.Checked+=(_,_)=>dialog.IsPrimaryButtonEnabled=true;
             check.Unchecked+=(_,_)=>dialog.IsPrimaryButtonEnabled=false;

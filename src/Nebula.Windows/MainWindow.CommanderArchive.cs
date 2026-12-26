@@ -52,7 +52,7 @@ public sealed partial class MainWindow
             panel.Children.Add(passwordBox);if(!unpack)panel.Children.Add(confirmationBox);
             panel.Children.Add(new TextBlock{Text=_resources.GetString("CommanderZipPasswordHint")+"\n"+_resources.GetString("CommanderOtherArchiveHint"),TextWrapping=TextWrapping.Wrap});
             var modal=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString(unpack?"CommanderUnpackTitle":"CommanderPackTitle"),
-                Content=new ScrollViewer{MaxHeight=420,Content=panel},PrimaryButtonText=_resources.GetString("CommanderConfirm"),
+                Content=new ScrollViewer{MaxHeight=Math.Min(420,TabletLayoutPolicy.DialogHeight(RootLayout.ActualHeight)),Content=panel},PrimaryButtonText=_resources.GetString("CommanderConfirm"),
                 CloseButtonText=_resources.GetString("GuideClose"),DefaultButton=ContentDialogButton.Close};
             var choice=await modal.ShowAsync();
             string password=passwordBox.Password;

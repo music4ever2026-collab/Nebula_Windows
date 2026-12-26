@@ -436,7 +436,7 @@ public sealed partial class MainWindow
         foreach(var shelf in _movies.Shelves)
         {var box=new CheckBox{Content=shelf.Name,IsChecked=movie.ShelfIds.Contains(shelf.Id)};options.Children.Add(box);checks.Add((shelf.Id,box));}
         if(checks.Count==0)return;
-        var scroll=new ScrollViewer{Content=options,MaxHeight=350};
+        var scroll=new ScrollViewer{Content=options,MaxHeight=Math.Min(350,TabletLayoutPolicy.DialogHeight(RootLayout.ActualHeight))};
         if(await MovieDialog(MT("MovieAssign"),scroll,MT("GuideSave")).ShowAsync()==ContentDialogResult.Primary&&MovieActionCurrent)
             _movies.Assign(id,checks.Where(c=>c.Check.IsChecked==true).Select(c=>c.Id));
     }

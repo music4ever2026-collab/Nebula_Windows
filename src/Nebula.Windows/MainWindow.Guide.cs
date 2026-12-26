@@ -308,7 +308,7 @@ public sealed partial class MainWindow
                     {
                         XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Title = show.Title,
                         CloseButtonText = _resources.GetString("GuideClose"),
-                        Content = new ScrollViewer { MaxHeight = 340, Content = content }
+                        Content = new ScrollViewer { MaxHeight=Math.Min(340,TabletLayoutPolicy.DialogHeight(RootLayout.ActualHeight)), Content = content }
                     };
                     await detail.ShowAsync();
                 };

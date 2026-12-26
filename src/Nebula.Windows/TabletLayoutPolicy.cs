@@ -28,6 +28,15 @@ internal static class TabletLayoutPolicy
     }
     internal static double CommanderLayoutHeight(double height,bool split)
         =>Math.Max(double.IsFinite(height)&&height>0?height:0,split?500:1008);
+    internal static bool CompactBrowserHeader(double width)=>width<640;
+    internal static bool CompactDiscoveryHeader(double width)=>width<580;
+    internal static bool CompactReaderHeader(double width)=>width<540;
+    // Scroll forms independently; never measure a virtualized results list or
+    // an embedded browser with an infinite-height outer ScrollViewer.
+    internal static double HeaderHeight(double viewportHeight)
+        =>double.IsFinite(viewportHeight)&&viewportHeight>0?Math.Clamp(viewportHeight*.42,64,240):240;
+    internal static double DialogHeight(double viewportHeight)
+        =>double.IsFinite(viewportHeight)&&viewportHeight>0?Math.Clamp(viewportHeight*.55,100,420):280;
     internal static bool CompactLiveControls(double width)=>width<440;
     internal static bool StackHomeActions(double width)=>width<440;
     internal static int HomeRows(int items,int columns)=>items<=0?1:1+(items-1)/Math.Max(1,columns);

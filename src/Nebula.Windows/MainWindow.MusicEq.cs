@@ -233,7 +233,7 @@ public sealed partial class MainWindow
             var limiter=new ComboBox{Header=T("MusicEqLimiter"),ItemsSource=new[]{T("AutoLogo"),T("MusicEqOn"),T("MusicEqOff")},SelectedIndex=profile.LimiterMode=="on"?1:profile.LimiterMode=="off"?2:0};
             var boost=Number(T("MusicEqBoost")+" (%)",profile.BoostPercent,0,200,5);
             panel.Children.Add(preamp);panel.Children.Add(preampGain);panel.Children.Add(limiter);panel.Children.Add(boost);
-            var scroll=new ScrollViewer{Content=panel,MaxHeight=460,HorizontalScrollMode=ScrollMode.Enabled,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
+            var scroll=new ScrollViewer{Content=panel,MaxHeight=Math.Min(460,TabletLayoutPolicy.DialogHeight(RootLayout.ActualHeight)),HorizontalScrollMode=ScrollMode.Enabled,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
             var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=T("MusicEqTitle"),Content=scroll,
                 PrimaryButtonText=T("EpubApply"),CloseButtonText=T("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close};
             if(await dialog.ShowAsync()!=ContentDialogResult.Primary||_musicClosing)return;

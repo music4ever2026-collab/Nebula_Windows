@@ -288,7 +288,7 @@ public sealed partial class MainWindow
         if (_music.Lists.Count > 0) panel.Children.Add(existing);
         var dialog = new ContentDialog
         {
-            XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Content = panel,
+            XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection, Content = BoundedDialogContent(panel),
             PrimaryButtonText = _resources.GetString("RadioDialogAdd"),
             CloseButtonText = _resources.GetString("RadioDialogCancel")
         };

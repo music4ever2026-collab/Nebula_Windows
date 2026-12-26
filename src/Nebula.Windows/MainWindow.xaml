@@ -519,35 +519,43 @@
 </Grid>
 <Grid Grid.Row="1" x:Name="BrowserContent" Visibility="Collapsed" RowSpacing="6">
   <Grid.RowDefinitions>
-    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
   </Grid.RowDefinitions>
-  <Grid x:Name="AddressRow" ColumnSpacing="5">
-    <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
-      <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
-    </Grid.ColumnDefinitions>
-    <Button x:Name="WebBack" Click="WebBack_Click" IsEnabled="False"><FontIcon Glyph="&#xE72B;"/></Button>
-    <Button Grid.Column="1" x:Name="WebForward" Click="WebForward_Click" IsEnabled="False"><FontIcon Glyph="&#xE72A;"/></Button>
-    <Button Grid.Column="2" Click="WebReload_Click"><FontIcon Glyph="&#xE72C;"/></Button>
-    <TextBox Grid.Column="3" x:Name="WebAddress" x:Uid="WebAddress" FlowDirection="LeftToRight" KeyDown="WebAddress_KeyDown"/>
-    <Button Grid.Column="4" x:Uid="WebGo" Click="WebGo_Click"/>
-    <Button Grid.Column="5" Click="WebHome_Click"><SymbolIcon Symbol="Home"/></Button>
-  </Grid>
-  <Grid x:Name="BrowserTools" Grid.Row="1" ColumnSpacing="6">
-    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
-    <Button x:Uid="WebFavorite" Click="WebFavorite_Click"/>
-    <TextBlock Grid.Column="1" x:Name="WebStatus" TextWrapping="Wrap" VerticalAlignment="Center"/>
-    <ScrollViewer Grid.Column="2" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
-      <StackPanel Orientation="Horizontal" Spacing="6">
-        <Button x:Uid="WebSourceAction" Click="WebSource_Click" MinHeight="44"/>
-        <Button x:Uid="WebMedia" Click="WebMedia_Click"/>
-        <Button x:Uid="WebClear" Click="WebClear_Click"/>
+  <ScrollViewer x:Name="BrowserHeaderScroll" MaxHeight="240" HorizontalContentAlignment="Stretch" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Spacing="6">
+      <Grid x:Name="AddressRow" ColumnSpacing="5" RowSpacing="5">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition x:Name="BrowserAddressSecondRow" Height="0"/></Grid.RowDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition x:Name="BrowserAddressColumn" Width="*"/></Grid.ColumnDefinitions>
+        <ScrollViewer x:Name="BrowserNavButtons" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+          <StackPanel Orientation="Horizontal" Spacing="5">
+            <Button x:Name="WebBack" Click="WebBack_Click" IsEnabled="False" MinHeight="44"><FontIcon Glyph="&#xE72B;"/></Button>
+            <Button x:Name="WebForward" Click="WebForward_Click" IsEnabled="False" MinHeight="44"><FontIcon Glyph="&#xE72A;"/></Button>
+            <Button Click="WebReload_Click" MinHeight="44"><FontIcon Glyph="&#xE72C;"/></Button>
+            <Button Click="WebHome_Click" MinHeight="44"><SymbolIcon Symbol="Home"/></Button>
+          </StackPanel>
+        </ScrollViewer>
+        <Grid x:Name="BrowserAddressEntry" Grid.Column="1" ColumnSpacing="5">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBox x:Name="WebAddress" x:Uid="WebAddress" MinWidth="0" MinHeight="44" FlowDirection="LeftToRight" KeyDown="WebAddress_KeyDown"/>
+          <Button Grid.Column="1" x:Uid="WebGo" Click="WebGo_Click" MinHeight="44"/>
+        </Grid>
+      </Grid>
+      <StackPanel x:Name="BrowserTools" Spacing="4">
+        <ScrollViewer HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Button x:Uid="WebFavorite" Click="WebFavorite_Click" MinHeight="44"/>
+            <Button x:Uid="WebSourceAction" Click="WebSource_Click" MinHeight="44"/>
+            <Button x:Uid="WebMedia" Click="WebMedia_Click" MinHeight="44"/>
+            <Button x:Uid="WebClear" Click="WebClear_Click" MinHeight="44"/>
+          </StackPanel>
+        </ScrollViewer>
+        <TextBlock x:Name="WebStatus" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
       </StackPanel>
-    </ScrollViewer>
-  </Grid>
-  <ProgressBar Grid.Row="2" x:Name="WebLoading" IsIndeterminate="True" Visibility="Collapsed"/>
-  <Grid Grid.Row="3" x:Name="WebHost"/>
-  <Grid Grid.Row="3" x:Name="WebStart" RowSpacing="10">
+    </StackPanel>
+  </ScrollViewer>
+  <ProgressBar Grid.Row="1" x:Name="WebLoading" IsIndeterminate="True" Visibility="Collapsed"/>
+  <Grid Grid.Row="2" x:Name="WebHost"/>
+  <Grid Grid.Row="2" x:Name="WebStart" RowSpacing="10">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
     <TextBlock x:Uid="RadioFavoritesTitle" FontSize="20"/>
     <ListView Grid.Row="1" x:Name="WebFavorites" IsItemClickEnabled="True" SelectionMode="None" ItemClick="WebFavorites_Click">
@@ -564,25 +572,35 @@
   </Grid>
 </Grid>
 <Grid x:Name="DiscoveryContent" Grid.Row="1" Visibility="Collapsed" RowSpacing="8" RequestedTheme="Dark">
-  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-  <Grid ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-    <TextBox x:Name="DiscoverySearchBox" x:Uid="DiscoveryQuery" MaxLength="160" KeyDown="DiscoveryQuery_KeyDown"/>
-    <Button Grid.Column="1" x:Name="DiscoverySearchButton" x:Uid="DiscoverySearch" Click="DiscoverySearch_Click"/>
-    <Button Grid.Column="2" x:Name="DiscoveryResetButton" x:Uid="DiscoveryReset" Click="DiscoveryReset_Click"/>
-  </Grid>
-  <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled">
-    <StackPanel Orientation="Horizontal" Spacing="8">
-      <ComboBox x:Name="DiscoveryCategory" MinWidth="190" SelectionChanged="DiscoveryCategory_Changed" DisplayMemberPath="Label"/>
-      <Button x:Name="DiscoverySavedButton" Click="DiscoverySaved_Click"/>
-      <Button x:Name="DiscoveryCancelButton" x:Uid="DiscoveryCancel" Click="DiscoveryCancel_Click" IsEnabled="False"/>
-      <HyperlinkButton Content="DOKsite / Haus des Dokumentarfilms" NavigateUri="https://doksite.de/de/doku/mediathekenumschau"/>
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <ScrollViewer x:Name="DiscoveryHeaderScroll" MaxHeight="240" HorizontalContentAlignment="Stretch" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Spacing="8">
+      <Grid x:Name="DiscoveryQueryRow" ColumnSpacing="8" RowSpacing="5">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition x:Name="DiscoveryQuerySecondRow" Height="0"/></Grid.RowDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition x:Name="DiscoveryQueryColumn" Width="Auto"/></Grid.ColumnDefinitions>
+        <TextBox x:Name="DiscoverySearchBox" x:Uid="DiscoveryQuery" MaxLength="160" MinHeight="44" MinWidth="0" KeyDown="DiscoveryQuery_KeyDown"/>
+        <ScrollViewer x:Name="DiscoverySearchActions" Grid.Column="1" HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Name="DiscoverySearchButton" x:Uid="DiscoverySearch" Click="DiscoverySearch_Click" MinHeight="44"/>
+            <Button x:Name="DiscoveryResetButton" x:Uid="DiscoveryReset" Click="DiscoveryReset_Click" MinHeight="44"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <ComboBox x:Name="DiscoveryCategory" MinWidth="190" MinHeight="44" SelectionChanged="DiscoveryCategory_Changed" DisplayMemberPath="Label"/>
+          <Button x:Name="DiscoverySavedButton" Click="DiscoverySaved_Click" MinHeight="44"/>
+          <Button x:Name="DiscoveryCancelButton" x:Uid="DiscoveryCancel" Click="DiscoveryCancel_Click" IsEnabled="False" MinHeight="44"/>
+          <HyperlinkButton Content="DOKsite / Haus des Dokumentarfilms" NavigateUri="https://doksite.de/de/doku/mediathekenumschau"/>
+        </StackPanel>
+      </ScrollViewer>
+      <StackPanel Spacing="4">
+        <TextBlock x:Uid="DiscoveryHint" TextWrapping="Wrap" Opacity="0.8"/>
+        <TextBlock x:Name="DiscoveryStatus" Foreground="#69C9FF" TextWrapping="Wrap"/>
+      </StackPanel>
     </StackPanel>
   </ScrollViewer>
-  <StackPanel Grid.Row="2" Spacing="4">
-    <TextBlock x:Uid="DiscoveryHint" TextWrapping="Wrap" Opacity="0.8"/>
-    <TextBlock x:Name="DiscoveryStatus" Foreground="#69C9FF" TextWrapping="Wrap"/>
-  </StackPanel>
-  <ListView Grid.Row="3" x:Name="DiscoveryResults" SelectionMode="None">
+  <ListView Grid.Row="1" x:Name="DiscoveryResults" SelectionMode="None">
     <ListView.ItemTemplate><DataTemplate>
       <Border CornerRadius="8" Background="#101722" Padding="12" Margin="0,3">
         <StackPanel Spacing="6">
@@ -635,22 +653,27 @@
     <TextBlock Grid.Row="2" x:Name="EbookMessage" TextWrapping="Wrap" Foreground="#D8B995"/>
   </Grid>
   <Grid x:Name="EbookCatalogPanel" Visibility="Collapsed" RowSpacing="8">
-    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-    <Grid ColumnSpacing="10">
-      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-      <Button x:Uid="EbookBack" Click="CatalogBack_Click"/>
-      <TextBlock Grid.Column="1" x:Uid="CatalogSource" TextWrapping="Wrap" FontSize="17" VerticalAlignment="Center"/>
-      <Button Grid.Column="2" x:Name="CatalogRefreshButton" x:Uid="CatalogRefresh" Click="CatalogRefresh_Click"/>
-    </Grid>
-    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled">
-      <StackPanel x:Name="CatalogFilters" Orientation="Horizontal" Spacing="8">
-        <TextBox x:Name="CatalogSearch" x:Uid="CatalogSearchBox" Width="220" TextChanged="CatalogSearch_Changed"/>
-        <ComboBox x:Name="CatalogGenre" MinWidth="140" SelectionChanged="CatalogFilter_Changed"/>
-        <ComboBox x:Name="CatalogOrder" MinWidth="120" SelectionChanged="CatalogFilter_Changed"/>
-        <Button x:Name="CatalogAddButton" x:Uid="CatalogAdd" Click="CatalogAdd_Click" IsEnabled="False"/>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <ScrollViewer x:Name="CatalogHeaderScroll" MaxHeight="240" HorizontalContentAlignment="Stretch" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="8">
+        <Grid x:Name="CatalogHeadingRow" ColumnSpacing="10" RowSpacing="5">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition x:Name="CatalogHeadingSecondRow" Height="0"/></Grid.RowDefinitions>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <Button x:Uid="EbookBack" Click="CatalogBack_Click" MinHeight="44"/>
+          <TextBlock Grid.Column="1" x:Name="CatalogHeadingText" x:Uid="CatalogSource" TextWrapping="Wrap" FontSize="17" VerticalAlignment="Center"/>
+          <Button Grid.Column="2" x:Name="CatalogRefreshButton" x:Uid="CatalogRefresh" Click="CatalogRefresh_Click" MinHeight="44"/>
+        </Grid>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled">
+          <StackPanel x:Name="CatalogFilters" Orientation="Horizontal" Spacing="8">
+            <TextBox x:Name="CatalogSearch" x:Uid="CatalogSearchBox" Width="220" MinHeight="44" TextChanged="CatalogSearch_Changed"/>
+            <ComboBox x:Name="CatalogGenre" MinWidth="140" MinHeight="44" SelectionChanged="CatalogFilter_Changed"/>
+            <ComboBox x:Name="CatalogOrder" MinWidth="120" MinHeight="44" SelectionChanged="CatalogFilter_Changed"/>
+            <Button x:Name="CatalogAddButton" x:Uid="CatalogAdd" Click="CatalogAdd_Click" IsEnabled="False" MinHeight="44"/>
+          </StackPanel>
+        </ScrollViewer>
       </StackPanel>
     </ScrollViewer>
-    <GridView x:Name="CatalogBooks" Grid.Row="2" SelectionMode="Single" IsItemClickEnabled="True" ItemClick="CatalogBook_Click" SelectionChanged="CatalogSelection_Changed">
+    <GridView x:Name="CatalogBooks" Grid.Row="1" SelectionMode="Single" IsItemClickEnabled="True" ItemClick="CatalogBook_Click" SelectionChanged="CatalogSelection_Changed">
       <GridView.ItemsPanel><ItemsPanelTemplate><ItemsWrapGrid Orientation="Horizontal"/></ItemsPanelTemplate></GridView.ItemsPanel>
       <GridView.ItemTemplate><DataTemplate>
         <Border Width="155" Height="171" Background="#173247" CornerRadius="5" Margin="4" Padding="10">
@@ -664,15 +687,18 @@
         </Border>
       </DataTemplate></GridView.ItemTemplate>
     </GridView>
-    <TextBlock Grid.Row="3" x:Name="CatalogStatus" Foreground="#D8B995" TextWrapping="Wrap"/>
+    <TextBlock Grid.Row="2" x:Name="CatalogStatus" Foreground="#D8B995" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
   </Grid>
   <Grid x:Name="EbookReaderPanel" Visibility="Collapsed" RowSpacing="10" Background="#101722">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-    <Grid ColumnSpacing="10" Padding="8">
-      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-      <Button x:Uid="EbookBack" Click="EbookBack_Click"/>
+    <Grid x:Name="EbookReaderHeading" ColumnSpacing="10" RowSpacing="4" Padding="8">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition x:Name="EbookReaderHeadingSecondRow" Height="0"/></Grid.RowDefinitions>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition x:Name="EbookReaderActionsColumn" Width="Auto"/></Grid.ColumnDefinitions>
+      <Button x:Uid="EbookBack" Click="EbookBack_Click" MinHeight="44"/>
       <TextBlock Grid.Column="1" x:Name="EbookTitle" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
-      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8"><TextBlock x:Name="EbookPageNumber" VerticalAlignment="Center"/><Button x:Name="EpubAaButton" x:Uid="EpubAa" Click="EpubAa_Click" Visibility="Collapsed"/></StackPanel>
+      <ScrollViewer x:Name="EbookReaderHeadingActions" Grid.Column="2" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled">
+        <StackPanel Orientation="Horizontal" Spacing="8"><TextBlock x:Name="EbookPageNumber" VerticalAlignment="Center"/><Button x:Name="EpubAaButton" x:Uid="EpubAa" Click="EpubAa_Click" Visibility="Collapsed" MinHeight="44"/></StackPanel>
+      </ScrollViewer>
     </Grid>
     <ScrollViewer x:Name="EbookPdfScroll" Grid.Row="1" ZoomMode="Enabled" MinZoomFactor="1" MaxZoomFactor="4" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto">
       <Image x:Name="EbookPdfImage" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Top" MaxWidth="1500"/>
@@ -680,11 +706,12 @@
     <ScrollViewer Grid.Row="1" x:Name="EpubScroll" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled">
       <StackPanel x:Name="EpubBody" HorizontalAlignment="Stretch" Spacing="9" MaxWidth="1100"/>
     </ScrollViewer>
-    <Grid Grid.Row="2" Padding="8" ColumnSpacing="8">
+    <Grid x:Name="EbookReaderFooter" Grid.Row="2" Padding="8" ColumnSpacing="8" RowSpacing="4">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition x:Name="EbookReaderFooterSecondRow" Height="0"/></Grid.RowDefinitions>
       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-      <Button x:Name="EbookPrevButton" x:Uid="EbookPrevious" Click="EbookPrevious_Click" IsEnabled="False"/>
-      <TextBlock Grid.Column="1" x:Name="EbookReaderMessage" TextWrapping="Wrap" VerticalAlignment="Center"/>
-      <Button Grid.Column="2" x:Name="EbookNextButton" x:Uid="EbookNext" Click="EbookNext_Click" IsEnabled="False"/>
+      <Button x:Name="EbookPrevButton" x:Uid="EbookPrevious" Click="EbookPrevious_Click" IsEnabled="False" MinHeight="44"/>
+      <TextBlock Grid.Column="1" x:Name="EbookReaderMessage" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+      <Button Grid.Column="2" x:Name="EbookNextButton" x:Uid="EbookNext" Click="EbookNext_Click" IsEnabled="False" MinHeight="44"/>
     </Grid>
   </Grid>
 </Grid>

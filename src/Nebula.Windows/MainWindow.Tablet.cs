@@ -8,6 +8,7 @@ public sealed partial class MainWindow
     private int _homeColumns,_radioColumns;
     private Button[] _homeTiles=[];
     private bool? _musicCompactFilters,_liveCompactControls,_musicSplit;
+    private bool? _browserCompactHeader,_discoveryCompactHeader,_catalogCompactHeader,_readerCompactHeading,_readerCompactFooter;
 
     private void InitializeTabletLayout()
     {
@@ -27,6 +28,10 @@ public sealed partial class MainWindow
         LiveMediaScroll.SizeChanged+=(_,_)=>AdaptVideoLayout(true);
         DivxMediaScroll.SizeChanged+=(_,_)=>AdaptVideoLayout(false);
         CommanderPaneScroll.SizeChanged+=(_,_)=>AdaptCommanderLayout();
+        BrowserContent.SizeChanged+=(_,_)=>AdaptBrowserHeader();
+        DiscoveryContent.SizeChanged+=(_,_)=>AdaptDiscoveryHeader();
+        EbookCatalogPanel.SizeChanged+=(_,_)=>AdaptCatalogHeader();
+        EbookReaderPanel.SizeChanged+=(_,_)=>AdaptReaderHeader();
     }
 
     // Focused video/browser and the dedicated Commander own their margins.
@@ -48,6 +53,77 @@ public sealed partial class MainWindow
     }
     private static GridLength Star(double value=1)=>new(value,GridUnitType.Star);
     private static GridLength Pixels(double value)=>new(value);
+
+    private static void FitHeader(ScrollViewer header,double viewportHeight)
+    {
+        double wanted=TabletLayoutPolicy.HeaderHeight(viewportHeight);
+        if(Math.Abs(header.MaxHeight-wanted)>.5)header.MaxHeight=wanted;
+    }
+
+    private ScrollViewer BoundedDialogContent(UIElement content)
+        =>new(){Content=content,MaxHeight=TabletLayoutPolicy.DialogHeight(RootLayout.ActualHeight),
+            VerticalScrollMode=ScrollMode.Enabled,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,
+            HorizontalScrollMode=ScrollMode.Disabled,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};
+
+    private void AdaptBrowserHeader()
+    {
+        double width=BrowserContent.ActualWidth;
+        if(!double.IsFinite(width)||width<=0)return;
+        FitHeader(BrowserHeaderScroll,BrowserContent.ActualHeight);
+        bool compact=TabletLayoutPolicy.CompactBrowserHeader(width);
+        if(_browserCompactHeader==compact)return;
+        _browserCompactHeader=compact;
+        BrowserAddressSecondRow.Height=compact?GridLength.Auto:Pixels(0);
+        Place(BrowserNavButtons,0,0,compact?2:1);
+        Place(BrowserAddressEntry,compact?1:0,compact?0:1,compact?2:1);
+    }
+
+    private void AdaptDiscoveryHeader()
+    {
+        double width=DiscoveryContent.ActualWidth;
+        if(!double.IsFinite(width)||width<=0)return;
+        FitHeader(DiscoveryHeaderScroll,DiscoveryContent.ActualHeight);
+        bool compact=TabletLayoutPolicy.CompactDiscoveryHeader(width);
+        if(_discoveryCompactHeader==compact)return;
+        _discoveryCompactHeader=compact;
+        DiscoveryQueryColumn.Width=compact?Pixels(0):GridLength.Auto;
+        DiscoveryQuerySecondRow.Height=compact?GridLength.Auto:Pixels(0);
+        Place(DiscoverySearchBox,0,0,compact?2:1);
+        Place(DiscoverySearchActions,compact?1:0,compact?0:1,compact?2:1);
+    }
+
+    private void AdaptCatalogHeader()
+    {
+        double width=EbookCatalogPanel.ActualWidth;
+        if(!double.IsFinite(width)||width<=0)return;
+        FitHeader(CatalogHeaderScroll,EbookCatalogPanel.ActualHeight);
+        bool compact=TabletLayoutPolicy.CompactReaderHeader(width);
+        if(_catalogCompactHeader==compact)return;
+        _catalogCompactHeader=compact;
+        CatalogHeadingSecondRow.Height=compact?GridLength.Auto:Pixels(0);
+        Place(CatalogHeadingText,compact?1:0,compact?0:1,compact?3:1);
+    }
+
+    private void AdaptReaderHeader()
+    {
+        double width=EbookReaderPanel.ActualWidth;
+        if(!double.IsFinite(width)||width<=0)return;
+        bool compact=TabletLayoutPolicy.CompactReaderHeader(width);
+        if(_readerCompactHeading!=compact)
+        {
+            _readerCompactHeading=compact;
+            EbookReaderHeadingSecondRow.Height=compact?GridLength.Auto:Pixels(0);
+            EbookReaderActionsColumn.Width=compact?Pixels(0):GridLength.Auto;
+            Place(EbookTitle,0,1,compact?2:1);
+            Place(EbookReaderHeadingActions,compact?1:0,compact?0:2,compact?3:1);
+        }
+        if(_readerCompactFooter!=compact)
+        {
+            _readerCompactFooter=compact;
+            EbookReaderFooterSecondRow.Height=compact?GridLength.Auto:Pixels(0);
+            Place(EbookReaderMessage,compact?1:0,compact?0:1,compact?3:1);
+        }
+    }
 
     private void AdaptHomeCards()
     {

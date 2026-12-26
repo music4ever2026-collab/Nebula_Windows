@@ -129,7 +129,7 @@ public sealed partial class MainWindow
         var action=SourceViewerAction.Close;
         var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=T("WebSourceTitle"),
             CloseButtonText=T("GuideClose"),DefaultButton=ContentDialogButton.Close,
-            Content=new ScrollViewer{MaxHeight=520,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=content}};
+            Content=new ScrollViewer{MaxHeight=Math.Min(520,TabletLayoutPolicy.DialogHeight(RootLayout.ActualHeight)),VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=content}};
         save.Click+=(_,_)=>{if(!cancel.IsCancellationRequested&&SourceCurrent(core,revision,address)){action=SourceViewerAction.Export;dialog.Hide();}};
         if(!snapshot.Original)
         {

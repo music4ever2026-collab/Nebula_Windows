@@ -379,7 +379,7 @@ public sealed partial class MainWindow
             content.Children.Add(new TextBlock{Text=entry.FullPath,TextWrapping=TextWrapping.Wrap,IsTextSelectionEnabled=true,FlowDirection=FlowDirection.LeftToRight});
             content.Children.Add(new TextBlock{Text=entry.Details,TextWrapping=TextWrapping.Wrap,IsTextSelectionEnabled=true});
             if(entry.IsLink)content.Children.Add(new TextBlock{Text=_resources.GetString("CommanderLink"),TextWrapping=TextWrapping.Wrap});
-            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("CommanderInfo"),Content=content,CloseButtonText=_resources.GetString("GuideClose")};
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=_resources.GetString("CommanderInfo"),Content=BoundedDialogContent(content),CloseButtonText=_resources.GetString("GuideClose")};
             await dialog.ShowAsync();
         }
         catch(Exception){if(_commanderPage&&!_commanderClosing)p.Status.Text=_resources.GetString("CommanderReadError");}
