@@ -8,7 +8,12 @@ public partial class App : Application
     private PublicBackupStartupScope? _backupScope;
     private PublicDiagnosticService? _diagnostics;
     internal static string EffectiveLanguage {get;private set;}="de-DE";
-    internal static string StartupStage {get;set;}="App.Initialize";
+    private static string _startupStage="App.Initialize";
+    internal static string StartupStage
+    {
+        get=>_startupStage;
+        set { _startupStage=value; StartupTrace.Step(value); }
+    }
     internal static Microsoft.Windows.ApplicationModel.Resources.ResourceLoader OpenResources()
     {
         var path=Path.Combine(AppContext.BaseDirectory,"resources.pri");
@@ -17,8 +22,9 @@ public partial class App : Application
     }
     public App()
     {
+        StartupStage="App.Initialize";
         try { InitializeApplication(); }
-        catch(Exception ex) { WriteStartupFailure("App.Initialize",ex); throw; }
+        catch(Exception ex) { WriteStartupFailure(StartupStage,ex); throw; }
     }
 
     private void InitializeApplication()
@@ -41,8 +47,15 @@ public partial class App : Application
             CultureInfo.CurrentCulture=culture;CultureInfo.CurrentUICulture=culture;
         }
         catch(CultureNotFoundException){}
+        StartupStage="App.InitializeComponent";
         InitializeComponent();
-        UnhandledException+=(_,_)=>_diagnostics?.Emergency(DiagnosticModule.App,DiagnosticCode.Unhandled);
+        StartupTrace.Step("App.InitializeComponent returned");
+        StartupTrace.Step("Application merged dictionaries="+Resources.MergedDictionaries.Count);
+        UnhandledException+=(_,args)=>
+        {
+            _diagnostics?.Emergency(DiagnosticModule.App,DiagnosticCode.Unhandled);
+            if(StartupTrace.IsInStartup)WriteStartupFailure(StartupStage,args.Exception);
+        };
     }
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
@@ -55,6 +68,7 @@ public partial class App : Application
     // paths, URLs, credentials or message/stack text. Never swallow a crash.
     private static void WriteStartupFailure(string stage,Exception error)
     {
+        StartupTrace.Failure(stage,error);
         try
         {
             var directory=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"NEBULA",
@@ -71,7 +85,7 @@ public partial class App : Application
             File.WriteAllText(Path.Combine(directory,"startup-error.txt"),
                 $"{DateTimeOffset.UtcNow:O}\n{stage}\n{error.GetType().FullName}\nHRESULT=0x{error.HResult:X8}\n"+
                 $"App PRI present={File.Exists(Path.Combine(AppContext.BaseDirectory,"resources.pri"))}\n"+
-                string.Join("\n",frames)+"\n");
+                string.Join("\n",frames)+"\n"+StartupTrace.StaticMarkupMessage(stage,error)+"\n");
         }
         catch(Exception){}
     }
@@ -123,5 +137,6 @@ public partial class App : Application
         StartupStage="App.Activate";
         AppBrand.TryApply(_window);
         _window.Activate();
+        StartupTrace.Step("App.Activate returned");
     }
 }

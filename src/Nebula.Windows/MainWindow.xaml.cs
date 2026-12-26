@@ -27,6 +27,8 @@ public sealed partial class MainWindow : Window
         _resources=App.OpenResources();
         App.StartupStage="MainWindow.InitializeComponent";
         InitializeComponent();
+        StartupTrace.Step("MainWindow.InitializeComponent returned");
+        RootLayout.Loaded+=(_,_)=>StartupTrace.Step("MainWindow.RootLayout.Loaded");
         App.StartupStage="MainWindow.InitializeWindowPresentation";
         InitializeWindowPresentation();
         App.StartupStage="MainWindow.InitializeTabletLayout";
