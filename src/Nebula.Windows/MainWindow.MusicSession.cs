@@ -259,7 +259,7 @@ public sealed partial class MainWindow : Window
         if(_musicClosing||MusicResumeButton==null||MusicQueueButton==null||MusicNowFavorite==null)return;
         var current=_queue.Current;
         MusicResumeButton.IsEnabled=MusicQueueButton.IsEnabled=current!=null;
-        MusicNowFavorite.IsEnabled=current!=null&&!_musicTemporaryQueue&&_musicCanSave&&!_musicCommitBusy;
+        MusicNowFavorite.IsEnabled=current!=null&&!_musicTemporaryQueue&&_musicCanSave&&!_musicCommitBusy&&_musicScan==null&&!_musicPlaylistPicking;
         bool favorite=current!=null&&_music.Favorites.Contains(current.File,StringComparer.OrdinalIgnoreCase);
         MusicNowFavorite.Content=_resources.GetString(favorite?"MusicNowUnfavorite":"MusicNowFavoriteLabel");
         MusicNow.Text=current?.ToString()??"";
@@ -304,7 +304,7 @@ public sealed partial class MainWindow : Window
     }
     private async void MusicNowFavorite_Click(object sender,RoutedEventArgs e)
     {
-        if(_musicTemporaryQueue||!_musicCanSave||_musicCommitBusy||_queue.Current is not {} song)return;
+        if(_musicTemporaryQueue||!_musicCanSave||_musicCommitBusy||_musicScan!=null||_musicPlaylistPicking||_queue.Current is not {} song)return;
         var favorites=_music.Favorites.ToHashSet(StringComparer.OrdinalIgnoreCase);
         if(!favorites.Remove(song.File))favorites.Add(song.File);
         await CommitMusicAsync(_music with{Favorites=favorites.ToList()},MusicMode.SelectedIndex);

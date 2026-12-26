@@ -552,4 +552,10 @@
   <data name="MusicFolderTemporary" xml:space="preserve"><value>مجلد · تشغيل فقط</value></data>
   <data name="MusicFolderEmpty" xml:space="preserve"><value>لا توجد ملفات موسيقى مطابقة في هذا المجلد.</value></data>
   <data name="MusicFolderLimit" xml:space="preserve"><value>تم بلوغ حد المجلد (20,000 مقطع كحد أقصى).</value></data>
+  <data name="MusicPlaylistCreate.Content" xml:space="preserve"><value>إنشاء قائمة تشغيل</value></data>
+  <data name="MusicPlaylistNext" xml:space="preserve"><value>التالي</value></data>
+  <data name="MusicPlaylistNameError" xml:space="preserve"><value>اسم غير صالح أو مستخدم بالفعل؛ اختر اسمًا آخر.</value></data>
+  <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>تحديد الكل</value></data>
+  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>حدد ملفات الموسيقى وتنقّل بين المجلدات ثم اضغط إضافة. تبقى الملفات الأصلية دون تغيير.</value></data>
+  <data name="MusicPlaylistCreateError" xml:space="preserve"><value>تعذر إنشاء قائمة التشغيل. تحقق من الملفات أو الاسم أو الحدود.</value></data>
 </root>

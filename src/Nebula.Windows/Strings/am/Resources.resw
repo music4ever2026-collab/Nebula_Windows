@@ -552,4 +552,10 @@
   <data name="MusicFolderTemporary" xml:space="preserve"><value>አቃፊ · ማጫወት ብቻ</value></data>
   <data name="MusicFolderEmpty" xml:space="preserve"><value>በዚህ አቃፊ ውስጥ ተስማሚ የሙዚቃ ፋይሎች የሉም።</value></data>
   <data name="MusicFolderLimit" xml:space="preserve"><value>የአቃፊ ገደብ ደርሷል (እስከ 20,000 ዘፈኖች)።</value></data>
+  <data name="MusicPlaylistCreate.Content" xml:space="preserve"><value>የማጫወቻ ዝርዝር ፍጠር</value></data>
+  <data name="MusicPlaylistNext" xml:space="preserve"><value>ቀጣይ</value></data>
+  <data name="MusicPlaylistNameError" xml:space="preserve"><value>ስሙ ልክ አይደለም ወይም ተጠቅሟል፤ ሌላ ስም ይምረጡ።</value></data>
+  <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>ሁሉንም ምረጥ</value></data>
+  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>የሙዚቃ ፋይሎችን ይምረጡ፣ አቃፊ ይቀይሩ እና ጨምርን ይጫኑ። ዋና ፋይሎች አይቀየሩም።</value></data>
+  <data name="MusicPlaylistCreateError" xml:space="preserve"><value>ዝርዝሩን መፍጠር አልተቻለም። ፋይሎችን፣ ስሙን ወይም ገደቦቹን ያረጋግጡ።</value></data>
 </root>

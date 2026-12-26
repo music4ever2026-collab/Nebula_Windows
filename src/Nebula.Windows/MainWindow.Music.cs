@@ -17,7 +17,7 @@ public sealed partial class MainWindow
     private List<Song> _tracks = [];
     private List<Song>? _directFolderTracks;
     private string _directFolderName=string.Empty;
-    private bool _musicTemporaryQueue,_musicDirectOpening;
+    private bool _musicTemporaryQueue,_musicDirectOpening,_musicPlaylistPicking;
     private int DirectFolderMode=>5+_music.Lists.Count;
     private bool ShowingDirectFolder=>_directFolderTracks!=null&&MusicMode.SelectedIndex==DirectFolderMode;
     private bool _changingMusic;
@@ -64,7 +64,7 @@ public sealed partial class MainWindow
             _musicLoaded=true;_musicCanSave=false;
             RestoreMusicPreferencesOnly();
             MusicMessage.Text = _resources.GetString("LiveLoadError");
-            MusicActions.Visibility = Visibility.Collapsed;
+            MusicActions.Visibility = Visibility.Collapsed;MusicPlaylistCreate.IsEnabled=false;
         }
         finally { _musicLoading=false;if(!_musicClosing)MusicContent.IsHitTestVisible=true; }
     }
@@ -147,14 +147,14 @@ public sealed partial class MainWindow
 
     private void SetMusicScanControls(bool busy)
     {
-        MusicFolderPlay.IsEnabled=!busy;MusicCancelScan.IsEnabled=busy;
+        MusicFolderPlay.IsEnabled=!busy&&!_musicPlaylistPicking;MusicPlaylistCreate.IsEnabled=!busy&&!_musicPlaylistPicking&&_musicCanSave;MusicCancelScan.IsEnabled=busy;
         foreach(var element in MusicActions.Children.OfType<Button>())element.IsEnabled=!busy;
-        UpdateMusicSelectionActions();
+        UpdateMusicSelectionActions();RefreshMusicNowControls();
     }
 
     private async void MusicFolderPlay_Click(object sender,RoutedEventArgs e)
     {
-        if(!_musicLoaded||_musicLoading||_musicPickerBusy||_musicScan!=null||_musicCommitBusy||_musicClosing||!_musicPage)return;
+        if(!_musicLoaded||_musicLoading||_musicPickerBusy||_musicPlaylistPicking||_musicScan!=null||_musicCommitBusy||_musicClosing||!_musicPage)return;
         _musicPickerBusy=true;
         CancellationTokenSource? job=null;
         try
@@ -189,7 +189,7 @@ public sealed partial class MainWindow
 
     private async void MusicFolder_Click(object sender,RoutedEventArgs e)
     {
-        if(!_musicLoaded||_musicPickerBusy||_musicScan!=null||_musicCommitBusy||!_musicCanSave)return;
+        if(!_musicLoaded||_musicPickerBusy||_musicPlaylistPicking||_musicScan!=null||_musicCommitBusy||!_musicCanSave)return;
         _musicPickerBusy=true;
         try
         {
@@ -207,12 +207,13 @@ public sealed partial class MainWindow
         finally{_musicPickerBusy=false;}
     }
     private async void MusicScan_Click(object sender,RoutedEventArgs e)
-    {if(!_musicPickerBusy)await ScanMusicAsync(_music.Roots);}
+    {if(!_musicPickerBusy&&!_musicPlaylistPicking)await ScanMusicAsync(_music.Roots);}
     private async Task ScanMusicAsync(List<string> roots)
     {
         if(!_musicLoaded||_musicScan!=null||_musicCommitBusy||!_musicCanSave||_musicClosing||!_musicPage)return;
         var job=CancellationTokenSource.CreateLinkedTokenSource(_liveLifetime.Token);_musicScan=job;
         var token=job.Token;MusicActions.IsHitTestVisible=true;SetMusicScanControls(true);
+        var prior=_music;
         MusicMessage.Text=_resources.GetString("LiveLoading");
         try
         {
@@ -238,7 +239,8 @@ public sealed partial class MainWindow
                     catch(OperationCanceledException){throw;}
                     catch(Exception){indexed.Add(new Song(path,fallback,"","",relative,0));}
                 }
-                return (Songs:indexed.OrderBy(t=>t.Title,StringComparer.CurrentCultureIgnoreCase).ToList(),Limited:limited);
+                var merged=MusicLibrary.MergeScannedTracks(prior,indexed,token);
+                return (Songs:merged.Songs,Limited:limited||merged.Limited);
             },token);
             if(!token.IsCancellationRequested&&_musicPage&&!_musicClosing&&await CommitMusicAsync(_music with{Songs=result.Songs,Roots=roots},0)&&result.Limited)
                 MusicMessage.Text+=" · "+_resources.GetString("MusicLimit");

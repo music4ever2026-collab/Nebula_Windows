@@ -552,4 +552,10 @@
   <data name="MusicFolderTemporary" xml:space="preserve"><value>پوشه · فقط پخش</value></data>
   <data name="MusicFolderEmpty" xml:space="preserve"><value>فایل موسیقی مطابقی در این پوشه نیست.</value></data>
   <data name="MusicFolderLimit" xml:space="preserve"><value>حد پوشه رسیده است (حداکثر ۲۰٬۰۰۰ آهنگ).</value></data>
+  <data name="MusicPlaylistCreate.Content" xml:space="preserve"><value>ایجاد فهرست پخش</value></data>
+  <data name="MusicPlaylistNext" xml:space="preserve"><value>بعدی</value></data>
+  <data name="MusicPlaylistNameError" xml:space="preserve"><value>نام نامعتبر یا تکراری است؛ نام دیگری انتخاب کنید.</value></data>
+  <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>انتخاب همه</value></data>
+  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>فایل‌های موسیقی را انتخاب کنید، پوشه‌ها را عوض کنید و افزودن را بزنید. فایل‌های اصلی تغییر نمی‌کنند.</value></data>
+  <data name="MusicPlaylistCreateError" xml:space="preserve"><value>ایجاد فهرست پخش ممکن نشد. فایل‌ها، نام یا محدودیت‌ها را بررسی کنید.</value></data>
 </root>

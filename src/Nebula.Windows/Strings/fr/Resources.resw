@@ -552,4 +552,10 @@
   <data name="MusicFolderTemporary" xml:space="preserve"><value>Dossier · lecture seule</value></data>
   <data name="MusicFolderEmpty" xml:space="preserve"><value>Aucun fichier audio correspondant dans ce dossier.</value></data>
   <data name="MusicFolderLimit" xml:space="preserve"><value>Limite du dossier atteinte (20 000 titres maximum).</value></data>
+  <data name="MusicPlaylistCreate.Content" xml:space="preserve"><value>Créer une liste</value></data>
+  <data name="MusicPlaylistNext" xml:space="preserve"><value>Suivant</value></data>
+  <data name="MusicPlaylistNameError" xml:space="preserve"><value>Nom invalide ou déjà utilisé ; choisissez un autre nom.</value></data>
+  <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>Tout sélectionner</value></data>
+  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Sélectionnez les fichiers audio, changez de dossier et cliquez sur Ajouter. Les originaux restent intacts.</value></data>
+  <data name="MusicPlaylistCreateError" xml:space="preserve"><value>Impossible de créer la liste. Vérifiez les fichiers, le nom ou les limites.</value></data>
 </root>

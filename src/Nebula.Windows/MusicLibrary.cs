@@ -14,6 +14,13 @@ internal record Song(string File, string Title, string Artist, string Album, str
 }
 
 internal record MusicList(string Name, List<string> Files);
+public sealed record MusicPickerEntry(string FullPath,string Name,bool IsFolder)
+{
+    public string Glyph=>IsFolder?"\uE8B7":"\uE8A5";
+    public string Label=>(IsFolder?"▸ ":"♫ ")+Name;
+    public override string ToString()=>Label;
+}
+internal sealed record MusicPickerListing(List<MusicPickerEntry> Entries,bool Limited);
 internal record MusicLibrary(List<string> Roots, List<Song> Songs, List<string> Favorites, List<MusicList> Lists)
 {
     internal const int MaxTracks=20000,MaxLists=200,MaxRoots=64,MaxPlaylistReferences=50000,MaxScanEntries=250000;
@@ -51,13 +58,7 @@ internal record MusicLibrary(List<string> Roots, List<Song> Songs, List<string> 
     // scan and its expensive per-file metadata requests. Never follows links.
     internal static (List<Song> Songs,bool Limited) DirectFolder(string root,IReadOnlyList<Song> indexed,CancellationToken cancel=default,int limit=MaxTracks)
     {
-        if(!Path.IsPathFullyQualified(root)||root.StartsWith(@"\\",StringComparison.Ordinal)||!Directory.Exists(root))
-            throw new DirectoryNotFoundException();
-        for(DirectoryInfo? directory=new(root);directory!=null;directory=directory.Parent)
-        {
-            cancel.ThrowIfCancellationRequested();
-            if((directory.Attributes&FileAttributes.ReparsePoint)!=0)throw new IOException("Linked directory.");
-        }
+        root=CheckedLocalFolder(root,cancel);
         limit=Math.Clamp(limit,1,MaxTracks);
         var known=indexed.Where(ValidTrack).DistinctBy(x=>x.File,StringComparer.OrdinalIgnoreCase)
             .ToDictionary(x=>x.File,StringComparer.OrdinalIgnoreCase);
@@ -78,6 +79,111 @@ internal record MusicLibrary(List<string> Roots, List<Song> Songs, List<string> 
         }
         cancel.ThrowIfCancellationRequested();
         return(songs.OrderBy(x=>Path.GetFileName(x.File),StringComparer.CurrentCultureIgnoreCase).ToList(),limited);
+    }
+
+    private static string CheckedLocalFolder(string root,CancellationToken cancel)
+    {
+        cancel.ThrowIfCancellationRequested();
+        if(!Path.IsPathFullyQualified(root)||root.StartsWith(@"\\",StringComparison.Ordinal)||!Directory.Exists(root))
+            throw new DirectoryNotFoundException();
+        for(DirectoryInfo? directory=new(root);directory!=null;directory=directory.Parent)
+        {
+            cancel.ThrowIfCancellationRequested();
+            if((directory.Attributes&FileAttributes.ReparsePoint)!=0)throw new IOException("Linked directory.");
+        }
+        return Path.TrimEndingDirectorySeparator(Path.GetFullPath(root));
+    }
+
+    internal static MusicPickerListing BrowsePlaylistFolder(string root,CancellationToken cancel=default,int limit=10000)
+    {
+        root=CheckedLocalFolder(root,cancel);
+        limit=Math.Clamp(limit,1,10000);
+        var results=new List<MusicPickerEntry>();int visited=0;bool limited=false;
+        var options=new EnumerationOptions{RecurseSubdirectories=false,IgnoreInaccessible=true,
+            AttributesToSkip=FileAttributes.ReparsePoint|FileAttributes.System|FileAttributes.Hidden};
+        foreach(var entry in new DirectoryInfo(root).EnumerateFileSystemInfos("*",options))
+        {
+            cancel.ThrowIfCancellationRequested();
+            if(++visited>MaxScanEntries){limited=true;break;}
+            bool folder=entry is DirectoryInfo;
+            if(entry.FullName.Length>4096||!folder&&!Extensions.Contains(Path.GetExtension(entry.Name)))continue;
+            if(results.Count>=limit){limited=true;break;}
+            results.Add(new(entry.FullName,entry.Name,folder));
+        }
+        cancel.ThrowIfCancellationRequested();
+        return new(results.OrderBy(x=>!x.IsFolder).ThenBy(x=>x.Name,StringComparer.CurrentCultureIgnoreCase).ToList(),limited);
+    }
+
+    internal static bool CanCreatePlaylist(MusicLibrary library,string? input)
+    {
+        string name=input?.Trim()??string.Empty;
+        return name.Length is >0 and <=100&&!name.Any(char.IsControl)&&library.Lists.Count<MaxLists&&
+            !library.Lists.Any(x=>x.Name.Equals(name,StringComparison.OrdinalIgnoreCase));
+    }
+
+    internal static MusicLibrary CreateSelectedPlaylist(MusicLibrary library,string input,IEnumerable<string> paths,CancellationToken cancel=default)
+    {
+        if(!Valid(library)||!CanCreatePlaylist(library,input))throw new InvalidDataException("Playlist name or library limit.");
+        var known=library.Songs.ToDictionary(x=>x.File,StringComparer.OrdinalIgnoreCase);
+        var order=new List<string>();var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var additions=new List<Song>();
+        int available=MaxPlaylistReferences-library.Lists.Sum(x=>x.Files.Count);
+        foreach(var raw in paths)
+        {
+            cancel.ThrowIfCancellationRequested();
+            if(string.IsNullOrWhiteSpace(raw)||raw.Length>4096||!Path.IsPathFullyQualified(raw))throw new InvalidDataException("Invalid playlist path.");
+            var file=Path.GetFullPath(raw);
+            if(!seen.Add(file))continue;
+            if(order.Count>=MaxTracks||order.Count>=available||!Extensions.Contains(Path.GetExtension(file))||!MusicArtworkPath.SafeLocalSong(file))
+                throw new InvalidDataException("Unavailable file or playlist limit.");
+            if(!known.TryGetValue(file,out var track))
+            {
+                string title=CleanTag(Path.GetFileNameWithoutExtension(file));
+                if(title.Length==0)title=CleanTag(Path.GetFileName(file));
+                string relative=string.Empty;
+                foreach(var root in library.Roots)
+                {
+                    var path=Path.GetRelativePath(root,Path.GetDirectoryName(file)!);
+                    if(path=="."||!Path.IsPathFullyQualified(path)&&path!=".."&&!path.StartsWith(".."+Path.DirectorySeparatorChar,StringComparison.Ordinal)
+                        &&!path.StartsWith(".."+Path.AltDirectorySeparatorChar,StringComparison.Ordinal))
+                    {relative=path=="."?string.Empty:path.Replace('\\','/')+"/";break;}
+                }
+                track=new Song(file,title,"","",relative,0);
+                if(!ValidTrack(track)||library.Songs.Count+additions.Count>=MaxTracks)throw new InvalidDataException("Library limit.");
+                additions.Add(track);
+            }
+            order.Add(track.File);
+        }
+        cancel.ThrowIfCancellationRequested();
+        if(order.Count==0)throw new InvalidDataException("Empty playlist.");
+        var next=library with{Songs=library.Songs.Concat(additions).ToList(),Lists=library.Lists.Append(new MusicList(input.Trim(),order)).ToList()};
+        if(!Valid(next))throw new InvalidDataException("Invalid result.");
+        return next;
+    }
+
+    // Explicitly selected playlist tracks (including an unplugged disk) and
+    // favorites must survive a later rescan of the separate indexed roots.
+    // Prefer freshly scanned metadata, reserve referenced slots, cap the rest.
+    internal static (List<Song> Songs,bool Limited) MergeScannedTracks(MusicLibrary prior,IEnumerable<Song> scanned,CancellationToken cancel=default)
+    {
+        var fresh=scanned.Where(ValidTrack).DistinctBy(x=>x.File,StringComparer.OrdinalIgnoreCase).Take(MaxTracks).ToList();
+        var byFile=fresh.ToDictionary(x=>x.File,StringComparer.OrdinalIgnoreCase);
+        var refs=prior.Lists.SelectMany(x=>x.Files).Concat(prior.Favorites).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var result=new List<Song>();var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach(var old in prior.Songs)
+        {
+            cancel.ThrowIfCancellationRequested();
+            if(refs.Contains(old.File)&&seen.Add(old.File))result.Add(byFile.GetValueOrDefault(old.File)??old);
+        }
+        bool limited=false;
+        foreach(var song in fresh)
+        {
+            cancel.ThrowIfCancellationRequested();
+            if(!seen.Add(song.File))continue;
+            if(result.Count>=MaxTracks){limited=true;break;}
+            result.Add(song);
+        }
+        return(result.OrderBy(x=>x.Title,StringComparer.CurrentCultureIgnoreCase).ToList(),limited);
     }
 
     internal static string CleanTag(string? text,int max=300)=>new string((text??"").Where(ch=>!char.IsControl(ch)).Take(max).ToArray()).Trim();

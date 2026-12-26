@@ -552,4 +552,10 @@
   <data name="MusicFolderTemporary" xml:space="preserve"><value>Klasör · yalnızca oynatma</value></data>
   <data name="MusicFolderEmpty" xml:space="preserve"><value>Bu klasörde uygun müzik dosyası yok.</value></data>
   <data name="MusicFolderLimit" xml:space="preserve"><value>Klasör sınırına ulaşıldı (en fazla 20.000 parça).</value></data>
+  <data name="MusicPlaylistCreate.Content" xml:space="preserve"><value>Çalma listesi oluştur</value></data>
+  <data name="MusicPlaylistNext" xml:space="preserve"><value>İleri</value></data>
+  <data name="MusicPlaylistNameError" xml:space="preserve"><value>Geçersiz veya kullanılan ad; başka bir ad seçin.</value></data>
+  <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>Tümünü seç</value></data>
+  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Müzik dosyalarını seçin, klasörler arasında geçin ve Ekle’ye tıklayın. Orijinal dosyalar değişmez.</value></data>
+  <data name="MusicPlaylistCreateError" xml:space="preserve"><value>Çalma listesi oluşturulamadı. Dosyaları, adı veya sınırları kontrol edin.</value></data>
 </root>

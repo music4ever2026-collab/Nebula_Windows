@@ -552,4 +552,10 @@
   <data name="MusicFolderTemporary" xml:space="preserve"><value>Folder · playback only</value></data>
   <data name="MusicFolderEmpty" xml:space="preserve"><value>No matching music files in this folder.</value></data>
   <data name="MusicFolderLimit" xml:space="preserve"><value>Folder limit reached (max. 20,000 tracks).</value></data>
+  <data name="MusicPlaylistCreate.Content" xml:space="preserve"><value>Create playlist</value></data>
+  <data name="MusicPlaylistNext" xml:space="preserve"><value>Next</value></data>
+  <data name="MusicPlaylistNameError" xml:space="preserve"><value>Invalid or already used name; choose another name.</value></data>
+  <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Select music files, switch folders and click Add. Original files are unchanged.</value></data>
+  <data name="MusicPlaylistCreateError" xml:space="preserve"><value>Could not create playlist. Check the files, name or limits.</value></data>
 </root>

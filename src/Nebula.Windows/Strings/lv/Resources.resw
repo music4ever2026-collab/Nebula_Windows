@@ -552,4 +552,10 @@
   <data name="MusicFolderTemporary" xml:space="preserve"><value>Mape · tikai atskaņošana</value></data>
   <data name="MusicFolderEmpty" xml:space="preserve"><value>Mapē nav atbilstošu mūzikas failu.</value></data>
   <data name="MusicFolderLimit" xml:space="preserve"><value>Sasniegts mapes limits (līdz 20 000 dziesmām).</value></data>
+  <data name="MusicPlaylistCreate.Content" xml:space="preserve"><value>Izveidot atskaņošanas sarakstu</value></data>
+  <data name="MusicPlaylistNext" xml:space="preserve"><value>Tālāk</value></data>
+  <data name="MusicPlaylistNameError" xml:space="preserve"><value>Nederīgs vai jau izmantots nosaukums; izvēlieties citu.</value></data>
+  <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>Atzīmēt visu</value></data>
+  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Atzīmējiet mūzikas failus, pārslēdziet mapes un spiediet Pievienot. Oriģināli netiek mainīti.</value></data>
+  <data name="MusicPlaylistCreateError" xml:space="preserve"><value>Sarakstu nevarēja izveidot. Pārbaudiet failus, nosaukumu vai limitus.</value></data>
 </root>

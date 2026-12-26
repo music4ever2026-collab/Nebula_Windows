@@ -186,6 +186,20 @@ try
         cancelledFolder.Cancel();try{_ = MusicLibrary.DirectFolder(audio.FullName,[],cancelledFolder.Token);throw new Exception("Direct folder ignored cancellation");}
         catch(OperationCanceledException){Check(true,"direct folder can cancel without replacing old queue");}
     }
+    var browseMusic=MusicLibrary.BrowsePlaylistFolder(audio.FullName);
+    Check(browseMusic.Entries.Count==3&&browseMusic.Entries[0].IsFolder&&browseMusic.Entries.Where(x=>!x.IsFolder).Select(x=>x.FullPath).SequenceEqual(new[]{rootFirst,rootSecond}),"playlist picker lists folders and only supported music files");
+    Check(MusicLibrary.BrowsePlaylistFolder(audio.FullName,limit:1).Limited,"playlist picker bounds directory work");
+    var basePlaylist=new MusicLibrary([child.FullName],[one],[one.File],[new("Existing",[one.File])]);
+    var selectedPlaylist=MusicLibrary.CreateSelectedPlaylist(basePlaylist,"  Weekend  ",[rootSecond,songPath,rootFirst,rootSecond]);
+    Check(MusicLibrary.Valid(selectedPlaylist)&&selectedPlaylist.Lists.Last().Name=="Weekend"&&selectedPlaylist.Lists.Last().Files.SequenceEqual(new[]{rootSecond,songPath,rootFirst}),"create playlist from explicitly selected files in selection order without duplicates");
+    Check(selectedPlaylist.Roots.SequenceEqual(basePlaylist.Roots)&&selectedPlaylist.Songs.Count==3&&basePlaylist.Songs.Count==1&&basePlaylist.Lists.Count==1,"new playlist indexes selected references only and leaves old library unchanged");
+    Check(!MusicLibrary.CanCreatePlaylist(selectedPlaylist," weekend ")&&!MusicLibrary.CanCreatePlaylist(selectedPlaylist,"\n")&&!MusicLibrary.CanCreatePlaylist(selectedPlaylist,""),"new playlist names cannot replace existing or be empty");
+    try{_ = MusicLibrary.CreateSelectedPlaylist(selectedPlaylist,"Weekend",[rootFirst]);throw new Exception("Duplicate playlist replaced");}
+    catch(InvalidDataException){Check(true,"duplicate playlist cannot overwrite saved list");}
+    try{_ = MusicLibrary.CreateSelectedPlaylist(basePlaylist,"Missing",[Path.Combine(audio.FullName,"missing.mp3")]);throw new Exception("Missing track accepted");}
+    catch(InvalidDataException){Check(true,"no playlist written when selected file disappeared");}
+    var rescanned=MusicLibrary.MergeScannedTracks(selectedPlaylist,[one with{Title="Fresh title"}]);
+    Check(!rescanned.Limited&&rescanned.Songs.Count==3&&rescanned.Songs.Single(x=>x.File==songPath).Title=="Fresh title"&&rescanned.Songs.Any(x=>x.File==rootFirst)&&rescanned.Songs.Any(x=>x.File==rootSecond),"library rescan preserves externally selected playlist tracks and refreshes scanned metadata");
     var two = new Song("two.flac", "Second", "Other", "Album", "", 60);
     var music = new MusicLibrary([], [one,two], [two.File], [new("List",[two.File,one.File])]);
     Check(music.Filter("art first", 1, "Artist", null).Single() == one &&

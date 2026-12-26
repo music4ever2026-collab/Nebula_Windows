@@ -552,4 +552,10 @@
   <data name="MusicFolderTemporary" xml:space="preserve"><value>Папка · лекха бен</value></data>
   <data name="MusicFolderEmpty" xml:space="preserve"><value>ХӀокху папкин чохь йогӀу музыкальни файлаш яц.</value></data>
   <data name="MusicFolderLimit" xml:space="preserve"><value>Папкин лимит кхаьчна (20 000 трек тӀекхочуш).</value></data>
+  <data name="MusicPlaylistCreate.Content" xml:space="preserve"><value>Плейлист кхолла</value></data>
+  <data name="MusicPlaylistNext" xml:space="preserve"><value>Дехьа</value></data>
+  <data name="MusicPlaylistNameError" xml:space="preserve"><value>ЦӀе нийса яц я лело йиш йина; кхин цӀе харжа.</value></data>
+  <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>Дерриг харжа</value></data>
+  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Музыкан файлаш харжа, папкаш хийца, тӀетоха. Хьалхара файлаш ца хийцало.</value></data>
+  <data name="MusicPlaylistCreateError" xml:space="preserve"><value>Плейлист кхолла аьтто ца баьлла. Файлаш, цӀе я лимиташ талла.</value></data>
 </root>

@@ -552,4 +552,10 @@
   <data name="MusicFolderTemporary" xml:space="preserve"><value>Ordner · nur Wiedergabe</value></data>
   <data name="MusicFolderEmpty" xml:space="preserve"><value>Keine passenden Musikdateien im Ordner.</value></data>
   <data name="MusicFolderLimit" xml:space="preserve"><value>Ordnergrenze erreicht (max. 20.000 Titel).</value></data>
+  <data name="MusicPlaylistCreate.Content" xml:space="preserve"><value>Playlist erstellen</value></data>
+  <data name="MusicPlaylistNext" xml:space="preserve"><value>Weiter</value></data>
+  <data name="MusicPlaylistNameError" xml:space="preserve"><value>Name ungültig oder bereits vergeben; bitte anderen Namen wählen.</value></data>
+  <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>Alle markieren</value></data>
+  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Musikdateien markieren, Ordner wechseln und auf Hinzufügen klicken. Originaldateien bleiben unverändert.</value></data>
+  <data name="MusicPlaylistCreateError" xml:space="preserve"><value>Playlist konnte nicht erstellt werden. Dateien, Namen oder Grenzen prüfen.</value></data>
 </root>
