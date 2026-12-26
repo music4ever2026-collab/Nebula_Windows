@@ -578,4 +578,5 @@
   <data name="CommanderTargetHint" xml:space="preserve"><value>Для копирования или перемещения откройте другую папку назначения во второй панели.</value></data>
   <data name="CommanderClearSelection" xml:space="preserve"><value>Снять выделение</value></data>
   <data name="CommanderSelectionLimit" xml:space="preserve"><value>Не более 256 элементов за одну операцию с файлами. Выберите меньше элементов.</value></data>
+  <data name="MovieFolderTarget" xml:space="preserve"><value>Полка для этой папки (введите название или используйте существующее)</value></data>
 </root>

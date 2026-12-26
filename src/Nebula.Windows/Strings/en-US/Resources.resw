@@ -578,4 +578,5 @@
   <data name="CommanderTargetHint" xml:space="preserve"><value>Open a different destination folder in the other pane to copy or move.</value></data>
   <data name="CommanderClearSelection" xml:space="preserve"><value>Clear selection</value></data>
   <data name="CommanderSelectionLimit" xml:space="preserve"><value>At most 256 items per file operation. Select fewer items.</value></data>
+  <data name="MovieFolderTarget" xml:space="preserve"><value>Shelf for this folder (enter a name or reuse an existing name)</value></data>
 </root>

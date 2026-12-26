@@ -20,7 +20,9 @@ public sealed partial class MainWindow
     private ComboBox? _movieShelfChoice,_movieSort;
     private TextBox? _movieSearch;
     private StackPanel? _movieTools;
-    private Button? _moviePrevious,_movieNext;
+    private Button? _moviePrevious,_movieNext,_movieRenameShelf,_movieDeleteShelf;
+    private TextBlock? _movieActionStatus;
+    private MovieShelfChoice[] _movieChoices=[];
     private CancellationTokenSource? _movieJob,_movieCovers;
     private bool _movieInitializing,_movieRenderRunning,_movieRefreshRequested;
     private int _moviePageIndex;
@@ -64,8 +66,8 @@ public sealed partial class MainWindow
         Command("MovieAddFiles",AddMoviesAsync);
         Command("MovieAddFolder",AddMovieFolderAsync);
         Command("MovieShelfNew",NewMovieShelfAsync);
-        Command("MovieShelfRename",RenameMovieShelfAsync);
-        Command("MovieShelfDelete",DeleteMovieShelfAsync);
+        _movieRenameShelf=Command("MovieShelfRename",RenameMovieShelfAsync);
+        _movieDeleteShelf=Command("MovieShelfDelete",DeleteMovieShelfAsync);
         filters.Children.Add(new ScrollViewer{Content=tools,HorizontalScrollMode=ScrollMode.Enabled,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,
             VerticalScrollMode=ScrollMode.Disabled,VerticalScrollBarVisibility=ScrollBarVisibility.Disabled});
         var choice=new Grid{ColumnSpacing=8};
@@ -78,9 +80,17 @@ public sealed partial class MainWindow
         _movieSearch=new TextBox{PlaceholderText=MT("MovieSearch"),MaxLength=180,Text=_movieQuery,MinHeight=40};
         choice.Children.Add(_movieShelfChoice);Grid.SetColumn(_movieSort,1);choice.Children.Add(_movieSort);
         Grid.SetColumn(_movieSearch,2);choice.Children.Add(_movieSearch);filters.Children.Add(choice);
+        _movieActionStatus=new TextBlock{TextWrapping=TextWrapping.Wrap,Foreground=MovieBrush(0xF5D6A3),Visibility=Visibility.Collapsed};
+        filters.Children.Add(_movieActionStatus);
         Grid.SetRow(filters,1);pane.Children.Add(filters);
-        _movieShelfChoice.SelectionChanged+=(_,_)=>{if(_movieInitializing)return;if(_movieShelfChoice.SelectedItem is MovieShelfChoice sh)
-            {_movieFilterShelf=sh.Id;_movieFilterContinue=sh.Continuing;_moviePageIndex=0;RequestMovieRefresh();}};
+        _movieShelfChoice.SelectionChanged+=(_,_) =>
+        {
+            if(_movieInitializing||_movieShelfChoice==null)return;
+            int index=_movieShelfChoice.SelectedIndex;
+            if(index<0||index>=_movieChoices.Length)return;
+            var sh=_movieChoices[index];_movieFilterShelf=sh.Id;_movieFilterContinue=sh.Continuing;
+            _moviePageIndex=0;UpdateMovieShelfButtons();RequestMovieRefresh();
+        };
         _movieSort.SelectionChanged+=(_,_)=>{if(_movieInitializing||_movieSort.SelectedIndex<0)return;_movieSortMode=(MovieSort)_movieSort.SelectedIndex;_moviePageIndex=0;RequestMovieRefresh();};
         _movieSearch.TextChanged+=(_,_)=>{if(_movieInitializing)return;_movieQuery=_movieSearch.Text;_moviePageIndex=0;RequestMovieRefresh();};
         _movieGrid=new GridView{SelectionMode=ListViewSelectionMode.None,IsItemClickEnabled=false,Padding=new Thickness(4),Background=MovieBrush(0x392416)};
@@ -105,7 +115,7 @@ public sealed partial class MainWindow
         var pane=_moviePanel;if(pane==null)return;
         _moviePanel=null;_movieRefreshRequested=false;_movieCovers?.Cancel();_movieJob?.Cancel();
         _movieGrid?.Items.Clear();DivxContent.Children.Remove(pane);
-        _movieGrid=null;_movieStatus=null;_movieShelfChoice=null;_movieSort=null;_movieSearch=null;_movieTools=null;_moviePrevious=_movieNext=null;
+        _movieGrid=null;_movieStatus=null;_movieActionStatus=null;_movieShelfChoice=null;_movieSort=null;_movieSearch=null;_movieTools=null;_moviePrevious=_movieNext=_movieRenameShelf=_movieDeleteShelf=null;_movieChoices=[];
         if(!_videoClosing)
         {
             DivxMediaScroll.Visibility=DivxVideoPane.Visibility=Visibility.Visible;
@@ -118,15 +128,33 @@ public sealed partial class MainWindow
     {
         if(!MovieVisible||_movies==null||_movieShelfChoice==null)return;
         var choices=new List<MovieShelfChoice>{new(null,false,MT("MovieAll")),new(null,true,MT("MovieContinue"))};
-        choices.AddRange(_movies.Shelves.Select(s=>new MovieShelfChoice(s.Id,false,s.Name)));
+        choices.AddRange(_movies.Shelves.Select(s=>new MovieShelfChoice(s.Id,false,"▸ "+s.Name)));
         _movieInitializing=true;
         try
         {
-            _movieShelfChoice.ItemsSource=choices;
-            var selected=choices.FirstOrDefault(x=>x.Id==_movieFilterShelf&&x.Continuing==_movieFilterContinue)??choices[0];
-            _movieFilterShelf=selected.Id;_movieFilterContinue=selected.Continuing;_movieShelfChoice.SelectedItem=selected;
+            _movieChoices=choices.ToArray();
+            int index=choices.FindIndex(x=>x.Id==_movieFilterShelf&&x.Continuing==_movieFilterContinue);
+            if(index<0)index=0;
+            var selected=_movieChoices[index];
+            _movieFilterShelf=selected.Id;_movieFilterContinue=selected.Continuing;
+            // Bind simple strings and select by index; shelf identity stays
+            // in the managed model, not in projected ComboBox item objects.
+            _movieShelfChoice.ItemsSource=_movieChoices.Select(x=>x.Name).ToArray();
+            _movieShelfChoice.SelectedIndex=index;
         }
         finally{_movieInitializing=false;}
+        UpdateMovieShelfButtons();
+    }
+    private void UpdateMovieShelfButtons()
+    {
+        bool named=MovieReady&&_movieFilterShelf.HasValue;
+        if(_movieRenameShelf!=null)_movieRenameShelf.IsEnabled=named;
+        if(_movieDeleteShelf!=null)_movieDeleteShelf.IsEnabled=named;
+        if(_movieActionStatus!=null)
+        {
+            _movieActionStatus.Text=_movieFeedback;
+            _movieActionStatus.Visibility=string.IsNullOrEmpty(_movieFeedback)?Visibility.Collapsed:Visibility.Visible;
+        }
     }
 
     // Only one cover decoder at a time; a new query cancels the last page.
@@ -264,7 +292,8 @@ public sealed partial class MainWindow
         var files=await BookPicker(VideoLibrary.FileExtensions.ToArray()).PickMultipleFilesAsync();
         if(!MovieActionCurrent||files.Count==0)return;
         var paths=files.Take(20000).Select(f=>f.Path).ToArray();var cancel=_movieJob!.Token;
-        var result=await Task.Run(()=>_movies!.Import(paths,DateTime.UtcNow.Ticks,cancel),cancel);
+        Guid? shelf=_movieFilterShelf;
+        var result=await Task.Run(()=>_movies!.Import(paths,DateTime.UtcNow.Ticks,cancel,shelf),cancel);
         if(MovieActionCurrent)MovieImportFeedback(result,files.Count>paths.Length);
         _moviePageIndex=0;
     }
@@ -274,34 +303,60 @@ public sealed partial class MainWindow
         picker.FileTypeFilter.Add("*");var folder=await picker.PickSingleFolderAsync();
         if(folder==null||!MovieActionCurrent)return;
         var path=folder.Path;var cancel=_movieJob!.Token;
-        var result=await Task.Run(()=>{var files=VideoLibrary.Scan([path],cancel,out bool cap);return (_movies!.Import(files.Select(f=>f.File),DateTime.UtcNow.Ticks,cancel),cap);},cancel);
-        if(MovieActionCurrent)MovieImportFeedback(result.Item1,result.cap);
+        Guid? shelf=_movieFilterShelf;
+        string? newName=null;
+        if(shelf==null)
+        {
+            newName=await MovieNameAsync(MT("MovieFolderTarget"),folder.Name,100);
+            if(newName==null||!MovieActionCurrent)return;
+        }
+        var result=await Task.Run(()=>
+        {
+            var files=VideoLibrary.Scan([path],cancel,out bool cap);
+            return (_movies!.Import(files.Select(f=>f.File),DateTime.UtcNow.Ticks,cancel,shelf,newName),cap);
+        },cancel);
+        if(MovieActionCurrent)
+        {
+            if(result.Item1.ShelfId is Guid id){_movieFilterShelf=id;_movieFilterContinue=false;}
+            MovieImportFeedback(result.Item1,result.cap);
+        }
         _moviePageIndex=0;
     }
     private void MovieImportFeedback(MovieImportResult result,bool limited)
     {
         _movieFeedback=string.Format(MT("MovieImportResult"),result.Added,result.Existing,result.Unavailable);
+        if(result.ShelfId is Guid id&&_movies!.Shelves.FirstOrDefault(x=>x.Id==id) is {} shelf)
+            _movieFeedback+=" · "+shelf.Name+" ("+MT("MovieAssign")+": "+result.Assigned+")";
         if(limited||result.Limited)_movieFeedback+=" · "+MT("MovieLimit");
     }
-    private ContentDialog MovieDialog(string title,object content,string confirm)=>new()
-    {XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=title,Content=content,
-        PrimaryButtonText=confirm,CloseButtonText=MT("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close};
+    private ContentDialog MovieDialog(string title,object content,string confirm)
+    {
+        var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,Title=title,Content=content,
+            PrimaryButtonText=confirm,CloseButtonText=MT("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close};
+        StyleRmcDialog(dialog);return dialog;
+    }
     private async Task<string?> MovieNameAsync(string title,string current,int cap)
     {
         var input=new TextBox{Text=current,MaxLength=cap};
         var dialog=MovieDialog(title,input,MT("GuideSave"));
-        return await dialog.ShowAsync()==ContentDialogResult.Primary&&MovieActionCurrent?input.Text:null;
+        dialog.IsPrimaryButtonEnabled=!string.IsNullOrWhiteSpace(input.Text);
+        input.TextChanged+=(_,_)=>dialog.IsPrimaryButtonEnabled=!string.IsNullOrWhiteSpace(input.Text);
+        return await dialog.ShowAsync()==ContentDialogResult.Primary&&MovieActionCurrent?input.Text.Trim():null;
     }
     private async Task NewMovieShelfAsync()
     {
         if(await MovieNameAsync(MT("MovieShelfNew"),"",100) is string name)
-        {_movieFilterShelf=_movies!.CreateShelf(name).Id;_movieFilterContinue=false;_moviePageIndex=0;}
+        {
+            var shelf=_movies!.CreateShelf(name);_movieFilterShelf=shelf.Id;_movieFilterContinue=false;_moviePageIndex=0;
+            _movieFeedback=MT("MovieShelfNew")+" · "+shelf.Name;
+        }
     }
     private async Task RenameMovieShelfAsync()
     {
         if(_movieFilterShelf is not Guid id)return;
         var shelf=_movies!.Shelves.FirstOrDefault(s=>s.Id==id);if(shelf==null)return;
-        if(await MovieNameAsync(MT("MovieShelfRename"),shelf.Name,100) is string name)_movies.RenameShelf(id,name);
+        if(await MovieNameAsync(MT("MovieShelfRename"),shelf.Name,100) is string name)
+        {_movies.RenameShelf(id,name);_movieFeedback=MT("MovieShelfRename")+" · "+name;}
     }
     private async Task DeleteMovieShelfAsync()
     {

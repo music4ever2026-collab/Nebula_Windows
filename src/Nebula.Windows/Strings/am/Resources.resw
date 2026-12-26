@@ -578,4 +578,5 @@
   <data name="CommanderTargetHint" xml:space="preserve"><value>ለመቅዳት ወይም ለማንቀሳቀስ በሌላው መስኮት የተለየ መድረሻ አቃፊ ይክፈቱ።</value></data>
   <data name="CommanderClearSelection" xml:space="preserve"><value>ምርጫውን አጽዳ</value></data>
   <data name="CommanderSelectionLimit" xml:space="preserve"><value>በአንድ የፋይል ተግባር እስከ 256 ንጥሎች። ያነሱ ንጥሎችን ይምረጡ።</value></data>
+  <data name="MovieFolderTarget" xml:space="preserve"><value>የዚህ አቃፊ መደርደሪያ (ስም ያስገቡ ወይም ነባር ስም ይጠቀሙ)</value></data>
 </root>

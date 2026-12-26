@@ -578,4 +578,5 @@
   <data name="CommanderTargetHint" xml:space="preserve"><value>Kopyalamak veya taşımak için diğer bölmede farklı bir hedef klasör açın.</value></data>
   <data name="CommanderClearSelection" xml:space="preserve"><value>Seçimi temizle</value></data>
   <data name="CommanderSelectionLimit" xml:space="preserve"><value>Dosya işlemi başına en fazla 256 öğe. Daha az öğe seçin.</value></data>
+  <data name="MovieFolderTarget" xml:space="preserve"><value>Bu klasör için raf (ad girin veya mevcut bir adı kullanın)</value></data>
 </root>

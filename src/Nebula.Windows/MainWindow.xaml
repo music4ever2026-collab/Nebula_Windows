@@ -346,9 +346,9 @@
           <TextBox Grid.Column="2" x:Name="MusicSearch" x:Uid="MusicSearch" TextChanged="MusicSearch_Changed" MinHeight="44" VerticalAlignment="Bottom"/>
         </Grid>
         <Button Grid.Row="1" x:Uid="MusicPlaySelection" Click="MusicPlay_Click" MinHeight="44" FontSize="16" HorizontalAlignment="Stretch"/>
-        <ListView Grid.Row="2" x:Name="MusicTracks" Height="330" SelectionMode="Multiple" DoubleTapped="MusicTracks_DoubleTapped" FontSize="16" ScrollViewer.HorizontalScrollMode="Enabled" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
-        <TextBlock Grid.Row="3" x:Name="MusicMessage" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
-        <Expander Grid.Row="4" x:Name="MusicLibraryExpander" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False">
+        <ListView Grid.Row="3" x:Name="MusicTracks" Height="330" SelectionMode="Multiple" DoubleTapped="MusicTracks_DoubleTapped" FontSize="16" ScrollViewer.HorizontalScrollMode="Enabled" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+        <TextBlock Grid.Row="4" x:Name="MusicMessage" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+        <Expander Grid.Row="2" x:Name="MusicLibraryExpander" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False">
           <Expander.Header><TextBlock x:Uid="MusicManage" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/></Expander.Header>
           <StackPanel x:Name="MusicActions" Spacing="6">
             <Button x:Uid="MusicFolder" Click="MusicFolder_Click" MinHeight="44" HorizontalAlignment="Stretch"/>

@@ -578,4 +578,5 @@
   <data name="CommanderTargetHint" xml:space="preserve"><value>Zum Kopieren oder Verschieben im anderen Fenster einen anderen Zielordner öffnen.</value></data>
   <data name="CommanderClearSelection" xml:space="preserve"><value>Markierung aufheben</value></data>
   <data name="CommanderSelectionLimit" xml:space="preserve"><value>Maximal 256 Einträge pro Dateioperation. Bitte kleinere Auswahl markieren.</value></data>
+  <data name="MovieFolderTarget" xml:space="preserve"><value>Regal für diesen Ordner (Name eingeben oder vorhandenen Namen verwenden)</value></data>
 </root>

@@ -578,4 +578,5 @@
   <data name="CommanderTargetHint" xml:space="preserve"><value>Ouvrez un autre dossier de destination dans le second volet pour copier ou déplacer.</value></data>
   <data name="CommanderClearSelection" xml:space="preserve"><value>Effacer la sélection</value></data>
   <data name="CommanderSelectionLimit" xml:space="preserve"><value>256 éléments au maximum par opération de fichiers. Sélectionnez-en moins.</value></data>
+  <data name="MovieFolderTarget" xml:space="preserve"><value>Étagère pour ce dossier (saisir un nom ou réutiliser un nom existant)</value></data>
 </root>

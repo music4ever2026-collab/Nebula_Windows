@@ -1790,6 +1790,20 @@ try
     var firstMovie=Path.Combine(sourceFolder,"Zeta.mp4");var secondMovie=Path.Combine(sourceFolder,"Alpha.mkv");
     File.WriteAllBytes(firstMovie,[1,2,3,4]);File.WriteAllBytes(secondMovie,[5,6,7,8]);
     var movies=new MovieLibrary(root);long movieNow=DateTime.UtcNow.Ticks;
+    var shelfRoot=Path.Combine(movieFixture.FullName,"folder-regals");var folderMovies=new MovieLibrary(shelfRoot);
+    var folderImport=folderMovies.Import([firstMovie],movieNow,default,newShelfName:"Collection");
+    Check(folderImport.ShelfId is Guid&&folderImport.Assigned==1&&folderMovies.Shelves.Single().Name=="Collection"&&folderMovies.View(folderImport.ShelfId,false,MovieSort.Title).Count==1,"movie folder import creates populated named shelf atomically");
+    var sameShelf=folderMovies.Import([firstMovie,secondMovie],movieNow,default,newShelfName:"collection");
+    Check(sameShelf.ShelfId==folderImport.ShelfId&&sameShelf.Added==1&&sameShelf.Existing==1&&sameShelf.Assigned==1&&folderMovies.Shelves.Count==1,"same-name folder import reuses existing shelf without duplicate movie");
+    var secondShelf=folderMovies.CreateShelf("Other");
+    var alreadyIndexed=folderMovies.Import([firstMovie,secondMovie],movieNow,default,shelfId:secondShelf.Id);
+    Check(alreadyIndexed.Added==0&&alreadyIndexed.Assigned==2&&folderMovies.View(secondShelf.Id,false,MovieSort.Title).Count==2,"import into selected shelf assigns previously indexed films too");
+    folderMovies.RenameShelf(secondShelf.Id,"Renamed");
+    Check(new MovieLibrary(shelfRoot).Shelves.Any(x=>x.Id==secondShelf.Id&&x.Name=="Renamed"),"rename selected movie shelf persists independently");
+    var emptyFolder=folderMovies.Import([Path.Combine(sourceFolder,"missing.mp4")],movieNow,default,newShelfName:"Empty");
+    Check(emptyFolder.ShelfId==null&&!folderMovies.Shelves.Any(x=>x.Name=="Empty"),"empty folder import does not create phantom shelf");
+    try{folderMovies.Import([firstMovie],movieNow,new CancellationToken(true),newShelfName:"Cancelled");throw new Exception("cancelled shelf import accepted");}
+    catch(OperationCanceledException){Check(!folderMovies.Shelves.Any(x=>x.Name=="Cancelled")&&File.Exists(firstMovie),"cancelled folder import preserves originals and shelves");}
     var imported=movies.Import([firstMovie,secondMovie,firstMovie,Path.Combine(sourceFolder,"missing.mp4")],movieNow,default);
     Check(imported.Added==2&&imported.Existing==1&&imported.Unavailable==1&&movies.Count==2,"movie shelf registers unique local paths without copying");
     Check(File.Exists(firstMovie)&&File.Exists(secondMovie)&&Directory.EnumerateFiles(root).All(f=>Path.GetExtension(f)==".json"),"movie shelf stores only metadata, original videos stay outside");
@@ -1847,6 +1861,9 @@ Check(CommanderLibrary.OperationSelectionLimit==256&&CommanderLibrary.BulkSelect
     !CommanderLibrary.BulkSelectable(new CommanderEntry("parent","..",true,false,0,DateTime.MinValue,true))&&
     !CommanderLibrary.BulkSelectable(new CommanderEntry("link","Link",true,true,0,DateTime.MinValue)),"commander bulk marking excludes parent and links without weakening operation limit");
 var settingsDocument=System.Xml.Linq.XDocument.Load(Path.Combine(resourceProjectDir,"MainWindow.xaml"));
+var musicManage=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="MusicLibraryExpander");
+var musicTrackList=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="MusicTracks");
+Check((int?)musicManage.Attribute("Grid.Row")==2&&(int?)musicTrackList.Attribute("Grid.Row")==3,"music management is visible above the track list");
 var appTheme=System.Xml.Linq.XDocument.Load(Path.Combine(resourceProjectDir,"App.xaml"));
 foreach(var (doc,scope) in new[]{(appTheme,"application"),(settingsDocument,"shell")})
 {
@@ -1867,6 +1884,10 @@ Check(settingsDocument.Descendants().Count(n=>(string?)n.Attribute(xamlNamespace
     "settings uses the same single playlist editor rather than duplicate state");
 var movieUiSource=File.ReadAllText(Path.Combine(resourceProjectDir,"MainWindow.MovieShelf.cs"));
 var movieDivxSource=File.ReadAllText(Path.Combine(resourceProjectDir,"MainWindow.Divx.cs"));
+var musicUiSourceForShelf=File.ReadAllText(Path.Combine(resourceProjectDir,"MainWindow.Music.cs"));
+var movieCoreSource=File.ReadAllText(Path.Combine(resourceProjectDir,"MovieLibrary.cs"));
+Check(movieUiSource.Contains("\"movies\"")&&movieCoreSource.Contains("\"library.json\"")&&musicUiSourceForShelf.Contains("\"music.json\"")&&!movieUiSource.Contains("CommitMusicAsync"),"movie shelf and music playlists remain independently stored");
+Check(movieUiSource.Contains("_movieChoices.Select(x=>x.Name).ToArray()")&&movieUiSource.Contains("_movieShelfChoice.SelectedIndex=index")&&movieUiSource.Contains("UpdateMovieShelfButtons()"),"movie shelf list uses simple labels and explicit identity mapping");
 var divxUi=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="DivxContent");
 foreach(var (scrollName,listName,playerName) in new[]{("LiveMediaScroll","LiveStations","LiveVideoHost"),("DivxMediaScroll","DivxFiles","DivxMediaHost"),("CommanderPaneScroll","CommanderLeftHost","CommanderRightHost")})
 {

@@ -11,7 +11,7 @@ public sealed record MovieEntry(Guid Id,string Title,string File,long Bytes,long
     [JsonIgnore] public LocalVideo Media=>new(File,Bytes,ModifiedTicks);
     [JsonIgnore] public bool Continuing=>VideoSettings.ResumeValid(PositionMs,DurationMs);
 }
-public sealed record MovieImportResult(int Added,int Existing,int Unavailable,bool Limited);
+public sealed record MovieImportResult(int Added,int Existing,int Unavailable,bool Limited,Guid? ShelfId=null,int Assigned=0);
 
 // A local metadata library, not a second media copy. Only explicitly chosen
 // cover images are copied into app storage; films remain at original paths.
@@ -116,26 +116,62 @@ public sealed class MovieLibrary
         }
     }
 
-    public MovieImportResult Import(IEnumerable<string> paths,long nowTicks,CancellationToken cancel)
+    public MovieImportResult Import(IEnumerable<string> paths,long nowTicks,CancellationToken cancel,Guid? shelfId=null,string? newShelfName=null)
     {
         if(!ValidTicks(nowTicks))throw new ArgumentOutOfRangeException(nameof(nowTicks));
         lock(_gate)
         {
+            cancel.ThrowIfCancellationRequested();
+            var shelves=_state.Shelves.ToList();
+            MovieShelf? created=null;
+            if(newShelfName!=null)
+            {
+                if(shelfId!=null)throw new InvalidDataException("Choose one shelf.");
+                string name=newShelfName.Trim();
+                if(!ValidName(name,100))throw new InvalidDataException("Invalid shelf.");
+                var existingShelf=shelves.FirstOrDefault(x=>Paths.Equals(x.Name,name));
+                if(existingShelf!=null)shelfId=existingShelf.Id;
+                else
+                {
+                    if(shelves.Count>=MaxShelves)throw new InvalidDataException("Shelf limit.");
+                    created=new(Guid.NewGuid(),name);shelfId=created.Id;
+                }
+            }
+            else if(shelfId!=null&&!shelves.Any(x=>x.Id==shelfId))throw new InvalidDataException("Unknown shelf.");
             var next=_state.Movies.ToList();
-            var known=new HashSet<string>(next.Select(m=>m.File),Paths);
-            int added=0,existing=0,unavailable=0,seen=0;bool limited=false;
+            var known=next.Select((movie,index)=>(movie.File,index)).ToDictionary(x=>x.File,x=>x.index,Paths);
+            int added=0,existing=0,unavailable=0,seen=0,assigned=0;bool limited=false;
             foreach(string path in paths)
             {
                 cancel.ThrowIfCancellationRequested();
                 if(++seen>20000){limited=true;break;}
                 if(VideoLibrary.Inspect(path) is not {} actual||actual.Bytes<=0){unavailable++;continue;}
-                if(known.Contains(actual.File)){existing++;continue;}
+                if(known.TryGetValue(actual.File,out int index))
+                {
+                    existing++;
+                    if(shelfId is Guid target&&!next[index].ShelfIds.Contains(target))
+                    {
+                        if(next[index].ShelfIds.Count>=MaxMembership){limited=true;continue;}
+                        var prior=next[index];next[index]=prior with{ShelfIds=[..prior.ShelfIds,target]};assigned++;
+                    }
+                    continue;
+                }
                 if(next.Count>=MaxMovies){limited=true;break;}
-                known.Add(actual.File);
-                next.Add(new(Guid.NewGuid(),Title(actual.File),actual.File,actual.Bytes,actual.ModifiedTicks,nowTicks,0,0,0,null,null,[]));added++;
+                known.Add(actual.File,next.Count);
+                next.Add(new(Guid.NewGuid(),Title(actual.File),actual.File,actual.Bytes,actual.ModifiedTicks,nowTicks,0,0,0,null,null,
+                    shelfId is Guid targetShelf?[targetShelf]:[]));added++;
+                if(shelfId!=null)assigned++;
             }
-            cancel.ThrowIfCancellationRequested();if(added>0)Save(_state with{Movies=next},cancel);
-            return new(added,existing,unavailable,limited);
+            cancel.ThrowIfCancellationRequested();
+            // Folder shelf creation and membership are saved together. An empty
+            // or cancelled folder import does not leave a phantom new shelf.
+            if(created!=null)
+            {
+                if(assigned==0)shelfId=null;
+                else shelves.Add(created);
+            }
+            if(added>0||assigned>0)Save(_state with{Movies=next,Shelves=shelves},cancel);
+            return new(added,existing,unavailable,limited,shelfId,assigned);
         }
     }
     public void Rename(Guid id,string title)
