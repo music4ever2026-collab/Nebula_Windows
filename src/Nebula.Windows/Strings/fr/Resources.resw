@@ -543,4 +543,9 @@
   <data name="MovieImportResult" xml:space="preserve"><value>Ajoutés : {0} · Existants : {1} · Indisponibles : {2}</value></data>
   <data name="MovieLimit" xml:space="preserve"><value>Limite de la bibliothèque ou de l’analyse atteinte.</value></data>
   <data name="MovieSearch" xml:space="preserve"><value>Rechercher des titres</value></data>
+  <data name="ExportList" xml:space="preserve"><value>Exporter</value></data>
+  <data name="ExportListHint" xml:space="preserve"><value>Le fichier M3U contient les adresses de flux enregistrées, éventuellement des identifiants. Gardez-le privé.</value></data>
+  <data name="ExportListSaved" xml:space="preserve"><value>M3U enregistré.</value></data>
+  <data name="ExportListError" xml:space="preserve"><value>Impossible d’enregistrer le M3U.</value></data>
+  <data name="ExportListButton.Content" xml:space="preserve"><value>Exporter</value></data>
 </root>

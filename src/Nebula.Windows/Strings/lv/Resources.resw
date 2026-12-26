@@ -543,4 +543,9 @@
   <data name="MovieImportResult" xml:space="preserve"><value>Pievienoti: {0} · Esoši: {1} · Nav pieejami: {2}</value></data>
   <data name="MovieLimit" xml:space="preserve"><value>Sasniegts bibliotēkas vai skenēšanas limits.</value></data>
   <data name="MovieSearch" xml:space="preserve"><value>Meklēt filmu nosaukumus</value></data>
+  <data name="ExportList" xml:space="preserve"><value>Eksportēt</value></data>
+  <data name="ExportListHint" xml:space="preserve"><value>M3U satur saglabātās straumju adreses un, iespējams, piekļuves datus. Glabājiet failu privāti.</value></data>
+  <data name="ExportListSaved" xml:space="preserve"><value>M3U saglabāts.</value></data>
+  <data name="ExportListError" xml:space="preserve"><value>Neizdevās saglabāt M3U.</value></data>
+  <data name="ExportListButton.Content" xml:space="preserve"><value>Eksportēt</value></data>
 </root>

@@ -543,4 +543,9 @@
   <data name="MovieImportResult" xml:space="preserve"><value>ተጨምሯል: {0} · ያሉ: {1} · የማይገኙ: {2}</value></data>
   <data name="MovieLimit" xml:space="preserve"><value>የቤተ-መጻሕፍት ወይም የፍለጋ ገደብ ደርሷል።</value></data>
   <data name="MovieSearch" xml:space="preserve"><value>የፊልም ርዕስ ይፈልጉ</value></data>
+  <data name="ExportList" xml:space="preserve"><value>ወደ ውጭ ላክ</value></data>
+  <data name="ExportListHint" xml:space="preserve"><value>M3U የተቀመጡ የዥረት አድራሻዎችን እና ምናልባት የመግቢያ መረጃን ይይዛል። ፋይሉን በግል ያስቀምጡ።</value></data>
+  <data name="ExportListSaved" xml:space="preserve"><value>M3U ተቀምጧል።</value></data>
+  <data name="ExportListError" xml:space="preserve"><value>M3U ማስቀመጥ አልተቻለም።</value></data>
+  <data name="ExportListButton.Content" xml:space="preserve"><value>ወደ ውጭ ላክ</value></data>
 </root>

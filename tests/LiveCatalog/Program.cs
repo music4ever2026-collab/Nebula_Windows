@@ -79,6 +79,24 @@ try
     await renamed.SaveAsync(location);
     var renamedRoundtrip=await PlaylistLibrary.ReadAsync(location);
     Check(renamedRoundtrip.ActiveId==activeBefore.Id&&renamedRoundtrip.Active?.Name=="New name"&&renamedRoundtrip.Active.Channels.Single().Sources.Single().Url=="rtsp://example.org/tv","M3U renamed list persists with same ID and source");
+    using(var output=new MemoryStream())
+    {
+        var source=new TvEntry("ÄÖ, HD","News, local","test.de","https://example.org/logo.png","tv",
+            [new("https://example.org/live?token=abc&x=1","Test"),new("rtsp://example.org/alt","Test")]);
+        PlaylistLibrary.WriteM3u(new(Guid.NewGuid(),"Saved online",[source]),output,default);
+        var parsed=LiveCatalog.Parse(System.Text.Encoding.UTF8.GetString(output.ToArray()),"Export");
+        Check(parsed.Count==2&&parsed[0].Name==source.Name&&parsed[0].Group==source.Group&&parsed[0].Id==source.Id&&
+            parsed[0].Logo==source.Logo&&parsed[0].Type==source.Type&&parsed[0].Sources[0].Url==source.Sources[0].Url&&
+            parsed[1].Sources[0].Url==source.Sources[1].Url,"M3U export preserves stored URLs, UTF8, metadata and variants");
+        var target=Path.Combine(Path.GetDirectoryName(location)!,"export.m3u");
+        File.WriteAllText(target,"existing");
+        try{PlaylistLibrary.ExportM3u(new(Guid.NewGuid(),"Invalid",[source with {Sources=[new("https://example.org/a\nhttps://example.org/b","Test")]}]),target,default);throw new Exception("Invalid stream accepted");}
+        catch(InvalidDataException){Check(File.ReadAllText(target)=="existing","M3U invalid export preserves existing target");}
+        PlaylistLibrary.ExportM3u(new(Guid.NewGuid(),"Saved online",[source]),target,default);
+        Check(LiveFeedStorage.ParseFile(target,"Export",default).Count==2,"M3U file export reparses");
+        try{PlaylistLibrary.ExportM3u(new(Guid.NewGuid(),"Canceled",[source]),target,new CancellationToken(true));throw new Exception("Canceled export accepted");}
+        catch(OperationCanceledException){Check(LiveFeedStorage.ParseFile(target,"Export",default).Count==2,"M3U cancellation preserves target");}
+    }
     var removed = renamedRoundtrip.DeleteActive();
     Check(removed.Active?.Name == "Lokal" && removed.Active.Channels.Single().Group == "Kinder", "delete and fallback");
     await removed.DeleteActive().SaveAsync(location);

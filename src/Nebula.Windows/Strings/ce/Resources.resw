@@ -543,4 +543,9 @@
   <data name="MovieImportResult" xml:space="preserve"><value>ТӀетохна: {0} · Долу: {1} · Карадаьхна дац: {2}</value></data>
   <data name="MovieLimit" xml:space="preserve"><value>Библиотеки я лехаран доза кхаьчна.</value></data>
   <data name="MovieSearch" xml:space="preserve"><value>Фильман цӀе лаха</value></data>
+  <data name="ExportList" xml:space="preserve"><value>Экспорт</value></data>
+  <data name="ExportListHint" xml:space="preserve"><value>M3U чохь лардина трансляцин адресаш, цхьацца ханна чохь вала хаамаш а долуш ду. Файл къайладаккха.</value></data>
+  <data name="ExportListSaved" xml:space="preserve"><value>M3U Ӏалашйина.</value></data>
+  <data name="ExportListError" xml:space="preserve"><value>M3U Ӏалашйина йиш яц.</value></data>
+  <data name="ExportListButton.Content" xml:space="preserve"><value>Экспорт</value></data>
 </root>

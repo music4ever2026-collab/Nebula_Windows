@@ -47,6 +47,63 @@ internal record PlaylistLibrary(List<TvPlaylist> Lists, Guid? ActiveId)
         return this with {Lists=Lists.Select(p=>p.Id==id?p with {Name=name}:p).ToList()};
     }
 
+    internal static string ExportName(string name)
+    {
+        string safe=new string(name.Select(c=>char.IsControl(c)||"\\/:*?\"<>|".Contains(c)?'_':c).ToArray()).Trim().Trim('.');
+        if(safe.Length>80)safe=safe[..80];
+        return string.IsNullOrWhiteSpace(safe)?"playlist":safe;
+    }
+
+    // Only stored list contents. Never contact an imported URL or modify the library.
+    internal static void WriteM3u(TvPlaylist playlist,Stream output,CancellationToken cancel)
+    {
+        var utf8=new System.Text.UTF8Encoding(false);
+        long total=0;int count=0;
+        void Line(string value)
+        {
+            cancel.ThrowIfCancellationRequested();
+            if(value.Length>LiveFeedStorage.MaxLineChars)throw new InvalidDataException("Playlist line limit.");
+            var bytes=utf8.GetBytes(value+"\n");
+            total+=bytes.Length;
+            if(total>LiveFeedStorage.MaxBytes)throw new InvalidDataException("Playlist size limit.");
+            output.Write(bytes);
+        }
+        static string Clean(string value)=>new string(value.Select(c=>char.IsControl(c)?' ':c).ToArray()).Trim();
+        static string Attribute(string value)=>Clean(value).Replace('"','\'');
+        if(playlist.Channels.Count==0)throw new InvalidDataException("Empty playlist.");
+        Line("#EXTM3U");
+        foreach(var channel in playlist.Channels)
+        {
+            var title=Clean(channel.Name);
+            if(title.Length==0)title="Unknown";
+            string type=channel.Type.Length==0&&channel.Radio?"radio":channel.Type;
+            string metadata=$"#EXTINF:-1 tvg-id=\"{Attribute(channel.Id)}\" tvg-logo=\"{Attribute(channel.Logo)}\" group-title=\"{Attribute(channel.Group)}\" tvg-type=\"{Attribute(type)}\",{title}";
+            if(channel.Sources.Length==0)throw new InvalidDataException("Missing stream.");
+            foreach(var url in channel.Sources.Select(s=>s.Url).Distinct(StringComparer.Ordinal))
+            {
+                if(url!=url.Trim()||url.Any(char.IsControl)||!Uri.TryCreate(url,UriKind.Absolute,out var uri)||
+                    uri.Host.Length==0||uri.Scheme is not ("http" or "https" or "rtsp")||++count>LiveFeedStorage.MaxEntries)
+                    throw new InvalidDataException("Invalid stored stream.");
+                Line(metadata);Line(url);
+            }
+        }
+    }
+
+    internal static void ExportM3u(TvPlaylist playlist,string destination,CancellationToken cancel)
+    {
+        if(!Path.GetExtension(destination).Equals(".m3u",StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("M3U destination required.");
+        string temporary=LiveFeedStorage.TempFor(destination);
+        try
+        {
+            using(var output=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None,65536))
+                WriteM3u(playlist,output,cancel);
+            cancel.ThrowIfCancellationRequested();
+            LiveFeedStorage.Replace(temporary,destination);
+        }
+        finally{LiveFeedStorage.DeleteTemp(temporary);}
+    }
+
     internal PlaylistLibrary DeleteActive()
     {
         var remaining = Lists.Where(p => p.Id != ActiveId).ToList();

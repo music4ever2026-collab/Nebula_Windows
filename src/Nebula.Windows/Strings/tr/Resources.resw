@@ -543,4 +543,9 @@
   <data name="MovieImportResult" xml:space="preserve"><value>Eklenen: {0} · Mevcut: {1} · Kullanılamayan: {2}</value></data>
   <data name="MovieLimit" xml:space="preserve"><value>Arşiv veya tarama sınırına ulaşıldı.</value></data>
   <data name="MovieSearch" xml:space="preserve"><value>Film başlığı ara</value></data>
+  <data name="ExportList" xml:space="preserve"><value>Dışa aktar</value></data>
+  <data name="ExportListHint" xml:space="preserve"><value>M3U kayıtlı yayın adreslerini ve olası erişim bilgilerini içerir. Dosyayı gizli tutun.</value></data>
+  <data name="ExportListSaved" xml:space="preserve"><value>M3U kaydedildi.</value></data>
+  <data name="ExportListError" xml:space="preserve"><value>M3U kaydedilemedi.</value></data>
+  <data name="ExportListButton.Content" xml:space="preserve"><value>Dışa aktar</value></data>
 </root>

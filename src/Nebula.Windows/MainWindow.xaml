@@ -72,6 +72,7 @@
             <Button x:Name="PlaylistDelete" Click="PlaylistDelete_Click" MinHeight="44"><SymbolIcon Symbol="Delete"/></Button>
           </StackPanel>
         </ScrollViewer>
+        <Button x:Name="PlaylistExport" x:Uid="ExportListButton" Click="PlaylistExport_Click" HorizontalAlignment="Stretch" MinHeight="44" IsEnabled="False"/>
       </StackPanel></ContentControl>
       <TextBlock x:Name="LibraryError" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}"/>
       </StackPanel></StackPanel>

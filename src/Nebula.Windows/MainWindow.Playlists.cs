@@ -53,6 +53,31 @@ public sealed partial class MainWindow
             .Concat(_library.Lists.Select(p => $"{p.Name} ({p.Channels.Count})")).ToList();
         PlaylistChoice.SelectedIndex = 1 + _library.Lists.FindIndex(p => p.Id == _library.ActiveId);
         PlaylistDelete.IsEnabled = PlaylistRename.IsEnabled = _library.Active != null&&_canSaveLists;
+        PlaylistExport.IsEnabled = _library.Active is {Channels.Count:>0}&&_canSaveLists;
+    }
+
+    private async void PlaylistExport_Click(object sender,RoutedEventArgs e)
+    {
+        if(!_canSaveLists||!PlaylistControls.IsEnabled||_liveClosing||_library.Active is not {} snapshot)return;
+        PlaylistControls.IsEnabled=false;
+        try
+        {
+            var dialog=new ContentDialog{XamlRoot=RootLayout.XamlRoot,FlowDirection=RootLayout.FlowDirection,
+                Title=_resources.GetString("ExportList"),Content=new TextBlock{Text=snapshot.Name+"\n\n"+_resources.GetString("ExportListHint"),TextWrapping=TextWrapping.Wrap},
+                PrimaryButtonText=_resources.GetString("ExportList"),CloseButtonText=_resources.GetString("RadioDialogCancel"),DefaultButton=ContentDialogButton.Close};
+            if(await dialog.ShowAsync()!=ContentDialogResult.Primary||_liveClosing)return;
+            var picker=new FileSavePicker{SuggestedFileName=PlaylistLibrary.ExportName(snapshot.Name)};
+            picker.FileTypeChoices.Add("M3U",new List<string>{".m3u"});
+            WinRT.Interop.InitializeWithWindow.Initialize(picker,WinRT.Interop.WindowNative.GetWindowHandle(this));
+            var file=await picker.PickSaveFileAsync();
+            if(file==null||_liveClosing)return;
+            var cancel=_liveLifetime.Token;
+            await Task.Run(()=>PlaylistLibrary.ExportM3u(snapshot,file.Path,cancel),cancel);
+            if(!_liveClosing)LibraryError.Text=_resources.GetString("ExportListSaved");
+        }
+        catch(OperationCanceledException) when(_liveClosing){}
+        catch(Exception){if(!_liveClosing)LibraryError.Text=_resources.GetString("ExportListError");}
+        finally{if(!_liveClosing)PlaylistControls.IsEnabled=_canSaveLists;}
     }
 
     private async void PlaylistRename_Click(object sender,RoutedEventArgs e)

@@ -543,4 +543,9 @@
   <data name="MovieImportResult" xml:space="preserve"><value>مضافة: {0} · موجودة: {1} · غير متاحة: {2}</value></data>
   <data name="MovieLimit" xml:space="preserve"><value>تم بلوغ حد المكتبة أو الفحص.</value></data>
   <data name="MovieSearch" xml:space="preserve"><value>البحث عن عناوين الأفلام</value></data>
+  <data name="ExportList" xml:space="preserve"><value>تصدير</value></data>
+  <data name="ExportListHint" xml:space="preserve"><value>يحتوي ملف M3U على عناوين البث المحفوظة وقد يتضمن بيانات الدخول. احتفظ بالملف بشكل خاص.</value></data>
+  <data name="ExportListSaved" xml:space="preserve"><value>تم حفظ M3U.</value></data>
+  <data name="ExportListError" xml:space="preserve"><value>تعذر حفظ M3U.</value></data>
+  <data name="ExportListButton.Content" xml:space="preserve"><value>تصدير</value></data>
 </root>

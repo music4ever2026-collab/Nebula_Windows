@@ -543,4 +543,9 @@
   <data name="MovieImportResult" xml:space="preserve"><value>افزوده: {0} · موجود: {1} · در دسترس نیست: {2}</value></data>
   <data name="MovieLimit" xml:space="preserve"><value>به حد کتابخانه یا پویش رسیدید.</value></data>
   <data name="MovieSearch" xml:space="preserve"><value>جستجوی عنوان فیلم</value></data>
+  <data name="ExportList" xml:space="preserve"><value>صدور</value></data>
+  <data name="ExportListHint" xml:space="preserve"><value>فایل M3U شامل نشانی‌های ذخیره‌شده پخش و احتمالاً اطلاعات ورود است. فایل را خصوصی نگه دارید.</value></data>
+  <data name="ExportListSaved" xml:space="preserve"><value>M3U ذخیره شد.</value></data>
+  <data name="ExportListError" xml:space="preserve"><value>ذخیره M3U ممکن نبود.</value></data>
+  <data name="ExportListButton.Content" xml:space="preserve"><value>صدور</value></data>
 </root>
