@@ -13,3 +13,7 @@ Andre möchte bei allen Playern den echten Vollbildmodus, ohne den dauerhaft obe
 - [ ] Windows-Gerätetest: Browser-Vollbild per Webseite und F12, Maus/Touch unten zurück, Seitenwiedergabe und Navigation bleiben erhalten; Personal-Vorschau, Sperre und Audiofreigabe auch im kleinen Fenster. Browser-Vollbild nutzt die dokumentierte Single-UI-Thread-Integration (https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/webview2), tatsächliches Reparent-Verhalten am Gerät überprüfen.
 
 Nur Development. Main, private Dateien, Sitzungs-/Datenpfade und Editionen bleiben unangetastet.
+
+### CI-Korrektur #155
+- [x] Personal-x64-Kompilierung meldete CS0234 an der neuen schwarzen Vorschaufläche: WinUI verwendet `Microsoft.UI.Colors.Black`, nicht `Windows.UI.Colors.Black`. Richtigen Namespace verwendet; keine Funktionsänderung.
+- [ ] Erneute automatische Windows-CI nach Korrektur.

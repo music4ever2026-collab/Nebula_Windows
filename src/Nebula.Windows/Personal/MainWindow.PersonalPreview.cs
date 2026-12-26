@@ -46,7 +46,7 @@ public sealed partial class MainWindow
         _personalPreviewPane.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         _personalPreviewName=new TextBlock{FontSize=16,TextWrapping=TextWrapping.Wrap,MaxLines=2};
         _personalPreviewPane.Children.Add(_personalPreviewName);
-        var surface=new Grid{Background=new SolidColorBrush(global::Windows.UI.Colors.Black)};_personalVideoSurface=surface;
+        var surface=new Grid{Background=new SolidColorBrush(Microsoft.UI.Colors.Black)};_personalVideoSurface=surface;
         _personalPreviewImage=new Image{Stretch=Stretch.Uniform};
         _personalZoomSurface=new Grid();_personalZoomSurface.Children.Add(_personalPreviewImage);
         _personalImageZoom=new ScrollViewer{Content=_personalZoomSurface,ZoomMode=ZoomMode.Enabled,MinZoomFactor=1,MaxZoomFactor=5,
