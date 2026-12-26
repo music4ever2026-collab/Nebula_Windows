@@ -30,16 +30,14 @@ internal sealed class CockpitSkinView : IDisposable
     private float _firstRms,_secondRms;
     private int _pcmChannels;
     private bool _retroValid;
-    private TextBlock? _station,_details;
     private VikingLoopView? _viking;
     private readonly string _videoLoading,_videoUnavailable;
-    private Image? _skull,_dabLogo;
-    private ImageSource? _dabFallback,_dabCover;
+    private Image? _skull;
     private CompositeTransform? _skullTransform;
     private int _revision;
     private bool _disposed,_signalActive;
     private float _bass;
-    private string _skin="DAB SPACE";
+    private string _skin="NEON BARS";
     public Grid Root{get;}=new(){Background=Brush(0x020711)};
     public string Skin=>_skin;
 
@@ -53,47 +51,17 @@ internal sealed class CockpitSkinView : IDisposable
     private static TextBlock Label(string text,double size)=>new()
     {Text=text,FontSize=size,Foreground=Brush(0xF4FBFF),TextWrapping=TextWrapping.Wrap,FontWeight=Microsoft.UI.Text.FontWeights.SemiBold};
 
-    public void SetMetadata(string title,string details,ImageSource? cover=null)
-    {
-        if(_station!=null)_station.Text=title;
-        if(_details!=null)_details.Text=details;
-        _dabCover=cover;
-        if(_dabLogo!=null&&!ReferenceEquals(_dabLogo.Source,cover??_dabFallback))_dabLogo.Source=cover??_dabFallback;
-    }
-
-    public async Task SetSkinAsync(string requested,string title,string details)
+    public async Task SetSkinAsync(string requested)
     {
         if(_disposed)return;
         int rev=++_revision;
         _skin=RadioSkinCatalog.Normalize(requested);
         _viking?.Dispose();_viking=null;
-        _art.Children.Clear();_art.ColumnDefinitions.Clear();_canvas.Children.Clear();_station=null;_details=null;
-        _skull=null;_dabLogo=null;_dabFallback=null;_dabCover=null;_skullTransform=null;_frame.Clear();_bass=0;_signalActive=false;ClearRetro();
+        _art.Children.Clear();_art.ColumnDefinitions.Clear();_canvas.Children.Clear();
+        _skull=null;_skullTransform=null;_frame.Clear();_bass=0;_signalActive=false;ClearRetro();
         Root.Background=_dark;
         switch(_skin)
         {
-            case "DAB SPACE":
-            {
-                var background=new Image{Stretch=Stretch.UniformToFill,Opacity=.78};
-                var logo=new Image{Stretch=Stretch.Uniform,MaxWidth=340,MaxHeight=340,Margin=new Thickness(10)};
-                _dabLogo=logo;
-                var logoBox=new Grid{Background=Brush(0x0B1628)};
-                logoBox.Children.Add(new SymbolIcon{Symbol=Symbol.Audio,Foreground=_soft,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center});
-                logoBox.Children.Add(logo);
-                var card=new Border{BorderBrush=_blue,BorderThickness=new Thickness(2),CornerRadius=new CornerRadius(18),Child=logoBox,Margin=new Thickness(12)};
-                var front=new Grid{ColumnSpacing=12,Padding=new Thickness(18)};
-                front.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(2,GridUnitType.Star)});
-                front.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(5,GridUnitType.Star)});
-                front.Children.Add(card);
-                var stack=new StackPanel{Spacing=8,VerticalAlignment=VerticalAlignment.Center};
-                _station=Label(title,32);_details=Label(details,18);
-                stack.Children.Add(_station);stack.Children.Add(_details);Grid.SetColumn(stack,1);front.Children.Add(stack);
-                _art.Children.Add(background);_art.Children.Add(front);
-                await LoadLocalAsync(background,"nebula_radio_landscape_background.png",1280,rev);
-                await LoadLocalAsync(logo,"nebula_radio_placeholder.png",480,rev);
-                if(!_disposed&&rev==_revision){_dabFallback=logo.Source;logo.Source=_dabCover??_dabFallback;}
-                break;
-            }
             case "NEON BARS":
                 Root.Background=Brush(0x000000);
                 for(int i=0;i<24;i++)

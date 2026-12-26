@@ -1172,11 +1172,13 @@ var skDir=Directory.CreateTempSubdirectory("nebula-skin-");
 try
 {
     var file=Path.Combine(skDir.FullName,"skin.txt");
-    Check(RadioSkinCatalog.Read(file)=="DAB SPACE"&&RadioSkinCatalog.Names.Count==9,"public skin selection defaults DAB Space");
+    Check(RadioSkinCatalog.Read(file)=="NEON BARS"&&RadioSkinCatalog.Names.Count==8&&!RadioSkinCatalog.Names.Contains("DAB SPACE"),"public skin selection defaults NEON BARS; DAB SPACE removed");
+    File.WriteAllText(file,"DAB SPACE");
+    Check(RadioSkinCatalog.Read(file)=="NEON BARS"&&RadioSkinCatalog.UsesSpectrum("DAB SPACE"),"legacy removed skin migrates to supported measured skin");
     RadioSkinCatalog.Save(file,"NEBULA SKULL BASS");
     Check(RadioSkinCatalog.Read(file)=="NEBULA SKULL BASS","public skin selection persisted");
     File.WriteAllText(file,"NEBULA_VIKING");
-    Check(RadioSkinCatalog.Read(file)=="NEBULA VIKING"&&RadioSkinCatalog.Normalize("DJANE")=="DAB SPACE"&&RadioSkinCatalog.Normalize("unknown")=="DAB SPACE","authorized Viking accepted; nonpublic or unknown skin refused");
+    Check(RadioSkinCatalog.Read(file)=="NEBULA VIKING"&&RadioSkinCatalog.Normalize("DJANE")=="NEON BARS"&&RadioSkinCatalog.Normalize("unknown")=="NEON BARS","authorized Viking accepted; nonpublic or unknown skin refused");
     Check(RadioSkinCatalog.Choices.Select(x=>x.Key).SequenceEqual(RadioSkinCatalog.Names)&&
         RadioSkinCatalog.Choices.Single(x=>x.Key=="NEBULA VIKING").Label=="VIKING"&&
         RadioSkinCatalog.Choices.Single(x=>x.Key=="NEBULA MUSIC").Label=="ROCKY MUSIC",

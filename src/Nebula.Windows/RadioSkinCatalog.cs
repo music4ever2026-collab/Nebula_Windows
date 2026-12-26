@@ -8,7 +8,7 @@ public sealed record RadioSkinChoice(string Key,string Label)
 // Persisted public edition allowlist. No Personal identifiers/assets accepted.
 public static class RadioSkinCatalog
 {
-    public static IReadOnlyList<string> Names {get;}=Array.AsReadOnly(new[]{"DAB SPACE","NEON BARS","NEBULA MUSIC","NEBULA PULSE","NEBULA SKULL BASS","NEBULA VIKING","RETRO LCD","ANALOG RMS","CRT SCOPE"});
+    public static IReadOnlyList<string> Names {get;}=Array.AsReadOnly(new[]{"NEON BARS","NEBULA MUSIC","NEBULA PULSE","NEBULA SKULL BASS","NEBULA VIKING","RETRO LCD","ANALOG RMS","CRT SCOPE"});
     public static IReadOnlyList<RadioSkinChoice> Choices {get;}=Array.AsReadOnly(Names.Select(key=>new RadioSkinChoice(key,key switch
     {
         "NEBULA MUSIC"=>"ROCKY MUSIC",
@@ -19,7 +19,7 @@ public static class RadioSkinCatalog
     })).ToArray());
     public static string Normalize(string? name)=>name=="NEBULA_VIKING"?"NEBULA VIKING":Names.FirstOrDefault(x=>string.Equals(x,name,StringComparison.Ordinal))??Names[0];
     public static bool UsesRetro(string? name)=>Normalize(name) is "RETRO LCD" or "ANALOG RMS" or "CRT SCOPE";
-    public static bool UsesSpectrum(string? name)=>Normalize(name) is not ("DAB SPACE" or "NEBULA VIKING");
+    public static bool UsesSpectrum(string? name)=>Normalize(name)!="NEBULA VIKING";
     public static string Read(string path)
     {
         if(!File.Exists(path))return Names[0];

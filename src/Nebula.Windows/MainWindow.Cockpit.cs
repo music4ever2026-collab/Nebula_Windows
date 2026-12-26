@@ -112,12 +112,11 @@ public sealed partial class MainWindow
     private async Task ChangeCockpitSkinAsync(string choice)
     {
         var skin=_cockpitSkin;if(skin==null)return;
-        string title=CockpitTrackTitle(),details=CockpitTrackDetails();
         DisableCockpitAnalyzer();
-        if(choice!="DAB SPACE"&&!RadioMiniVisible)ClearRadioLogo();
+        if(!RadioMiniVisible)ClearRadioLogo();
         if(_cockpitMode=="radio"&&!RadioSkinCatalog.UsesSpectrum(choice))LeaveRadioSpectrum();
         SetVikingControls(choice=="NEBULA VIKING");
-        try{await skin.SetSkinAsync(choice,title,details);}
+        try{await skin.SetSkinAsync(choice);}
         catch(Exception){}
         if(skin!=_cockpitSkin||_cockpitClosing)return;
         RefreshCockpit();
@@ -146,7 +145,6 @@ public sealed partial class MainWindow
         if(_cockpitTitle!=null)_cockpitTitle.Text=title;
         if(_cockpitInfo!=null)_cockpitInfo.Text=details;
         SyncRadioLogo();
-        _cockpitSkin.SetMetadata(title,details,_cockpitMode=="music"?MusicCoverImage.Source:_radioLogo);
         bool playing=CockpitPlaying(),selected=_cockpitMode=="radio"?_currentStation!=null:_queue.Current!=null;
         bool playIntent=_cockpitMode=="radio"?_radioIntent.Current.Play:playing;
         if(_cockpitPlay!=null){_cockpitPlay.IsEnabled=selected;_cockpitPlay.Content=(_vikingPanel!=null?(playIntent?"Ⅱ ":"▶ "):"")+CockpitT(playIntent?"MusicEqPause":"MusicEqPlay");}

@@ -12,7 +12,7 @@ public sealed partial class MainWindow
     private Task _radioLogoTask=Task.CompletedTask;
     private long _radioLogoGeneration;
 
-    private bool ShowRadioArtwork=>!_cockpitClosing&&!_miniClosing&&(RadioMiniVisible||(_cockpitMode=="radio"&&_cockpitSkin?.Skin=="DAB SPACE"));
+    private bool ShowRadioArtwork=>!_cockpitClosing&&!_miniClosing&&RadioMiniVisible;
 
     private void SyncRadioLogo()
     {
@@ -62,7 +62,6 @@ public sealed partial class MainWindow
             if(RadioLogoCurrent(version,cancel))
             {
                 _radioLogo=bitmap;
-                if(_cockpitMode=="radio"&&_cockpitSkin?.Skin=="DAB SPACE")_cockpitSkin.SetMetadata(CockpitTrackTitle(),CockpitTrackDetails(),bitmap);
             }
         }
         catch(Exception){/* an unavailable image is not a radio playback failure */}

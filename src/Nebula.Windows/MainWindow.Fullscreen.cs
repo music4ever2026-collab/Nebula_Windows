@@ -167,6 +167,7 @@ public sealed partial class MainWindow : Window
     {
         // WebView2 focus may route accelerators differently from native XAML
         // controls. Keep the independent, non-overlaid touch button reachable.
+        web.KeyboardAcceleratorPlacementMode=KeyboardAcceleratorPlacementMode.Hidden;
         var f12=new KeyboardAccelerator{Key=global::Windows.System.VirtualKey.F12,ScopeOwner=web};
         f12.Invoked+=WindowF12_Invoked;web.KeyboardAccelerators.Add(f12);
     }
