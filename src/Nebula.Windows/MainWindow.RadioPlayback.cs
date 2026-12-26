@@ -12,6 +12,7 @@ public sealed partial class MainWindow
     private CancellationTokenSource? _radioOpenCancel;
     private Task _radioTransition=Task.CompletedTask;
     private bool _radioClosing,_radioStarting,_nativeRadioOpening,_radioSpectrumFallback,_radioPlaybackFailed;
+    private bool _radioSkinAnalysisRequested;
 
     private void InitializeRadioRoute()
     {
@@ -212,11 +213,24 @@ public sealed partial class MainWindow
     {
         if(_radioClosing||_currentStation==null||_cockpitMode!="radio"||_cockpitSkin==null||
             !RadioSkinCatalog.UsesSpectrum(_cockpitSkin.Skin))return;
-        RequestRadioRoute(!_radioIntent.Current.Graph,_radioIntent.Current.Play);
+        _radioSkinAnalysisRequested=!_radioIntent.Current.Graph;
+        RequestRadioRoute(_radioSkinAnalysisRequested,_radioIntent.Current.Play);
+    }
+
+    private void SetRadioSkinAnalysis(bool enabled)
+    {
+        if(_radioClosing||_cockpitClosing)return;
+        _radioSkinAnalysisRequested=enabled;
+        if(!enabled){LeaveRadioSpectrum();return;}
+        // Explicit skin selection only; a failing network codec falls back to
+        // the native player once, never a repeated refresh-timer reconnect.
+        if(_currentStation!=null&&!_radioIntent.Current.Graph)
+            RequestRadioRoute(true,_radioIntent.Current.Play);
     }
 
     private void LeaveRadioSpectrum()
     {
+        _radioSkinAnalysisRequested=false;
         if(!_radioIntent.Current.Graph)return;
         // The graph is a cockpit-only route; preserve the chosen station and
         // explicit play/pause intent, switching back only after graph teardown.

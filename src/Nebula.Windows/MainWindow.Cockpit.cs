@@ -114,7 +114,9 @@ public sealed partial class MainWindow
         var skin=_cockpitSkin;if(skin==null)return;
         DisableCockpitAnalyzer();
         if(!RadioMiniVisible)ClearRadioLogo();
-        if(_cockpitMode=="radio"&&!RadioSkinCatalog.UsesSpectrum(choice))LeaveRadioSpectrum();
+        bool measured=RadioSkinCatalog.UsesSpectrum(choice);
+        if(_cockpitMode=="radio")SetRadioSkinAnalysis(measured);
+        else if(_cockpitMode=="music")SetMusicSkinAnalysis(measured);
         SetVikingControls(choice=="NEBULA VIKING");
         try{await skin.SetSkinAsync(choice);}
         catch(Exception){}
@@ -146,7 +148,7 @@ public sealed partial class MainWindow
         if(_cockpitInfo!=null)_cockpitInfo.Text=details;
         SyncRadioLogo();
         bool playing=CockpitPlaying(),selected=_cockpitMode=="radio"?_currentStation!=null:_queue.Current!=null;
-        bool playIntent=_cockpitMode=="radio"?_radioIntent.Current.Play:playing;
+        bool playIntent=_cockpitMode=="radio"?_radioIntent.Current.Play:MusicPlaybackIntent();
         if(_cockpitPlay!=null){_cockpitPlay.IsEnabled=selected;_cockpitPlay.Content=(_vikingPanel!=null?(playIntent?"Ⅱ ":"▶ "):"")+CockpitT(playIntent?"MusicEqPause":"MusicEqPlay");}
         if(_cockpitStop!=null)_cockpitStop.IsEnabled=selected;
         bool wantsSpectrum=RadioSkinCatalog.UsesSpectrum(_cockpitSkin.Skin);
@@ -215,8 +217,8 @@ public sealed partial class MainWindow
         else if(_cockpitMode=="music")
         {
             if(_musicEqPlayer!=null)MusicEqPlayPause_Click(this,args);
-            else if(CockpitPlaying()&&_musicPlayer!=null)
-            {try{_musicPlayer.Pause();SaveMusicProgress(true);}catch(Exception){}}
+            else if(MusicPlaybackIntent()&&_musicPlayer!=null)
+            {try{PauseNativeMusic();}catch(Exception){}}
             else MusicResume_Click(this,args);
         }
         RefreshCockpit();
@@ -262,6 +264,7 @@ public sealed partial class MainWindow
         SetVikingControls(false);if(!RadioMiniVisible)ClearRadioLogo();
         if(_cockpitMode=="radio")LeaveRadioSpectrum();
         _cockpitClock.Stop();DisableCockpitAnalyzer();
+        if(_cockpitMode=="music")SetMusicSkinAnalysis(false);
         if(_cockpitSelect!=null)_cockpitSelect.SelectionChanged-=CockpitSelectionChanged;
         _cockpitSelect=null;_cockpitPanel=null;_cockpitMeta=_cockpitActions=null;_cockpitActionScroll=null;_cockpitSkin?.Dispose();_cockpitSkin=null;
         _cockpitTime=_cockpitTitle=_cockpitInfo=_cockpitSignal=null;_cockpitPlay=_cockpitStop=_cockpitRadioSpectrum=null;_cockpitMode=null;

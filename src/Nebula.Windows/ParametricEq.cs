@@ -192,6 +192,10 @@ public sealed record EqPlaybackSettings(bool Active,EqProfile Profile)
 {
     public static EqPlaybackSettings Default()=>new(false,EqProfile.Default());
     public EqPlaybackSettings Normalize()=>new(Active,(Profile??EqProfile.Default()).Normalize());
+    // Measured skins need decoded PCM, not the user's saved EQ effects.
+    public bool WantsPcm(bool visualization)=>Active||visualization;
+    public EqProfile PlaybackProfile()=>Active?(Profile??EqProfile.Default()).Normalize():
+        EqProfile.Default() with{Enabled=false,BassEnabled=false,PreampMode="off",ManualPreampDb=0,LimiterMode="off",BoostPercent=100};
 }
 public static class EqPlaybackSettingsStore
 {

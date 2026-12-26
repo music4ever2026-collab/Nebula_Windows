@@ -15,6 +15,22 @@ public sealed partial class MainWindow : Window
     private DateTimeOffset _musicSeekUntil;
     private long _musicGeneration;
     private Song? _musicLoadedSong;
+    // An opening native source has not yet reached PlaybackState.Playing.
+    // Remember explicit play intent until MediaOpened (or a user cancellation).
+    private bool _musicNativePlayPending,_musicNativeWasPlaying;
+    private bool MusicPlaybackIntent()
+    {
+        if(_musicEqPlayer!=null)return _musicEqUserPlaying;
+        if(_musicNativePlayPending)return true;
+        try{var state=_musicPlayer?.PlaybackSession.PlaybackState;return state==MediaPlaybackState.Playing||state==MediaPlaybackState.Buffering&&_musicNativeWasPlaying;}
+        catch(Exception){return false;}
+    }
+    private void PauseNativeMusic()
+    {
+        _musicNativePlayPending=false;_musicNativeWasPlaying=false;
+        _musicPlayer?.Pause();
+        SaveMusicProgress(true);
+    }
     private MediaSource? _musicSource;
     private readonly DispatcherTimer _musicCheckpointTimer=new(){Interval=TimeSpan.FromSeconds(15)};
     private readonly DispatcherTimer _musicOptionTimer=new(){Interval=TimeSpan.FromMilliseconds(800)};
@@ -132,7 +148,7 @@ public sealed partial class MainWindow : Window
         if(_musicClosing||_queue.Current is not {} song)return;
         if(play)LogDiagnostic(DiagnosticModule.Music,DiagnosticCode.Started);
         ReleaseMusicPlayer(keepNativeView:true);
-        _musicEqFallback=bypassEq&&_musicEqSettings.Active;
+        _musicEqFallback=bypassEq&&MusicWantsPcm;
         _musicResumePosition=MusicProgress.ClampPosition(resume,song.Seconds*1000);
         _musicLoadedSong=song;_musicActive=true;_musicOpened=false;
         long generation=++_musicGeneration;
@@ -140,7 +156,7 @@ public sealed partial class MainWindow : Window
         {
             if(!MusicLibrary.ValidTrack(song)||!File.Exists(song.File)||(File.GetAttributes(song.File)&FileAttributes.ReparsePoint)!=0)
                 throw new FileNotFoundException();
-            if(_musicEqSettings.Active&&!bypassEq)
+            if(MusicWantsPcm&&!bypassEq)
             {
                 // Restore the queue and offset without opening an audio endpoint.
                 if(!play&&!prepareEqPaused){DetachNativeView(MusicMediaHost,ref _musicMediaView);_musicActive=false;_musicLoadedSong=null;RefreshMusicNowControls();return;}
@@ -148,7 +164,7 @@ public sealed partial class MainWindow : Window
                 _musicEqFallback=true;LogDiagnostic(DiagnosticModule.Music,DiagnosticCode.Fallback);
             }
             var player=new MediaPlayer{AutoPlay=false,Volume=Math.Clamp(MusicVolume.Value/100,0,1)};
-            _musicPlayer=player;var source=MediaSource.CreateFromUri(new Uri(song.File));_musicSource=source;
+            _musicPlayer=player;_musicNativePlayPending=play;var source=MediaSource.CreateFromUri(new Uri(song.File));_musicSource=source;
             AttachNativeView(MusicMediaHost,ref _musicMediaView,player,()=>new MediaTransportControls{IsCompact=true});
             player.MediaOpened+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
             {
@@ -164,7 +180,8 @@ public sealed partial class MainWindow : Window
                     }
                     else _musicResumePosition=0;
                     _musicOpened=true;
-                    if(play){MakeMusicExclusive();player.Play();}
+                    bool start=_musicNativePlayPending;_musicNativePlayPending=false;
+                    if(start){MakeMusicExclusive();_musicNativeWasPlaying=true;player.Play();}
                     SaveMusicProgress(true);
                 }
                 catch(Exception){MusicMessage.Text=_resources.GetString("RadioPlaybackError");}
@@ -195,13 +212,13 @@ public sealed partial class MainWindow : Window
                 {
                     if(session.PlaybackState==MediaPlaybackState.Playing)
                     {
-                        MakeMusicExclusive();
+                        _musicNativeWasPlaying=true;MakeMusicExclusive();
                         if(!_musicCheckpointTimer.IsEnabled)_musicCheckpointTimer.Start();
                     }
                     else
                     {
                         _musicCheckpointTimer.Stop();
-                        if(_musicOpened&&session.PlaybackState==MediaPlaybackState.Paused)SaveMusicProgress(true);
+                        if(_musicOpened&&session.PlaybackState==MediaPlaybackState.Paused){_musicNativeWasPlaying=false;SaveMusicProgress(true);}
                     }
                 }
                 catch(Exception){}
@@ -227,7 +244,7 @@ public sealed partial class MainWindow : Window
         ++_musicGeneration;_musicCheckpointTimer.Stop();
         ReleaseMusicEq();
         var player=_musicPlayer;var source=_musicSource;
-        _musicPlayer=null;_musicSource=null;_musicLoadedSong=null;_musicActive=false;_musicOpened=false;_musicSeekPending=false;
+        _musicPlayer=null;_musicNativePlayPending=false;_musicNativeWasPlaying=false;_musicSource=null;_musicLoadedSong=null;_musicActive=false;_musicOpened=false;_musicSeekPending=false;
         if(player!=null)
         {
             try{player.Pause();}catch(Exception){}
@@ -254,7 +271,12 @@ public sealed partial class MainWindow : Window
         try
         {
             if(_musicEqPlayer is {} eq){StartEqPlayback(eq);}
-            else if(_musicPlayer is {} player){MakeMusicExclusive();player.Play();}
+            else if(_musicPlayer is {} player)
+            {
+                if(MusicWantsPcm&&!_musicEqFallback){PrepareMusicCurrent(true,ActualMusicPosition());return;}
+                if(!_musicOpened){_musicNativePlayPending=true;return;}
+                MakeMusicExclusive();_musicNativeWasPlaying=true;player.Play();
+            }
             else PrepareMusicCurrent(true,_musicResumePosition);
         }
         catch(Exception)

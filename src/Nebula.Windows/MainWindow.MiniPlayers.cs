@@ -92,7 +92,7 @@ public sealed partial class MainWindow
         if(_musicEqPlayer!=null)MusicEqPlayPause_Click(this,null!);
         else if(_musicPlayer!=null&&!_musicOpened)return;
         else if(MiniMusicPlaying()&&_musicPlayer!=null)
-        {try{_musicPlayer.Pause();SaveMusicProgress(true);}catch(Exception){}}
+        {try{PauseNativeMusic();}catch(Exception){}}
         else MusicResume_Click(this,null!);
     }
 

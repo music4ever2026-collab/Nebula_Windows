@@ -1062,6 +1062,15 @@ var eqBypass=eqDefaults with{Enabled=false,BassEnabled=false,PreampMode="off",Li
 var eqPass=new ParametricEq(48000,2,eqBypass);
 float[] untouched=[.25f,-.5f,.05f,0f];float[] originalSamples=untouched.ToArray();eqPass.Process(untouched);
 Check(untouched.SequenceEqual(originalSamples)&&eqPass.ActiveFilters==0,"EQ true neutral bypass");
+var skinSettings=new EqPlaybackSettings(false,eqDefaults with{BoostPercent=180,LimiterMode="on",ManualPreampDb=5,PreampMode="manual"});
+Check(!skinSettings.WantsPcm(false)&&skinSettings.WantsPcm(true),"music visualizer independently requests PCM while EQ is disabled");
+var analysisProfile=skinSettings.PlaybackProfile();
+var analysisProcessor=new ParametricEq(48000,2,analysisProfile);
+float[] analysisSamples=[.25f,-.5f,.05f,0f];analysisProcessor.Process(analysisSamples);
+Check(analysisSamples.SequenceEqual(originalSamples)&&analysisProcessor.ActiveFilters==0&&analysisProcessor.PreampLinear==1&&!analysisProfile.BassEnabled&&analysisProfile.LimiterMode=="off"&&analysisProfile.BoostPercent==100,"visualizer PCM does not apply disabled EQ effects");
+Check(!skinSettings.Active&&skinSettings.Profile.BoostPercent==180&&skinSettings.Profile.LimiterMode=="on","automatic visualizer leaves saved EQ profile untouched");
+var userEq=skinSettings with{Active=true};
+Check(userEq.WantsPcm(false)&&userEq.WantsPcm(true)&&userEq.PlaybackProfile().BoostPercent==180&&userEq.PlaybackProfile().LimiterMode=="on","user-enabled EQ stays active with or without a visualizer");
 var eqBands=eqDefaults.Bands.ToArray();eqBands[3]=new EqBand(1000,6,1);
 var eqBoost=eqDefaults with{Bands=eqBands};
 Check(Math.Abs(EqMath.CombinedMagnitude(eqBoost,48000,1000)-6)<.01&&Math.Abs(EqMath.CombinedMagnitude(eqBoost,48000,20000))<.2,"EQ peaking response matches center gain");

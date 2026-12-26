@@ -9,6 +9,25 @@ public sealed partial class MainWindow
 {
     private EqPlaybackSettings _musicEqSettings=EqPlaybackSettings.Default();
     private EqLocalPlayback? _musicEqPlayer;
+    private bool _musicSkinAnalysisRequested;
+    private bool MusicWantsPcm=>_musicEqSettings.WantsPcm(_musicSkinAnalysisRequested);
+    private void SetMusicSkinAnalysis(bool enabled)
+    {
+        if(_musicSkinAnalysisRequested==enabled)return;
+        bool before=MusicWantsPcm;
+        _musicSkinAnalysisRequested=enabled;
+        if(_musicClosing||_cockpitClosing||before==MusicWantsPcm)return;
+        if(!MusicWantsPcm&&_musicEqPlayer==null)
+        {
+            _musicEqFallback=false;RefreshMusicEqControls();return;
+        }
+        // An idle/restored queue remains idle; only a prepared track changes
+        // route. No playback is triggered by selecting a visualization itself.
+        if(_queue.Current==null||(_musicPlayer==null&&_musicEqPlayer==null))return;
+        bool play=MusicPlaybackIntent();
+        long position=ActualMusicPosition();
+        PrepareMusicCurrent(play,position,prepareEqPaused:!play&&MusicWantsPcm&&_musicOpened);
+    }
     private bool _musicEqFallback,_musicEqUserPlaying,_musicEqSeekDirty,_musicEqInternal,_musicEqDialogOpen;
     private readonly DispatcherTimer _musicEqUiTimer=new(){Interval=TimeSpan.FromMilliseconds(500)};
     private string MusicEqSettingsPath=>Path.Combine(Path.GetDirectoryName(MusicPath)!,"music-eq-settings.json");
@@ -22,7 +41,7 @@ public sealed partial class MainWindow
     {
         try
         {
-            var eq=EqLocalPlayback.Open(song.File,_musicEqSettings.Profile,_musicResumePosition,MusicVolume.Value/100);
+            var eq=EqLocalPlayback.Open(song.File,_musicEqSettings.PlaybackProfile(),_musicResumePosition,MusicVolume.Value/100);
             _musicEqPlayer=eq;_musicOpened=true;_musicEqSeekDirty=false;
             eq.Ended+=(_,args)=>DispatcherQueue.TryEnqueue(()=>
             {
@@ -71,7 +90,7 @@ public sealed partial class MainWindow
     private void RefreshMusicEqControls()
     {
         if(_musicClosing||MusicEqTransport==null)return;
-        MusicEqStatus.Text=_resources.GetString(_musicEqFallback?"MusicEqFallback":
+        MusicEqStatus.Text=_musicEqPlayer!=null&&!_musicEqSettings.Active?string.Empty:_resources.GetString(_musicEqFallback?"MusicEqFallback":
             _musicEqPlayer!=null?"MusicEqActive":_musicEqSettings.Active?"MusicEqReady":"MusicEqNative");
         bool active=_musicEqPlayer!=null;
         MusicEqTransport.Visibility=active?Visibility.Visible:Visibility.Collapsed;
@@ -175,13 +194,14 @@ public sealed partial class MainWindow
             EqPlaybackSettingsStore.Save(MusicEqSettingsPath,next);
             bool routeChanged=next.Active!=_musicEqSettings.Active;
             _musicEqSettings=next;
-            if(routeChanged&&_queue.Current!=null)
+            if(_musicEqPlayer!=null&&MusicWantsPcm)
+                _musicEqPlayer.Update(next.PlaybackProfile());
+            else if(routeChanged&&_queue.Current!=null&&(_musicPlayer!=null||_musicEqPlayer!=null))
             {
                 long pos=ActualMusicPosition();
-                bool play=_musicEqPlayer!=null?_musicEqUserPlaying:_musicPlayer?.PlaybackSession.PlaybackState==MediaPlaybackState.Playing;
-                PrepareMusicCurrent(play,pos);
+                bool play=MusicPlaybackIntent();
+                PrepareMusicCurrent(play,pos,prepareEqPaused:!play&&MusicWantsPcm&&_musicOpened);
             }
-            else if(_musicEqPlayer!=null)_musicEqPlayer.Update(next.Profile);
             RefreshMusicEqControls();
         }
         catch(Exception){if(!_musicClosing)MusicMessage.Text=_resources.GetString("MusicStateError");}
