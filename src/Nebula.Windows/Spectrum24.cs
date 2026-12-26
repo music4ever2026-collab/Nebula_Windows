@@ -159,3 +159,45 @@ public sealed class SkinSpectrumFrame
         return (float)Math.Min(Math.Pow(energy,outer ? .72 : 1.35)*(outer?3.25:.62)*shape,outer?1:.55);
     }
 }
+
+
+// Original RMC Flow geometry. Four bounded spiral ribbons are controlled by
+// actual spectrum/waveform samples, not a time-driven or synthetic audio loop.
+// Identical PCM produces identical geometry; silence has no visible ribbons.
+public readonly record struct FlowPoint(double X,double Y);
+public static class RmcFlowGeometry
+{
+    public const int Ribbons=4, Points=97;
+    private static double Sample(ReadOnlySpan<float> values,int index,bool signed=false)
+        =>index>=0&&index<values.Length&&float.IsFinite(values[index])?Math.Clamp(values[index],signed?-1f:0f,1f):0;
+    public static double Energy(ReadOnlySpan<float> bands,ReadOnlySpan<float> wave,bool actual)
+    {
+        if(!actual)return 0;
+        double sum=0,peak=0,peakWave=0;
+        for(int i=0;i<24;i++){double v=Sample(bands,i);sum+=v;peak=Math.Max(peak,v);}
+        for(int i=0;i<Math.Min(wave.Length,128);i++)peakWave=Math.Max(peakWave,Math.Abs(Sample(wave,i,true)));
+        double energy=Math.Max(peak*.78+sum/24*.22,peakWave*.65);
+        return energy<.012?0:Math.Clamp(energy,0,1);
+    }
+    public static double Phase(ReadOnlySpan<float> bands,ReadOnlySpan<float> wave,double energy)
+    {
+        if(!double.IsFinite(energy)||energy<=0)return 0;
+        double total=0,moment=0,signature=0;
+        for(int i=0;i<24;i++){double v=Sample(bands,i);total+=v;moment+=i*v;}
+        int count=Math.Min(wave.Length,128);
+        for(int i=0;i<count;i++)signature+=Sample(wave,i,true)*Math.Cos(i*Math.Tau/Math.Max(1,count));
+        double centroid=total>0?moment/(23*total):.5;
+        return Math.Tau*(centroid*.9+Math.Clamp(energy,0,1)*.52+signature/Math.Max(1,count)*.35);
+    }
+    public static FlowPoint Position(ReadOnlySpan<float> bands,ReadOnlySpan<float> wave,int ribbon,int index,double phase,double energy)
+    {
+        double t=Math.Clamp(index,0,Points-1)/(double)(Points-1);
+        int lane=Math.Clamp(ribbon,0,Ribbons-1),n=Math.Min(wave.Length,128);
+        double b=(t*23+lane*5)%24;int k=(int)b;double a=Sample(bands,k),level=a+(Sample(bands,(k+1)%24)-a)*(b-k);
+        double sample=n==0?0:Sample(wave,(int)(t*(n-1)+lane*11)%n,true);
+        energy=double.IsFinite(energy)?Math.Clamp(energy,0,1):0;phase=double.IsFinite(phase)?phase:0;
+        double angle=Math.Tau*(t*1.55+lane/(double)Ribbons)+phase+level*.80+sample*.25;
+        double radius=Math.Clamp((.065+.310*t)*(.80+.30*level)+.030*energy*Math.Sin(angle*3+phase)+.025*sample,.025,.455);
+        return new(.5+Math.Cos(angle)*radius,.5+Math.Sin(angle)*radius);
+    }
+}

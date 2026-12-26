@@ -37,6 +37,7 @@ internal sealed class CockpitSkinView : IDisposable
     private int _revision;
     private bool _disposed,_signalActive;
     private float _bass;
+    private double _flowEnergy,_flowPhase;
     private string _skin="NEON BARS";
     public Grid Root{get;}=new(){Background=Brush(0x020711)};
     public string Skin=>_skin;
@@ -58,7 +59,7 @@ internal sealed class CockpitSkinView : IDisposable
         _skin=RadioSkinCatalog.Normalize(requested);
         _viking?.Dispose();_viking=null;
         _art.Children.Clear();_art.ColumnDefinitions.Clear();_canvas.Children.Clear();
-        _skull=null;_skullTransform=null;_frame.Clear();_bass=0;_signalActive=false;ClearRetro();
+        _skull=null;_skullTransform=null;_frame.Clear();_bass=0;_flowEnergy=_flowPhase=0;_signalActive=false;ClearRetro();
         Root.Background=_dark;
         switch(_skin)
         {
@@ -88,18 +89,15 @@ internal sealed class CockpitSkinView : IDisposable
                     _canvas.Children.Add(_pulses[i]);
                 }
                 break;
-            case "RETRO LCD":
-                Root.Background=Brush(0x161D09);
-                for(int i=0;i<24;i++)
+            case "RETRO LCD": // Stored legacy key; visible label is RMC FLOW.
+                Root.Background=Brush(0x020510);
+                uint[] flowColors=[0x00A8FF,0xED54FF,0x45FFC6,0xA78BFF];
+                for(int i=0;i<RmcFlowGeometry.Ribbons;i++)
                 {
-                    _bars[i]=new Rectangle{Fill=Brush(0xA8CE36)};
-                    _peaks[i]=new Rectangle{Fill=Brush(0xE2F59A),Height=3};
-                    _canvas.Children.Add(_bars[i]);_canvas.Children.Add(_peaks[i]);
-                }
-                for(int i=0;i<_segments.Length;i++)
-                {
-                    _segments[i]=new Line{Stroke=Brush(0x161D09),StrokeThickness=2};
-                    _canvas.Children.Add(_segments[i]);
+                    _pulses[i]=new Polyline{Stroke=Brush(flowColors[i]),StrokeThickness=2,Opacity=.8,
+                        Points=new PointCollection(),Visibility=Visibility.Collapsed};
+                    for(int j=0;j<RmcFlowGeometry.Points;j++)_pulses[i].Points.Add(new Point(0,0));
+                    _canvas.Children.Add(_pulses[i]);
                 }
                 break;
             case "ANALOG RMS":
@@ -190,6 +188,12 @@ internal sealed class CockpitSkinView : IDisposable
         _signalActive=actual;
         if(actual){_frame.Update(levels);_bass=float.IsFinite(bass)?Math.Clamp(bass,0,1):0;}
         else{_frame.Clear();_bass=0;ClearRetro();}
+        if(_skin=="RETRO LCD")
+        {
+            ReadOnlySpan<float> wave=_retroValid?_wave:ReadOnlySpan<float>.Empty;
+            _flowEnergy=RmcFlowGeometry.Energy(levels,wave,actual);
+            _flowPhase=RmcFlowGeometry.Phase(_frame.Levels,wave,_flowEnergy);
+        }
         Draw();
     }
 
@@ -219,18 +223,23 @@ internal sealed class CockpitSkinView : IDisposable
                 var line=_segments[i];line.X1=side;line.X2=w-side;line.Y1=line.Y2=baseline-(i+1)*max/(_segments.Length+1);
             }
         }
-        else if(_skin=="RETRO LCD"&&_bars[0]!=null)
+        else if(_skin=="RETRO LCD"&&_pulses[0]!=null)
         {
-            double side=w*.045,gap=Math.Clamp(w/150,1,7),bw=Math.Max(0,(w-side*2-gap*23)/24),baseline=h*.88,max=h*.76;
-            for(int i=0;i<24;i++)
+            ReadOnlySpan<float> wave=_retroValid?_wave:ReadOnlySpan<float>.Empty;
+            for(int lane=0;lane<RmcFlowGeometry.Ribbons;lane++)
             {
-                double left=side+i*(bw+gap),level=max*_frame.Levels[i],peak=max*_frame.Peaks[i];
-                var bar=_bars[i];bar.Width=bw;bar.Height=level;Canvas.SetLeft(bar,left);Canvas.SetTop(bar,baseline-level);
-                var mark=_peaks[i];mark.Width=bw;mark.Visibility=peak>1.5?Visibility.Visible:Visibility.Collapsed;
-                Canvas.SetLeft(mark,left);Canvas.SetTop(mark,baseline-peak);
+                var ribbon=_pulses[lane];
+                ribbon.Visibility=_flowEnergy>0?Visibility.Visible:Visibility.Collapsed;
+                if(_flowEnergy<=0)continue;
+                ribbon.Opacity=.45+.50*_flowEnergy;
+                ribbon.StrokeThickness=Math.Clamp(Math.Min(w,h)/180,1.5,4)*(1+_flowEnergy*.55);
+                var points=ribbon.Points;
+                for(int i=0;i<RmcFlowGeometry.Points;i++)
+                {
+                    var q=RmcFlowGeometry.Position(_frame.Levels,wave,lane,i,_flowPhase,_flowEnergy);
+                    points[i]=new Point(w*q.X,h*q.Y);
+                }
             }
-            for(int i=0;i<_segments.Length;i++)
-            {var line=_segments[i];line.X1=side;line.X2=w-side;line.Y1=line.Y2=baseline-(i+1)*max/15;}
         }
         else if(_skin=="ANALOG RMS"&&_needles[0]!=null)
         {

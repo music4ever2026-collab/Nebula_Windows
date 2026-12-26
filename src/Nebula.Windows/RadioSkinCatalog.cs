@@ -15,9 +15,10 @@ public static class RadioSkinCatalog
         "NEBULA PULSE"=>"ROCKY PULSE",
         "NEBULA SKULL BASS"=>"SKULL BASS",
         "NEBULA VIKING"=>"VIKING",
+        "RETRO LCD"=>"RMC FLOW",
         _=>key
     })).ToArray());
-    public static string Normalize(string? name)=>name=="NEBULA_VIKING"?"NEBULA VIKING":Names.FirstOrDefault(x=>string.Equals(x,name,StringComparison.Ordinal))??Names[0];
+    public static string Normalize(string? name)=>name=="NEBULA_VIKING"?"NEBULA VIKING":name=="RMC FLOW"?"RETRO LCD":Names.FirstOrDefault(x=>string.Equals(x,name,StringComparison.Ordinal))??Names[0];
     public static bool UsesRetro(string? name)=>Normalize(name) is "RETRO LCD" or "ANALOG RMS" or "CRT SCOPE";
     public static bool UsesSpectrum(string? name)=>Normalize(name)!="NEBULA VIKING";
     public static string Read(string path)

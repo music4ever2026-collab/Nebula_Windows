@@ -1172,6 +1172,18 @@ var retroMono=new Spectrum24(48000,1);
 retroMono.Feed(spectrumTone);
 Check(retroMono.TryCopyRetro(retroWave,out retroFirst,out retroSecond,out retroChannels)&&retroChannels==1&&retroSecond==0&&retroFirst>.4&&retroWave.Where((v,i)=>Math.Abs(v-spectrumTone[i*3])>1e-6).Count()==0,"mono scope copies actual decimated samples without a fake second channel");
 Check(new[]{"RETRO LCD","ANALOG RMS","CRT SCOPE"}.All(x=>RadioSkinCatalog.Normalize(x)==x&&RadioSkinCatalog.UsesRetro(x)&&RadioSkinCatalog.UsesSpectrum(x))&&!RadioSkinCatalog.UsesRetro("NEBULA VIKING"),"three new visual-only shared skins use existing PCM route");
+Check(RadioSkinCatalog.Normalize("RMC FLOW")=="RETRO LCD"&&RadioSkinCatalog.Choices.Single(x=>x.Key=="RETRO LCD").Label=="RMC FLOW"&&RadioSkinCatalog.Choices.Single(x=>x.Key=="NEON BARS").Label=="NEON BARS","RMC Flow replaces duplicate label while preserving saved skin identity");
+var flowBands=new float[24];var flowWave=new float[128];
+Check(RmcFlowGeometry.Energy(flowBands,flowWave,true)==0&&RmcFlowGeometry.Energy([1f],[1f],false)==0,"RMC Flow silence and unavailable audio never animate");
+flowBands[3]=.8f;flowWave[4]=.7f;
+double flowEnergy=RmcFlowGeometry.Energy(flowBands,flowWave,true),flowPhase=RmcFlowGeometry.Phase(flowBands,flowWave,flowEnergy);
+var flowPositions=Enumerable.Range(0,RmcFlowGeometry.Ribbons).SelectMany(lane=>Enumerable.Range(0,RmcFlowGeometry.Points).Select(i=>RmcFlowGeometry.Position(flowBands,flowWave,lane,i,flowPhase,flowEnergy))).ToArray();
+Check(flowEnergy>0&&flowPositions.Length==388&&flowPositions.All(q=>double.IsFinite(q.X)&&double.IsFinite(q.Y)&&q.X>=0&&q.X<=1&&q.Y>=0&&q.Y<=1)&&flowPositions.Distinct().Count()>300,"RMC Flow four bounded nondegenerate spiral ribbons from actual samples");
+Check(RmcFlowGeometry.Position(flowBands,flowWave,1,7,flowPhase,flowEnergy)==RmcFlowGeometry.Position(flowBands,flowWave,1,7,RmcFlowGeometry.Phase(flowBands,flowWave,flowEnergy),flowEnergy),"same PCM frame yields same geometry without a synthetic time animation");
+flowBands[3]=0;flowBands[19]=.8f;
+Check(RmcFlowGeometry.Phase(flowBands,flowWave,flowEnergy)!=flowPhase&&RmcFlowGeometry.Position(flowBands,flowWave,1,7,RmcFlowGeometry.Phase(flowBands,flowWave,flowEnergy),flowEnergy)!=flowPositions[RmcFlowGeometry.Points+7],"RMC Flow changes rotation and geometry when actual frequency content changes");
+Check(RmcFlowGeometry.Energy([float.NaN,float.PositiveInfinity],[float.NaN],true)==0&&double.IsFinite(RmcFlowGeometry.Position([float.NaN],[float.NaN],-5,500,double.NaN,double.NaN).X),"RMC Flow validates nonfinite sample values and coordinates");
+
 var spectrumEnvelope=new SkinSpectrumFrame();spectrumEnvelope.Update(spectrumLevels);
 Check(spectrumEnvelope.Levels.Take(8).Max()>0&&spectrumEnvelope.Peaks.Take(8).Max()>0,"skin envelope responds to measured levels");
 double firstPulse=Enumerable.Range(0,101).Max(i=>spectrumEnvelope.PulseAmplitude(i/100d));
