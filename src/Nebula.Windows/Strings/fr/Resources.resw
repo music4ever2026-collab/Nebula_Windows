@@ -548,4 +548,8 @@
   <data name="ExportListSaved" xml:space="preserve"><value>M3U enregistré.</value></data>
   <data name="ExportListError" xml:space="preserve"><value>Impossible d’enregistrer le M3U.</value></data>
   <data name="ExportListButton.Content" xml:space="preserve"><value>Exporter</value></data>
+  <data name="MusicFolderPlay.Content" xml:space="preserve"><value>Lire un dossier</value></data>
+  <data name="MusicFolderTemporary" xml:space="preserve"><value>Dossier · lecture seule</value></data>
+  <data name="MusicFolderEmpty" xml:space="preserve"><value>Aucun fichier audio correspondant dans ce dossier.</value></data>
+  <data name="MusicFolderLimit" xml:space="preserve"><value>Limite du dossier atteinte (20 000 titres maximum).</value></data>
 </root>

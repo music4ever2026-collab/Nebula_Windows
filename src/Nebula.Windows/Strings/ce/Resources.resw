@@ -548,4 +548,8 @@
   <data name="ExportListSaved" xml:space="preserve"><value>M3U Ӏалашйина.</value></data>
   <data name="ExportListError" xml:space="preserve"><value>M3U Ӏалашйина йиш яц.</value></data>
   <data name="ExportListButton.Content" xml:space="preserve"><value>Экспорт</value></data>
+  <data name="MusicFolderPlay.Content" xml:space="preserve"><value>Папка лекха</value></data>
+  <data name="MusicFolderTemporary" xml:space="preserve"><value>Папка · лекха бен</value></data>
+  <data name="MusicFolderEmpty" xml:space="preserve"><value>ХӀокху папкин чохь йогӀу музыкальни файлаш яц.</value></data>
+  <data name="MusicFolderLimit" xml:space="preserve"><value>Папкин лимит кхаьчна (20 000 трек тӀекхочуш).</value></data>
 </root>

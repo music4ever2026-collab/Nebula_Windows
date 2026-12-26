@@ -122,9 +122,9 @@ public sealed partial class MainWindow : Window
         var current=_queue.Current;
         // A radio/TV action before first opening Music must not erase the
         // earlier session's checkpoint. Only update user options until resolved.
-        var proposed=(_musicSessionResolved
+        var proposed=(_musicSessionResolved&&!_musicTemporaryQueue
             ?new MusicProgress(_musicSessionId,_musicSessionId!=Guid.Empty?current?.File:null,_musicResumePosition,MusicRepeat.SelectedIndex,MusicVolume.Value/100,MusicShuffle.IsChecked==true)
-            :_musicProgress with{Repeat=MusicRepeat.SelectedIndex,Volume=MusicVolume.Value/100,Shuffle=MusicShuffle.IsChecked==true}).Normalize();
+            :_musicProgress.WithOptions(MusicRepeat.SelectedIndex,MusicVolume.Value/100,MusicShuffle.IsChecked==true)).Normalize();
         if(_musicLastWritten is {} old&&old.SessionId==proposed.SessionId&&old.File==proposed.File&&old.Repeat==proposed.Repeat&&
             old.Volume==proposed.Volume&&old.Shuffle==proposed.Shuffle&&Math.Abs(old.PositionMs-proposed.PositionMs)<(force?1:5000))return;
         try{MusicPlaybackStore.SaveProgress(MusicProgressPath,proposed);_musicLastWritten=_musicProgress=proposed;}
@@ -132,7 +132,7 @@ public sealed partial class MainWindow : Window
     }
     private void PersistMusicQueue()
     {
-        if(_queue.Current==null){SaveMusicProgress(true);return;}
+        if(_queue.Current==null||_musicTemporaryQueue){SaveMusicProgress(true);return;}
         Guid id=Guid.NewGuid();
         try
         {
@@ -259,7 +259,7 @@ public sealed partial class MainWindow : Window
         if(_musicClosing||MusicResumeButton==null||MusicQueueButton==null||MusicNowFavorite==null)return;
         var current=_queue.Current;
         MusicResumeButton.IsEnabled=MusicQueueButton.IsEnabled=current!=null;
-        MusicNowFavorite.IsEnabled=current!=null&&_musicCanSave&&!_musicCommitBusy;
+        MusicNowFavorite.IsEnabled=current!=null&&!_musicTemporaryQueue&&_musicCanSave&&!_musicCommitBusy;
         bool favorite=current!=null&&_music.Favorites.Contains(current.File,StringComparer.OrdinalIgnoreCase);
         MusicNowFavorite.Content=_resources.GetString(favorite?"MusicNowUnfavorite":"MusicNowFavoriteLabel");
         MusicNow.Text=current?.ToString()??"";
@@ -304,7 +304,7 @@ public sealed partial class MainWindow : Window
     }
     private async void MusicNowFavorite_Click(object sender,RoutedEventArgs e)
     {
-        if(!_musicCanSave||_musicCommitBusy||_queue.Current is not {} song)return;
+        if(_musicTemporaryQueue||!_musicCanSave||_musicCommitBusy||_queue.Current is not {} song)return;
         var favorites=_music.Favorites.ToHashSet(StringComparer.OrdinalIgnoreCase);
         if(!favorites.Remove(song.File))favorites.Add(song.File);
         await CommitMusicAsync(_music with{Favorites=favorites.ToList()},MusicMode.SelectedIndex);

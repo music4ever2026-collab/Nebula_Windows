@@ -548,4 +548,8 @@
   <data name="ExportListSaved" xml:space="preserve"><value>M3U ذخیره شد.</value></data>
   <data name="ExportListError" xml:space="preserve"><value>ذخیره M3U ممکن نبود.</value></data>
   <data name="ExportListButton.Content" xml:space="preserve"><value>صدور</value></data>
+  <data name="MusicFolderPlay.Content" xml:space="preserve"><value>پخش پوشه</value></data>
+  <data name="MusicFolderTemporary" xml:space="preserve"><value>پوشه · فقط پخش</value></data>
+  <data name="MusicFolderEmpty" xml:space="preserve"><value>فایل موسیقی مطابقی در این پوشه نیست.</value></data>
+  <data name="MusicFolderLimit" xml:space="preserve"><value>حد پوشه رسیده است (حداکثر ۲۰٬۰۰۰ آهنگ).</value></data>
 </root>

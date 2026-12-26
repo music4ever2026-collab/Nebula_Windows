@@ -15,6 +15,11 @@ public sealed partial class MainWindow
     private MusicLibrary _music = new([], [], [], []);
     private readonly MusicQueue _queue = new();
     private List<Song> _tracks = [];
+    private List<Song>? _directFolderTracks;
+    private string _directFolderName=string.Empty;
+    private bool _musicTemporaryQueue,_musicDirectOpening;
+    private int DirectFolderMode=>5+_music.Lists.Count;
+    private bool ShowingDirectFolder=>_directFolderTracks!=null&&MusicMode.SelectedIndex==DirectFolderMode;
     private bool _changingMusic;
     private bool _musicActive,_musicPage,_musicLoaded,_musicLoading,_musicClosing,_musicCanSave=true,_musicCommitBusy,_musicPickerBusy;
     private CancellationTokenSource? _musicScan;
@@ -74,7 +79,8 @@ public sealed partial class MainWindow
         _changingMusic = true;
         MusicMode.ItemsSource = new[] { "Tracks", "Artists", "Albums", "Folders", "Favorites" }
             .Select(key => _resources.GetString("Music" + key))
-            .Concat(_music.Lists.Select(p => "♫ " + p.Name)).ToList();
+            .Concat(_music.Lists.Select(p => "♫ " + p.Name))
+            .Concat(_directFolderTracks==null?Array.Empty<string>():new[]{_resources.GetString("MusicFolderTemporary")+" · "+_directFolderName}).ToList();
         MusicMode.SelectedIndex = mode;
         _changingMusic = false;
         ChangeMusicGroup();
@@ -85,10 +91,11 @@ public sealed partial class MainWindow
         _changingMusic = true;
         int mode = MusicMode.SelectedIndex;
         MusicGroup.ItemsSource = new[] { _resources.GetString("AllGroups") }.Concat(
-            _music.Songs.Select(t => MusicLibrary.Group(t, mode)).Where(s => s.Length > 0).Distinct().Order()).ToList();
+            mode is >=1 and <=3?_music.Songs.Select(t => MusicLibrary.Group(t, mode)).Where(s => s.Length > 0).Distinct().Order():Array.Empty<string>()).ToList();
         MusicGroup.SelectedIndex = 0;
         MusicGroup.IsEnabled = mode is >= 1 and <= 3;
         MusicRemove.Visibility = MusicDelete.Visibility = CurrentList == null ? Visibility.Collapsed : Visibility.Visible;
+        UpdateMusicSelectionActions();
         _changingMusic = false;
         FilterSongs();
     }
@@ -96,11 +103,11 @@ public sealed partial class MainWindow
     private void FilterSongs()
     {
         if (_changingMusic || MusicTracks == null) return;
-        _tracks = _music.Filter(MusicSearch.Text, MusicMode.SelectedIndex,
+        _tracks=ShowingDirectFolder?MusicLibrary.SearchTracks(_directFolderTracks!,MusicSearch.Text):_music.Filter(MusicSearch.Text, MusicMode.SelectedIndex,
             MusicGroup.SelectedIndex > 0 ? MusicGroup.SelectedItem as string : null, CurrentList);
         MusicTracks.ItemsSource = _tracks;
-        MusicMessage.Text = _tracks.Count == 0 ? _resources.GetString("MusicHint") :
-            $"{_tracks.Count} / {_music.Songs.Count}";
+        MusicMessage.Text = _tracks.Count == 0 ? _resources.GetString(ShowingDirectFolder?"MusicFolderEmpty":"MusicHint") :
+            $"{_tracks.Count} / {(ShowingDirectFolder?_directFolderTracks!.Count:_music.Songs.Count)}";
     }
 
     private void MusicMode_Changed(object sender, SelectionChangedEventArgs e)
@@ -132,6 +139,54 @@ public sealed partial class MainWindow
         }
     }
 
+    private void UpdateMusicSelectionActions()
+    {
+        if(MusicFavoriteAction==null||MusicAddAction==null)return;
+        MusicFavoriteAction.IsEnabled=MusicAddAction.IsEnabled=!ShowingDirectFolder&&_musicScan==null&&_musicCanSave;
+    }
+
+    private void SetMusicScanControls(bool busy)
+    {
+        MusicFolderPlay.IsEnabled=!busy;MusicCancelScan.IsEnabled=busy;
+        foreach(var element in MusicActions.Children.OfType<Button>())element.IsEnabled=!busy;
+        UpdateMusicSelectionActions();
+    }
+
+    private async void MusicFolderPlay_Click(object sender,RoutedEventArgs e)
+    {
+        if(!_musicLoaded||_musicLoading||_musicPickerBusy||_musicScan!=null||_musicCommitBusy||_musicClosing||!_musicPage)return;
+        _musicPickerBusy=true;
+        CancellationTokenSource? job=null;
+        try
+        {
+            var picker=new FolderPicker();
+            WinRT.Interop.InitializeWithWindow.Initialize(picker,WinRT.Interop.WindowNative.GetWindowHandle(this));
+            picker.FileTypeFilter.Add("*");
+            var directory=await picker.PickSingleFolderAsync();
+            if(directory==null||!_musicPage||_musicClosing)return;
+            string folderPath=directory.Path,folderName=directory.Name;
+            job=CancellationTokenSource.CreateLinkedTokenSource(_liveLifetime.Token);_musicScan=job;_musicDirectOpening=true;
+            var token=job.Token;SetMusicScanControls(true);MusicMessage.Text=_resources.GetString("LiveLoading");
+            var indexed=_music.Songs.ToArray();
+            var result=await Task.Run(()=>MusicLibrary.DirectFolder(folderPath,indexed,token),token);
+            if(token.IsCancellationRequested||!_musicPage||_musicClosing)return;
+            if(result.Songs.Count==0){MusicMessage.Text=_resources.GetString("MusicFolderEmpty");return;}
+            _directFolderTracks=result.Songs;
+            _directFolderName=MusicLibrary.CleanTag(folderName,100);
+            _changingMusic=true;MusicSearch.Text=string.Empty;_changingMusic=false;
+            SetMusicMode(DirectFolderMode);
+            StartMusicQueue(result.Songs,result.Songs[0],temporary:true);
+            if(result.Limited)MusicMessage.Text+=" · "+_resources.GetString("MusicFolderLimit");
+        }
+        catch(OperationCanceledException){if(_musicPage&&!_musicClosing)MusicMessage.Text=_resources.GetString("MusicScanCancelled");}
+        catch(Exception){if(!_musicClosing)MusicMessage.Text=_resources.GetString("LiveLoadError");}
+        finally
+        {
+            if(job!=null){_musicScan=null;_musicDirectOpening=false;job.Dispose();}
+            _musicPickerBusy=false;if(!_musicClosing)SetMusicScanControls(false);
+        }
+    }
+
     private async void MusicFolder_Click(object sender,RoutedEventArgs e)
     {
         if(!_musicLoaded||_musicPickerBusy||_musicScan!=null||_musicCommitBusy||!_musicCanSave)return;
@@ -157,8 +212,7 @@ public sealed partial class MainWindow
     {
         if(!_musicLoaded||_musicScan!=null||_musicCommitBusy||!_musicCanSave||_musicClosing||!_musicPage)return;
         var job=CancellationTokenSource.CreateLinkedTokenSource(_liveLifetime.Token);_musicScan=job;
-        var token=job.Token;MusicActions.IsHitTestVisible=true;MusicCancelScan.IsEnabled=true;
-        foreach(var element in MusicActions.Children.OfType<Button>())if(element!=MusicCancelScan)element.IsEnabled=false;
+        var token=job.Token;MusicActions.IsHitTestVisible=true;SetMusicScanControls(true);
         MusicMessage.Text=_resources.GetString("LiveLoading");
         try
         {
@@ -196,8 +250,7 @@ public sealed partial class MainWindow
             _musicScan=null;job.Dispose();
             if(!_musicClosing)
             {
-                foreach(var button in MusicActions.Children.OfType<Button>())button.IsEnabled=true;
-                MusicCancelScan.IsEnabled=false;MusicActions.IsHitTestVisible=true;
+                SetMusicScanControls(false);MusicActions.IsHitTestVisible=true;
             }
         }
     }
@@ -206,6 +259,7 @@ public sealed partial class MainWindow
 
     private async void MusicFavorite_Click(object sender, RoutedEventArgs e)
     {
+        if(ShowingDirectFolder||_musicScan!=null)return;
         var selection = SelectedFiles();
         if (selection.Count == 0) return;
         var favorites = _music.Favorites.ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -216,6 +270,7 @@ public sealed partial class MainWindow
 
     private async void MusicAdd_Click(object sender, RoutedEventArgs e)
     {
+        if(ShowingDirectFolder||_musicScan!=null)return;
         var selection = SelectedFiles();
         if (selection.Count == 0) return;
         var name = new TextBox { Header = _resources.GetString("ListName"), MaxLength = 100 };
@@ -285,11 +340,15 @@ public sealed partial class MainWindow
         if ((MusicTracks.SelectedItems.OfType<Song>().FirstOrDefault() ?? _tracks.FirstOrDefault()) is { } song)
             StartMusic(song);
     }
-    private void StartMusic(Song song)=>StartMusicQueue(_tracks,song);
-    private void StartMusicQueue(List<Song> tracks,Song song)
+    private void StartMusic(Song song)
+    {
+        if(_musicDirectOpening)_musicScan?.Cancel();
+        StartMusicQueue(_tracks,song,ShowingDirectFolder);
+    }
+    private void StartMusicQueue(List<Song> tracks,Song song,bool temporary=false)
     {
         if(_musicClosing||!_musicLoaded)return;
-        SaveMusicProgress(true);ReleaseMusicPlayer();_musicSessionResolved=true;
+        SaveMusicProgress(true);ReleaseMusicPlayer();_musicSessionResolved=true;_musicTemporaryQueue=temporary;
         _queue.Start(tracks,song,MusicShuffle.IsChecked==true);
         if(_queue.Current==null)return;
         _musicResumePosition=0;
@@ -311,6 +370,7 @@ public sealed partial class MainWindow
     }
     private void StopMusic()
     {
+        if(_musicDirectOpening)_musicScan?.Cancel();
         if(_musicActive||_musicPlayer!=null||_musicEqPlayer!=null)LogDiagnostic(DiagnosticModule.Music,DiagnosticCode.Stopped);
         SaveMusicProgress(true);
         _musicActive=false;ReleaseMusicPlayer();_musicEqFallback=false;ClearMusicCover();RefreshMusicNowControls();

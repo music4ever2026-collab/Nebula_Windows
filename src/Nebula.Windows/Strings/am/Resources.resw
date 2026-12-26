@@ -548,4 +548,8 @@
   <data name="ExportListSaved" xml:space="preserve"><value>M3U ተቀምጧል።</value></data>
   <data name="ExportListError" xml:space="preserve"><value>M3U ማስቀመጥ አልተቻለም።</value></data>
   <data name="ExportListButton.Content" xml:space="preserve"><value>ወደ ውጭ ላክ</value></data>
+  <data name="MusicFolderPlay.Content" xml:space="preserve"><value>አቃፊ አጫውት</value></data>
+  <data name="MusicFolderTemporary" xml:space="preserve"><value>አቃፊ · ማጫወት ብቻ</value></data>
+  <data name="MusicFolderEmpty" xml:space="preserve"><value>በዚህ አቃፊ ውስጥ ተስማሚ የሙዚቃ ፋይሎች የሉም።</value></data>
+  <data name="MusicFolderLimit" xml:space="preserve"><value>የአቃፊ ገደብ ደርሷል (እስከ 20,000 ዘፈኖች)።</value></data>
 </root>

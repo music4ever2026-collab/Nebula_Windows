@@ -173,6 +173,19 @@ try
     var files = MusicLibrary.Files([audio.FullName, child.FullName]).ToList();
     Check(files.Count == 1 && files[0].Relative == "album/", "recursive music folder deduplication");
     var one = new Song(songPath, "First", "Artist", "Album", "album/", 180);
+    var rootFirst=Path.Combine(audio.FullName,"01.flac");var rootSecond=Path.Combine(audio.FullName,"02.mp3");
+    File.WriteAllText(rootFirst,"");File.WriteAllText(rootSecond,"");File.WriteAllText(Path.Combine(audio.FullName,"not-music.txt"),"");
+    var knownDirect=new Song(rootSecond,"Indexed title","Artist","Album",string.Empty,120);
+    var direct=MusicLibrary.DirectFolder(audio.FullName,[one,knownDirect]);
+    Check(direct.Songs.Count==2&&!direct.Limited&&direct.Songs.Select(x=>x.File).SequenceEqual(new[]{rootFirst,rootSecond})&&!direct.Songs.Any(x=>x.File==songPath),"direct folder plays only selected directory in file order");
+    Check(direct.Songs[0].Title=="01"&&direct.Songs[0].Seconds==0&&direct.Songs[1]==knownDirect,"direct folder skips metadata scan and reuses indexed metadata");
+    var directLimited=MusicLibrary.DirectFolder(audio.FullName,[],limit:1);
+    Check(directLimited.Songs.Count==1&&directLimited.Limited&&MusicLibrary.SearchTracks(direct.Songs,"Indexed").SequenceEqual(new[]{knownDirect}),"direct folder enforces bounded queue and independent search");
+    using(var cancelledFolder=new CancellationTokenSource())
+    {
+        cancelledFolder.Cancel();try{_ = MusicLibrary.DirectFolder(audio.FullName,[],cancelledFolder.Token);throw new Exception("Direct folder ignored cancellation");}
+        catch(OperationCanceledException){Check(true,"direct folder can cancel without replacing old queue");}
+    }
     var two = new Song("two.flac", "Second", "Other", "Album", "", 60);
     var music = new MusicLibrary([], [one,two], [two.File], [new("List",[two.File,one.File])]);
     Check(music.Filter("art first", 1, "Artist", null).Single() == one &&
@@ -1032,6 +1045,8 @@ try
     sessionQueue.Shuffle(true);var shuffledState=sessionQueue.Snapshot(Guid.NewGuid(),true)!;
     Check(shuffledState.Valid()&&sessionQueue.Current==sessionSongs[1]&&shuffledState.Shuffle,"music shuffle preserves current track and valid permutation");
     var checkpoint=new MusicProgress(sessionState.Id,sessionSongs[1].File,45000,1,.65,false);
+    var folderOptions=checkpoint.WithOptions(2,.25,true);
+    Check(folderOptions.SessionId==checkpoint.SessionId&&folderOptions.File==checkpoint.File&&folderOptions.PositionMs==45000&&folderOptions.Repeat==2&&folderOptions.Volume==.25&&folderOptions.Shuffle,"temporary playback persists preferences but preserves previous library checkpoint");
     var restoredQueue=new MusicQueue();
     Check(restoredQueue.Restore(sessionState,checkpoint,sessionSongs,out long resume)&&restoredQueue.Current==sessionSongs[1]&&resume==45000,"music restore exact current and saved position");
     Check(restoredQueue.Restore(shuffledState,new MusicProgress(shuffledState.Id,sessionSongs[1].File,60000,0,.4,true),sessionSongs,out long shuffledPosition)&&

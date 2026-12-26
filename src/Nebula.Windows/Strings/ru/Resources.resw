@@ -548,4 +548,8 @@
   <data name="ExportListSaved" xml:space="preserve"><value>M3U сохранён.</value></data>
   <data name="ExportListError" xml:space="preserve"><value>Не удалось сохранить M3U.</value></data>
   <data name="ExportListButton.Content" xml:space="preserve"><value>Экспорт</value></data>
+  <data name="MusicFolderPlay.Content" xml:space="preserve"><value>Воспроизвести папку</value></data>
+  <data name="MusicFolderTemporary" xml:space="preserve"><value>Папка · только воспроизведение</value></data>
+  <data name="MusicFolderEmpty" xml:space="preserve"><value>В папке нет подходящих музыкальных файлов.</value></data>
+  <data name="MusicFolderLimit" xml:space="preserve"><value>Достигнут лимит папки (до 20 000 треков).</value></data>
 </root>

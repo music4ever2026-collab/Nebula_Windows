@@ -548,4 +548,8 @@
   <data name="ExportListSaved" xml:space="preserve"><value>M3U saglabāts.</value></data>
   <data name="ExportListError" xml:space="preserve"><value>Neizdevās saglabāt M3U.</value></data>
   <data name="ExportListButton.Content" xml:space="preserve"><value>Eksportēt</value></data>
+  <data name="MusicFolderPlay.Content" xml:space="preserve"><value>Atskaņot mapi</value></data>
+  <data name="MusicFolderTemporary" xml:space="preserve"><value>Mape · tikai atskaņošana</value></data>
+  <data name="MusicFolderEmpty" xml:space="preserve"><value>Mapē nav atbilstošu mūzikas failu.</value></data>
+  <data name="MusicFolderLimit" xml:space="preserve"><value>Sasniegts mapes limits (līdz 20 000 dziesmām).</value></data>
 </root>

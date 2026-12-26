@@ -20,6 +20,10 @@ internal sealed record MusicProgress(Guid SessionId,string? File,long PositionMs
         File!=null&&File.Length<=4096&&Path.IsPathFullyQualified(File)?File:null,
         Math.Clamp(PositionMs,0,MaxPosition),Math.Clamp(Repeat,0,2),
         double.IsFinite(Volume)?Math.Clamp(Volume,0,1):1,Shuffle);
+    // Temporary folder playback may save user preferences, but never replaces
+    // the previous persisted library queue's identity, track or position.
+    internal MusicProgress WithOptions(int repeat,double volume,bool shuffle)
+        =>(this with{Repeat=repeat,Volume=volume,Shuffle=shuffle}).Normalize();
     internal static long ClampPosition(long position,long duration)
     {
         position=Math.Clamp(position,0,MaxPosition);

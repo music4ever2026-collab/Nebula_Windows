@@ -548,4 +548,8 @@
   <data name="ExportListSaved" xml:space="preserve"><value>تم حفظ M3U.</value></data>
   <data name="ExportListError" xml:space="preserve"><value>تعذر حفظ M3U.</value></data>
   <data name="ExportListButton.Content" xml:space="preserve"><value>تصدير</value></data>
+  <data name="MusicFolderPlay.Content" xml:space="preserve"><value>تشغيل مجلد</value></data>
+  <data name="MusicFolderTemporary" xml:space="preserve"><value>مجلد · تشغيل فقط</value></data>
+  <data name="MusicFolderEmpty" xml:space="preserve"><value>لا توجد ملفات موسيقى مطابقة في هذا المجلد.</value></data>
+  <data name="MusicFolderLimit" xml:space="preserve"><value>تم بلوغ حد المجلد (20,000 مقطع كحد أقصى).</value></data>
 </root>

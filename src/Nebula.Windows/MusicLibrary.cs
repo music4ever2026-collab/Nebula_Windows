@@ -47,6 +47,39 @@ internal record MusicLibrary(List<string> Roots, List<Song> Songs, List<string> 
         }
     }
 
+    // A folder player is deliberately independent of the recursive library
+    // scan and its expensive per-file metadata requests. Never follows links.
+    internal static (List<Song> Songs,bool Limited) DirectFolder(string root,IReadOnlyList<Song> indexed,CancellationToken cancel=default,int limit=MaxTracks)
+    {
+        if(!Path.IsPathFullyQualified(root)||root.StartsWith(@"\\",StringComparison.Ordinal)||!Directory.Exists(root))
+            throw new DirectoryNotFoundException();
+        for(DirectoryInfo? directory=new(root);directory!=null;directory=directory.Parent)
+        {
+            cancel.ThrowIfCancellationRequested();
+            if((directory.Attributes&FileAttributes.ReparsePoint)!=0)throw new IOException("Linked directory.");
+        }
+        limit=Math.Clamp(limit,1,MaxTracks);
+        var known=indexed.Where(ValidTrack).DistinctBy(x=>x.File,StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(x=>x.File,StringComparer.OrdinalIgnoreCase);
+        var songs=new List<Song>();int visited=0;bool limited=false;
+        var options=new EnumerationOptions{RecurseSubdirectories=false,IgnoreInaccessible=true,
+            AttributesToSkip=FileAttributes.ReparsePoint|FileAttributes.System|FileAttributes.Hidden};
+        foreach(var file in Directory.EnumerateFiles(root,"*",options))
+        {
+            cancel.ThrowIfCancellationRequested();
+            if(++visited>MaxScanEntries){limited=true;break;}
+            if(file.Length>4096||!Extensions.Contains(Path.GetExtension(file)))continue;
+            if(songs.Count>=limit){limited=true;break;}
+            if(known.TryGetValue(file,out var track)){songs.Add(track);continue;}
+            string title=CleanTag(Path.GetFileNameWithoutExtension(file));
+            if(title.Length==0)title=CleanTag(Path.GetFileName(file));
+            var song=new Song(file,title,"","",string.Empty,0);
+            if(ValidTrack(song))songs.Add(song);
+        }
+        cancel.ThrowIfCancellationRequested();
+        return(songs.OrderBy(x=>Path.GetFileName(x.File),StringComparer.CurrentCultureIgnoreCase).ToList(),limited);
+    }
+
     internal static string CleanTag(string? text,int max=300)=>new string((text??"").Where(ch=>!char.IsControl(ch)).Take(max).ToArray()).Trim();
     internal static bool ValidTrack(Song song)=>song!=null&&!string.IsNullOrWhiteSpace(song.File)&&Path.IsPathFullyQualified(song.File)&&
         song.File.Length<=4096&&Extensions.Contains(Path.GetExtension(song.File))&&
@@ -85,6 +118,10 @@ internal record MusicLibrary(List<string> Roots, List<Song> Songs, List<string> 
             result = Songs.Where(t => favorites.Contains(t.File));
         }
         if (group != null) result = result.Where(t => Group(t, mode) == group);
+        return SearchTracks(result,query);
+    }
+    internal static List<Song> SearchTracks(IEnumerable<Song> result,string query)
+    {
         var terms = query.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         return result.Where(t => terms.All(term =>
             t.Title.Contains(term, StringComparison.OrdinalIgnoreCase) ||
