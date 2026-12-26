@@ -35,10 +35,12 @@ public sealed partial class MainWindow
     {
         InvalidateBrowserSource();_browserDocumentReady=false;
         BrowserFullScreen(false);
+        DetachFocusedBrowser(false);
         var web = _web;
         _web = null;
         web?.Close();
         WebHost.Children.Clear();
+        FocusedBrowserSurface.Children.Clear();
         WebLoading.Visibility = Visibility.Collapsed;
         WebStart.Visibility = Visibility.Visible;
         WebBack.IsEnabled = WebForward.IsEnabled = false;
@@ -56,7 +58,9 @@ public sealed partial class MainWindow
         var core = web.CoreWebView2;
         core.ContainsFullScreenElementChanged += (_, _) =>
         {
-            if (web == _web) BrowserFullScreen(core.ContainsFullScreenElement);
+            // Finish the WebView2 callback before changing its visual parent.
+            var full=core.ContainsFullScreenElement;
+            DispatcherQueue.TryEnqueue(()=>{if(web==_web)BrowserFullScreen(full);});
         };
         core.NavigationStarting += (_, args) =>
         {

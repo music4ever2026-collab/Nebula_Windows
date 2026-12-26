@@ -1882,6 +1882,20 @@ Check(focusedVideoSource.Contains("original.SetMediaPlayer(null);")&&focusedVide
     focusedVideoSource.Contains("original.SetMediaPlayer(player)")&&!focusedVideoSource.Contains("new MediaPlayer(")&&
     focusedVideoSource.Contains("_focusedExit.Click+=(_,_)=>ToggleWindowFullscreen()"),
     "focused video transfers a single existing player view and keeps a reachable return control");
+var browserFocusRoot=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="FocusedBrowserRoot");
+var browserFocusExit=browserFocusRoot.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="FocusedBrowserExit");
+Check(browserFocusRoot.Parent==rootLayout&&(int?)browserFocusRoot.Attribute("Grid.RowSpan")==3&&
+    (string?)browserFocusRoot.Attribute("Visibility")=="Collapsed"&&(string?)browserFocusExit.Attribute("VerticalAlignment")=="Bottom"&&
+    (string?)browserFocusExit.Attribute("Click")=="WindowFullscreen_Click","browser fullscreen overlays navigation with a fixed bottom touch return");
+var webFocusCode=File.ReadAllText(Path.Combine(resourceProjectDir,"MainWindow.WebMedia.cs"));
+Check(webFocusCode.Contains("WebHost.Children.RemoveAt(originalIndex);")&&webFocusCode.Contains("FocusedBrowserSurface.Children.Add(web)")&&
+    webFocusCode.Contains("WebHost.Children.Add(web)")&&!webFocusCode.Contains("new WebView2(")&&webFocusCode.Contains("!NativeFullscreen"),
+    "browser fullscreen transfers only the existing session after native fullscreen confirmation");
+var personalViewerCode=File.ReadAllText(Path.Combine(resourceProjectDir,"Personal","MainWindow.PersonalViewer.cs"));
+var personalPreviewCode=File.ReadAllText(Path.Combine(resourceProjectDir,"Personal","MainWindow.PersonalPreview.cs"));
+Check(personalPreviewCode.Contains("fixedActions.Children.Add(_personalExpand!)")&&personalPreviewCode.Contains("lockViewer.Click+=(_,_)=>LockPersonalView()")&&
+    personalViewerCode.Contains("!_personalAudioGate.Allowed")&&personalViewerCode.Contains("step<=PersonalAudioGate.Required")&&
+    personalPreviewCode.Contains("AreTransportControlsEnabled=false"),"private viewer keeps fixed exit and lock without bypassing audio consent");
 var musicManage=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="MusicLibraryExpander");
 var musicTrackList=settingsDocument.Descendants().Single(n=>(string?)n.Attribute(xamlNamespace+"Name")=="MusicTracks");
 Check((int?)musicManage.Attribute("Grid.Row")==2&&(int?)musicTrackList.Attribute("Grid.Row")==3,"music management is visible above the track list");

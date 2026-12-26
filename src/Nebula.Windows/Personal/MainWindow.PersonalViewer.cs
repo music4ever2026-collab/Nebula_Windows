@@ -27,7 +27,7 @@ public sealed partial class MainWindow
             if(_personalVolumeUpdating||_personalPrivatePlayer==null||!_personalAudioGate.Allowed)return;
             try{float v=_personalAudioGate.Volume(args.NewValue/100);_personalPrivatePlayer.Volume=v;_personalPrivatePlayer.IsMuted=v==0;}catch(Exception){}
         };
-        foreach(var item in new FrameworkElement[]{_personalExpand,_personalPreviousImage,_personalNextImage,_personalZoomOut,_personalZoomIn,_personalFit,_personalAudio,_personalVolume})
+        foreach(var item in new FrameworkElement[]{_personalPreviousImage,_personalNextImage,_personalZoomOut,_personalZoomIn,_personalFit,_personalAudio,_personalVolume})
             controls.Children.Add(item);
         UpdatePersonalViewerControls();
     }
@@ -55,6 +55,10 @@ public sealed partial class MainWindow
             (_personalPreviewImage?.Source==null&&_personalPrivatePlayer==null)))return;
         if(_personalExpanded==expand)return;
         _personalExpanded=expand;
+        if(_personalToolbar!=null)_personalToolbar.Visibility=expand?Visibility.Collapsed:Visibility.Visible;
+        if(_personalHost!=null)_personalHost.RowSpacing=expand?0:8;
+        if(_personalManager!=null)_personalManager.RowSpacing=expand?0:8;
+        if(_personalPreviewPane!=null)_personalPreviewPane.RowSpacing=expand?0:6;
         if(_personalCategory!=null)_personalCategory.Visibility=expand?Visibility.Collapsed:Visibility.Visible;
         if(_personalManagerActions!=null)_personalManagerActions.Visibility=expand?Visibility.Collapsed:Visibility.Visible;
         if(_personalListStatus!=null)_personalListStatus.Visibility=expand?Visibility.Collapsed:Visibility.Visible;
@@ -109,9 +113,14 @@ public sealed partial class MainWindow
     private void ChangePersonalStretch()
     {
         if(_personalPreviewMedia==null||_personalPrivatePlayer==null)return;
-        _personalStretchMode=(_personalStretchMode+1)%3;
-        _personalPreviewMedia.Stretch=_personalStretchMode switch{1=>Stretch.Fill,2=>Stretch.UniformToFill,_=>Stretch.Uniform};
-        UpdatePersonalViewerControls();
+        _personalStretchMode=VideoTransportMath.Next(_personalStretchMode);
+        ApplyPersonalAspect();UpdatePersonalViewerControls();
+    }
+
+    private void ApplyPersonalAspect()
+    {
+        if(_personalPreviewMedia!=null&&_personalVideoSurface!=null)
+            FitVideoView(_personalPreviewMedia,_personalVideoSurface,_personalStretchMode);
     }
 
     private void UpdatePersonalViewerControls()
@@ -131,7 +140,8 @@ public sealed partial class MainWindow
         else if(_personalPreviousImage!=null)_personalPreviousImage.IsEnabled=_personalNextImage!.IsEnabled=false;
         _personalZoomIn!.IsEnabled=_personalZoomOut!.IsEnabled=image;
         _personalFit!.IsEnabled=player;
-        _personalFit.Content=PT(_personalStretchMode switch{1=>PersonalLabel.ViewerFill,2=>PersonalLabel.ViewerZoom,_=>PersonalLabel.ViewerFit});
+        _personalFit.Content=_personalStretchMode switch{VideoAspectMode.FourThree=>"4:3",VideoAspectMode.SixteenNine=>"16:9",
+            VideoAspectMode.Fill=>PT(PersonalLabel.ViewerFill),VideoAspectMode.Zoom=>PT(PersonalLabel.ViewerZoom),_=>PT(PersonalLabel.ViewerFit)};
         _personalAudio!.Content=PT(_personalAudioGate.Allowed?PersonalLabel.AudioMute:PersonalLabel.AudioUnlock);
         _personalAudio.IsEnabled=player&&!_personalAudioBusy;
         _personalVolume!.IsEnabled=player&&_personalAudioGate.Allowed&&!_personalAudioBusy;

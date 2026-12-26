@@ -14,7 +14,7 @@ namespace Nebula.Windows;
 
 public sealed partial class MainWindow
 {
-    private Grid? _personalPreviewPane,_personalPreviewLayout;
+    private Grid? _personalPreviewPane,_personalPreviewLayout,_personalVideoSurface;
     private ListView? _personalPreviewList;
     private FrameworkElement? _personalManagerActions;
     private ScrollViewer? _personalImageZoom;
@@ -24,7 +24,7 @@ public sealed partial class MainWindow
     private readonly PersonalAudioGate _personalAudioGate=new();
     private bool _personalExpanded,_personalOwnFullscreen,_personalAudioBusy,_personalVolumeUpdating;
     private bool _personalWideLayout=true;
-    private int _personalStretchMode;
+    private VideoAspectMode _personalStretchMode=VideoAspectMode.Fit;
     private Image? _personalPreviewImage;
     private TextBlock? _personalPreviewName,_personalPreviewStatus;
     private Button? _personalPreviewPlay,_personalPreviewPause,_personalPreviewStop,_personalPreviewBack,_personalPreviewForward;
@@ -46,7 +46,7 @@ public sealed partial class MainWindow
         _personalPreviewPane.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         _personalPreviewName=new TextBlock{FontSize=16,TextWrapping=TextWrapping.Wrap,MaxLines=2};
         _personalPreviewPane.Children.Add(_personalPreviewName);
-        var surface=new Grid();
+        var surface=new Grid{Background=new SolidColorBrush(global::Windows.UI.Colors.Black)};_personalVideoSurface=surface;
         _personalPreviewImage=new Image{Stretch=Stretch.Uniform};
         _personalZoomSurface=new Grid();_personalZoomSurface.Children.Add(_personalPreviewImage);
         _personalImageZoom=new ScrollViewer{Content=_personalZoomSurface,ZoomMode=ZoomMode.Enabled,MinZoomFactor=1,MaxZoomFactor=5,
@@ -56,6 +56,7 @@ public sealed partial class MainWindow
         surface.Children.Add(_personalImageZoom);
         _personalPreviewMedia=new MediaPlayerElement{AutoPlay=false,AreTransportControlsEnabled=false,Stretch=Stretch.Uniform,Visibility=Visibility.Collapsed};
         surface.Children.Add(_personalPreviewMedia);
+        surface.SizeChanged+=(_,_)=>ApplyPersonalAspect();
         Grid.SetRow(surface,1);_personalPreviewPane.Children.Add(surface);
         _personalPreviewStatus=PersonalTextBlock(PersonalLabel.PreviewSelect);
         Grid.SetRow(_personalPreviewStatus,2);_personalPreviewPane.Children.Add(_personalPreviewStatus);
@@ -68,8 +69,21 @@ public sealed partial class MainWindow
         foreach(var button in new[]{_personalPreviewBack,_personalPreviewPlay,_personalPreviewPause,_personalPreviewStop,_personalPreviewForward})
         {button.IsEnabled=false;controls.Children.Add(button);}
         AddPersonalViewerControls(controls);
-        var bar=new ScrollViewer{HorizontalScrollMode=ScrollMode.Enabled,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,
-            VerticalScrollMode=ScrollMode.Disabled,VerticalScrollBarVisibility=ScrollBarVisibility.Disabled,Content=controls};
+        var bar=new Grid{ColumnSpacing=6};
+        bar.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star)});
+        bar.ColumnDefinitions.Add(new ColumnDefinition{Width=GridLength.Auto});
+        bar.Children.Add(new ScrollViewer{HorizontalScrollMode=ScrollMode.Enabled,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,
+            VerticalScrollMode=ScrollMode.Disabled,VerticalScrollBarVisibility=ScrollBarVisibility.Disabled,Content=controls});
+        var fixedActions=new StackPanel{Spacing=5,Orientation=Orientation.Horizontal};
+        // Exit and lock must remain reachable without scrolling across transport or volume controls.
+        fixedActions.Children.Add(_personalExpand!);
+        var lockViewer=new Button{Content=new FontIcon{Glyph="\uE72E",FontSize=20},MinWidth=44,MinHeight=44};
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(lockViewer,PT(PersonalLabel.Lock));
+        ToolTipService.SetToolTip(lockViewer,PT(PersonalLabel.Lock));
+        lockViewer.Click+=(_,_)=>LockPersonalView();
+        fixedActions.Children.Add(lockViewer);
+        bar.SizeChanged+=(_,args)=>fixedActions.Orientation=args.NewSize.Width<450?Orientation.Vertical:Orientation.Horizontal;
+        Grid.SetColumn(fixedActions,1);bar.Children.Add(fixedActions);
         Grid.SetRow(bar,3);_personalPreviewPane.Children.Add(bar);
         layout.Children.Add(files);layout.Children.Add(_personalPreviewPane);
 
@@ -236,7 +250,7 @@ public sealed partial class MainWindow
     {
         _personalPrivateSource=source;_personalPrivateStream=stream;
         StopRadio();StopMusic();StopDivx();if(_liveStation!=null)StopLive();
-        ResetPersonalAudio();_personalStretchMode=0;
+        ResetPersonalAudio();_personalStretchMode=VideoAspectMode.Fit;
         var player=new MediaPlayer{AutoPlay=false,IsMuted=true,Volume=0};_personalPrivatePlayer=player;
         player.CommandManager.IsEnabled=false;
         player.SystemMediaTransportControls.IsEnabled=false;
@@ -251,7 +265,7 @@ public sealed partial class MainWindow
             if(ReferenceEquals(_personalPrivatePlayer,player)&&revision==_personalPreviewRevision)_=RefreshPersonalPreviewAsync();
         });
         _personalPreviewMedia!.SetMediaPlayer(player);
-        _personalPreviewMedia.Stretch=Stretch.Uniform;_personalPreviewMedia.Visibility=Visibility.Visible;
+        ApplyPersonalAspect();_personalPreviewMedia.Visibility=Visibility.Visible;
         _personalPreviewImage!.Visibility=Visibility.Collapsed;
         if(_personalImageZoom!=null)_personalImageZoom.Visibility=Visibility.Collapsed;
         player.Source=source;player.Play();

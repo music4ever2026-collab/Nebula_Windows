@@ -14,6 +14,7 @@ public sealed partial class MainWindow
     private PersonalSession? _personalSession;
     private PersonalFileStore? _personalStore;
     private Grid? _personalHost,_personalManager;
+    private ScrollViewer? _personalToolbar;
     private ScrollViewer? _personalGate;
     private PasswordBox? _personalPassword,_personalConfirm;
     private Button? _personalSubmit;
@@ -102,8 +103,9 @@ public sealed partial class MainWindow
         var lockButton=PersonalButton(PersonalLabel.Lock);
         lockButton.Click+=(_,_)=>LockPersonalView();
         toolbar.Children.Add(back);toolbar.Children.Add(lockButton);
-        _personalHost.Children.Add(new ScrollViewer{HorizontalScrollMode=ScrollMode.Enabled,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,
-            VerticalScrollMode=ScrollMode.Disabled,VerticalScrollBarVisibility=ScrollBarVisibility.Disabled,Content=toolbar});
+        _personalToolbar=new ScrollViewer{HorizontalScrollMode=ScrollMode.Enabled,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,
+            VerticalScrollMode=ScrollMode.Disabled,VerticalScrollBarVisibility=ScrollBarVisibility.Disabled,Content=toolbar};
+        _personalHost.Children.Add(_personalToolbar);
 
         var form=new StackPanel{Spacing=12,MaxWidth=480,HorizontalAlignment=HorizontalAlignment.Center,Padding=new Thickness(16)};
         _personalGateTitle=new TextBlock{FontSize=24,FontWeight=Microsoft.UI.Text.FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap};

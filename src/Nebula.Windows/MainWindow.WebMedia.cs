@@ -11,6 +11,57 @@ public sealed partial class MainWindow
 {
     private bool _webFullScreen=>_windowPresentation.Browser;
     private bool _paneWasOpen;
+    private WebView2? _focusedBrowser;
+    private bool _movingFocusedBrowser;
+
+    // Preserve the single existing browser session, moving its visual only
+    // after fullscreen is requested and the native presenter is confirmed.
+    private void SyncFocusedBrowser()
+    {
+        if(_windowPresentationClosing||_movingFocusedBrowser)return;
+        if(!_webFullScreen||!NativeFullscreen||_web==null||BrowserContent.Visibility!=Visibility.Visible)
+        {DetachFocusedBrowser(true);return;}
+        if(ReferenceEquals(_focusedBrowser,_web))return;
+        if(_focusedBrowser!=null)DetachFocusedBrowser(true);
+        var web=_web;
+        int originalIndex=WebHost.Children.IndexOf(web);
+        if(originalIndex<0)return;
+        _movingFocusedBrowser=true;
+        try
+        {
+            WebHost.Children.RemoveAt(originalIndex);
+            FocusedBrowserSurface.Children.Add(web);_focusedBrowser=web;
+            var label=_resources.GetString("WindowFullscreenExit");
+            FocusedBrowserExit.Content=label;
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(FocusedBrowserExit,label);
+            FocusedBrowserRoot.Visibility=Visibility.Visible;
+        }
+        catch(Exception)
+        {
+            _focusedBrowser=web;DetachFocusedBrowser(true);
+        }
+        finally{_movingFocusedBrowser=false;}
+    }
+
+    private void DetachFocusedBrowser(bool restore)
+    {
+        var web=_focusedBrowser;
+        _focusedBrowser=null;
+        if(FocusedBrowserRoot==null)return;
+        FocusedBrowserRoot.Visibility=Visibility.Collapsed;
+        if(web==null)return;
+        try
+        {
+            int index=FocusedBrowserSurface.Children.IndexOf(web);
+            if(index>=0)FocusedBrowserSurface.Children.RemoveAt(index);
+            if(restore&&ReferenceEquals(web,_web)&&WebHost.Children.IndexOf(web)<0)WebHost.Children.Add(web);
+        }
+        catch(Exception)
+        {
+            // Keep the normal shell return control usable even when a native
+            // visual transition failed. Explicit browser close can recover.
+        }
+    }
 
     private void BrowserFullScreen(bool enabled)
     {
@@ -24,7 +75,11 @@ public sealed partial class MainWindow
         if(enabled){PageLayout.Padding=new Thickness(0);PageLayout.RowSpacing=0;}
         else ApplyStandardShellSpacing();
         BrowserContent.RowSpacing = enabled ? 0 : 6;
-        ApplyWindowPresentation();
+        if(!ApplyWindowPresentation()&&enabled)
+        {
+            BrowserFullScreen(false);
+            WindowPresentationError.Visibility=Visibility.Visible;
+        }
     }
 
     private async void WebMedia_Click(object sender, RoutedEventArgs e)
