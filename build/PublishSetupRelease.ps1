@@ -2,7 +2,9 @@ param([Parameter(Mandatory=$true)][string]$InputDirectory)
 $ErrorActionPreference='Stop'
 # No personal access token or secrets in installation bundles. The scoped
 # release job token is used only here after all four build jobs pass.
-if($env:GITHUB_REPOSITORY -ne 'music4ever2026-collab/Nebula_Windows' -or
+# Use the stable repository ID so a name change does not break release uploads.
+if($env:GITHUB_REPOSITORY_ID -ne '1488893819' -or
+   $env:GITHUB_REPOSITORY_OWNER -ne 'music4ever2026-collab' -or
    $env:GITHUB_EVENT_NAME -ne 'push' -or $env:GITHUB_REF -ne 'refs/heads/development' -or
    $env:GITHUB_SHA -notmatch '^[a-f0-9]{40}$' -or
    $env:GITHUB_RUN_NUMBER -notmatch '^\d+$' -or $env:GITHUB_RUN_ATTEMPT -notmatch '^\d+$') {
