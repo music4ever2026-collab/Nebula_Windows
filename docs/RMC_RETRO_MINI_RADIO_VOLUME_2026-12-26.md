@@ -10,3 +10,6 @@
 - [ ] Reale Gerätetests: MP3 spulen beim Spielen/pausiert; Mini-Pegel und Schließen/Minimieren bei parallelem Cockpit; Radio-Lautstärke 0/50/100, Logo, native/Graph/Fallback, Senderwechsel, kein Doppelton; schwaches Tablet.
 
 Basis Windows #147 (fd78b61786e42ed96e8d6629901a7593ed79165f), 544 + 91 automatisch bestandene Tests. Ausschließlich Development.
+
+- [x] #148: die drei anderen Build-Jobs grün, x64-Regressionsprüfung stoppt am Literal-Schlüssel MusicEqSeekAction. Eigenschaftsressource in allen zehn Katalogen ist MusicEqSeekAction.Content, MRT-Zugriff über MusicEqSeekAction/Content korrigiert; keine Tests entfernt.
+- [ ] Folge-CI/Release prüfen.

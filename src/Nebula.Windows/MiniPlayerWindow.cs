@@ -99,7 +99,7 @@ internal sealed class MiniPlayerWindow : IDisposable
                 position.FontFamily=mono;position.FontSize=17;position.Foreground=Brush(0xF4FBFF);position.TextWrapping=TextWrapping.Wrap;
                 seek=new Slider{Minimum=0,Maximum=1,MinHeight=40,StepFrequency=1,SmallChange=1,LargeChange=10,
                     FlowDirection=FlowDirection.LeftToRight,IsEnabled=false,Foreground=Brush(0x00A8FF)};
-                Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(seek,t("MusicEqSeekAction"));
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(seek,t("MusicEqSeekAction/Content"));
                 seek.ValueChanged+=(_,args)=>
                 {
                     if(seekUpdating||closed||!seek.IsEnabled)return;
