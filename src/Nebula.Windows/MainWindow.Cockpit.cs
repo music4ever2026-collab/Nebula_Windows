@@ -91,6 +91,7 @@ public sealed partial class MainWindow
         var host=mode=="radio"?RadioCockpitHost:MusicCockpitHost;
         var standard=mode=="radio"?RadioStandardContent:MusicStandardContent;
         host.Children.Add(panel);standard.Visibility=Visibility.Collapsed;host.Visibility=Visibility.Visible;
+        if(mode=="music")_musicEqUiTimer.Stop();
 
         string chosen;
         try{chosen=RadioSkinCatalog.Read(CockpitPath(mode));}catch(Exception){chosen=RadioSkinCatalog.Names[0];}
@@ -270,5 +271,6 @@ public sealed partial class MainWindow
         _cockpitTime=_cockpitTitle=_cockpitInfo=_cockpitSignal=null;_cockpitPlay=_cockpitStop=_cockpitRadioSpectrum=null;_cockpitMode=null;
         if(RadioCockpitHost!=null){RadioCockpitHost.Children.Clear();RadioCockpitHost.Visibility=Visibility.Collapsed;RadioStandardContent.Visibility=Visibility.Visible;}
         if(MusicCockpitHost!=null){MusicCockpitHost.Children.Clear();MusicCockpitHost.Visibility=Visibility.Collapsed;MusicStandardContent.Visibility=Visibility.Visible;}
+        if(!_cockpitClosing&&!_musicClosing&&_musicPage)RefreshMusicEqControls();
     }
 }

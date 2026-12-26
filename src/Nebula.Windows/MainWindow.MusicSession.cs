@@ -39,6 +39,9 @@ public sealed partial class MainWindow : Window
     private void InitializeMusicSession()
     {
         MusicRepeat.ItemsSource=new[]{_resources.GetString("RepeatOff"),_resources.GetString("RepeatAll"),_resources.GetString("RepeatOne")};
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(MusicPreviousButton,_resources.GetString("MusicPrevious"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(MusicNextButton,_resources.GetString("MusicNext"));
+        ToolTipService.SetToolTip(MusicPreviousButton,_resources.GetString("MusicPrevious"));ToolTipService.SetToolTip(MusicNextButton,_resources.GetString("MusicNext"));
         RestoreMusicPreferencesOnly();
         InitializeMusicEq();
         MusicRepeat.SelectionChanged+=(_,_)=>{if(!_musicRestoringOptions)QueueMusicOptionsSave();};
@@ -165,7 +168,7 @@ public sealed partial class MainWindow : Window
             }
             var player=new MediaPlayer{AutoPlay=false,Volume=Math.Clamp(MusicVolume.Value/100,0,1)};
             _musicPlayer=player;_musicNativePlayPending=play;var source=MediaSource.CreateFromUri(new Uri(song.File));_musicSource=source;
-            AttachNativeView(MusicMediaHost,ref _musicMediaView,player,()=>new MediaTransportControls{IsCompact=true});
+            AttachNativeView(MusicMediaHost,ref _musicMediaView,player);
             player.MediaOpened+=(_,_)=>DispatcherQueue.TryEnqueue(()=>
             {
                 if(!MusicPlayerCurrent(player,generation))return;
@@ -258,13 +261,31 @@ public sealed partial class MainWindow : Window
     {
         if(_musicClosing||MusicResumeButton==null||MusicQueueButton==null||MusicNowFavorite==null)return;
         var current=_queue.Current;
-        MusicResumeButton.IsEnabled=MusicQueueButton.IsEnabled=current!=null;
+        MusicResumeButton.IsEnabled=current!=null||_tracks.Count>0;
+        MusicResumeButton.Content=_resources.GetString(MusicPlaybackIntent()?"MusicEqPause":"MusicEqPlay");
+        MusicQueueButton.IsEnabled=MusicPreviousButton.IsEnabled=MusicNextButton.IsEnabled=current!=null;
+        MusicStopButton.IsEnabled=_musicActive||_musicPlayer!=null||_musicEqPlayer!=null||_musicDirectOpening;
         MusicNowFavorite.IsEnabled=current!=null&&!_musicTemporaryQueue&&_musicCanSave&&!_musicCommitBusy&&_musicScan==null&&!_musicPlaylistPicking;
         bool favorite=current!=null&&_music.Favorites.Contains(current.File,StringComparer.OrdinalIgnoreCase);
         MusicNowFavorite.Content=_resources.GetString(favorite?"MusicNowUnfavorite":"MusicNowFavoriteLabel");
         MusicNow.Text=current?.ToString()??"";
         RefreshMusicEqControls();
     }
+    private void MusicTransportToggle_Click(object sender,RoutedEventArgs e)
+    {
+        if(_musicClosing)return;
+        if(_queue.Current==null){MusicPlay_Click(sender,e);return;}
+        if(_musicEqPlayer!=null)MusicEqPlayPause_Click(sender,e);
+        else if(MusicPlaybackIntent()&&_musicPlayer!=null)
+        {
+            try{PauseNativeMusic();}catch(Exception){MusicMessage.Text=_resources.GetString("RadioPlaybackError");}
+        }
+        else MusicResume_Click(sender,e);
+        RefreshMusicNowControls();
+    }
+
+    private void MusicStop_Click(object sender,RoutedEventArgs e)=>StopMusic();
+
     private void MusicResume_Click(object sender,RoutedEventArgs e)
     {
         if(_queue.Current==null||_musicClosing)return;

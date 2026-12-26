@@ -558,4 +558,9 @@
   <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>Atzīmēt visu</value></data>
   <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Atzīmējiet mūzikas failus, pārslēdziet mapes un spiediet Pievienot. Oriģināli netiek mainīti.</value></data>
   <data name="MusicPlaylistCreateError" xml:space="preserve"><value>Sarakstu nevarēja izveidot. Pārbaudiet failus, nosaukumu vai limitus.</value></data>
+  <data name="MusicModeChoice.Text" xml:space="preserve"><value>Bibliotēka / saraksti</value></data>
+  <data name="MusicManage.Text" xml:space="preserve"><value>Pārvaldīt bibliotēku</value></data>
+  <data name="MusicPlaySelection.Content" xml:space="preserve"><value>Atskaņot izvēlēto</value></data>
+  <data name="MusicPrevious" xml:space="preserve"><value>Iepriekšējais ieraksts</value></data>
+  <data name="MusicNext" xml:space="preserve"><value>Nākamais ieraksts</value></data>
 </root>

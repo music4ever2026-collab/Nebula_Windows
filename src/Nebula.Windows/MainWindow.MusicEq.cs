@@ -92,41 +92,85 @@ public sealed partial class MainWindow
         if(_musicClosing||MusicEqTransport==null)return;
         MusicEqStatus.Text=_musicEqPlayer!=null&&!_musicEqSettings.Active?string.Empty:_resources.GetString(_musicEqFallback?"MusicEqFallback":
             _musicEqPlayer!=null?"MusicEqActive":_musicEqSettings.Active?"MusicEqReady":"MusicEqNative");
-        bool active=_musicEqPlayer!=null;
-        MusicEqTransport.Visibility=active?Visibility.Visible:Visibility.Collapsed;
-        MusicMediaHost.Visibility=active?Visibility.Collapsed:Visibility.Visible;
-        if(active&&_musicPage){if(!_musicEqUiTimer.IsEnabled)_musicEqUiTimer.Start();RefreshMusicEqTransport();}
+        // Both routes use the same visible transport. The owned native
+        // MediaPlayer remains attached, but creates no duplicate UI controls.
+        bool active=_musicEqPlayer!=null||_musicPlayer!=null;
+        if(active&&_musicPage&&MusicStandardContent.Visibility==Visibility.Visible)
+        {
+            if(!_musicEqUiTimer.IsEnabled)_musicEqUiTimer.Start();
+        }
         else _musicEqUiTimer.Stop();
+        RefreshMusicEqTransport();
     }
 
     private static string EqTime(long ms)=>TimeSpan.FromMilliseconds(Math.Max(0,ms)).ToString(@"hh\:mm\:ss");
+
+    private (long Position,long Duration,bool CanSeek) ReadMusicTransport()
+    {
+        if(_musicEqPlayer is {} eq)return(eq.PositionMs,eq.DurationMs,eq.DurationMs>0&&!eq.IsFinished);
+        if(_musicOpened&&_musicPlayer is {} player)
+        {
+            try
+            {
+                var session=player.PlaybackSession;
+                long duration=Math.Clamp((long)session.NaturalDuration.TotalMilliseconds,0,MusicProgress.MaxPosition);
+                long position=_musicSeekPending?ActualMusicPosition():Math.Clamp((long)session.Position.TotalMilliseconds,0,duration>0?duration:MusicProgress.MaxPosition);
+                return(position,duration,session.CanSeek&&duration>0);
+            }
+            catch(Exception){}
+        }
+        return(_queue.Current==null?0:_musicResumePosition,(_queue.Current?.Seconds??0)*1000,false);
+    }
+
     private void RefreshMusicEqTransport()
     {
-        if(_musicClosing||!_musicPage||_musicEqPlayer is not {} eq)return;
-        MusicEqPlayPause.Content=_resources.GetString(_musicEqUserPlaying?"MusicEqPause":"MusicEqPlay");
-        MusicEqTime.Text=EqTime(eq.PositionMs)+" / "+EqTime(eq.DurationMs);
+        if(_musicClosing||!_musicPage||MusicStandardContent.Visibility!=Visibility.Visible)
+        {
+            _musicEqUiTimer.Stop();return;
+        }
+        if(MusicResumeButton==null||MusicEqTime==null||MusicEqSeekButton==null)return;
+        var state=ReadMusicTransport();
+        MusicResumeButton.Content=_resources.GetString(MusicPlaybackIntent()?"MusicEqPause":"MusicEqPlay");
+        MusicEqTime.Text=EqTime(state.Position)+" / "+EqTime(state.Duration);
+        MusicEqSeek.IsEnabled=state.CanSeek;
+        if(!state.CanSeek)_musicEqSeekDirty=false;
         _musicEqInternal=true;
         try
         {
-            MusicEqSeek.Maximum=Math.Max(1,Math.Ceiling(eq.DurationMs/1000d));
-            if(!_musicEqSeekDirty)MusicEqSeek.Value=Math.Clamp(eq.PositionMs/1000d,0,MusicEqSeek.Maximum);
+            MusicEqSeek.Maximum=Math.Max(1,Math.Ceiling(state.Duration/1000d));
+            if(!_musicEqSeekDirty)MusicEqSeek.Value=Math.Clamp(state.Position/1000d,0,MusicEqSeek.Maximum);
         }
         finally{_musicEqInternal=false;}
-        MusicEqSeekButton.IsEnabled=_musicEqSeekDirty;
+        MusicEqSeekButton.IsEnabled=state.CanSeek&&_musicEqSeekDirty;
         MusicEqSeekTarget.Text=_musicEqSeekDirty?EqTime((long)(MusicEqSeek.Value*1000)):"";
     }
     private void MusicEqSeek_Changed(object sender,RangeBaseValueChangedEventArgs e)
     {
-        if(_musicEqInternal||_musicEqPlayer==null||MusicEqSeekButton==null)return;
+        if(_musicEqInternal||MusicEqSeekButton==null||!MusicEqSeek.IsEnabled)return;
         _musicEqSeekDirty=true;MusicEqSeekButton.IsEnabled=true;MusicEqSeekTarget.Text=EqTime((long)(e.NewValue*1000));
     }
     private void MusicEqSeek_Click(object sender,RoutedEventArgs e)
     {
-        if(_musicEqPlayer is not {} eq||!_musicEqSeekDirty)return;
-        long pos=MusicProgress.ClampPosition((long)(MusicEqSeek.Value*1000),eq.DurationMs);
-        bool play=_musicEqUserPlaying;
-        PrepareMusicCurrent(play,pos,prepareEqPaused:true);
+        if(!_musicEqSeekDirty)return;
+        var state=ReadMusicTransport();
+        if(!state.CanSeek){_musicEqSeekDirty=false;RefreshMusicEqTransport();return;}
+        long pos=MusicProgress.ClampPosition((long)(MusicEqSeek.Value*1000),state.Duration);
+        bool play=MusicPlaybackIntent();
+        _musicEqSeekDirty=false;
+        if(_musicEqPlayer!=null){PrepareMusicCurrent(play,pos,prepareEqPaused:true);return;}
+        if(_musicPlayer is {} player&&_musicOpened)
+        {
+            try
+            {
+                _musicResumePosition=pos;_musicSeekPending=true;_musicSeekUntil=DateTimeOffset.UtcNow.AddSeconds(3);
+                player.PlaybackSession.Position=TimeSpan.FromMilliseconds(pos);
+                SaveMusicProgress(true);
+            }
+            catch(Exception){_musicSeekPending=false;MusicMessage.Text=_resources.GetString("RadioPlaybackError");}
+        }
+        RefreshMusicEqTransport();
     }
+
     private void MusicEqPlayPause_Click(object sender,RoutedEventArgs e)
     {
         if(_musicEqPlayer is not {} eq)return;

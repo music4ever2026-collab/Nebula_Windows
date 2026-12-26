@@ -1644,6 +1644,9 @@ Check(TabletLayoutPolicy.ShellPadding(1280)==24&&TabletLayoutPolicy.ShellPadding
 Check(TabletLayoutPolicy.HomeRows(9,3)==3&&TabletLayoutPolicy.HomeRows(9,2)==5&&TabletLayoutPolicy.HomeRows(9,1)==9,"media-center home keeps all nine destinations by adding scroll rows");
 Check(TabletLayoutPolicy.CompactHeight(500)&&!TabletLayoutPolicy.CompactHeight(700)&&TabletLayoutPolicy.ShellPadding(1280,500)==8&&TabletLayoutPolicy.ShellGap(1280,500)==6,"short landscape tablet makes room for content");
 Check(!TabletLayoutPolicy.CompactHeight(double.NaN)&&TabletLayoutPolicy.HomeRows(0,0)==1,"initial unmeasured layout uses safe defaults");
+Check(TabletLayoutPolicy.SplitMusic(1000)&&TabletLayoutPolicy.SplitMusic(800)&&!TabletLayoutPolicy.SplitMusic(799),"music player uses two panes when wide and stacked controls when narrow");
+Check(Math.Abs(TabletLayoutPolicy.MusicListHeight(400,false)-220)<.0001&&TabletLayoutPolicy.MusicListHeight(320,true)==200&&TabletLayoutPolicy.MusicListHeight(900,true)==620,"music lists remain explicitly bounded and scrollable on tablet and desktop");
+Check(!TabletLayoutPolicy.SplitMusic(double.NaN)&&TabletLayoutPolicy.MusicListHeight(0,false)==264&&TabletLayoutPolicy.MusicListHeight(double.PositiveInfinity,true)==300,"music responsive layout safely handles initial unmeasured viewport");
 
 var sourceSnapshot=BrowserSourceSnapshot.DecodeDom(System.Text.Json.JsonSerializer.Serialize(new{Text="<html>ä &amp; مرحبا</html>",Truncated=false}));
 Check(sourceSnapshot.Text=="<html>ä &amp; مرحبا</html>"&&!sourceSnapshot.Truncated&&!sourceSnapshot.Original,"DOM source retains literal markup and Unicode, not original network HTML");

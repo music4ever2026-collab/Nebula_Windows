@@ -558,4 +558,9 @@
   <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>انتخاب همه</value></data>
   <data name="MusicPlaylistPickHint" xml:space="preserve"><value>فایل‌های موسیقی را انتخاب کنید، پوشه‌ها را عوض کنید و افزودن را بزنید. فایل‌های اصلی تغییر نمی‌کنند.</value></data>
   <data name="MusicPlaylistCreateError" xml:space="preserve"><value>ایجاد فهرست پخش ممکن نشد. فایل‌ها، نام یا محدودیت‌ها را بررسی کنید.</value></data>
+  <data name="MusicModeChoice.Text" xml:space="preserve"><value>کتابخانه / فهرست‌های پخش</value></data>
+  <data name="MusicManage.Text" xml:space="preserve"><value>مدیریت کتابخانه</value></data>
+  <data name="MusicPlaySelection.Content" xml:space="preserve"><value>پخش انتخاب</value></data>
+  <data name="MusicPrevious" xml:space="preserve"><value>آهنگ قبلی</value></data>
+  <data name="MusicNext" xml:space="preserve"><value>آهنگ بعدی</value></data>
 </root>

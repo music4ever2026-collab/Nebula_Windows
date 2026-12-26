@@ -64,7 +64,7 @@ public sealed partial class MainWindow
             _musicLoaded=true;_musicCanSave=false;
             RestoreMusicPreferencesOnly();
             MusicMessage.Text = _resources.GetString("LiveLoadError");
-            MusicActions.Visibility = Visibility.Collapsed;MusicPlaylistCreate.IsEnabled=false;
+            MusicActions.Visibility=MusicLibraryExpander.Visibility=Visibility.Collapsed;MusicPlaylistCreate.IsEnabled=false;
         }
         finally { _musicLoading=false;if(!_musicClosing)MusicContent.IsHitTestVisible=true; }
     }
@@ -93,7 +93,10 @@ public sealed partial class MainWindow
         MusicGroup.ItemsSource = new[] { _resources.GetString("AllGroups") }.Concat(
             mode is >=1 and <=3?_music.Songs.Select(t => MusicLibrary.Group(t, mode)).Where(s => s.Length > 0).Distinct().Order():Array.Empty<string>()).ToList();
         MusicGroup.SelectedIndex = 0;
-        MusicGroup.IsEnabled = mode is >= 1 and <= 3;
+        bool groupVisible=mode is >=1 and <=3;
+        MusicGroup.IsEnabled=groupVisible;MusicGroup.Visibility=groupVisible?Visibility.Visible:Visibility.Collapsed;
+        MusicGroupColumn.Width=groupVisible?new GridLength(1,GridUnitType.Star):new GridLength(0);
+        Grid.SetColumnSpan(MusicMode,groupVisible?1:2);
         MusicRemove.Visibility = MusicDelete.Visibility = CurrentList == null ? Visibility.Collapsed : Visibility.Visible;
         UpdateMusicSelectionActions();
         _changingMusic = false;
@@ -108,6 +111,7 @@ public sealed partial class MainWindow
         MusicTracks.ItemsSource = _tracks;
         MusicMessage.Text = _tracks.Count == 0 ? _resources.GetString(ShowingDirectFolder?"MusicFolderEmpty":"MusicHint") :
             $"{_tracks.Count} / {(ShowingDirectFolder?_directFolderTracks!.Count:_music.Songs.Count)}";
+        RefreshMusicNowControls();
     }
 
     private void MusicMode_Changed(object sender, SelectionChangedEventArgs e)
@@ -147,7 +151,7 @@ public sealed partial class MainWindow
 
     private void SetMusicScanControls(bool busy)
     {
-        MusicFolderPlay.IsEnabled=!busy&&!_musicPlaylistPicking;MusicPlaylistCreate.IsEnabled=!busy&&!_musicPlaylistPicking&&_musicCanSave;MusicCancelScan.IsEnabled=busy;
+        MusicFolderPlay.IsEnabled=!busy&&!_musicPlaylistPicking;MusicPlaylistCreate.IsEnabled=!busy&&!_musicPlaylistPicking&&_musicCanSave;MusicCancelScan.IsEnabled=busy;MusicCancelScan.Visibility=busy?Visibility.Visible:Visibility.Collapsed;
         foreach(var element in MusicActions.Children.OfType<Button>())element.IsEnabled=!busy;
         UpdateMusicSelectionActions();RefreshMusicNowControls();
     }

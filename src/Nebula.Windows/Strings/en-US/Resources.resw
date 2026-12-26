@@ -558,4 +558,9 @@
   <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>Select all</value></data>
   <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Select music files, switch folders and click Add. Original files are unchanged.</value></data>
   <data name="MusicPlaylistCreateError" xml:space="preserve"><value>Could not create playlist. Check the files, name or limits.</value></data>
+  <data name="MusicModeChoice.Text" xml:space="preserve"><value>Library / playlists</value></data>
+  <data name="MusicManage.Text" xml:space="preserve"><value>Manage library</value></data>
+  <data name="MusicPlaySelection.Content" xml:space="preserve"><value>Play selection</value></data>
+  <data name="MusicPrevious" xml:space="preserve"><value>Previous track</value></data>
+  <data name="MusicNext" xml:space="preserve"><value>Next track</value></data>
 </root>

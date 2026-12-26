@@ -7,7 +7,7 @@ public sealed partial class MainWindow
 {
     private int _homeColumns,_radioColumns;
     private Button[] _homeTiles=[];
-    private bool? _musicCompactFilters,_liveCompactControls;
+    private bool? _musicCompactFilters,_liveCompactControls,_musicSplit;
 
     private void InitializeTabletLayout()
     {
@@ -22,6 +22,7 @@ public sealed partial class MainWindow
         HomeCards.SizeChanged+=(_,_)=>AdaptHomeCards();
         RadioPanelScroll.SizeChanged+=(_,_)=>AdaptRadioPanels();
         MusicFilterGrid.SizeChanged+=(_,_)=>AdaptMusicFilters();
+        MusicStandardScroll.SizeChanged+=(_,_)=>AdaptMusicLayout();
         LiveVideoControls.SizeChanged+=(_,_)=>AdaptLiveControls();
     }
 
@@ -120,6 +121,23 @@ public sealed partial class MainWindow
         Place(LiveSources,0,0,compact?2:1);
         Place(LiveStopButton,compact?1:0,compact?0:1);
         Place(LiveGuide,compact?1:0,compact?1:2);
+    }
+
+    private void AdaptMusicLayout()
+    {
+        double width=MusicStandardScroll.ActualWidth,height=MusicStandardScroll.ActualHeight;
+        if(!double.IsFinite(width)||width<=0)return;
+        bool split=TabletLayoutPolicy.SplitMusic(width);
+        double trackerHeight=TabletLayoutPolicy.MusicListHeight(height,split);
+        if(Math.Abs(MusicTracks.Height-trackerHeight)>.5)MusicTracks.Height=trackerHeight;
+        if(_musicSplit==split)return;
+        _musicSplit=split;
+        MusicBrowseColumn.Width=split?Star(3):Star();
+        MusicPlayerColumn.Width=split?Star(2):Pixels(0);
+        MusicSecondRow.Height=split?Pixels(0):GridLength.Auto;
+        Place(MusicNowPanel,0,split?1:0);
+        Place(MusicBrowsePanel,split?0:1,0);
+        MusicCoverFrame.Width=MusicCoverFrame.Height=split?140:112;
     }
 
     private void AdaptMusicFilters()

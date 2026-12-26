@@ -558,4 +558,9 @@
   <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>Tümünü seç</value></data>
   <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Müzik dosyalarını seçin, klasörler arasında geçin ve Ekle’ye tıklayın. Orijinal dosyalar değişmez.</value></data>
   <data name="MusicPlaylistCreateError" xml:space="preserve"><value>Çalma listesi oluşturulamadı. Dosyaları, adı veya sınırları kontrol edin.</value></data>
+  <data name="MusicModeChoice.Text" xml:space="preserve"><value>Kitaplık / çalma listeleri</value></data>
+  <data name="MusicManage.Text" xml:space="preserve"><value>Kitaplığı yönet</value></data>
+  <data name="MusicPlaySelection.Content" xml:space="preserve"><value>Seçimi çal</value></data>
+  <data name="MusicPrevious" xml:space="preserve"><value>Önceki parça</value></data>
+  <data name="MusicNext" xml:space="preserve"><value>Sonraki parça</value></data>
 </root>

@@ -558,4 +558,9 @@
   <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>Выбрать всё</value></data>
   <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Отметьте музыкальные файлы, переключайте папки и нажмите «Добавить». Оригиналы не изменяются.</value></data>
   <data name="MusicPlaylistCreateError" xml:space="preserve"><value>Не удалось создать плейлист. Проверьте файлы, имя или ограничения.</value></data>
+  <data name="MusicModeChoice.Text" xml:space="preserve"><value>Библиотека / плейлисты</value></data>
+  <data name="MusicManage.Text" xml:space="preserve"><value>Управление библиотекой</value></data>
+  <data name="MusicPlaySelection.Content" xml:space="preserve"><value>Воспроизвести выбранное</value></data>
+  <data name="MusicPrevious" xml:space="preserve"><value>Предыдущий трек</value></data>
+  <data name="MusicNext" xml:space="preserve"><value>Следующий трек</value></data>
 </root>

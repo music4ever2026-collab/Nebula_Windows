@@ -558,4 +558,9 @@
   <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>Дерриг харжа</value></data>
   <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Музыкан файлаш харжа, папкаш хийца, тӀетоха. Хьалхара файлаш ца хийцало.</value></data>
   <data name="MusicPlaylistCreateError" xml:space="preserve"><value>Плейлист кхолла аьтто ца баьлла. Файлаш, цӀе я лимиташ талла.</value></data>
+  <data name="MusicModeChoice.Text" xml:space="preserve"><value>Библиотека / плейлисташ</value></data>
+  <data name="MusicManage.Text" xml:space="preserve"><value>Библиотека урхалла</value></data>
+  <data name="MusicPlaySelection.Content" xml:space="preserve"><value>Харжинарг лекха</value></data>
+  <data name="MusicPrevious" xml:space="preserve"><value>Хьалхара трек</value></data>
+  <data name="MusicNext" xml:space="preserve"><value>Кхочуш трек</value></data>
 </root>

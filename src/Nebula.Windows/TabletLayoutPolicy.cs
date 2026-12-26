@@ -11,6 +11,12 @@ internal static class TabletLayoutPolicy
         return double.IsFinite(viewportHeight)?Math.Max(minimum,viewportHeight):minimum;
     }
     internal static bool CompactMusicFilters(double width)=>width<560;
+    internal static bool SplitMusic(double contentWidth)=>double.IsFinite(contentWidth)&&contentWidth>=800;
+    internal static double MusicListHeight(double viewportHeight,bool split)
+    {
+        double height=double.IsFinite(viewportHeight)&&viewportHeight>0?viewportHeight:480;
+        return split?Math.Clamp(height-180,200,620):Math.Clamp(height*.55,200,420);
+    }
     internal static bool CompactLiveControls(double width)=>width<440;
     internal static bool StackHomeActions(double width)=>width<440;
     internal static int HomeRows(int items,int columns)=>items<=0?1:1+(items-1)/Math.Max(1,columns);
