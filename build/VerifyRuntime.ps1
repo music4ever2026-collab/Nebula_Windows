@@ -29,21 +29,7 @@ if($priHash -ne (Get-FileHash -LiteralPath $defaultPri -Algorithm SHA256).Hash) 
 # Verify actual app strings rather than accepting an unrelated SDK PRI.
 $kitBin=Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
 $makepri=Get-ChildItem -LiteralPath $kitBin -Directory |
-    Where-Object { $_.Name -match '^\d+\.\d+\.\d+\.\d+
-foreach ($file in @("$name.exe",'coreclr.dll','hostfxr.dll','Microsoft.UI.Xaml.dll')) {
-    $stream = [IO.File]::OpenRead((Join-Path $root $file))
-    $reader = [IO.BinaryReader]::new($stream)
-    try {
-        if ($reader.ReadUInt16() -ne 0x5a4d) { throw "Invalid PE: $file" }
-        $stream.Position = 0x3c
-        $stream.Position = $reader.ReadUInt32()
-        if ($reader.ReadUInt32() -ne 0x4550 -or $reader.ReadUInt16() -ne $expected) {
-            throw "Wrong native architecture for $Rid : $file"
-        }
-    } finally { $reader.Dispose(); $stream.Dispose() }
-}
-Write-Host "Verified portable runtime: $Edition $Rid; app-local .NET 10 and Windows App SDK / WinUI; matching native architecture"
- } |
+    Where-Object { $_.Name -match '^\d+\.\d+\.\d+\.\d+$' } |
     Sort-Object { [version]$_.Name } -Descending |
     ForEach-Object { Join-Path $_.FullName 'x64\makepri.exe' } |
     Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |

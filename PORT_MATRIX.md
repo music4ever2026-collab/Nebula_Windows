@@ -196,3 +196,8 @@ Quelle: [Microsoft – Self-contained Windows App SDK](https://learn.microsoft.c
 - [x] Den tatsächlichen erzeugten Projektindex beim Publish explizit als resources.pri und AssemblyName.pri mitliefern, vorhandene kompilierte XAML-Dateien erhalten. Harte CI-Prüfung beider identischer Dateien und MakePRI-Dump tatsächlicher App-Strings mit mehreren Sprachkandidaten; kein bloßer SDK-PRI-Existenztest mehr. Ausdrücklicher Ressourcenpfad im App-Code. Startdiagnose mit detaillierteren festen Phasen und maximal acht Methodennamen ohne private Inhalt-/Pfadangaben.
 - [x] #126: alle vier Setup-Kompilierungen erfolgreich, aber PE-Metadaten-/Größenprüfung danach rot. Metadaten direkt über FileVersionInfo statt PowerShell-Erweiterung lesen, NUL-/Randzeichen normalisieren, tatsächlichen Produktnamen/Größe ausgeben; exakte Produkt- und Mindestgrößenprüfung bleiben.
 - [ ] Neue automatische CI und Windows-Start mit Setup verifizieren. Defender unverändert aktiv.
+
+
+### #127 Korrektur (26.12.2026)
+- [x] Der tatsächliche eigene App-Index wurde nachweislich in die Publish-Ausgabe kopiert, Standard- und Personal-x64-Kompilierungen erfolgreich. Nachgelagerte PowerShell-Prüfung scheiterte am versehentlich verdoppelten Skriptblock im regulären Ausdruck (ParserError). Nur diesen Block bereinigt; die strenge App-PRI-Inhaltsprüfung und Architekturprüfungen bleiben unverändert.
+- [ ] #128 CI, Setup und echten Start prüfen.
