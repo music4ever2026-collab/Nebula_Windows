@@ -190,6 +190,18 @@ try
     Check(browseMusic.Entries.Count==3&&browseMusic.Entries[0].IsFolder&&browseMusic.Entries.Where(x=>!x.IsFolder).Select(x=>x.FullPath).SequenceEqual(new[]{rootFirst,rootSecond}),"playlist picker lists folders and only supported music files");
     Check(MusicLibrary.BrowsePlaylistFolder(audio.FullName,limit:1).Limited,"playlist picker bounds directory work");
     var basePlaylist=new MusicLibrary([child.FullName],[one],[one.File],[new("Existing",[one.File])]);
+    var deep=child.CreateSubdirectory("disc2");var deepSong=Path.Combine(deep.FullName,"03.mp3");File.WriteAllText(deepSong,"");
+    var recursive=MusicLibrary.ExpandPlaylistSelection(basePlaylist,[new(child.FullName,"Album",true),new(rootSecond,"02.mp3",false),new(deep.FullName,"Disc 2",true),new(songPath,"one.MP3",false)]);
+    Check(recursive.Count==3&&recursive.Contains(deepSong)&&recursive.Contains(songPath)&&recursive.Last()==rootSecond,"marked folders include nested tracks in selection order without duplicates");
+    Check(MusicLibrary.ExpandPlaylistSelection(basePlaylist,browseMusic.Entries).Count==4,"select all includes every visible folder and file");
+    Check(MusicLibrary.CreateSelectedPlaylist(basePlaylist,"Recursive",recursive).Lists.Last().Files.SequenceEqual(recursive),"recursive playlist stores references only");
+    try{_ = MusicLibrary.ExpandPlaylistSelection(basePlaylist,browseMusic.Entries,scanLimit:2);throw new Exception("Unbounded marked folders");}
+    catch(InvalidDataException){Check(true,"recursive playlist expansion fails atomically at traversal limit");}
+    using(var cancelled=new CancellationTokenSource())
+    {
+        cancelled.Cancel();try{_ = MusicLibrary.ExpandPlaylistSelection(basePlaylist,browseMusic.Entries,cancelled.Token);throw new Exception("Recursive selection ignored cancel");}
+        catch(OperationCanceledException){Check(true,"recursive playlist expansion respects cancellation");}
+    }
     var selectedPlaylist=MusicLibrary.CreateSelectedPlaylist(basePlaylist,"  Weekend  ",[rootSecond,songPath,rootFirst,rootSecond]);
     Check(MusicLibrary.Valid(selectedPlaylist)&&selectedPlaylist.Lists.Last().Name=="Weekend"&&selectedPlaylist.Lists.Last().Files.SequenceEqual(new[]{rootSecond,songPath,rootFirst}),"create playlist from explicitly selected files in selection order without duplicates");
     Check(selectedPlaylist.Roots.SequenceEqual(basePlaylist.Roots)&&selectedPlaylist.Songs.Count==3&&basePlaylist.Songs.Count==1&&basePlaylist.Lists.Count==1,"new playlist indexes selected references only and leaves old library unchanged");

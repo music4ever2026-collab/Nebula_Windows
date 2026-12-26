@@ -114,6 +114,71 @@ internal record MusicLibrary(List<string> Roots, List<Song> Songs, List<string> 
         return new(results.OrderBy(x=>!x.IsFolder).ThenBy(x=>x.Name,StringComparer.CurrentCultureIgnoreCase).ToList(),limited);
     }
 
+    // Expand only explicitly marked entries at confirmation time. Keep selection
+    // order, sort each selected subtree, deduplicate overlapping folders and
+    // files, and fail atomically rather than silently saving a partial playlist.
+    internal static List<string> ExpandPlaylistSelection(MusicLibrary library,IEnumerable<MusicPickerEntry> entries,
+        CancellationToken cancel=default,int scanLimit=MaxScanEntries)
+    {
+        if(!Valid(library))throw new InvalidDataException("Invalid library.");
+        var known=library.Songs.Select(x=>x.File).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        int available=Math.Min(MaxTracks,MaxPlaylistReferences-library.Lists.Sum(x=>x.Files.Count));
+        int newSlots=MaxTracks-library.Songs.Count,visited=0;
+        var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var result=new List<string>();
+        var options=new EnumerationOptions{RecurseSubdirectories=false,IgnoreInaccessible=false,
+            AttributesToSkip=FileAttributes.ReparsePoint|FileAttributes.System|FileAttributes.Hidden};
+        void Visit()
+        {
+            cancel.ThrowIfCancellationRequested();
+            if(++visited>Math.Clamp(scanLimit,1,MaxScanEntries))throw new InvalidDataException("Playlist traversal limit.");
+        }
+        void Add(string path)
+        {
+            cancel.ThrowIfCancellationRequested();
+            if(!seen.Add(path))return;
+            if(path.Length>4096||result.Count>=available||!known.Contains(path)&&newSlots--<=0)
+                throw new InvalidDataException("Playlist limit.");
+            result.Add(path);
+        }
+        foreach(var entry in entries)
+        {
+            Visit();
+            if(!entry.IsFolder)
+            {
+                if(!Path.IsPathFullyQualified(entry.FullPath)||!Extensions.Contains(Path.GetExtension(entry.FullPath))||
+                    !MusicArtworkPath.SafeLocalSong(entry.FullPath))throw new IOException("Selected music file unavailable.");
+                Add(Path.GetFullPath(entry.FullPath));continue;
+            }
+            var root=CheckedLocalFolder(entry.FullPath,cancel);
+            var pending=new Stack<(string Path,int Depth)>();pending.Push((root,0));
+            var subtree=new List<string>();
+            while(pending.Count>0)
+            {
+                var (directory,depth)=pending.Pop();
+                foreach(var item in new DirectoryInfo(directory).EnumerateFileSystemInfos("*",options))
+                {
+                    Visit();
+                    if((item.Attributes&FileAttributes.ReparsePoint)!=0)continue;
+                    if(item is DirectoryInfo)
+                    {
+                        if(depth>=32)throw new InvalidDataException("Playlist directory depth limit.");
+                        pending.Push((item.FullName,depth+1));
+                    }
+                    else if(Extensions.Contains(Path.GetExtension(item.Name)))
+                    {
+                        if(subtree.Count>=MaxTracks)throw new InvalidDataException("Playlist limit.");
+                        subtree.Add(item.FullName);
+                    }
+                }
+            }
+            subtree.Sort(StringComparer.CurrentCultureIgnoreCase);
+            foreach(string path in subtree)Add(path);
+        }
+        cancel.ThrowIfCancellationRequested();
+        return result;
+    }
+
     internal static bool CanCreatePlaylist(MusicLibrary library,string? input)
     {
         string name=input?.Trim()??string.Empty;

@@ -556,7 +556,7 @@
   <data name="MusicPlaylistNext" xml:space="preserve"><value>Далее</value></data>
   <data name="MusicPlaylistNameError" xml:space="preserve"><value>Недопустимое или занятое имя; выберите другое.</value></data>
   <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>Выбрать всё</value></data>
-  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Отметьте музыкальные файлы, переключайте папки и нажмите «Добавить». Оригиналы не изменяются.</value></data>
+  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Отмечайте музыкальные файлы или целые папки. Нажмите ›, чтобы открыть папку; при добавлении учитываются вложенные папки. Оригиналы не изменяются.</value></data>
   <data name="MusicPlaylistCreateError" xml:space="preserve"><value>Не удалось создать плейлист. Проверьте файлы, имя или ограничения.</value></data>
   <data name="MusicModeChoice.Text" xml:space="preserve"><value>Библиотека / плейлисты</value></data>
   <data name="MusicManage.Text" xml:space="preserve"><value>Управление библиотекой</value></data>

@@ -6,6 +6,13 @@ namespace Nebula.Windows;
 
 public sealed partial class MainWindow
 {
+    private Func<string,Task>? _musicPickerOpenDirectory;
+    private async void MusicPickerFolderOpen_Click(object sender,RoutedEventArgs args)
+    {
+        if(sender is Button{Tag:MusicPickerEntry{IsFolder:true} folder}&&_musicPickerOpenDirectory is {} open)
+            await open(folder.FullPath);
+    }
+
     private double MusicDialogAvailableHeight=>double.IsFinite(RootLayout.ActualHeight)&&RootLayout.ActualHeight>0?
         RootLayout.ActualHeight:600;
 
@@ -68,7 +75,11 @@ public sealed partial class MainWindow
         var search=new TextBox{PlaceholderText=T("CommanderSearch"),MinHeight=44};
         var notice=new TextBlock{TextWrapping=TextWrapping.Wrap};
         var count=new TextBlock{FontSize=16,FontWeight=Microsoft.UI.Text.FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap};
-        var source=new ListView{SelectionMode=ListViewSelectionMode.Multiple,IsItemClickEnabled=true,DisplayMemberPath=nameof(MusicPickerEntry.Label)};
+        var source=new ListView{SelectionMode=ListViewSelectionMode.Multiple,IsItemClickEnabled=false,
+            ItemTemplate=(DataTemplate)RootLayout.Resources["MusicPickerEntryTemplate"]};
+        var pickerItemStyle=new Style(typeof(ListViewItem));
+        pickerItemStyle.Setters.Add(new Setter(Control.HorizontalContentAlignmentProperty,HorizontalAlignment.Stretch));
+        source.ItemContainerStyle=pickerItemStyle;
         var target=new ListView{SelectionMode=ListViewSelectionMode.Multiple,DisplayMemberPath=nameof(MusicPickerEntry.FullPath)};
         ScrollViewer.SetHorizontalScrollMode(source,ScrollMode.Enabled);ScrollViewer.SetHorizontalScrollBarVisibility(source,ScrollBarVisibility.Auto);
         ScrollViewer.SetHorizontalScrollMode(target,ScrollMode.Enabled);ScrollViewer.SetHorizontalScrollBarVisibility(target,ScrollBarVisibility.Auto);
@@ -119,7 +130,7 @@ public sealed partial class MainWindow
             if(closed)return;
             chooseFolder.IsEnabled=!busy;up.IsEnabled=!busy&&current.Length>0&&CommanderLibrary.Parent(current)!=null;
             open.IsEnabled=!busy&&source.SelectedItems.OfType<MusicPickerEntry>().Any(x=>x.IsFolder);
-            selectAll.IsEnabled=!busy&&visible.Any(x=>!x.IsFolder)&&selected.Count<limit;
+            selectAll.IsEnabled=!busy&&visible.Any(x=>!ids.Contains(x.FullPath))&&selected.Count<limit;
             clear.IsEnabled=!busy&&selected.Count>0;
             remove.IsEnabled=!busy&&target.SelectedItems.Count>0;
             dialog.IsPrimaryButtonEnabled=!busy&&selected.Count>0;
@@ -138,13 +149,9 @@ public sealed partial class MainWindow
                 string query=search.Text.Trim();
                 visible=listing.Where(x=>query.Length==0||x.Name.Contains(query,StringComparison.OrdinalIgnoreCase)).ToList();
                 source.ItemsSource=visible;
-                var files=visible.Where(x=>!x.IsFolder).ToArray();
-                if(files.Length>0&&files.All(x=>ids.Contains(x.FullPath)))
-                {
-                    source.SelectAll();
-                    foreach(var folder in visible.Where(x=>x.IsFolder))source.SelectedItems.Remove(folder);
-                }
-                else foreach(var entry in files.Where(x=>ids.Contains(x.FullPath)))if(!source.SelectedItems.Contains(entry))source.SelectedItems.Add(entry);
+                if(visible.Count>0&&visible.All(x=>ids.Contains(x.FullPath)))source.SelectAll();
+                else foreach(var entry in visible.Where(x=>ids.Contains(x.FullPath)))
+                    if(!source.SelectedItems.Contains(entry))source.SelectedItems.Add(entry);
             }
             finally{suppress=false;}
             Buttons();
@@ -153,14 +160,14 @@ public sealed partial class MainWindow
         {
             foreach(var entry in entries)
             {
-                if(entry.IsFolder||ids.Contains(entry.FullPath))continue;
+                if(ids.Contains(entry.FullPath))continue;
                 if(selected.Count>=limit){notice.Text=T("MusicLimit");break;}
                 ids.Add(entry.FullPath);selected.Add(entry);
             }
         }
         void Remove(IEnumerable<MusicPickerEntry> entries)
         {
-            foreach(var entry in entries)if(!entry.IsFolder)ids.Remove(entry.FullPath);
+            foreach(var entry in entries)ids.Remove(entry.FullPath);
             selected.RemoveAll(x=>!ids.Contains(x.FullPath));
         }
         async Task Load(string directory)
@@ -186,10 +193,10 @@ public sealed partial class MainWindow
             if(suppress||closed||busy)return;
             Remove(args.RemovedItems.OfType<MusicPickerEntry>());
             var added=args.AddedItems.OfType<MusicPickerEntry>().ToArray();Add(added);
-            if(added.Any(x=>!x.IsFolder&&!ids.Contains(x.FullPath)))Render();
+            if(added.Any(x=>!ids.Contains(x.FullPath)))Render();
             Right();
         };
-        source.ItemClick+=async(_,args)=>{if(args.ClickedItem is MusicPickerEntry{IsFolder:true} folder)await Load(folder.FullPath);};
+        _musicPickerOpenDirectory=Load;
         open.Click+=async(_,_)=>{if(source.SelectedItems.OfType<MusicPickerEntry>().FirstOrDefault(x=>x.IsFolder) is {} folder)await Load(folder.FullPath);};
         up.Click+=async(_,_)=>{if(current.Length>0&&CommanderLibrary.Parent(current) is {} parent)await Load(parent);};
         chooseFolder.Click+=async(_,_) =>
@@ -216,12 +223,39 @@ public sealed partial class MainWindow
         };
         Right();Buttons();
         SizeChangedEventHandler resize=(_,_)=>{root.MaxHeight=Math.Clamp(MusicDialogAvailableHeight-150,155,650);body.Height=Math.Clamp(MusicDialogAvailableHeight*.55,220,470);};
+        List<string>? expanded=null;
+        dialog.PrimaryButtonClick+=async(_,args)=>
+        {
+            if(busy||closed||selected.Count==0){args.Cancel=true;return;}
+            var deferral=args.GetDeferral();
+            var request=CancellationTokenSource.CreateLinkedTokenSource(_liveLifetime.Token);load=request;
+            var token=request.Token;
+            busy=true;Buttons();source.IsEnabled=target.IsEnabled=search.IsEnabled=false;notice.Text=T("LiveLoading");
+            var marked=selected.ToArray();var library=_music;
+            try
+            {
+                expanded=await Task.Run(()=>MusicLibrary.ExpandPlaylistSelection(library,marked,token),token);
+                if(closed||token.IsCancellationRequested||expanded.Count==0)
+                {args.Cancel=true;expanded=null;if(!closed)notice.Text=T("MusicFolderEmpty");}
+            }
+            catch(OperationCanceledException){args.Cancel=true;expanded=null;}
+            catch(InvalidDataException){args.Cancel=true;expanded=null;if(!closed)notice.Text=T("MusicLimit");}
+            catch(Exception){args.Cancel=true;expanded=null;if(!closed)notice.Text=T("CommanderReadError");}
+            finally
+            {
+                if(ReferenceEquals(load,request))load=null;
+                request.Dispose();busy=false;
+                if(!closed){source.IsEnabled=target.IsEnabled=search.IsEnabled=true;Buttons();}
+                deferral.Complete();
+            }
+        };
+        dialog.CloseButtonClick+=(_,_)=>{try{load?.Cancel();}catch(ObjectDisposedException){}};
         RootLayout.SizeChanged+=resize;
         try
         {
             var result=await dialog.ShowAsync();
-            return result==ContentDialogResult.Primary&&selected.Count>0?selected.Select(x=>x.FullPath).ToList():null;
+            return result==ContentDialogResult.Primary?expanded:null;
         }
-        finally{closed=true;RootLayout.SizeChanged-=resize;try{load?.Cancel();}catch(ObjectDisposedException){}}
+        finally{closed=true;_musicPickerOpenDirectory=null;RootLayout.SizeChanged-=resize;try{load?.Cancel();}catch(ObjectDisposedException){}}
     }
 }

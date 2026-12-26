@@ -556,7 +556,7 @@
   <data name="MusicPlaylistNext" xml:space="preserve"><value>التالي</value></data>
   <data name="MusicPlaylistNameError" xml:space="preserve"><value>اسم غير صالح أو مستخدم بالفعل؛ اختر اسمًا آخر.</value></data>
   <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>تحديد الكل</value></data>
-  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>حدد ملفات الموسيقى وتنقّل بين المجلدات ثم اضغط إضافة. تبقى الملفات الأصلية دون تغيير.</value></data>
+  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>حدد ملفات الموسيقى أو مجلدات كاملة. استخدم › لفتح مجلد؛ تشمل الإضافة المجلدات الفرعية. تبقى الملفات الأصلية دون تغيير.</value></data>
   <data name="MusicPlaylistCreateError" xml:space="preserve"><value>تعذر إنشاء قائمة التشغيل. تحقق من الملفات أو الاسم أو الحدود.</value></data>
   <data name="MusicModeChoice.Text" xml:space="preserve"><value>المكتبة / قوائم التشغيل</value></data>
   <data name="MusicManage.Text" xml:space="preserve"><value>إدارة المكتبة</value></data>

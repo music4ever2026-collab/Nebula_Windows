@@ -556,7 +556,7 @@
   <data name="MusicPlaylistNext" xml:space="preserve"><value>ቀጣይ</value></data>
   <data name="MusicPlaylistNameError" xml:space="preserve"><value>ስሙ ልክ አይደለም ወይም ተጠቅሟል፤ ሌላ ስም ይምረጡ።</value></data>
   <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>ሁሉንም ምረጥ</value></data>
-  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>የሙዚቃ ፋይሎችን ይምረጡ፣ አቃፊ ይቀይሩ እና ጨምርን ይጫኑ። ዋና ፋይሎች አይቀየሩም።</value></data>
+  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>የሙዚቃ ፋይሎችን ወይም ሙሉ አቃፊዎችን ይምረጡ። አቃፊ ለመክፈት › ይጠቀሙ፤ ማከል ንዑስ አቃፊዎችንም ያካትታል። ዋና ፋይሎች አይቀየሩም።</value></data>
   <data name="MusicPlaylistCreateError" xml:space="preserve"><value>ዝርዝሩን መፍጠር አልተቻለም። ፋይሎችን፣ ስሙን ወይም ገደቦቹን ያረጋግጡ።</value></data>
   <data name="MusicModeChoice.Text" xml:space="preserve"><value>ቤተ መጻሕፍት / የማጫወቻ ዝርዝሮች</value></data>
   <data name="MusicManage.Text" xml:space="preserve"><value>ቤተ መጻሕፍትን አስተዳድር</value></data>

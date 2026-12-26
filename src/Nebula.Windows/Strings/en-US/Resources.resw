@@ -556,7 +556,7 @@
   <data name="MusicPlaylistNext" xml:space="preserve"><value>Next</value></data>
   <data name="MusicPlaylistNameError" xml:space="preserve"><value>Invalid or already used name; choose another name.</value></data>
   <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>Select all</value></data>
-  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Select music files, switch folders and click Add. Original files are unchanged.</value></data>
+  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Select music files or whole folders. Use › to open a folder; Add includes subfolders. Original files are unchanged.</value></data>
   <data name="MusicPlaylistCreateError" xml:space="preserve"><value>Could not create playlist. Check the files, name or limits.</value></data>
   <data name="MusicModeChoice.Text" xml:space="preserve"><value>Library / playlists</value></data>
   <data name="MusicManage.Text" xml:space="preserve"><value>Manage library</value></data>

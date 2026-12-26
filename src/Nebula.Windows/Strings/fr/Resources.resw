@@ -556,7 +556,7 @@
   <data name="MusicPlaylistNext" xml:space="preserve"><value>Suivant</value></data>
   <data name="MusicPlaylistNameError" xml:space="preserve"><value>Nom invalide ou déjà utilisé ; choisissez un autre nom.</value></data>
   <data name="MusicPlaylistSelectAll" xml:space="preserve"><value>Tout sélectionner</value></data>
-  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Sélectionnez les fichiers audio, changez de dossier et cliquez sur Ajouter. Les originaux restent intacts.</value></data>
+  <data name="MusicPlaylistPickHint" xml:space="preserve"><value>Sélectionnez des fichiers audio ou des dossiers entiers. Ouvrez un dossier avec › ; Ajouter inclut les sous-dossiers. Les originaux restent intacts.</value></data>
   <data name="MusicPlaylistCreateError" xml:space="preserve"><value>Impossible de créer la liste. Vérifiez les fichiers, le nom ou les limites.</value></data>
   <data name="MusicModeChoice.Text" xml:space="preserve"><value>Bibliothèque / listes</value></data>
   <data name="MusicManage.Text" xml:space="preserve"><value>Gérer la bibliothèque</value></data>
